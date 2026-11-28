@@ -145,7 +145,7 @@ describe('Wave Info panel, Tier 12 run — against Tier 1 at the same wave', () 
 
   it('has Basic speed at Tier 1\'s times the SDK\'s Tier 12 weight', () => {
     // The weight is what the SDK returns for Tier 12 at wave 1 (1.4844), where no wave growth
-    // applies. Both panels cut to two decimals, which leaves up to 0.015 between the two sides.
+    // applies. Both panels write two decimals, which leaves up to 0.015 between the two sides.
     const weight = waveInfoEnemySpeed({ tier: TIER, wave: 1, enemyType: 'Basic' })
     expect(weight).toBeCloseTo(1.4844, 4)
     for (const r of READINGS) {
@@ -203,9 +203,11 @@ describe('Wave Info panel, Tier 12 run — what the SDK reproduces', () => {
   })
 
   it('Basic speed matches before the first speed step (waves 1 to 5)', () => {
+    // A speed is written rounded to two decimals, unlike the suffixed health and attack, which are
+    // cut: the Tier 11 weight 1.2580 shows as 1.26.
     for (const r of READINGS.filter(x => x.wave <= 5)) {
       const sdk = waveInfoEnemySpeed({ tier: TIER, wave: r.wave, enemyType: 'Basic' })
-      expect(Math.floor(sdk * 100) / 100, `wave ${r.wave}`).toBe(r.basicSpeed)
+      expect(Math.round(sdk * 100) / 100, `wave ${r.wave}`).toBe(r.basicSpeed)
     }
   })
 })
