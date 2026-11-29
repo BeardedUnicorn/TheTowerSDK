@@ -13,7 +13,8 @@ Wave scaling and pacing — enemy counts, spawn rates and skips.
 | `info-enemy-constants.ts` | The constants the wave info panel uses for enemy stats: | WAVE_INFO_WORKSHOP_SCALE, WAVE_INFO_RESISTANCE_HP_FLOAT_PER_LEVEL, WAVE_INFO_RESISTANCE_DAMAGE_FLOAT_PER_LEVEL, WAVE_INFO_PROTECTOR_HP_MULT (+5 more) |
 | `info-enemy-stats.ts` | Wave Info enemy row health and damage. | bossOverhealWaveMult, getWaveInfoEnemyStatsUnfloored, getWaveInfoEnemyStats, WAVE_INFO_ENEMY_RULES (+1 more) |
 | `info-panel-constants.ts` | The constants the wave info panel uses for growth and spawns: | WAVE_INFO_MASS_GROWTH_PER_WAVE_ABOVE_4000, WAVE_INFO_SPEED_GROWTH_PER_WAVE_ABOVE_100, WAVE_INFO_TIER_SPAWN_CHANCE_SCALE, WAVE_INFO_FAST_SPEED_TYPE_MULT (+12 more) |
-| `info-panel-stats.ts` | Wave Info panel ancillary stats — spawn weights, speed, mass, protector radius, spawn rate cap. | protectorRadiusGrowthFactor, enemyMassWaveMult, enemySpeedWaveMult, waveInfoEnemySpeed (+13 more) |
+| `info-panel-measured.ts` | Wave Info panel values read from the game itself, for the tiers they were read on. | WAVE_INFO_MEASURED_MAX_TIER, isWaveInfoMeasuredTier, WAVE_INFO_SPAWN_STATE_ROWS, waveInfoSpawnStateAt (+7 more) |
+| `info-panel-stats.ts` | Wave Info panel ancillary stats — spawn weights, speed, mass, protector radius, spawn rate cap. | protectorRadiusGrowthFactor, enemyMassWaveMult, waveInfoMeasuredMassWaveMult, enemySpeedWaveMult (+14 more) |
 | `info-panel-timing.ts` | Wave Info panel footer timing — wave combat duration and inter-wave cooldown. | WAVE_INFO_PANEL_WAVE_TIME_SECONDS, waveInfoPanelWaveTimeSeconds, waveInfoPanelWaveCooldownSeconds |
 | `main-spawn-type-chances-constants.ts` | — | COIN_MIX_TIER_SPAWN_COEFF_V29 |
 | `new-wave-spawn-type-chances.ts` | — | NEW_WAVE_PROTECTOR_SLOT_WAVE_BANDS_V29, NEW_WAVE_PROTECTOR_TIER_STEP_V29, NEW_WAVE_PROTECTOR_CHANCE_CAP_V29, NEW_WAVE_PROTECTOR_TIER12_FLOOR_V29 (+11 more) |
@@ -24,7 +25,7 @@ Wave scaling and pacing — enemy counts, spawn rates and skips.
 | `spawn-tick-constants.ts` | How many basic enemies one wave-spawn tick produces, as of v29. | WAVE_SPAWN_RANDOM_BASIC_CALL_SITE_COUNT_V29, WAVE_SPAWN_CALIBRATED_RANDOM_BASIC_GATE_PASS_RATE_V29, WAVE_SPAWN_CALIBRATED_ENEMY_DOUBLE_SPAWN_CHANCE_V29, defaultCalibratedWaveSpawnYieldV29 (+1 more) |
 | `spawn-type-chances-coin-mix.ts` | Ordinary spawn chances for coin-weight estimation - protector excluded. | ordinarySpawnChancesForCoinMix |
 | `spawn-yield.ts` | Expected enemy yield per spawn tick (v29). | WAVE_SPAWN_CALIBRATED_ENEMIES_PER_TICK, WAVE_SPAWN_RANDOM_BASIC_CALL_SITES_DEFAULT, expectedEnemiesPerSpawnTick, killsPerWaveFromSpawnContext (+4 more) |
-| `types.ts` | The types `mechanics/waves/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | WaveAcceleratorSpawnRateCapInput, WaveBaseScalingInput, WaveInfoEnemyStatsInput, WaveInfoPanelStatsInput (+8 more) |
+| `types.ts` | The types `mechanics/waves/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | WaveAcceleratorSpawnRateCapInput, WaveBaseScalingInput, WaveInfoEnemyStatsInput, WaveInfoPanelStatsInput (+9 more) |
 | `update-spawn-gate-pass.ts` | Pass rates for the three gates on a wave's basic-enemy spawn attempts (game v29.0.0). | waveUpdateTickCapGatePassRate, waveUpdateThresholdGtPassRate, waveUpdateThresholdGtePassRate, waveUpdateFixedIntGatePassRate (+6 more) |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)

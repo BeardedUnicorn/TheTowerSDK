@@ -16,12 +16,10 @@ import { computeWaveBaseDamage, computeWaveBaseHealthRaw } from '../../src/mecha
 /**
  * The game's own Wave Info panel, read at (almost) every wave of Tier 1 from 1 to 8031, against
  * what the SDK returns for the same tier and wave. The companion of the Tier 7 file, with the same
- * two kinds of test:
- *
- * - `it(...)` pins something the SDK reproduces at every reading. A failure is a regression.
- * - `it.fails(...)` records something the SDK does NOT reproduce. Each is a measured gap, kept so
- *   that fixing the formula turns the test red and forces this file to be updated. Do not "fix" one
- *   by loosening the expectation — the fixture is the game's output.
+ * Every test pins something that holds at every reading; a failure is a regression. The SDK's speed,
+ * mass, spawn chances and spawn rate were changed to follow these readings, so the checks that once
+ * recorded a gap are ordinary tests now. Do not make one pass by loosening it — the fixture is the
+ * game's output.
  *
  * The fixture holds only what the panel displayed. The table of states below is the fixture
  * restated, so a change to the fixture cannot pass unnoticed; it is not a formula.
@@ -46,6 +44,14 @@ function parsePanelNumber(text: string): { hundredths: number, unit: number } {
 /** The panel cuts to two decimals; it does not round. */
 function asPanelHundredths(value: number, unit: number): number {
   return Math.floor(value / (unit / 100))
+}
+
+/**
+ * A speed as the panel writes it. The game holds it in single precision and shows it to seven
+ * significant digits before rounding to two decimals: 1.05499995 is written 1.06.
+ */
+function asPanelSpeed(value: number): number {
+  return Math.round(Number((Number(value.toPrecision(7)) * 100).toPrecision(9))) / 100
 }
 
 /**
@@ -285,9 +291,8 @@ describe('Wave Info panel, Tier 1 runs — what the SDK reproduces', () => {
   })
 })
 
-describe('Wave Info panel, Tier 1 runs — measured gaps', () => {
-  it.fails('ordinary spawn chances match the panel', () => {
-    // No reading matches: the SDK's Basic chance differs from the panel's at every wave.
+describe('Wave Info panel, Tier 1 runs — what the SDK reproduces since it follows the panel', () => {
+  it('ordinary spawn chances match the panel', () => {
     for (const r of READINGS) {
       const sdk = waveInfoSpawnChances(TIER, r.wave)
       expect({ Basic: sdk.Basic, Fast: sdk.Fast, Tank: sdk.Tank, Ranged: sdk.Ranged }, `wave ${r.wave}`).toEqual({
@@ -299,16 +304,18 @@ describe('Wave Info panel, Tier 1 runs — measured gaps', () => {
     }
   })
 
-  it.fails('Basic speed matches the panel', () => {
-    // Panel 1.01 at wave 6 and 2.64 at wave 2368; SDK 1.00 and 2.51. The panel's speed steps up at
-    // the same waves as the chances; the SDK's does not.
+  it('Basic speed matches the panel', () => {
+    // Five readings are a misread digit (a 3 read as 5): 3.05 at wave 2853 between two waves at
+    // 3.03, and 5.25 at waves 4879 to 4882 between 5.23 and 5.24. A speed never falls wave to wave.
+    const differing: number[] = []
     for (const r of READINGS) {
       const sdk = waveInfoEnemySpeed({ tier: TIER, wave: r.wave, enemyType: 'Basic' })
-      expect(Math.abs(sdk - r.basicSpeed), `wave ${r.wave}`).toBeLessThan(0.01)
+      if (asPanelSpeed(sdk) !== r.basicSpeed) differing.push(r.wave)
     }
+    expect(differing).toEqual([2853, 4879, 4880, 4881, 4882])
   })
 
-  it.fails('mass matches the panel', () => {
+  it('mass matches the panel', () => {
     const wave = READINGS[0]!.wave
     for (const [enemyType, panel] of Object.entries(fixture.mass)) {
       if (typeof panel !== 'number') continue
@@ -317,8 +324,7 @@ describe('Wave Info panel, Tier 1 runs — measured gaps', () => {
     }
   })
 
-  it.fails('spawn rate matches the panel below wave 1000', () => {
-    // Panel 10 at wave 1; the SDK ramps linearly below the first chart row and returns 1.
+  it('spawn rate matches the panel below wave 1000', () => {
     const early = READINGS.filter(r => r.wave < 1000)
     expect(early.length).toBeGreaterThan(900)
     for (const r of early) {
@@ -326,9 +332,7 @@ describe('Wave Info panel, Tier 1 runs — measured gaps', () => {
     }
   })
 
-  it.fails('spawn rate matches the panel between waves 1250 and 1500', () => {
-    // Panel 38 from wave 1250 to 1499. The chart goes from 37 (wave 1000) straight to 39 (wave
-    // 1500); it has no row for 38.
+  it('spawn rate matches the panel between waves 1250 and 1500', () => {
     const mid = READINGS.filter(r => r.wave >= 1250 && r.wave < 1500)
     expect(mid.length).toBeGreaterThan(200)
     for (const r of mid) {
@@ -336,8 +340,7 @@ describe('Wave Info panel, Tier 1 runs — measured gaps', () => {
     }
   })
 
-  it.fails('spawn rate matches the panel between waves 3500 and 4000', () => {
-    // Panel 45 from wave 3500 to 3999; the SDK returns 46.
+  it('spawn rate matches the panel between waves 3500 and 4000', () => {
     const band = READINGS.filter(r => r.wave >= 3500 && r.wave < 4000)
     expect(band.length).toBeGreaterThan(400)
     for (const r of band) {
@@ -345,16 +348,15 @@ describe('Wave Info panel, Tier 1 runs — measured gaps', () => {
     }
   })
 
-  it.fails('mass matches the panel from wave 4000, where it starts to grow', () => {
-    // Panel Saboteur mass is 1000.00 up to wave 4000 and the wave less 3000 after it (1666.00 at
-    // wave 4666); Basic goes from 1.05 to 1.75.
+  it('mass matches the panel from wave 4000, where it starts to grow', () => {
     const growing = READINGS.filter(r => r.wave > 4000)
     expect(growing.length).toBeGreaterThan(600)
     for (const r of growing) {
       if (r.basicMass === undefined || r.saboteurMass === undefined) throw new Error(`no mass at wave ${r.wave}`)
       expect(r.saboteurMass, `wave ${r.wave}`).toBe(r.wave - 3000)
-      const basic = waveInfoEnemyMass({ tier: TIER, wave: r.wave, enemyType: 'Basic' })
-      expect(Math.abs(basic - r.basicMass), `wave ${r.wave}`).toBeLessThan(0.01)
+      // Mass is written as a speed is: seven significant digits, then two decimals.
+      expect(asPanelSpeed(waveInfoEnemyMass({ tier: TIER, wave: r.wave, enemyType: 'Basic' })), `wave ${r.wave}`).toBe(r.basicMass)
+      expect(asPanelSpeed(waveInfoEnemyMass({ tier: TIER, wave: r.wave, enemyType: 'Saboteur' })), `wave ${r.wave}`).toBe(r.saboteurMass)
     }
   })
 })

@@ -20,12 +20,10 @@ import { computeWaveBaseDamage, computeWaveBaseHealthRaw } from '../../src/mecha
  * settle two things the longer tier files left open: no tier below 9 carries a speed weight, and
  * every tier from 2 up shares one chance table (Tier 1 alone has Ranged arriving later).
  *
- * The same two kinds of test as the other tier files:
- *
- * - `it(...)` pins something that holds at every reading. A failure is a regression.
- * - `it.fails(...)` records something the SDK does NOT reproduce. Each is a measured gap, kept so
- *   that fixing the formula turns the test red and forces this file to be updated. Do not "fix" one
- *   by loosening the expectation — the fixture is the game's output.
+ * Every test pins something that holds at every reading; a failure is a regression. The SDK's speed,
+ * mass, spawn chances and spawn rate were changed to follow these readings, so the checks that once
+ * recorded a gap are ordinary tests now. Do not make one pass by loosening it — the fixture is the
+ * game's output.
  */
 
 const RUNS = fixture.runs
@@ -47,6 +45,14 @@ function parsePanelNumber(text: string): { hundredths: number, unit: number } {
 /** The panel cuts to two decimals; it does not round. */
 function asPanelHundredths(value: number, unit: number): number {
   return Math.floor(value / (unit / 100))
+}
+
+/**
+ * A speed as the panel writes it. The game holds it in single precision and shows it to seven
+ * significant digits before rounding to two decimals: 1.05499995 is written 1.06.
+ */
+function asPanelSpeed(value: number): number {
+  return Math.round(Number((Number(value.toPrecision(7)) * 100).toPrecision(9))) / 100
 }
 
 describe('Wave Info panel, Tiers 2 to 7, first waves — the fixture itself', () => {
@@ -175,17 +181,17 @@ describe('Wave Info panel, Tiers 2 to 7, first waves — what the SDK reproduces
   })
 })
 
-describe('Wave Info panel, Tiers 2 to 7, first waves — measured gaps', () => {
-  it.fails('Basic speed at wave 1 matches the panel on any of these tiers', () => {
-    // Panel 1.00 on every tier. The SDK adds 4% per tier below Tier 9: 1.04 on Tier 2 up to 1.24
-    // on Tier 7.
-    const matching = RUNS.filter(run =>
-      Math.abs(waveInfoEnemySpeed({ tier: run.tier, wave: 1, enemyType: 'Basic' }) - run.readings[0]!.basicSpeed) < 0.005)
-    expect(matching.length).toBeGreaterThan(0)
+describe('Wave Info panel, Tiers 2 to 7, first waves — what the SDK reproduces since it follows the panel', () => {
+  it('Basic speed matches the panel at every wave on every one of these tiers', () => {
+    for (const run of RUNS) {
+      for (const r of run.readings) {
+        const sdk = waveInfoEnemySpeed({ tier: run.tier, wave: r.wave, enemyType: 'Basic' })
+        expect(asPanelSpeed(sdk), `tier ${run.tier} wave ${r.wave}`).toBe(r.basicSpeed)
+      }
+    }
   })
 
-  it.fails('ordinary spawn chances match the panel', () => {
-    // The SDK's chances depend on tier alone; the panel's step with the wave.
+  it('ordinary spawn chances match the panel', () => {
     for (const run of RUNS) {
       for (const r of run.readings) {
         const sdk = waveInfoSpawnChances(run.tier, r.wave)
@@ -199,7 +205,7 @@ describe('Wave Info panel, Tiers 2 to 7, first waves — measured gaps', () => {
     }
   })
 
-  it.fails('mass matches the panel', () => {
+  it('mass matches the panel', () => {
     for (const [enemyType, panel] of Object.entries(fixture.mass)) {
       if (typeof panel !== 'number') continue
       const sdk = waveInfoEnemyMass({ tier: RUNS[0]!.tier, wave: 1, enemyType: enemyType as EnemyWaveEnemyType })
@@ -207,8 +213,7 @@ describe('Wave Info panel, Tiers 2 to 7, first waves — measured gaps', () => {
     }
   })
 
-  it.fails('spawn rate matches the panel', () => {
-    // Panel 10 at wave 1; the SDK ramps linearly below the first chart row and returns 1.
+  it('spawn rate matches the panel', () => {
     for (const run of RUNS) {
       for (const r of run.readings) {
         expect(enemySpawnRateCap(r.wave, run.tier, { waveAcceleratorMastery: MASTERY }), `tier ${run.tier} wave ${r.wave}`).toBe(r.spawnRate)

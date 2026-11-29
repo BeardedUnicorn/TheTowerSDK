@@ -13,9 +13,10 @@ import { waveInfoSpawnChances } from '../../src/mechanics/waves/info-panel-stats
 
 describe('new-wave-spawn-type-chances', () => {
   it('protector slot bands match Wave Info panel through tier 12', () => {
-    for (const wave of [1, 79, 80, 159, 160, 319, 320, 750, 751]) {
+    // The fourth band starts at wave 750: the panel shows it there on Tiers 1, 8, 9 and 10.
+    for (const wave of [1, 79, 80, 159, 160, 319, 320, 749, 750, 751]) {
       expect(newWaveProtectorSpawnSlotV29(wave)).toBe(
-        wave < 80 ? 0 : wave < 160 ? 1 : wave < 320 ? 2 : wave < 751 ? 3 : 4,
+        wave < 80 ? 0 : wave < 160 ? 1 : wave < 320 ? 2 : wave < 750 ? 3 : 4,
       )
     }
   })
@@ -58,11 +59,20 @@ describe('new-wave-spawn-type-chances', () => {
     expect(newWaveNormalChanceResidualV29({ fast: 20, tank: 30, ranged: 25 })).toBe(25)
   })
 
-  it('v29 protector model differs from Wave Info pow(1.72) model at tier 10 wave 160', () => {
-    const modeled = newWaveProtectorChanceV29(10, 160)
-    const panel = waveInfoSpawnChances(10, 160).Protector
-    expect(modeled).toBe(2)
-    expect(panel).toBeGreaterThan(modeled)
+  it('is the Protector chance the Wave Info panel functions return through tier 12', () => {
+    // The panel was read on these tiers and shows the wave-initialization chance, so
+    // `waveInfoSpawnChances` returns it. (It used a separate pow(1.72) fit, which gave 3 here.)
+    expect(newWaveProtectorChanceV29(10, 160)).toBe(2)
+    for (const [tier, wave] of [[2, 100], [7, 800], [10, 160], [11, 320], [12, 1], [12, 160]] as const) {
+      expect(waveInfoSpawnChances(tier, wave).Protector, `tier ${tier} wave ${wave}`).toBe(newWaveProtectorChanceV29(tier, wave))
+    }
+  })
+
+  it('adds the tier-12 floor before the first band: 1% on tier 12 from wave 1', () => {
+    expect(newWaveProtectorChanceV29(12, 1)).toBe(1)
+    expect(newWaveProtectorChanceV29(12, 79)).toBe(1)
+    expect(newWaveProtectorChanceV29(12, 80)).toBe(2)
+    expect(newWaveProtectorChanceV29(11, 79)).toBe(0)
   })
 
   it('protector waves-until-next counter by tier matches the tier-specific model', () => {

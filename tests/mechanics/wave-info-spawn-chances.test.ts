@@ -5,8 +5,10 @@ import { waveInfoSpawnChances } from '../../src/mechanics/waves/info-panel-stats
 /**
  * The ordinary-enemy spawn chances the Enemy Stats calculator displays.
  *
- * `waveInfoSpawnChances` derives fast, tank and ranged from a tier weight,
- * takes a protector chance, and gives basic whatever is left:
+ * Above Tier 12 `waveInfoSpawnChances` derives fast, tank and ranged from a tier
+ * weight, takes a protector chance, and gives basic whatever is left. (Tiers 1 to
+ * 12 follow the in-game panel instead; `wave-info-panel-stats.*.test.ts` hold
+ * those.)
  *
  *     basic = Math.max(0, 100 - fast - tank - ranged - protector)
  *
@@ -79,7 +81,10 @@ describe('Ranged on tier 1', () => {
     expect(early.Basic).toBe(later.Basic + later.Ranged)
   })
 
-  it('leaves tier 2 alone', () => {
-    expect(waveInfoSpawnChances(2, 1).Ranged).toBeGreaterThan(0)
+  it('leaves tier 2 alone: Ranged arrives there at wave 6, as the panel shows', () => {
+    expect(waveInfoSpawnChances(2, 5).Ranged).toBe(0)
+    expect(waveInfoSpawnChances(2, 6).Ranged).toBe(1)
+    expect(waveInfoSpawnChances(2, 20).Ranged).toBe(2)
+    expect(waveInfoSpawnChances(1, 6).Ranged).toBe(0)
   })
 })

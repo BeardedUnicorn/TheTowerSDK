@@ -704,11 +704,14 @@ units: 'multiplier'},
       + 'weapons and modules read from the export and the enemy mix, kill counts and coin windows measured, '
       + 'a run to wave 2,230 is predicted at 1.56B against 2.65B recorded with nothing fitted, and the fitted '
       + 'kill scale is 1.7.',
-      'THE SHARE OF FAST, TANK AND RANGED ENEMIES IS NOT WHAT THE SPAWN CHANCES SAY. At tier 7 '
-      + '`waveInfoSpawnChances` and the coin mix give 4% each at every wave; 41 runs of one account killed '
-      + '6%, 5% and 3% of them by wave 48 and 15%, 16% and 12% by wave 2,700. No source gives the rule, so '
-      + 'the planning tools measure base coins per ordinary kill from the run records and pass it in '
-      + '(`ordinaryCoinWeight`); without that the simulation pays about a third as much per kill.',
+      'THE SHARE OF FAST, TANK AND RANGED ENEMIES IS NOT WHAT THE COIN MIX SAYS. At tier 7 the coin mix '
+      + '(`ordinarySpawnChancesForCoinMix`) gives 4% each at every wave; 41 runs of one account killed '
+      + '6%, 5% and 3% of them by wave 48 and 15%, 16% and 12% by wave 2,700. The rule is the in-game Wave '
+      + 'Info panel\'s: Fast, Tank and Ranged step with the wave (5/0/0 at wave 1, 18/18/15 from wave 2,500) '
+      + 'and not with the tier, read on tiers 1 to 12 in 2026-11 and returned by `waveInfoSpawnChances` '
+      + 'since. The coin mix does not use it yet, so the planning tools still measure base coins per '
+      + 'ordinary kill from the run records and pass it in (`ordinaryCoinWeight`); without that the '
+      + 'simulation pays about a third as much per kill.',
       'ENEMIES PER WAVE DO NOT FOLLOW THE SPAWN CHANCE CHART. The simulation has spawn chance x Enemy Balance '
       + 'x 3.25 a played wave, calibrated on one run at wave 4,875: 6 at wave 48 and 259 at wave 2,697. One '
       + 'account recorded 63 a played wave by wave 48, 130 by wave 1,077, then 121 to 126 in every run to '

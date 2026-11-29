@@ -16,12 +16,12 @@ import { computeWaveBaseDamage, computeWaveBaseHealthRaw } from '../../src/mecha
 /**
  * The game's own Wave Info panel, read at (almost) every wave of one Tier 9 run from 1 to 1823,
  * against what the SDK returns for the same tier and wave, and against the Tier 1 readings at the
- * same wave. The companion of the other tier files, with the same two kinds of test:
+ * same wave. The companion of the other tier files.
  *
- * - `it(...)` pins something the SDK reproduces at every reading. A failure is a regression.
- * - `it.fails(...)` records something the SDK does NOT reproduce. Each is a measured gap, kept so
- *   that fixing the formula turns the test red and forces this file to be updated. Do not "fix" one
- *   by loosening the expectation — the fixture is the game's output.
+ * Every test pins something that holds at every reading; a failure is a regression. The SDK's speed,
+ * mass, spawn chances and spawn rate were changed to follow these readings, so the checks that once
+ * recorded a gap are ordinary tests now. Do not make one pass by loosening it — the fixture is the
+ * game's output.
  *
  * The fixture holds only what the panel displayed. The table of states below is the fixture
  * restated, so a change to the fixture cannot pass unnoticed; it is not a formula.
@@ -46,6 +46,14 @@ function parsePanelNumber(text: string): { hundredths: number, unit: number } {
 /** The panel cuts to two decimals; it does not round. */
 function asPanelHundredths(value: number, unit: number): number {
   return Math.floor(value / (unit / 100))
+}
+
+/**
+ * A speed as the panel writes it. The game holds it in single precision and shows it to seven
+ * significant digits before rounding to two decimals: 1.05499995 is written 1.06.
+ */
+function asPanelSpeed(value: number): number {
+  return Math.round(Number((Number(value.toPrecision(7)) * 100).toPrecision(9))) / 100
 }
 
 /**
@@ -224,9 +232,8 @@ describe('Wave Info panel, Tier 9 run — what the SDK reproduces', () => {
     }
   })
 
-  it('Protector chance follows the wave-initialization formula, except at wave 750', () => {
-    // The panel's fourth band starts at wave 750; the SDK's starts at 751.
-    for (const r of READINGS.filter(x => x.wave !== 750)) {
+  it('Protector chance follows the wave-initialization formula', () => {
+    for (const r of READINGS) {
       expect(newWaveProtectorChanceV29(TIER, r.wave), `wave ${r.wave}`).toBe(r.chance.Protector)
     }
   })
@@ -236,7 +243,7 @@ describe('Wave Info panel, Tier 9 run — what the SDK reproduces', () => {
     // cut: the Tier 11 weight 1.2580 shows as 1.26.
     for (const r of READINGS.filter(x => x.wave <= 5)) {
       const sdk = waveInfoEnemySpeed({ tier: TIER, wave: r.wave, enemyType: 'Basic' })
-      expect(Math.round(sdk * 100) / 100, `wave ${r.wave}`).toBe(r.basicSpeed)
+      expect(asPanelSpeed(sdk), `wave ${r.wave}`).toBe(r.basicSpeed)
     }
   })
 })
@@ -251,14 +258,13 @@ describe('Wave Info panel, Tier 9 run — the spawn rate against the SDK', () =>
   })
 })
 
-describe('Wave Info panel, Tier 9 run — measured gaps', () => {
-  it.fails('Protector chance at wave 750 follows the wave-initialization formula', () => {
+describe('Wave Info panel, Tier 9 run — what the SDK reproduces since it follows the panel', () => {
+  it('Protector chance at wave 750 is the fourth band', () => {
     const r = READINGS.find(x => x.wave === 750)!
     expect(newWaveProtectorChanceV29(TIER, r.wave)).toBe(r.chance.Protector)
   })
 
-  it.fails('ordinary spawn chances match the panel', () => {
-    // The SDK's chances depend on tier alone; the panel's step with the wave.
+  it('ordinary spawn chances match the panel', () => {
     for (const r of READINGS) {
       const sdk = waveInfoSpawnChances(TIER, r.wave)
       expect({ Basic: sdk.Basic, Fast: sdk.Fast, Tank: sdk.Tank, Ranged: sdk.Ranged }, `wave ${r.wave}`).toEqual({
@@ -270,16 +276,29 @@ describe('Wave Info panel, Tier 9 run — measured gaps', () => {
     }
   })
 
-  it.fails('Basic speed matches the panel', () => {
-    // Panel 1.05 at wave 6; SDK 1.04. The panel's speed steps up at the same waves as the chances;
-    // the SDK's does not.
-    for (const r of READINGS) {
-      const sdk = waveInfoEnemySpeed({ tier: TIER, wave: r.wave, enemyType: 'Basic' })
-      expect(Math.abs(sdk - r.basicSpeed), `wave ${r.wave}`).toBeLessThan(0.01)
+  it('speed of Basic, Fast, Tank, Ranged, Protector and Boss matches the panel', () => {
+    // The listed readings are a misread digit (a 6 read as 5, a 7 as 1) in a speed that stands alone
+    // in its column: each sits between neighbours that agree, and a speed never falls wave to wave.
+    const misread: Record<string, number[]> = { Fast: [1518], Ranged: [1391] }
+    const columns = [
+      ['Basic', 'basicSpeed'],
+      ['Fast', 'fastSpeed'],
+      ['Tank', 'tankSpeed'],
+      ['Ranged', 'rangedSpeed'],
+      ['Protector', 'protectorSpeed'],
+      ['Boss', 'bossSpeed'],
+    ] as const
+    for (const [enemyType, column] of columns) {
+      const differing: number[] = []
+      for (const r of READINGS) {
+        const sdk = asPanelSpeed(waveInfoEnemySpeed({ tier: TIER, wave: r.wave, enemyType }))
+        if (sdk !== r[column]) differing.push(r.wave)
+      }
+      expect(differing, enemyType).toEqual(misread[enemyType] ?? [])
     }
   })
 
-  it.fails('mass matches the panel', () => {
+  it('mass matches the panel', () => {
     const wave = READINGS[0]!.wave
     for (const [enemyType, panel] of Object.entries(fixture.mass)) {
       if (typeof panel !== 'number') continue
@@ -288,15 +307,13 @@ describe('Wave Info panel, Tier 9 run — measured gaps', () => {
     }
   })
 
-  it.fails('spawn rate matches the panel below wave 1000', () => {
-    // Panel 10 at wave 1; the SDK ramps linearly below the first chart row and returns 1.
+  it('spawn rate matches the panel below wave 1000', () => {
     for (const r of READINGS.filter(x => x.wave < 1000)) {
       expect(enemySpawnRateCap(r.wave, TIER, { waveAcceleratorMastery: MASTERY }), `wave ${r.wave}`).toBe(r.spawnRate)
     }
   })
 
-  it.fails('spawn rate matches the panel between waves 1250 and 1500', () => {
-    // Panel 38 from wave 1250 to 1499; the chart has no row between 37 (wave 1000) and 39 (1500).
+  it('spawn rate matches the panel between waves 1250 and 1500', () => {
     const mid = READINGS.filter(x => x.wave >= 1250 && x.wave < 1500)
     expect(mid.length).toBeGreaterThan(240)
     for (const r of mid) {
