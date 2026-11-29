@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.1.2 (2026-11-29)
+
+
+### Bug Fixes
+
+* **mechanics:** follow the in-game Wave Info panel on tiers 1 to 12 ([015132d](https://github.com/BeardedUnicorn/TheTowerSDK/commit/015132d63e775ccaed0fdabb112ce8e4369647ba))
+
 ## 3.1.1 (2026-11-27)
 
 No changes to the SDK in this release.
