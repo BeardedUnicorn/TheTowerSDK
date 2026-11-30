@@ -29,12 +29,12 @@ const TIER = fixture.provenance.tier
 const READINGS = fixture.readings
 const MASTERY = fixture.account.waveAcceleratorMastery
 
-// q and Q are different suffixes, as are s and S: the order is q, Q, s, S.
-const SUFFIX: Record<string, number> = { K: 1e3, M: 1e6, B: 1e9, T: 1e12, q: 1e15, Q: 1e18, s: 1e21, S: 1e24 }
+// q and Q are different suffixes, as are s and S: the order is q, Q, s, S, then O.
+const SUFFIX: Record<string, number> = { K: 1e3, M: 1e6, B: 1e9, T: 1e12, q: 1e15, Q: 1e18, s: 1e21, S: 1e24, O: 1e27 }
 
 /** "21.35B" → the mantissa in hundredths (2135) and the unit (1e9); "965.88" has unit 1. */
 function parsePanelNumber(text: string): { hundredths: number, unit: number } {
-  const match = /^(\d+)\.(\d{2})([KMBTqQsS]?)$/.exec(text)
+  const match = /^(\d+)\.(\d{2})([KMBTqQsSO]?)$/.exec(text)
   if (!match) throw new Error(`unreadable panel number: ${text}`)
   const unit = match[3] ? SUFFIX[match[3]] : 1
   if (!unit) throw new Error(`unknown suffix in: ${text}`)
@@ -358,5 +358,190 @@ describe('Wave Info panel, Tier 1 runs — what the SDK reproduces since it foll
       expect(asPanelSpeed(waveInfoEnemyMass({ tier: TIER, wave: r.wave, enemyType: 'Basic' })), `wave ${r.wave}`).toBe(r.basicMass)
       expect(asPanelSpeed(waveInfoEnemyMass({ tier: TIER, wave: r.wave, enemyType: 'Saboteur' })), `wave ${r.wave}`).toBe(r.saboteurMass)
     }
+  })
+})
+
+/**
+ * A second Tier 1 battle, read two days later from wave 1 to past wave 9600 (fixture.secondRun).
+ * Auto Pick Perks was off and no trade-off perk shows in the panel, so health, attack and the Boss
+ * row can be held to the SDK at every wave, where the first run could only be held to a ratio.
+ */
+const SECOND = fixture.secondRun.readings
+const SECOND_LAST_WAVE = 9694
+
+describe('Wave Info panel, Tier 1 second run — the fixture itself', () => {
+  it('holds one reading per wave, in order, with ordinary chances that sum to 100', () => {
+    expect(SECOND.length).toBe(9587)
+    expect(SECOND[0]!.wave).toBe(1)
+    expect(SECOND.at(-1)!.wave).toBe(SECOND_LAST_WAVE)
+    const seen = new Set<number>()
+    for (let i = 0; i < SECOND.length; i += 1) {
+      const r = SECOND[i]!
+      if (i > 0) expect(r.wave, `reading ${i}`).toBeGreaterThan(SECOND[i - 1]!.wave)
+      seen.add(r.wave)
+      const c = r.chance
+      expect(c.Basic + c.Fast + c.Tank + c.Ranged + c.Protector, `wave ${r.wave}`).toBe(100)
+    }
+    const missing: number[] = []
+    for (let wave = 1; wave <= SECOND_LAST_WAVE; wave += 1) if (!seen.has(wave)) missing.push(wave)
+    expect(missing).toEqual(fixture.secondRun.missingWaves)
+  })
+
+  it('never shows a skip counter fall, or gain more than one a wave', () => {
+    for (let i = 1; i < SECOND.length; i += 1) {
+      const before = SECOND[i - 1]!
+      const r = SECOND[i]!
+      const room = r.wave - before.wave
+      expect(r.attackSkips - before.attackSkips, `attack skips at wave ${r.wave}`).toBeGreaterThanOrEqual(0)
+      expect(r.attackSkips - before.attackSkips, `attack skips at wave ${r.wave}`).toBeLessThanOrEqual(room)
+      expect(r.healthSkips - before.healthSkips, `health skips at wave ${r.wave}`).toBeGreaterThanOrEqual(0)
+      expect(r.healthSkips - before.healthSkips, `health skips at wave ${r.wave}`).toBeLessThanOrEqual(room)
+    }
+  })
+
+  it('shows the same 32 states as the first run, and nothing new after wave 6500', () => {
+    for (const r of SECOND) {
+      const [, basic, fast, tank, ranged, spawnRate] = stateAt(r.wave)
+      expect(
+        { ...r.chance, spawnRate: r.spawnRate },
+        `wave ${r.wave}`,
+      ).toEqual({ Basic: basic, Fast: fast, Tank: tank, Ranged: ranged, Protector: 0, spawnRate })
+    }
+    // Every state's first wave was itself read in this run.
+    const waves = new Set(SECOND.map(r => r.wave))
+    expect(STATES.map(row => row[0]).filter(wave => !waves.has(wave))).toEqual([])
+  })
+
+  it('agrees with the first run on chances, spawn rate, speed and mass wherever both read a wave', () => {
+    // Speed differs only at the first run's five misread waves.
+    const byWave = new Map(SECOND.map(r => [r.wave, r]))
+    let compared = 0
+    const speedDiffers: number[] = []
+    for (const first of READINGS) {
+      const second = byWave.get(first.wave)
+      if (!second) continue
+      compared += 1
+      expect({ ...second.chance, spawnRate: second.spawnRate, eliteEach: second.eliteEach, boss: second.boss }, `wave ${first.wave}`)
+        .toEqual({ ...first.chance, spawnRate: first.spawnRate, eliteEach: first.eliteEach, boss: first.boss })
+      if (second.basicSpeed !== first.basicSpeed) speedDiffers.push(first.wave)
+      if (first.basicMass !== undefined) expect(second.basicMass, `mass at wave ${first.wave}`).toBe(first.basicMass)
+    }
+    expect(compared).toBeGreaterThan(7800)
+    expect(speedDiffers).toEqual([2853, 4879, 4880, 4881, 4882])
+  })
+
+  it('keeps the Boss row at twenty times Basic health and the Protector\'s speed throughout', () => {
+    // The panel cuts a health to two decimals, so "426.70B" stands for anything up to just under
+    // "426.71B". Twenty times that range has to overlap the range the Boss cell stands for.
+    for (const r of SECOND) {
+      const basic = parsePanelNumber(r.basicHealth)
+      const boss = parsePanelNumber(r.bossHealth)
+      const low = (20 * basic.hundredths * basic.unit) / 100
+      const high = (20 * (basic.hundredths + 1) * basic.unit) / 100
+      expect(low * (1 - 1e-9), `wave ${r.wave}`).toBeLessThan(((boss.hundredths + 1) * boss.unit) / 100)
+      expect(high * (1 + 1e-9), `wave ${r.wave}`).toBeGreaterThan((boss.hundredths * boss.unit) / 100)
+      expect(r.bossSpeed, `wave ${r.wave}`).toBe(r.protectorSpeed)
+    }
+  })
+})
+
+describe('Wave Info panel, Tier 1 second run — what the SDK reproduces', () => {
+  it('Basic health is the base at the wave less the health skips, at every wave', () => {
+    // No trade-off perk in this run, so the check runs unbroken to the last wave. Eleven readings
+    // sit one hundredth off, each where the SDK value lands on the boundary (965.8900469 shown as
+    // 965.88; 368.950059737s shown as 368.94s; 155.849999811Q shown as 155.85Q). Waves 65 and 2425
+    // are the same two enemy levels that were one off in the first run.
+    const oneBelow: number[] = []
+    const oneAbove: number[] = []
+    const further: number[] = []
+    for (const r of SECOND) {
+      const panel = parsePanelNumber(r.basicHealth)
+      const sdk = computeWaveBaseHealthRaw({ tier: TIER, wave: r.wave - r.healthSkips })
+      const difference = asPanelHundredths(sdk, panel.unit) - panel.hundredths
+      if (difference === 1) oneBelow.push(r.wave)
+      else if (difference === -1) oneAbove.push(r.wave)
+      else if (difference !== 0) further.push(r.wave)
+    }
+    expect({ oneBelow, oneAbove, further }).toEqual({
+      oneBelow: [65, 1773, 8333, 8334, 8356, 8357],
+      oneAbove: [2425, 3493, 3494, 4741, 6458],
+      further: [],
+    })
+  })
+
+  it('Basic attack is the base at the wave less the attack skips, at every wave', () => {
+    // Ten readings sit one hundredth off, each where the SDK value is on the boundary (278,280
+    // shown as 278.27K; 701,750,033 shown as 701.74M; 285,879,950 shown as 285.88M).
+    const oneBelow: number[] = []
+    const oneAbove: number[] = []
+    const further: number[] = []
+    for (const r of SECOND) {
+      const panel = parsePanelNumber(r.basicAttack)
+      const sdk = computeWaveBaseDamage({ tier: TIER, wave: r.wave - r.attackSkips })
+      if (panel.unit === 1) {
+        if (sdk !== Math.floor(panel.hundredths / 100)) further.push(r.wave)
+        continue
+      }
+      const difference = asPanelHundredths(sdk, panel.unit) - panel.hundredths
+      if (difference === 1) oneBelow.push(r.wave)
+      else if (difference === -1) oneAbove.push(r.wave)
+      else if (difference !== 0) further.push(r.wave)
+    }
+    expect({ oneBelow, oneAbove, further }).toEqual({
+      oneBelow: [920, 941, 1201, 1263, 5221, 5222, 5286, 5406],
+      oneAbove: [4513, 4514],
+      further: [],
+    })
+  })
+
+  it('elite chance per row is a third of the chart value, and stays at 33% from wave 8000', () => {
+    for (const r of SECOND) {
+      const total = eliteSpawnChanceAtWave(TIER, r.wave).singleSpawnPct
+      expect(Math.floor(total / 3), `wave ${r.wave}`).toBe(Math.floor(r.eliteEach))
+    }
+    expect(new Set(SECOND.filter(r => r.wave >= 8000).map(r => r.eliteEach))).toEqual(new Set([33]))
+  })
+
+  it('Protector chance is none and Boss chance is 100 on a boss wave only', () => {
+    const interval = bossWaveIntervalForTier(TIER)
+    for (const r of SECOND) {
+      expect(newWaveProtectorChanceV29(TIER, r.wave), `wave ${r.wave}`).toBe(r.chance.Protector)
+      expect(isBossSpawnWave(r.wave, interval) ? 100 : 0, `wave ${r.wave}`).toBe(r.boss)
+    }
+  })
+
+  it('ordinary spawn chances and the spawn rate match the panel at every wave', () => {
+    for (const r of SECOND) {
+      const sdk = waveInfoSpawnChances(TIER, r.wave)
+      expect({ Basic: sdk.Basic, Fast: sdk.Fast, Tank: sdk.Tank, Ranged: sdk.Ranged }, `wave ${r.wave}`).toEqual({
+        Basic: r.chance.Basic,
+        Fast: r.chance.Fast,
+        Tank: r.chance.Tank,
+        Ranged: r.chance.Ranged,
+      })
+      expect(enemySpawnRateCap(r.wave, TIER, { waveAcceleratorMastery: MASTERY }), `wave ${r.wave}`).toBe(r.spawnRate)
+    }
+  })
+
+  it('Basic, Tank and Protector speed match the panel at every wave', () => {
+    const differing: number[] = []
+    for (const r of SECOND) {
+      const same = (['Basic', 'Tank', 'Protector'] as const).every((enemyType) => {
+        const panel = enemyType === 'Basic' ? r.basicSpeed : enemyType === 'Tank' ? r.tankSpeed : r.protectorSpeed
+        return asPanelSpeed(waveInfoEnemySpeed({ tier: TIER, wave: r.wave, enemyType })) === panel
+      })
+      if (!same) differing.push(r.wave)
+    }
+    expect(differing).toEqual([])
+  })
+
+  it('Basic and Saboteur mass match the panel at every wave', () => {
+    const differing: number[] = []
+    for (const r of SECOND) {
+      const basic = asPanelSpeed(waveInfoEnemyMass({ tier: TIER, wave: r.wave, enemyType: 'Basic' }))
+      const saboteur = asPanelSpeed(waveInfoEnemyMass({ tier: TIER, wave: r.wave, enemyType: 'Saboteur' }))
+      if (basic !== r.basicMass || saboteur !== r.saboteurMass) differing.push(r.wave)
+    }
+    expect(differing).toEqual([])
   })
 })
