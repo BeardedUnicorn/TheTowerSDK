@@ -362,16 +362,16 @@ describe('Wave Info panel, Tier 1 runs — what the SDK reproduces since it foll
 })
 
 /**
- * A second Tier 1 battle, read two days later from wave 1 to past wave 10,000 (fixture.secondRun).
+ * A second Tier 1 battle, read two days later from wave 1 to wave 10331 (fixture.secondRun).
  * Auto Pick Perks was off and no trade-off perk shows in the panel, so health, attack and the Boss
  * row can be held to the SDK at every wave, where the first run could only be held to a ratio.
  */
 const SECOND = fixture.secondRun.readings
-const SECOND_LAST_WAVE = 10047
+const SECOND_LAST_WAVE = 10331
 
 describe('Wave Info panel, Tier 1 second run — the fixture itself', () => {
   it('holds one reading per wave, in order, with ordinary chances that sum to 100', () => {
-    expect(SECOND.length).toBe(9940)
+    expect(SECOND.length).toBe(10224)
     expect(SECOND[0]!.wave).toBe(1)
     expect(SECOND.at(-1)!.wave).toBe(SECOND_LAST_WAVE)
     const seen = new Set<number>()
@@ -447,7 +447,7 @@ describe('Wave Info panel, Tier 1 second run — the fixture itself', () => {
 
 describe('Wave Info panel, Tier 1 second run — what the SDK reproduces', () => {
   it('Basic health is the base at the wave less the health skips, at every wave', () => {
-    // No trade-off perk in this run, so the check runs unbroken to the last wave. Twelve readings
+    // No trade-off perk in this run, so the check runs unbroken to the last wave. Fourteen readings
     // sit one hundredth off, each where the SDK value lands on the boundary (965.8900469 shown as
     // 965.88; 368.950059737s shown as 368.94s; 155.849999811Q shown as 155.85Q). Waves 65 and 2425
     // are the same two enemy levels that were one off in the first run.
@@ -463,7 +463,7 @@ describe('Wave Info panel, Tier 1 second run — what the SDK reproduces', () =>
       else if (difference !== 0) further.push(r.wave)
     }
     expect({ oneBelow, oneAbove, further }).toEqual({
-      oneBelow: [65, 1773, 8333, 8334, 8356, 8357, 9895],
+      oneBelow: [65, 1773, 8333, 8334, 8356, 8357, 9895, 10256, 10257],
       oneAbove: [2425, 3493, 3494, 4741, 6458],
       further: [],
     })
@@ -533,6 +533,21 @@ describe('Wave Info panel, Tier 1 second run — what the SDK reproduces', () =>
       if (!same) differing.push(r.wave)
     }
     expect(differing).toEqual([])
+  })
+
+  it('Basic speed stops at 12.00 from wave 10106, where the uncapped line would pass it', () => {
+    // 3.0 x (1 + 0.0003 x (wave - 100)) reaches 12 at wave 10100 and would read 12.01 from wave
+    // 10106 and 12.07 by the last wave. The panel reads 12.00 throughout, and Tank and Protector
+    // stop with it at 7.20 and 4.80. waveInfoEnemySpeed already applied this cap; these are the
+    // first readings of it.
+    const capped = SECOND.filter(r => r.wave >= 10106)
+    expect(capped.length).toBeGreaterThan(200)
+    for (const r of capped) {
+      expect({ basic: r.basicSpeed, tank: r.tankSpeed, protector: r.protectorSpeed, boss: r.bossSpeed }, `wave ${r.wave}`)
+        .toEqual({ basic: 12, tank: 7.2, protector: 4.8, boss: 4.8 })
+    }
+    expect(SECOND.find(r => r.wave === 10093)!.basicSpeed).toBe(11.99)
+    expect(SECOND.find(r => r.wave === 10095)!.basicSpeed).toBe(12)
   })
 
   it('Basic and Saboteur mass match the panel at every wave', () => {
