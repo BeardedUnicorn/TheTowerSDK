@@ -244,6 +244,8 @@ const DIRECTORY_PURPOSE = {
 
 function walk(dir) {
   return readdirSync(dir).flatMap((entry) => {
+    // A build folder (.build) holds fetched tools and build output, not this repo's sources.
+    if (entry === '.build') return []
     const full = path.join(dir, entry)
     return statSync(full).isDirectory() ? walk(full) : [full]
   })

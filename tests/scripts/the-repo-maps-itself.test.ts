@@ -48,6 +48,8 @@ const BEGIN = '── file map'
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((entry) => {
+    // As the script does: a build folder (.build) holds fetched tools and build output, not this repo's sources.
+    if (entry === '.build') return []
     const full = path.join(dir, entry)
     if (statSync(full).isDirectory()) return sourceFiles(full)
     return /\.(ts|mjs)$/.test(full) && !full.includes('.test.') ? [full] : []
