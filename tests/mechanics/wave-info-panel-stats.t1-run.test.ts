@@ -362,16 +362,16 @@ describe('Wave Info panel, Tier 1 runs — what the SDK reproduces since it foll
 })
 
 /**
- * A second Tier 1 battle, read two days later from wave 1 to past wave 9600 (fixture.secondRun).
+ * A second Tier 1 battle, read two days later from wave 1 to past wave 10,000 (fixture.secondRun).
  * Auto Pick Perks was off and no trade-off perk shows in the panel, so health, attack and the Boss
  * row can be held to the SDK at every wave, where the first run could only be held to a ratio.
  */
 const SECOND = fixture.secondRun.readings
-const SECOND_LAST_WAVE = 9694
+const SECOND_LAST_WAVE = 10047
 
 describe('Wave Info panel, Tier 1 second run — the fixture itself', () => {
   it('holds one reading per wave, in order, with ordinary chances that sum to 100', () => {
-    expect(SECOND.length).toBe(9587)
+    expect(SECOND.length).toBe(9940)
     expect(SECOND[0]!.wave).toBe(1)
     expect(SECOND.at(-1)!.wave).toBe(SECOND_LAST_WAVE)
     const seen = new Set<number>()
@@ -447,7 +447,7 @@ describe('Wave Info panel, Tier 1 second run — the fixture itself', () => {
 
 describe('Wave Info panel, Tier 1 second run — what the SDK reproduces', () => {
   it('Basic health is the base at the wave less the health skips, at every wave', () => {
-    // No trade-off perk in this run, so the check runs unbroken to the last wave. Eleven readings
+    // No trade-off perk in this run, so the check runs unbroken to the last wave. Twelve readings
     // sit one hundredth off, each where the SDK value lands on the boundary (965.8900469 shown as
     // 965.88; 368.950059737s shown as 368.94s; 155.849999811Q shown as 155.85Q). Waves 65 and 2425
     // are the same two enemy levels that were one off in the first run.
@@ -463,7 +463,7 @@ describe('Wave Info panel, Tier 1 second run — what the SDK reproduces', () =>
       else if (difference !== 0) further.push(r.wave)
     }
     expect({ oneBelow, oneAbove, further }).toEqual({
-      oneBelow: [65, 1773, 8333, 8334, 8356, 8357],
+      oneBelow: [65, 1773, 8333, 8334, 8356, 8357, 9895],
       oneAbove: [2425, 3493, 3494, 4741, 6458],
       further: [],
     })
