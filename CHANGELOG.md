@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.7.1 (2026-12-02)
+
+
+### Bug Fixes
+
+* **workshop:** in-run cash prices start at row 0, not at the workshop level ([252b4cc](https://github.com/BeardedUnicorn/TheTowerSDK/commit/252b4cc540965ce9f9baa69fb88e6e88270186e9))
+
 ## 3.7.0 (2026-12-02)
 
 No changes to the SDK in this release.
