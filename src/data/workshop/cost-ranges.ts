@@ -1,6 +1,6 @@
 /**
  * What a run of workshop upgrades costs, asked for by the stat's name and two levels: in coins for
- * the levels bought between runs, in cash for the levels bought inside one. The table prices one
+ * the levels bought between runs, in cash for the levels gained inside one. The table prices one
  * level at a time, and a row's price is for the level after it.
  */
 /* ── file map ─────────────────────────────────────────────────────────────────
@@ -44,11 +44,16 @@ export function workshopCoinCostBetween(stat: string, fromLevel: number, toLevel
 }
 
 /**
- * Cash, at the table's price, to take an upgrade from `fromLevel` to `toLevel` inside a run.
+ * Cash, at the table's price, to take an upgrade from `fromLevel` to `toLevel` levels gained inside
+ * a run.
  *
- * The levels are the run's own: a run starts each upgrade at its workshop level, and free upgrades
- * and cash raise it from there, so `fromLevel` is the level the upgrade stands at in the run, not
- * how many levels were bought. A row's `cash` buys the NEXT level, so the sum runs over rows
+ * The levels count what the run has added, not where the upgrade stands: a run starts each upgrade
+ * at its workshop level but its cash price at row 0, and every level gained moves the row by one,
+ * free upgrades included. So `fromLevel` is `inRun - workshop` before buying and `toLevel` the same
+ * after. Passing the run level instead prices Damage at workshop level 805 from row 805, $425,396,
+ * where the game charges row 0, $10. The in-run panel showed this on 2026-12-02: Damage at workshop
+ * 805 sold x12 for $375 at wave 1, rows 0 to 11, and x743 for $129.70M at wave 691 after 109 free
+ * levels, rows 109 to 851. A row's `cash` buys the NEXT level, so the sum runs over rows
  * `fromLevel` up to, not including, `toLevel`. The rows are the game's base cash costs, summed as
  * stored; nothing here lowers them, and no source read so far names an effect that does. The
  * workshop discount labs are coin discounts and are not applied. `0` when the two levels are

@@ -1191,6 +1191,9 @@ export interface WorkshopStatLookup {
   unit: WorkshopValueUnit
   /** Coins to take the stat from `level` to `level + 1`; 0 on the last level. */
   coinCost: number
-  /** Cash for the same step. */
+  /**
+   * The cash column's entry on the same row. In a run that row is indexed by levels gained this
+   * run, not by the workshop or in-run level: ask at `inRun - workshop` for the next in-run price.
+   */
   cashCost: number
 }

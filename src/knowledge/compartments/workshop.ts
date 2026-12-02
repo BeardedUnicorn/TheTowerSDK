@@ -52,6 +52,26 @@ const CATALOG_WORKSHOP = {
   verifiedAt: '2026-08-17',
 } as const
 
+/**
+ * What the in-run Attack Upgrades panel charged at the Max multiplier, read off two screenshots of
+ * one run: wave 1 and wave 691. Each card shows the levels it sells and their total, so a price
+ * names the rows it was summed from.
+ */
+const GAME_IN_RUN_CASH_PRICES = {
+  origin: 'game',
+  ref: 'in-run Attack Upgrades panel at the Max multiplier, waves 1 and 691 of one run',
+  verifiedAt: '2026-12-02',
+} as const
+
+/** The 29.1.3 APK's own cash ladder, replayed natively; its `cashConvention` names the row a level is priced at. */
+const NATIVE_WALL_HEALTH_CASH = {
+  origin: 'game',
+  ref: 'fixtures/data/wall-health-native-29.1.3.json',
+  section: 'cashConvention',
+  sourceVersion: 'v29.1.3',
+  verifiedAt: '2026-12-02',
+} as const
+
 type WorkshopRow = { readonly value: number, readonly cash: number, readonly coins: number }
 const UPGRADES = WORKSHOP_DATA as unknown as Readonly<Record<string, Readonly<Record<string, WorkshopRow>>>>
 
@@ -512,9 +532,14 @@ export const WORKSHOP_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       '`cash` does NOT follow that convention: it is 0 on the final row of only 17 of the 48. So '
       + 'terminality cannot be inferred from the cash column, and code that tests either column '
       + 'for 0 to find the cap will disagree with itself depending on which it picked.',
-      'THE CASH COLUMN IS INDEXED BY THE LEVEL IN THE RUN, NOT BY LEVELS BOUGHT. A run starts each '
-      + 'upgrade at its workshop level, so the first in-run purchase of a stat at workshop level '
-      + '1300 pays row 1300, not row 0. `workshopCashCostBetween` totals a range; the rows are the '
+      'THE CASH COLUMN IS INDEXED BY LEVELS GAINED THIS RUN, NOT BY THE LEVEL IN THE RUN. A run '
+      + 'starts each upgrade at its workshop level but its price at row 0: the next in-run level '
+      + 'costs row `inRun - workshop`, and a free upgrade moves that row exactly as a bought level '
+      + 'does. At wave 1 the panel sold Damage, workshop level 805, x12 for $375 — rows 0 to 11; row '
+      + '805 alone is $425,396. Critical Factor (workshop 130) x11 for $355 and Damage / Meter '
+      + '(workshop 118) x8 for $335 were rows 0 to 10 and 0 to 7. At wave 691 of the same run, '
+      + 'which bought nothing with cash, Damage sold x743 for $129.70M: rows 109 to 851, after 109 '
+      + 'free levels. Pass `workshopCashCostBetween` levels gained, not run levels. The rows are the '
       + 'game\'s base cash costs, and whether any effect lowers a cash price is not verified.',
       `Lower is better for ${WORKSHOP_DECREASING_UPGRADES.join(' and ')} — both timers, both counting DOWN as the level `
       + 'rises. Every other upgrade rises. Ranking by "bigger is better" inverts exactly these two.',
@@ -553,8 +578,9 @@ export const WORKSHOP_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       { subject: 'workshop.upgradeTable', predicate: 'finalRowCoinsAlwaysZero', value: true, provenance: CATALOG_WORKSHOP },
       { subject: 'workshop.upgradeTable', predicate: 'finalRowCashZeroCount', value: 17, provenance: CATALOG_WORKSHOP },
       { subject: 'workshop.upgradeTable', predicate: 'lowestLevel', value: 0, provenance: CATALOG_WORKSHOP },
+      { subject: 'workshop.upgradeTable', predicate: 'firstInRunCashRow', value: 0, provenance: GAME_IN_RUN_CASH_PRICES },
     ],
-    sources: [CATALOG_WORKSHOP],
+    sources: [CATALOG_WORKSHOP, GAME_IN_RUN_CASH_PRICES, NATIVE_WALL_HEALTH_CASH],
   },
   {
     id: 'workshop.upgradeCeiling',

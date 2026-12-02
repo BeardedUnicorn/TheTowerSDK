@@ -343,6 +343,26 @@ describe('workshop cash costs inside a run', () => {
     expect(workshopCashCostBetween('Wall Health', 0, 2)).toBe(175 + 276)
   })
 
+  it('prices the in-run panel from levels gained this run, not from the workshop level', () => {
+    // The in-run Attack Upgrades panel at the Max multiplier, one run on 2026-12-02. Each card
+    // shows the levels it sells and their total; the game shows two decimals of millions.
+    // Wave 1: every stat starts at row 0, whatever its workshop level.
+    expect(workshopCashCostBetween('Damage', 0, 12)).toBe(375) // workshop 805, x12 $375
+    expect(workshopCashCostBetween('Critical Factor', 0, 11)).toBe(355) // workshop 130, x11 $355
+    expect(workshopCashCostBetween('Damage / Meter', 0, 8)).toBe(335) // workshop 118, x8 $335
+    // Wave 691, nothing bought with cash: 109 free levels had already moved Damage to row 109.
+    expect(workshopCashCostBetween('Damage', 109, 109 + 743)).toBe(129_706_688) // x743 $129.70M
+
+    // Starting one row early or late misses the card, so the price pins the row it starts on.
+    const shownInMillions = (cash: number | null) => Math.floor((cash ?? Number.NaN) / 10_000) / 100
+    expect(shownInMillions(workshopCashCostBetween('Damage', 109, 109 + 743))).toBe(129.7)
+    expect(shownInMillions(workshopCashCostBetween('Damage', 108, 108 + 743))).toBe(129.23)
+    expect(shownInMillions(workshopCashCostBetween('Damage', 110, 110 + 743))).toBe(130.18)
+    // The rule this replaced, the run level as the row: one Damage level from workshop 805 would
+    // cost more than the twelve the game sold for $375.
+    expect(workshopCashCostBetween('Damage', 805, 806)).toBe(425_396)
+  })
+
   it('totals the rows it spans and nothing else', () => {
     const rows = WORKSHOP_DATA['Wall Health']
     let byHand = 0

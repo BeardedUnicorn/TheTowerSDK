@@ -51,7 +51,10 @@ export interface InRunLevelRow {
   workshop: number
   /** The level in the run now. */
   inRun: number
-  /** Levels above the workshop: `inRun - workshop`. */
+  /**
+   * Levels above the workshop: `inRun - workshop`. Also the cash-column row the next in-run level
+   * is priced at, so it is the `fromLevel` `workshopCashCostBetween` takes.
+   */
   gained: number
   /**
    * How many of `gained` came from free upgrades and how many were bought with cash. The save
