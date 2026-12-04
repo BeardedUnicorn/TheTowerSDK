@@ -83,7 +83,7 @@ describe('wave-info-panel-stats T20/W4786 golden', () => {
     }
   })
 
-  it('elite Chance column uses chart Single% and 2x EB-adjusted double%', () => {
+  it('elite Chance column shows a third of chart Single% and 2x EB-adjusted double%', () => {
     const vampire = computeWaveInfoPanelEnemyExtras({
       tier: TIER,
       wave: WAVE,
@@ -105,7 +105,7 @@ describe('wave-info-panel-stats T20/W4786 golden', () => {
     })
     expect(lowWave.spawnColumn).toEqual({
       kind: 'percent',
-      pct: 4,
+      pct: 4 / 3,
       doublePct: 60,
       eliteDoublePrefix: '2x',
     })

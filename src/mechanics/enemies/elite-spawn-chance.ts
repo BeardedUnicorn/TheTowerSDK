@@ -56,13 +56,26 @@ export function eliteSpawnChanceAtWave(tier: number, wave: number): EliteSpawnCh
   }
 }
 
-/** Display % for Wave Info elite rows — chart `Single%` column (lookup table). */
+/**
+ * The chance each of the Vampire, Scatter and Ray rows shows in the Wave Info panel.
+ *
+ * The chart's `Single%` is the chance of an elite, shared between the three types, so a row shows a
+ * third of it: 1/3, 4/3, 3, 16/3 … The panel writes that as 0.33%, 1.33%, 3%, 5%, 8%, 12%, 16% —
+ * two decimals below 2%, a whole percent cut down from there (Tier 6 readings, waves 295 to 3340).
+ * This returns the unrounded third; use {@link eliteSpawnChanceAtWave} for the chance of any elite.
+ *
+ * Once a second elite is certain as well the row reads 100% (wiki "Elite Enemies"; Tier 20 wave
+ * 4786 panel). No reading covers the waves between a first and a second certain elite, where the
+ * wiki has the row at 33%.
+ */
 export function waveInfoEliteSpawnChancePct(
   tier: number,
   wave: number,
   _options: WaveInfoEliteSpawnOptions = {},
 ): number {
-  return eliteSpawnChanceAtWave(tier, wave).singleSpawnPct
+  const { singleSpawnPct, doubleSpawnPct } = eliteSpawnChanceAtWave(tier, wave)
+  if (singleSpawnPct >= 100 && doubleSpawnPct >= 100) return 100
+  return singleSpawnPct / 3
 }
 
 /** Chart `Double%` column for elite spawn parentheses (lookup table; excludes EB mastery). */

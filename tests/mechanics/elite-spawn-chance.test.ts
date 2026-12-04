@@ -20,7 +20,8 @@ describe('elite-spawn-chance', () => {
     const row = eliteSpawnChanceAtWave(20, 100)
     expect(row.singleSpawnPct).toBe(4)
     expect(row.doubleSpawnPct).toBe(0)
-    expect(waveInfoEliteSpawnChancePct(20, 100)).toBe(4)
+    // Each elite row shows a third of the chart's Single%: 1.33% in the panel.
+    expect(waveInfoEliteSpawnChancePct(20, 100)).toBeCloseTo(4 / 3, 12)
   })
 
   it('reaches 100% single at T20/W4786', () => {
@@ -87,17 +88,18 @@ describe('elite-spawn-chance', () => {
     expect(waveInfoEliteEffectiveDoubleSpawnPct(20, 1600, { enemyBalanceMastery: 9 })).toBe(70)
   })
 
-  it('elites use chart Single% and 2x effective Double% in spawn column', () => {
+  it('elites show a third of chart Single% and 2x effective Double% in spawn column', () => {
     expect(waveInfoFleetSpawnColumn(20, 7)).toEqual({ kind: 'wavesUntil', waves: 8, onSpawnWave: false })
     expect(waveInfoFleetSpawnColumn(20, 15)).toEqual({ kind: 'wavesUntil', waves: 0, onSpawnWave: true })
 
     const vampire = computeWaveInfoPanelEnemyExtras({ tier: 20, wave: 100, enemyType: 'Vampire' })
-    expect(vampire.spawnColumn).toEqual({ kind: 'percent', pct: 4 })
+    expect(vampire.spawnColumn).toEqual({ kind: 'percent', pct: 4 / 3 })
 
     const midDouble = computeWaveInfoPanelEnemyExtras({ tier: 20, wave: 1600, enemyType: 'Vampire' })
+    // One elite certain, a second not yet: each row still reads a third (33% in the panel).
     expect(midDouble.spawnColumn).toEqual({
       kind: 'percent',
-      pct: 100,
+      pct: 100 / 3,
       doublePct: 25,
       eliteDoublePrefix: '2x',
     })
@@ -110,7 +112,7 @@ describe('elite-spawn-chance', () => {
     })
     expect(ebLow.spawnColumn).toEqual({
       kind: 'percent',
-      pct: 4,
+      pct: 4 / 3,
       doublePct: 60,
       eliteDoublePrefix: '2x',
     })
