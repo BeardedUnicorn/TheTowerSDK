@@ -390,7 +390,8 @@ describe('mechanics/enemy-stat-display', () => {
     expect(basicOn.damage).toBe(2.5)
     expect(basicOn.hp).toBeCloseTo(0.45, 6)
     expect(basicOff.damage).toBe(1)
-    expect(basicOff.hp).toBeCloseTo(2, 6)
+    // Other trade-off perks do not touch health: only 'Enemies have -50% health' does.
+    expect(basicOff.hp).toBe(1)
     expect(allOff.hp).toBe(1)
     expect(allOff.damage).toBe(1)
     expect(bossOn.hp).toBeCloseTo((0.3 * 8 * 0.45) / 0.559897, 2)
@@ -433,27 +434,46 @@ describe('mechanics/enemy-stat-display', () => {
     expect(lab10.hp).toBeCloseTo(0.45, 6)
   })
 
-  it('wave info damage ignores Enemies Damage −% (workshop row already matches panel)', () => {
-    const togglesOn = { ...tradeOffPresetAllExceptEnemyDmgMinus50(), perkEnemyDmgMinus50: true }
-    const togglesOff = tradeOffPresetAllExceptEnemyDmgMinus50()
-    const on = waveInfoDisplayMultipliers({ enemyType: 'Basic', toggles: togglesOn, improveTradeOffLabPct: 10 })
-    const off = waveInfoDisplayMultipliers({ enemyType: 'Basic', toggles: togglesOff, improveTradeOffLabPct: 10 })
-    expect(on.damage).toBe(2.5)
-    expect(off.damage).toBe(2.5)
-  })
-
-  it('wave info workshop damage ×2.5 when Enemy HP trade-off is on (×2.5 toggle off)', () => {
+  it('wave info damage takes Enemies Damage −% on every row, scaled by the improve lab', () => {
+    // Tier 1 wave 4812 and Tier 6 wave 660: every attack in the panel drops to 0.495 (the perk
+    // reads -50.5% with the lab at level 1). See the wave-info-panel t1 and t6 fixtures.
     const toggles = {
-      perkEnemyHpMinus50: true,
+      perkEnemyHpMinus50: false,
       perkBossHpX8: false,
       perkBossHpMinus70: false,
       perkEnemyDmgMinus50: true,
       perkEnemyDmgX25: false,
       perkRangedDmgX3: false,
     }
-    const basic = waveInfoDisplayMultipliers({ enemyType: 'Basic', toggles, improveTradeOffLabPct: 10 })
-    const vampire = waveInfoDisplayMultipliers({ enemyType: 'Vampire', toggles, improveTradeOffLabPct: 10 })
-    expect(basic.damage).toBe(2.5)
+    for (const enemyType of ['Basic', 'Tank', 'Ranged', 'Boss', 'Protector', 'Vampire', 'Scatter', 'Ray', 'Overcharge'] as const) {
+      const lab0 = waveInfoDisplayMultipliers({ enemyType, toggles, improveTradeOffLabPct: 0 })
+      const lab1 = waveInfoDisplayMultipliers({ enemyType, toggles, improveTradeOffLabPct: 1 })
+      expect(lab0.damage, enemyType).toBeCloseTo(0.5, 6)
+      expect(lab1.damage, enemyType).toBeCloseTo(0.495, 6)
+      expect(lab1.hp, enemyType).toBe(1)
+    }
+    const withSpeedPerk = waveInfoDisplayMultipliers({
+      enemyType: 'Basic',
+      toggles: { ...toggles, perkEnemyDmgX25: true },
+      improveTradeOffLabPct: 0,
+    })
+    expect(withSpeedPerk.damage).toBeCloseTo(1.25, 6)
+  })
+
+  it('wave info damage is untouched by the Enemy HP trade-off', () => {
+    // Tier 1 wave 4458 and Tier 6 wave 1901: health drops to 0.495, attack does not move.
+    const toggles = {
+      perkEnemyHpMinus50: true,
+      perkBossHpX8: false,
+      perkBossHpMinus70: false,
+      perkEnemyDmgMinus50: false,
+      perkEnemyDmgX25: false,
+      perkRangedDmgX3: false,
+    }
+    const basic = waveInfoDisplayMultipliers({ enemyType: 'Basic', toggles, improveTradeOffLabPct: 1 })
+    const vampire = waveInfoDisplayMultipliers({ enemyType: 'Vampire', toggles, improveTradeOffLabPct: 1 })
+    expect(basic.damage).toBe(1)
+    expect(basic.hp).toBeCloseTo(0.495, 6)
     expect(vampire.damage).toBe(1)
   })
 

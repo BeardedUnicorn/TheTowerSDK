@@ -225,15 +225,6 @@ function resolveTradeOffImprove(input: EnemyHeaderDisplayInput): number {
   return input.tradeOffImproveMult ?? 1
 }
 
-function anyTradeOffPerkEnabled(toggles: EnemyHeaderPerkToggles): boolean {
-  return toggles.perkEnemyHpMinus50
-    || toggles.perkBossHpX8
-    || toggles.perkBossHpMinus70
-    || toggles.perkEnemyDmgMinus50
-    || toggles.perkEnemyDmgX25
-    || toggles.perkRangedDmgX3
-}
-
 /** Boss / Ranged trade-offs are applied per enemy row, not on the Wave Base row. */
 export function stripEnemySpecificPerkToggles(
   toggles: EnemyHeaderPerkToggles,
@@ -284,16 +275,6 @@ export function waveInfoPagePerkMultipliers(input: {
       tables,
       tradeOffImproveMult: improveMult,
     })
-  } else if (anyTradeOffPerkEnabled(input.toggles)) {
-    const activeReduction = perkBenefitUp({
-      index: ENEMY_HEADER_PERK_INDICES.enemyHpTradeOff,
-      tables: buildHeaderPerkTablesFromToggles({
-        ...input.toggles,
-        perkEnemyHpMinus50: true,
-      }),
-      tradeOffImproveMult: 1,
-    })
-    hp = 1 / activeReduction
   }
 
   const type = input.enemyType
@@ -309,16 +290,22 @@ export function waveInfoPagePerkMultipliers(input: {
     || type === 'Protector'
     || type === 'Ray'
 
-  // Workshop damage uses table mult, then trade-off chain.
-  // Enemies Damage −% is not applied on Wave Info rows (see mechanics.test).
-  // When Enemy HP −% is active, the paired ×2.5 speed/damage trade-off applies even if the
-  // Enemies Damage ×2.5 toggle is off — matches in-game panel (e.g. T20/W3766 Basic 376.48s).
-  if (!usesPlainVampireDamage && usesWorkshopDamage && type !== 'Ranged') {
-    if (input.toggles.perkEnemyHpMinus50) {
-      damage *= TRADE_OFF_SPEED_DMG_MULTIPLIER
-    } else if (input.toggles.perkEnemyDmgX25) {
-      damage *= perkBenefitDown(ENEMY_HEADER_PERK_INDICES.enemyAttackTradeOffDown, tables)
-    }
+  // 'Enemies damage -50%' lowers the attack of every row, Vampire and Overcharge included: all
+  // twelve drop to 0.495 at the wave it is picked (Tier 6 wave 660; Tier 1 wave 4812, where the
+  // Selected Perks screen names it). The Improve Trade-off Perks lab scales it like the health perk.
+  if (input.toggles.perkEnemyDmgMinus50) {
+    damage *= perkBenefitUp({
+      index: ENEMY_HEADER_PERK_INDICES.enemyAttackTradeOffUp,
+      tables,
+      tradeOffImproveMult: improveMult,
+    })
+  }
+
+  // 'Enemies speed -40%, but enemies damage x2.5' is its own perk. 'Enemies have -50% health' does
+  // not bring it along: attack is unchanged at the wave the health perk is picked (Tier 6 wave
+  // 1901, Tier 1 wave 4458). No panel reading with the x2.5 perk is recorded.
+  if (!usesPlainVampireDamage && usesWorkshopDamage && type !== 'Ranged' && input.toggles.perkEnemyDmgX25) {
+    damage *= perkBenefitDown(ENEMY_HEADER_PERK_INDICES.enemyAttackTradeOffDown, tables)
   }
 
   if (type === 'Ranged' && input.toggles.perkRangedDmgX3) {
