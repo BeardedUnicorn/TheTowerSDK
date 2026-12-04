@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.8.2 (2026-12-04)
+
+
+### Bug Fixes
+
+* **enemies:** each elite row shows a third of the elite chance ([4bf1b1e](https://github.com/BeardedUnicorn/TheTowerSDK/commit/4bf1b1ea5725323f1c2c24e8c7df3593989fef60))
+* **enemies:** Overcharge's Wave Info attack is the wave-1 base attack ([817c2dd](https://github.com/BeardedUnicorn/TheTowerSDK/commit/817c2dd18234fee55d3e756504be44a78e1735bd))
+* **enemies:** trade-off perks on Wave Info rows follow the panel ([b91d612](https://github.com/BeardedUnicorn/TheTowerSDK/commit/b91d6121e99a441236e48b4814072c6de917a3aa))
+
 ## 3.8.1 (2026-12-02)
 
 No changes to the SDK in this release.
