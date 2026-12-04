@@ -163,8 +163,9 @@ function resolveWaveInfoDamage(
   let damage = waveBaseDamage
 
   if ('damageWaveBaseMult' in rules && rules.damageWaveBaseMult === 'overchargeWaveDamageMult') {
-    // Pinned to wave 1 — Overcharge's attack damage no longer tracks the wave.
-    damage = (waveOneBaseDamage ?? waveBaseDamage) * WAVE_INFO_OVERCHARGE_DAMAGE_MULT
+    // Pinned to wave 1: the row shows the tier's wave-1 base attack at every wave (540.43 on
+    // Tier 6 from wave 1 to 3340, 1.03K on Tier 7; TowerCollect readings, December 2026).
+    damage = (waveOneBaseDamage ?? waveBaseDamage) * rowDisplayMult(enemyType, 'damage', ctx)
   } else if ('damageMainTowerMaxMult' in rules && rules.damageMainTowerMaxMult) {
     const towerHp = towerMaxHealth != null && Number.isFinite(towerMaxHealth) && towerMaxHealth > 0
       ? towerMaxHealth

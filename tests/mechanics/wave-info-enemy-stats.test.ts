@@ -110,17 +110,21 @@ describe('wave-info-enemy-stats', () => {
     ))
   })
 
-  it('Overcharge attack is wave base damage × 1/65536', () => {
-    const base = getBasicEnemyWaveStats(1, 100, false)
+  it('Overcharge attack is the wave-1 base attack, whatever the wave', () => {
+    // Tier 6 panel: 540.43 at every wave from 1 to 3340 (wave-info-panel-t6-readings fixture).
+    const base = getBasicEnemyWaveStats(6, 100, false)
+    const waveOne = getBasicEnemyWaveStats(6, 1, false)
     const stats = getWaveInfoEnemyStats({
       waveBaseHp: base.hp,
       waveBaseDamage: base.damage,
+      waveOneBaseDamage: waveOne.damage,
       wave: 100,
       enemyType: 'Overcharge',
       battleConditions: [],
       bcLabLevels: {},
       labBenefitIncreaseAtLevel: noopLabBenefit,
     })
-    expect(stats.damage).toBe(Math.floor(base.damage * WAVE_INFO_OVERCHARGE_DAMAGE_MULT))
+    expect(stats.damage).toBe(540)
+    expect(WAVE_INFO_OVERCHARGE_DAMAGE_MULT).toBeCloseTo(1 / 65536, 9)
   })
 })

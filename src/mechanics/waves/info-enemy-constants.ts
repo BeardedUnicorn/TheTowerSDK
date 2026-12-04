@@ -19,6 +19,12 @@ export const WAVE_INFO_BOSS_OVERHEAL_MULTS = {
   wave200: 1.149999976158142,
   wave300Plus: 1.100000023841858,
 } as const
+/**
+ * 1/65536 of the tower's max health, for the `damageMainTowerMaxMult` rule. No row uses that rule.
+ *
+ * This is NOT the Overcharge row's attack: the panel shows the tier's wave-1 base attack there,
+ * unscaled. The row was once multiplied by this and came out as 0.
+ */
 export const WAVE_INFO_OVERCHARGE_DAMAGE_MULT = 1.52588e-05 as const
 export const WAVE_INFO_VAMPIRE_TOWER_DAMAGE_MULT = 0.02 as const
 export const WAVE_INFO_ENEMY_RULES = {
