@@ -16,6 +16,7 @@ Wave scaling and pacing — enemy counts, spawn rates and skips.
 | `info-panel-measured.ts` | Wave Info panel values read from the game itself, for the tiers they were read on. | WAVE_INFO_MEASURED_MAX_TIER, isWaveInfoMeasuredTier, WAVE_INFO_SPAWN_STATE_ROWS, waveInfoSpawnStateAt (+7 more) |
 | `info-panel-stats.ts` | Wave Info panel ancillary stats — spawn weights, speed, mass, protector radius, spawn rate cap. | protectorRadiusGrowthFactor, enemyMassWaveMult, waveInfoMeasuredMassWaveMult, enemySpeedWaveMult (+14 more) |
 | `info-panel-timing.ts` | Wave Info panel footer timing — wave combat duration and inter-wave cooldown. | WAVE_INFO_PANEL_WAVE_TIME_SECONDS, waveInfoPanelWaveTimeSeconds, waveInfoPanelWaveCooldownSeconds |
+| `info-panel-tournament.ts` | Wave Info panel values read in tournaments, for the league they were read in. | WAVE_INFO_TOURNAMENT_MEASURED_LEAGUES, isWaveInfoTournamentMeasured, WAVE_INFO_TOURNAMENT_PROTECTOR_POINTS, WAVE_INFO_TOURNAMENT_MASS_GROWTH_PER_WAVE (+5 more) |
 | `main-spawn-type-chances-constants.ts` | — | COIN_MIX_TIER_SPAWN_COEFF_V29 |
 | `new-wave-spawn-type-chances.ts` | — | NEW_WAVE_PROTECTOR_SLOT_WAVE_BANDS_V29, NEW_WAVE_PROTECTOR_TIER_STEP_V29, NEW_WAVE_PROTECTOR_CHANCE_CAP_V29, NEW_WAVE_PROTECTOR_TIER12_FLOOR_V29 (+11 more) |
 | `resolve-wave-spawn-yield.ts` | Bridge account + wave context -> WaveSpawnYieldInput for coin / drop simulators. | moreEnemiesResistanceFromHeat, waveSpawnDoubleChanceFromEliteChart, resolveWaveSpawnYieldFromAccount, expectedEnemiesPerSpawnTickFromAccount (+1 more) |
