@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.9.0 (2026-12-05)
+
+
+### Features
+
+* **perks:** resolve "<weapon> unlocked" to perk 11, and write perk 9 with its % ([216c8cf](https://github.com/BeardedUnicorn/TheTowerSDK/commit/216c8cfdb091bee6ddfaac15c47bf8d01876ee65))
+* **save:** read the perks a run picked, wave by wave ([b16433f](https://github.com/BeardedUnicorn/TheTowerSDK/commit/b16433ff4e730c6e8225a9e40d47410ae6c86537))
+
 ## 3.8.2 (2026-12-04)
 
 
