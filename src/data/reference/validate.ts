@@ -77,6 +77,10 @@ export const enumEntrySchema = z.object({
 export const fieldCatalogEntrySchema = z.object({
   name: z.string(),
   type: z.string(),
+  /** For a list or array of objects: each element's field names and their types. */
+  element: z.record(z.string(), z.string()).optional(),
+  /** What the field holds, where its type alone does not say. */
+  description: z.string().optional(),
 })
 
 /**

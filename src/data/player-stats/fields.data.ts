@@ -1103,6 +1103,16 @@ export const PLAYER_DATA_FIELDS_BY_DOMAIN = {
     {
       'name': 'perksPicked',
       'type': 'list',
+      'element': {
+        'wave': 'int',
+        'perk': 'int',
+      },
+      'description': 'Every perk taken this run, in pick order: the wave it was taken on and its '
+        + 'perk catalog index (PERK_IMPORT_CATALOG). Several entries can share one wave: when a '
+        + 'Perk Wave Requirement pick shortens the interval, every threshold already passed falls '
+        + 'due at once (12 picks at wave 1350 in a build 1301 run). The tool export writes it '
+        + 'PerksPicked, of {"Wave", "Perk"}. perksPickedCount holds its length. Read it with '
+        + 'readPerksPickedFromSaveRoot.',
     },
     {
       'name': 'playfabMisc',
@@ -3039,6 +3049,7 @@ export const PLAYER_DATA_FIELDS_BY_DOMAIN = {
     {
       'name': 'perksPickedCount',
       'type': 'int',
+      'description': 'How many perks this run has taken: the length of perksPicked.',
     },
     {
       'name': 'perkOptionIndex',

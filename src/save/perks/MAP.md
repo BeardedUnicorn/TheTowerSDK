@@ -7,7 +7,7 @@ What a save says about perks.
 | File | Purpose | Exports |
 |---|---|---|
 | `index.ts` | Perk picks and the presets they are saved under. | — |
-| `read.ts` | — | readSavePerkIndex, sortedUniquePerkIndices, computeUnbannedPerkIndices, readSavePerkOrderList (+1 more) |
-| `types.ts` | What a save stores about perk choices: | SavePerkChoices |
+| `read.ts` | — | readSavePerkIndex, sortedUniquePerkIndices, computeUnbannedPerkIndices, readSavePerkOrderList (+2 more) |
+| `types.ts` | What a save stores about perk choices: | SavePerkChoices, SavePerkPick, SavePerksPicked |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)
