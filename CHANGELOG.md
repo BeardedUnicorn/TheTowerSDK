@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.10.0 (2026-12-05)
+
+
+### Features
+
+* **enemies:** a Gold tournament's Wave Info speed, mass, spawn rate and Protector chance follow the panel ([4b62d9a](https://github.com/BeardedUnicorn/TheTowerSDK/commit/4b62d9ab1bd21a8d8f90824af1bea6b61f2bf052))
+
 ## 3.9.0 (2026-12-05)
 
 
