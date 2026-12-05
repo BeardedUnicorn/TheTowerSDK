@@ -54,9 +54,19 @@ const CATALOG_PERKS = {
 
 
 
-const GAME_PERK_TABLES = { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' } as const
+const GAME_PERKS ={ origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' } as const
 
-const GAME_PERKS = { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' } as const
+/**
+ * One run's Perks panel, read on screen, with the labs behind it from the tool export the game
+ * wrote during that run. Every value it showed was reproduced by `computePerkBenefitUp`.
+ */
+const GAME_PERKS_PANEL = {
+  origin: 'game',
+  ref: 'Perks panel (Selected Perks) and the waves perks fell due, in one run',
+  sourceVersion: 'v29.2.3',
+  verifiedAt: '2026-12-04',
+  note: 'Build 1301, data version 35. Standard Perks Bonus lab 9 (9%), Waves Required lab 8.',
+} as const
 
 
 export const PERK_POOL_WEIGHTS: Readonly<Record<string, number>> = {
@@ -250,6 +260,9 @@ disambiguation:
       + 'multiplier (`1 - benefit`), and adds four perks this list omits — Bounce Shot, Orbs, Free '
       + 'Upgrade Chance for All, and Increase Max Game Speed. See [[perk.applicationForm]], which '
       + 'holds the per-perk form read from the call sites.',
+      'THE PERKS PANEL ROUNDS to two decimals; it does not truncate. At a 9% Standard Perks Bonus '
+      + 'five All Coin Bonuses are (1 + 0.15 x 5) x 1.09 = 1.9075, shown x1.91, and one Land Mine '
+      + 'Damage is 3.5 x 1.09 = 3.815, shown x3.82. Truncating reproduces neither.',
     ],
     implementedBy: ['STANDARD_PERK_MAX_QUANTITY'],
     assertions: [
@@ -263,8 +276,13 @@ disambiguation:
   ref: 'Perks',
   verifiedAt: '2026-08-16',
 } },
+      // Every value the panel showed at a 9% bonus: Defense Percent 4n x 1.09 (+4.36%), max
+      // health (1 + 0.2n) x 1.09 (x1.31, x1.74), five All Coin Bonuses x1.91, Land Mine Damage
+      // x3.82, Cash Bonus x1.25, Increase Max Game Speed +1.09.
+      { subject: 'perk.stacking', predicate: 'standardPerkBonusMultipliesWholeResult', value: true, provenance: GAME_PERKS_PANEL, verification: 'verified_here' as const },
+      { subject: 'perk.stacking', predicate: 'panelRoundsToHundredths', value: true, provenance: GAME_PERKS_PANEL, verification: 'verified_here' as const },
     ],
-    sources: [{ ...WIKI_PERKS, section: 'Standard Perk Math' }],
+    sources: [{ ...WIKI_PERKS, section: 'Standard Perk Math' }, GAME_PERKS_PANEL],
   },
   {
     id: 'perk.quantity',
@@ -302,17 +320,26 @@ disambiguation:
       + 'Multiply the rounded answer by the perk count rather than re-running the formula.',
       'Standard Perk Bonus enters this one divided by 100, unlike in the stacking formulas. '
       + 'Reusing the same SPB term across both is wrong by a factor of 100.',
+      'A SHORTER INTERVAL REACHES BACK. Perk k falls due at k x the current interval, so a Perk Wave '
+      + 'Requirement pick that shortens it brings due every threshold the run has already passed, '
+      + 'all on one wave. In a build 1301 run (Waves Required lab 8, 9% bonus) perks came at 192, '
+      + 'then every 150 to 1350, where the 2nd and 3rd picks cut the interval to 66 and 12 perks '
+      + 'came at once. Past the 20th the 250 base counts on from the 20th threshold: 20 x 66 + 83 '
+      + '= 1403, then 1486 and 1569. The tool export lists such a wave once per perk in PerksPicked.',
     ],
     implementedBy: ['PERK_WAVES_REQUIRED_BY_COUNT'],
     assertions: [
       { subject: 'perk.wavesRequired', predicate: 'bracketCount', value: PERK_WAVES_REQUIRED_BY_COUNT.length, provenance: GAME_PERKS, verification: 'unverified' as const },
-      { subject: 'perk.wavesRequired', predicate: 'baseWaves', value: PERK_WAVES_REQUIRED_BY_COUNT[0].waves, provenance: GAME_PERKS, verification: 'unverified' as const },
+      // 192 = 200 - the lab's 8, the first perk of the observed run.
+      { subject: 'perk.wavesRequired', predicate: 'baseWaves', value: PERK_WAVES_REQUIRED_BY_COUNT[0].waves, provenance: GAME_PERKS_PANEL, verification: 'verified_here' as const },
+      // (250 - 8) x (1 - 0.654) = 83.7, truncated to the 83-wave steps after the 20th perk.
+      { subject: 'perk.wavesRequired', predicate: 'wavesAfterTwentyPerks', value: PERK_WAVES_REQUIRED_BY_COUNT[1].waves, provenance: GAME_PERKS_PANEL, verification: 'verified_here' as const },
       { subject: 'perk.wavesRequired', predicate: 'highestBracketWaves', value: PERK_WAVES_REQUIRED_BY_COUNT[PERK_WAVES_REQUIRED_BY_COUNT.length - 1].waves, provenance: GAME_PERKS, verification: 'unverified' as const },
       // It only ever rises. A bracket that reduced the requirement would be a
       // data error, and a monotonic check is the cheapest way to see one.
       { subject: 'perk.wavesRequired', predicate: 'risesMonotonically', value: PERK_WAVES_REQUIRED_BY_COUNT.every((entry, index) => index === 0 || entry.waves > PERK_WAVES_REQUIRED_BY_COUNT[index - 1].waves), provenance: GAME_PERKS, verification: 'unverified' as const },
     ],
-    sources: [{ ...WIKI_PERKS, section: 'Waves Required' }, GAME_PERKS],
+    sources: [{ ...WIKI_PERKS, section: 'Waves Required' }, GAME_PERKS, GAME_PERKS_PANEL],
   },
   {
     id: 'perk.ultimateWeapon',
@@ -328,6 +355,11 @@ disambiguation:
       'The Golden Tower Bonus perk does not apply to the GT bonus sub-module effect.',
       'When every weapon is owned, the random-unlock perk leaves the pool entirely, which shifts '
       + 'the odds of everything else.',
+      'THE PERKS PANEL NAMES THE WEAPON, NOT THE PERK. The choice screen offers perk 11 as "Unlock '
+      + 'a random ultimate weapon"; once taken, Selected Perks lists it as "<weapon> unlocked" '
+      + '("Chrono Field unlocked", build 1301). Matched against catalog names it finds nothing. '
+      + '`findPerkIndexByName` resolves the line to 11 and `findPerkUnlockedUltimateWeapon` names '
+      + 'the weapon.',
     ],
     implementedBy: ['PERK_UW_INDICES', 'UW_PERKS'],
     assertions: [
@@ -336,7 +368,7 @@ disambiguation:
       // wrong -- an integer count cannot take a percentage.
       { subject: 'perk.ultimateWeapon', predicate: 'scaledByPerkLabs', value: false, provenance: GAME_PERKS },
     ],
-    sources: [{ ...WIKI_PERKS, section: 'Ultimate Weapon Perks' }, CATALOG_PERKS, GAME_PERKS],
+    sources: [{ ...WIKI_PERKS, section: 'Ultimate Weapon Perks' }, CATALOG_PERKS, GAME_PERKS, GAME_PERKS_PANEL],
   },
   {
     id: 'perk.tradeOff',
@@ -424,7 +456,8 @@ disambiguation:
       + 'quantity again outside it double-counts.'],
     implementedBy: ['PERK_WAVE_REQUIREMENT_FORMULA', 'PERK_WAVE_REQUIREMENT_BRACKETS'],
     assertions: [
-      { subject: 'perk.waveRequirement', predicate: 'reductionPercentPerPerk', value: 20, provenance: GAME_PERK_TABLES, verification: 'unverified' as const },
+      // The panel showed -65.40% for three picks at a 9% bonus: 20 x 3 x 1.09.
+      { subject: 'perk.waveRequirement', predicate: 'reductionPercentPerPerk', value: 20, provenance: GAME_PERKS_PANEL, verification: 'verified_here' as const },
       { subject: 'perk.waveRequirement', predicate: 'maxQuantity', value: 3, provenance: CATALOG_PERKS },
       { subject: 'perk.waveRequirement', predicate: 'perkIndex', value: 10, provenance: GAME_PERKS },
       { subject: 'perk', predicate: 'standardPerksBonusResearchIndex', value: 83, provenance: GAME_PERKS },
@@ -433,7 +466,7 @@ disambiguation:
       { subject: 'perk.waveRequirement', predicate: 'labSubtractedBeforePerkMultiplier', value: true, provenance: GAME_PERKS },
       { subject: 'perk.waveRequirement', predicate: 'orderedStepCount', value: PERK_WAVE_REQUIREMENT_ORDER.length, provenance: GAME_PERKS, verification: 'unverified' as const },
     ],
-    sources: [CATALOG_PERKS],
+    sources: [CATALOG_PERKS, GAME_PERKS_PANEL],
   },
   {
     id: 'perk.benefitFormula',

@@ -63,6 +63,15 @@ const GAME_IN_RUN_CASH_PRICES = {
   verifiedAt: '2026-12-02',
 } as const
 
+/** What a later run charged for Critical Factor, a level at a time: `workshopCashCostBetween` rows 0 to 19 all matched. */
+const GAME_IN_RUN_CRITICAL_FACTOR_CASH = {
+  origin: 'game',
+  ref: 'in-run Attack Upgrades panel, Critical Factor cash prices for rows 0 to 19 of one run',
+  sourceVersion: 'v29.2.3',
+  verifiedAt: '2026-12-04',
+  note: 'Build 1301, data version 35.',
+} as const
+
 /** The 29.1.3 APK's own cash ladder, replayed natively; its `cashConvention` names the row a level is priced at. */
 const NATIVE_WALL_HEALTH_CASH = {
   origin: 'game',
@@ -580,7 +589,7 @@ export const WORKSHOP_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       { subject: 'workshop.upgradeTable', predicate: 'lowestLevel', value: 0, provenance: CATALOG_WORKSHOP },
       { subject: 'workshop.upgradeTable', predicate: 'firstInRunCashRow', value: 0, provenance: GAME_IN_RUN_CASH_PRICES },
     ],
-    sources: [CATALOG_WORKSHOP, GAME_IN_RUN_CASH_PRICES, NATIVE_WALL_HEALTH_CASH],
+    sources: [CATALOG_WORKSHOP, GAME_IN_RUN_CASH_PRICES, GAME_IN_RUN_CRITICAL_FACTOR_CASH, NATIVE_WALL_HEALTH_CASH],
   },
   {
     id: 'workshop.upgradeCeiling',
