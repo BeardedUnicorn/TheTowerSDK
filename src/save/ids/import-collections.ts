@@ -365,7 +365,7 @@ const IDS_PERK_NAME_TO_CATALOG: Readonly<Record<string, string>> = {
   'Land Mine Damage': 'Land Mine Damage x3.50',
   'Orbs': 'Orbs +1',
   'Free Upgrade Chance for all': 'Free Upgrade Chance for All +5.0%',
-  'Defense %': 'Defense Percent +4.00',
+  'Defense %': 'Defense Percent +4.00%',
   'Perk Wave Requirement': 'Perk Wave Requirement -20.00%',
   'Unlock a random Ultimate Weapon': 'Unlock a Random Ultimate Weapon',
   'Increase Max Game Speed': 'Increase Max Game Speed by +1.00',

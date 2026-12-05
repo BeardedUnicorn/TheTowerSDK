@@ -62,7 +62,7 @@ export const STANDARD_PERKS: readonly PerkEntry[] = [
   { perk: 'Interest x1.50', quantity: 5, pool: 'standard' },
   { perk: 'Land Mine Damage x3.50', quantity: 5, pool: 'standard' },
   { perk: 'Free Upgrade Chance for All +5.0%', quantity: 5, pool: 'standard' },
-  { perk: 'Defense Percent +4.00', quantity: 5, pool: 'standard' },
+  { perk: 'Defense Percent +4.00%', quantity: 5, pool: 'standard' },
   { perk: 'Bounce Shot +2', quantity: 3, pool: 'standard' },
   { perk: 'Perk Wave Requirement -20.00%', quantity: 3, pool: 'standard' },
   { perk: 'Orbs +1', quantity: 2, pool: 'standard' },

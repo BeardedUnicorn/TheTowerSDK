@@ -35,7 +35,7 @@ function claimedValue(fullName: string): number | null {
   const multiplier = /x(\d+(?:\.\d+)?)/i.exec(name)
   // "Bounce Shot +2", "+1 Wave on Death Wave", "Chrono Field Duration +5s"
   const plus = /\+(\d+(?:\.\d+)?)/.exec(name)
-  // "Perk Wave Requirement -20.00%", "Defense Percent +4.00"
+  // "Perk Wave Requirement -20.00%", "Defense Percent +4.00%"
   const percent = /([-+]?\d+(?:\.\d+)?)%/.exec(name)
 
   if (percent) return Math.abs(Number(percent[1])) / 100
@@ -67,10 +67,10 @@ describe('a perk name states its own value, and the game agrees', () => {
        *
        * A THIRD encoding exists and is worth naming, because it is inconsistent
        * within the game itself: percentages are stored as FRACTIONS for perk 9
-       * ("Defense Percent +4.00" -> 0.04) and as POINTS for perk 8 ("Free
-       * Upgrade Chance for All +5.0%" -> 5). Two adjacent additive perks, two
-       * different units, and "Defense Percent +4.00" does not even carry a %
-       * sign. Four encodings are therefore accepted here.
+       * ("Defense Percent +4.00%" -> 0.04) and as POINTS for perk 8 ("Free
+       * Upgrade Chance for All +5.0%" -> 5). Two adjacent additive perks, both
+       * written with a % sign by the game, two different units. Four encodings
+       * are therefore accepted here.
        *
        * That tolerance is deliberate and bounded: this case checks the VALUE,
        * and the units are pinned separately in the test below. A wrong number
@@ -138,7 +138,7 @@ describe('a perk name states its own value, and the game agrees', () => {
     expect(findPerkCatalogRow(8)?.name).toContain('+5.0%')
 
     expect((V283_PERK_BENEFIT_UP_INCREASE as Record<string, number>)['9']).toBeCloseTo(0.04, 10)
-    expect(findPerkCatalogRow(9)?.name).toContain('+4.00')
+    expect(findPerkCatalogRow(9)?.name).toContain('+4.00%')
 
     expect((V283_PERK_BENEFIT_UP_INCREASE as Record<string, number>)['10']).toBeCloseTo(0.2, 10)
   })

@@ -115,7 +115,7 @@ export const STANDARD_PERK_MAX_QUANTITY: Readonly<Record<string, number>> = {
   'Interest x1.50': 5,
   'Land Mine Damage x3.50': 5,
   'Free Upgrade Chance for All +5.0%': 5,
-  'Defense Percent +4.00': 5,
+  'Defense Percent +4.00%': 5,
   'Bounce Shot +2': 3,
   // -20%, not -25%. Corrected 2026-08-17 against STANDARD_PERKS, and confirmed
   // independently by the worked example in PERK_WAVE_REQUIREMENT_FORMULA: SPB 8%
