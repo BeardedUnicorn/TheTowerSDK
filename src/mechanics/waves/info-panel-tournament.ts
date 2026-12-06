@@ -73,9 +73,11 @@ export function waveInfoTournamentSpeedGrowth(wave: number): number {
 /**
  * The states of a Gold tournament, by the first wave each was read at: the spawn rate, and Basic's
  * speed step (before either growth). Both step together, as the tier's states do. Measured, not
- * exact: each step is a value inside what every speed of all six rows the panel shows (Basic, Fast,
- * Tank, Ranged, Protector, Boss) allows at every reading of it, the other rows standing to Basic as
- * on the tier (`WAVE_INFO_MEASURED_SPEED_RATIO_BY_TYPE`, Fast with `WAVE_INFO_FAST_SPEED_STEPS`).
+ * exact: each step is a value inside what every speed of all twelve rows the panel shows allows at
+ * every reading of it, the other rows standing to Basic as on the tier
+ * (`WAVE_INFO_MEASURED_SPEED_RATIO_BY_TYPE`, Fast with `WAVE_INFO_FAST_SPEED_STEPS`). Saboteur, at
+ * 2.1 times Basic, narrows six of the ranges the first six rows left; each step is near the middle
+ * of its range.
  *
  * The speed step moves on the tier's own steps (20, 40, 60, 80, 100, 150, 200, 250, 300, 400, 600)
  * by about the tier's ratio, and by about 1.12 again at 110, 130, 170, 190, 210, 290 and 350; at
@@ -90,7 +92,7 @@ export const WAVE_INFO_TOURNAMENT_STATE_ROWS: ReadonlyArray<{ readonly fromWave:
   { fromWave: 60, spawnRate: 21, speedStep: 1.4578 },
   { fromWave: 80, spawnRate: 23, speedStep: 1.6269 },
   { fromWave: 100, spawnRate: 25, speedStep: 1.8397 },
-  { fromWave: 110, spawnRate: 25, speedStep: 2.0596 },
+  { fromWave: 110, spawnRate: 25, speedStep: 2.06034 },
   { fromWave: 130, spawnRate: 25, speedStep: 2.3081 },
   { fromWave: 150, spawnRate: 28, speedStep: 2.6447 },
   { fromWave: 170, spawnRate: 28, speedStep: 2.9618 },
@@ -99,11 +101,11 @@ export const WAVE_INFO_TOURNAMENT_STATE_ROWS: ReadonlyArray<{ readonly fromWave:
   { fromWave: 210, spawnRate: 31, speedStep: 3.8171 },
   { fromWave: 240, spawnRate: 32, speedStep: 3.8171 },
   { fromWave: 250, spawnRate: 34, speedStep: 4.3886 },
-  { fromWave: 290, spawnRate: 35, speedStep: 4.9163 },
-  { fromWave: 300, spawnRate: 37, speedStep: 5.043 },
-  { fromWave: 350, spawnRate: 38, speedStep: 5.6484 },
-  { fromWave: 400, spawnRate: 40, speedStep: 5.7899 },
-  { fromWave: 420, spawnRate: 41, speedStep: 5.79084 },
+  { fromWave: 290, spawnRate: 35, speedStep: 4.91532 },
+  { fromWave: 300, spawnRate: 37, speedStep: 5.04249 },
+  { fromWave: 350, spawnRate: 38, speedStep: 5.64805 },
+  { fromWave: 400, spawnRate: 40, speedStep: 5.79064 },
+  { fromWave: 420, spawnRate: 41, speedStep: 5.79098 },
   { fromWave: 510, spawnRate: 42, speedStep: 5.79134 },
   { fromWave: 600, spawnRate: 44, speedStep: 5.98147 },
   { fromWave: 690, spawnRate: 45, speedStep: 5.98188 },

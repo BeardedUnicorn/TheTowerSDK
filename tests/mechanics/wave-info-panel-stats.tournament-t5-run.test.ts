@@ -67,6 +67,12 @@ const SPEED_COLUMNS = [
   ['Ranged', 'rangedSpeed'],
   ['Protector', 'protectorSpeed'],
   ['Boss', 'bossSpeed'],
+  ['Vampire', 'vampireSpeed'],
+  ['Scatter', 'scatterSpeed'],
+  ['Ray', 'raySpeed'],
+  ['Saboteur', 'saboteurSpeed'],
+  ['Commander', 'commanderSpeed'],
+  ['Overcharge', 'overchargeSpeed'],
 ] as const
 
 describe('Wave Info panel, Tier 5+ tournament — the fixtures themselves', () => {
@@ -136,7 +142,7 @@ describe('Wave Info panel, Tier 5+ tournament — what the SDK reproduces, given
     expect(new Set(ALL.map(r => r.spawnRate))).toEqual(new Set(WAVE_INFO_TOURNAMENT_STATE_ROWS.map(row => row.spawnRate)))
   })
 
-  it('the speed of Basic, Fast, Tank, Ranged, Protector and Boss', () => {
+  it('the speed of all twelve rows', () => {
     for (const [enemyType, column] of SPEED_COLUMNS) {
       const differing: number[] = []
       for (const r of ALL) {
