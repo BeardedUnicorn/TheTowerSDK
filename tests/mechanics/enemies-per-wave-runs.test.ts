@@ -8,6 +8,9 @@ import t5 from '../../fixtures/mechanics/enemy-counts-t5.fixtures.json'
 import gold from '../../fixtures/mechanics/enemy-counts-t5-tournament.fixtures.json'
 import goldA from '../../fixtures/mechanics/enemy-counts-t5-tournament-2026-12-05T02-07-35.fixtures.json'
 import goldB from '../../fixtures/mechanics/enemy-counts-t5-tournament-2026-12-05T02-39-55.fixtures.json'
+import t7a from '../../fixtures/mechanics/enemy-counts-t7-2026-12-05T12-13-20.fixtures.json'
+import t7b from '../../fixtures/mechanics/enemy-counts-t7-2026-12-05T23-51-07.fixtures.json'
+import t7c from '../../fixtures/mechanics/enemy-counts-t7-2026-12-06T03-43-18.fixtures.json'
 import { killsPerWaveFromSpawnContext } from '../../src/mechanics/waves/spawn-yield'
 import { expectedEnemiesPerWaveFromAccount } from '../../src/mechanics/waves/resolve-wave-spawn-yield'
 import {
@@ -20,7 +23,7 @@ import {
  * Ordinary enemies a played wave brought, from the STATS tab at every wave's end, against the SDK's
  * expected ordinary enemies per wave for the same tier and wave.
  *
- * Every battle here but Tier 10 was played without Enemy Balance or Wave Accelerator mastery, at
+ * Every battle here but Tier 10 and Tier 7 was played without Enemy Balance or Wave Accelerator mastery, at
  * build 1301. Each band of 250 waves with 20 played waves or more must hold the SDK's mean for the
  * same waves inside the 95% interval of the measured mean. The counts are enemies destroyed; all
  * these battles were ended by the player or lost well after the tower stopped keeping up.
@@ -119,5 +122,20 @@ describe('expected ordinary enemies per wave, against the STATS tab', () => {
     const sdk = rows.reduce((sum, row) => sum + expectedEnemiesPerWaveFromAccount({ tier: 10, wave: row.wave, enemyBalanceMult: 1.9 }), 0) / rows.length
     expect(sdk / measured).toBeGreaterThan(1.1)
     expect(sdk / measured).toBeLessThan(1.25)
+  })
+
+  it('Tier 7 with Enemy Balance at level 7: the card\'s 1.9 overstates the game by 15 to 25% to wave 2000', () => {
+    // The same known gap, in three battles of 2026-12-05 and -06 (Enemy Balance 7, Wave Accelerator 2,
+    // no mastery). Below wave 2000 the card brought 1.57 to 1.62 times the enemies of the SDK's
+    // no-card figure. Past it the gap widens (1.24 to 1.31): STATS counts enemies destroyed, and the
+    // tower falls behind.
+    for (const [name, fixture] of [['12-13', t7a], ['23-51', t7b], ['03-43', t7c]] as const) {
+      const rows = playedWaves(fixture).filter(row => row.wave < 2000)
+      expect(rows.length, name).toBeGreaterThan(800)
+      const measured = rows.reduce((sum, row) => sum + row.ordinary, 0) / rows.length
+      const sdk = rows.reduce((sum, row) => sum + expectedEnemiesPerWaveFromAccount({ tier: 7, wave: row.wave, enemyBalanceMult: 1.9 }), 0) / rows.length
+      expect(sdk / measured, name).toBeGreaterThan(1.15)
+      expect(sdk / measured, name).toBeLessThan(1.25)
+    }
   })
 })

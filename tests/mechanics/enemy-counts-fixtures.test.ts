@@ -9,6 +9,9 @@ import gold from '../../fixtures/mechanics/enemy-counts-t5-tournament.fixtures.j
 import goldA from '../../fixtures/mechanics/enemy-counts-t5-tournament-2026-12-05T02-07-35.fixtures.json'
 import goldB from '../../fixtures/mechanics/enemy-counts-t5-tournament-2026-12-05T02-39-55.fixtures.json'
 import goldC from '../../fixtures/mechanics/enemy-counts-t5-tournament-2026-12-05T03-57-11.fixtures.json'
+import t7a from '../../fixtures/mechanics/enemy-counts-t7-2026-12-05T12-13-20.fixtures.json'
+import t7b from '../../fixtures/mechanics/enemy-counts-t7-2026-12-05T23-51-07.fixtures.json'
+import t7c from '../../fixtures/mechanics/enemy-counts-t7-2026-12-06T03-43-18.fixtures.json'
 
 /**
  * The STATS tab's running count of each enemy type as each wave ended, read by TowerCollect over
@@ -32,6 +35,9 @@ const TYPES = ['Basic', 'Fast', 'Tank', 'Ranged', 'Boss', 'Protector', 'Vampires
 
 const FIXTURES = [
   { name: 't5', fixture: t5, tier: 5, tournament: false, rows: 1859 },
+  { name: 't7 12-13', fixture: t7a, tier: 7, tournament: false, rows: 2192 },
+  { name: 't7 23-51', fixture: t7b, tier: 7, tournament: false, rows: 1570 },
+  { name: 't7 03-43', fixture: t7c, tier: 7, tournament: false, rows: 2251 },
   { name: 't10', fixture: t10, tier: 10, tournament: false, rows: 1310 },
   { name: 't13', fixture: t13, tier: 13, tournament: false, rows: 117 },
   { name: 't14', fixture: t14, tier: 14, tournament: false, rows: 35 },
