@@ -1,5 +1,25 @@
 # Changelog
 
+## 4.0.0 (2026-12-06)
+
+
+* fix(ehp)!: the Death Wave health bonus grows with tagged kills up to the lab's cap, so eHP starts a battle at x1 and the survival model grows it through the run ([e6aeae0](https://github.com/BeardedUnicorn/TheTowerSDK/commit/e6aeae05286273091016284a641e3808bbab7813))
+
+
+### Bug Fixes
+
+* **cards:** Enemy Balance brings 1.612 times the ordinary enemies at any level, fitted to the STATS tab; its 1.9 is cash per kill ([96de2fb](https://github.com/BeardedUnicorn/TheTowerSDK/commit/96de2fb57c847007e0ab2a0da9a33db4fab5ef2f))
+
+
+### BREAKING CHANGES
+
+* effectiveHealth, computeEffectiveHealth and
+planEffectiveHealthPath give a Death Wave term of x1, not x(5 + 0.25 x level),
+unless the caller passes tagged kills. SurvivalRunFacts and
+SurvivalMeasuredProfile each gain a field. See MIGRATION.md, "3.x to 4.0".
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
 ## 3.11.0 (2026-12-06)
 
 
