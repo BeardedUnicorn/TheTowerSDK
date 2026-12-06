@@ -78,6 +78,8 @@ const WIKI_CPK = { origin: 'wiki', ref: 'Coins Per Kill Bonus', verifiedAt: '202
 const WIKI_CPW = { origin: 'wiki', ref: 'Coins Per Wave', verifiedAt: '2026-08-16' } as const
 const WIKI_CASH = { origin: 'wiki', ref: 'Cash Bonus', verifiedAt: '2026-08-16' } as const
 const WIKI_BALANCE = { origin: 'wiki', ref: 'Enemy Balance', verifiedAt: '2026-08-16' } as const
+/** The Cards page's Common Cards table, Enemy Balance row: the 80% second spawn and the cash value. */
+const WIKI_CARDS_BALANCE = { origin: 'wiki', ref: 'Cards', verifiedAt: '2026-12-06' } as const
 const WIKI_WAVE_SKIP = { origin: 'wiki', ref: 'Wave Skip', verifiedAt: '2026-08-16' } as const
 const WIKI_GEMS = { origin: 'wiki', ref: 'Currency/Gems', verifiedAt: '2026-08-16' } as const
 const WIKI_KEYS = { origin: 'wiki', ref: 'Currency/Keys', verifiedAt: '2026-08-16' } as const
@@ -106,7 +108,10 @@ export const COINS_PER_KILL_FORMULA =
 /** Income multiplier for one skipped wave; compounds as 1.1^n across a streak. */
 export const WAVE_SKIP_INCOME_MULTIPLIER = 1.1
 
-/** Enemy Balance spawns roughly this many times the usual enemies. */
+/**
+ * Enemy Balance spawns roughly this many times the usual enemies, as the wiki puts it. The STATS tab
+ * measures fewer; the SDK applies `ENEMY_BALANCE_ORDINARY_ENEMIES_MULTIPLIER` (1.612).
+ */
 export const ENEMY_BALANCE_SPAWN_MULTIPLIER = 1.8
 
 /** The ad bonus, and the two purchases that multiply coins permanently. */
@@ -237,6 +242,15 @@ const GAME_ENEMY_COUNTS = {
   sourceVersion: 'v29.2.3',
   verifiedAt: '2026-12-05',
   note: 'Build 1301. Tier 10 had Enemy Balance level 7 and Wave Accelerator level 2 equipped; the others neither.',
+} as const
+
+/** The same STATS-tab counts for three Tier 7 battles with Enemy Balance (`enemy-counts-t7-*.fixtures.json`). */
+const GAME_ENEMY_COUNTS_T7 = {
+  origin: 'game',
+  ref: 'STATS tab Total Enemies section at every wave end, three Tier 7 battles of 2026-12-05 and -06 (waves 1-2984, 539-2527, 1-2831)',
+  sourceVersion: 'v29.2.3',
+  verifiedAt: '2026-12-06',
+  note: 'Build 1301. Enemy Balance level 7 and Wave Accelerator level 2 equipped, no mastery, no enemy labs.',
 } as const
 
 /** Twenty stored exports of one tier-7 account, 2026-11-21 to 2026-11-26, and its run records. */
@@ -556,28 +570,40 @@ units: 'multiplier'},
     label: 'Enemy Balance',
     kind: 'entity',
     summary:
-      'A common card that spawns about 1.8× the usual enemies and raises cash earned per kill.',
+      'A common card that brings about 1.6× the ordinary enemies a wave (the wiki says 1.8) at any '
+      + 'level, and multiplies cash per kill by its value.',
     traps: [
       'Its multiplier boosts CASH ONLY and never coins. Coins rise only indirectly, because there '
       + 'are more enemies to kill. Applying the card multiplier to coins double-counts a benefit '
       + 'the card does not give.',
       'More enemies also means more incoming damage and more pressure on the spawn cap.',
-      'AT LEVEL 7 IT BRINGS ABOUT 1.65 TIMES THE ORDINARY ENEMIES, NOT THE CARD\'S 1.9 OR THE WIKI\'S 1.8. '
-      + 'Measured twice: a Tier 10 battle counted on the STATS tab at every wave (4.39 ordinary enemies a '
-      + 'point of spawn rate against 2.65 without the card, waves 1 to 1000: x1.66), and two Tier 1 runs to '
-      + 'wave 100 on one card preset, 7,584 kills with the card against 4,642 without (x1.63). `enemyBalanceSpawnMultiplier` '
-      + 'still returns the card\'s value, so a model that applies it to enemy counts is 10 to 25% high.',
+      'THE CARD\'S VALUE (x1.3 TO x1.9) IS CASH PER KILL, NOT ENEMIES. The wiki\'s Cards page gives the spawn '
+      + 'effect as an 80% chance for each ordinary spawn to bring a second, at every level. Using the card\'s '
+      + 'value as a spawn multiplier overstates the enemies by 15 to 25% at level 7.',
+      'IT BRINGS ABOUT 1.6 TIMES THE ORDINARY ENEMIES, NOT THE WIKI\'S 1.8. Measured on the STATS tab at every '
+      + 'wave, against the SDK\'s no-card figure: three Tier 7 battles below wave 2000, x1.599 (95% 1.584-1.613); '
+      + 'a Tier 10 battle below wave 1000, x1.656 (1.610-1.702); and two Tier 1 runs to wave 100 on one card '
+      + 'preset, 7,584 kills with the card against 4,642 without (x1.63). `enemyBalanceSpawnMultiplier` returns a '
+      + 'fitted 1.612 at any level. Why it falls short of 1.8 is not known: the ratio holds from spawn rate 18 '
+      + 'to 39, so the 120-enemy cap does not explain it. Only level 7 has been measured.',
+      'THE SECOND SPAWN IS AN ORDINARY ENEMY OF ANY TYPE, NOT A BASIC. With the card, the STATS tab\'s type mix '
+      + 'matches the Wave Info panel\'s chances (Basic 56-61% on Tiers 7 and 10); extra Basics only would make '
+      + 'it 71-74%.',
     ],
-    implementedBy: ['ENEMY_BALANCE_SPAWN_MULTIPLIER'],
+    implementedBy: ['ENEMY_BALANCE_SPAWN_MULTIPLIER', 'ENEMY_BALANCE_ORDINARY_ENEMIES_MULTIPLIER', 'enemyBalanceSpawnMultiplier'],
     assertions: [
       { subject: 'enemyBalance', predicate: 'spawnMultiplier', value: ENEMY_BALANCE_SPAWN_MULTIPLIER, provenance: { origin: 'wiki', ref: 'Enemy Balance', verifiedAt: '2026-08-16' } },
+      { subject: 'enemyBalance', predicate: 'secondSpawnChance', value: 0.8, provenance: WIKI_CARDS_BALANCE },
+      { subject: 'enemyBalance', predicate: 'cardValueMultipliesCashOnly', value: true, provenance: WIKI_CARDS_BALANCE },
       // More enemies is more income AND more danger. Recording it as an economy
       // lever alone is half the mechanic.
       { subject: 'enemyBalance', predicate: 'raisesIncomeAndThreatTogether', value: true, provenance: { origin: 'wiki', ref: 'Enemy Balance', verifiedAt: '2026-08-16' } },
       // 4.39 / 2.65 = 1.66 on Tier 10 (waves 1-1000), and 7,584 / 4,642 = 1.63 over two Tier 1 runs to wave 100.
       { subject: 'enemyBalance', predicate: 'ordinaryEnemyMultiplierMeasuredAtLevel7', value: 1.65, provenance: GAME_ENEMY_COUNTS, verification: 'verified_here' as const },
+      // Three Tier 7 battles pooled, waves below 2000: 1.599 (95% 1.584-1.613) the no-card figure.
+      { subject: 'enemyBalance', predicate: 'ordinaryEnemyMultiplierMeasuredAtLevel7Tier7', value: 1.6, provenance: GAME_ENEMY_COUNTS_T7, verification: 'verified_here' as const },
     ],
-    sources: [WIKI_BALANCE],
+    sources: [WIKI_BALANCE, WIKI_CARDS_BALANCE, GAME_ENEMY_COUNTS_T7],
   },
   {
     id: 'waveSkip',

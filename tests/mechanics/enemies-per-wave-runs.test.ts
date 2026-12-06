@@ -11,6 +11,7 @@ import goldB from '../../fixtures/mechanics/enemy-counts-t5-tournament-2026-12-0
 import t7a from '../../fixtures/mechanics/enemy-counts-t7-2026-12-05T12-13-20.fixtures.json'
 import t7b from '../../fixtures/mechanics/enemy-counts-t7-2026-12-05T23-51-07.fixtures.json'
 import t7c from '../../fixtures/mechanics/enemy-counts-t7-2026-12-06T03-43-18.fixtures.json'
+import { enemyBalanceSpawnMultiplier } from '../../src/mechanics/cards/effect-lookup'
 import { killsPerWaveFromSpawnContext } from '../../src/mechanics/waves/spawn-yield'
 import { expectedEnemiesPerWaveFromAccount } from '../../src/mechanics/waves/resolve-wave-spawn-yield'
 import {
@@ -23,8 +24,8 @@ import {
  * Ordinary enemies a played wave brought, from the STATS tab at every wave's end, against the SDK's
  * expected ordinary enemies per wave for the same tier and wave.
  *
- * Every battle here but Tier 10 and Tier 7 was played without Enemy Balance or Wave Accelerator mastery, at
- * build 1301. Each band of 250 waves with 20 played waves or more must hold the SDK's mean for the
+ * Every battle here but Tier 10 and Tier 7 was played without Enemy Balance, and none with Wave
+ * Accelerator mastery, at build 1301. Each band of 250 waves with 20 played waves or more must hold the SDK's mean for the
  * same waves inside the 95% interval of the measured mean. The counts are enemies destroyed; all
  * these battles were ended by the player or lost well after the tower stopped keeping up.
  */
@@ -78,7 +79,7 @@ describe('expected ordinary enemies per wave, against the STATS tab', () => {
     expect(expectedOrdinaryEnemiesPerWave({ tier: 5, wave: 1 })).toBeCloseTo(26.5, 10)
     expect(expectedOrdinaryEnemiesPerWave({ tier: 5, wave: 1000 })).toBeCloseTo(98.05, 10)
     expect(expectedOrdinaryEnemiesPerWave({ tier: 5, wave: 700, tournament: true, league: 'Gold' })).toBeCloseTo(106.65, 10)
-    expect(expectedOrdinaryEnemiesPerWave({ tier: 5, wave: 1000, enemyBalanceMult: 1.9 })).toBeCloseTo(98.05 * 1.9, 10)
+    expect(expectedOrdinaryEnemiesPerWave({ tier: 5, wave: 1000, enemyBalanceMult: enemyBalanceSpawnMultiplier(7) })).toBeCloseTo(98.05 * 1.612, 10)
   })
 
   it('is what the account resolver and the coin simulation use by default', () => {
@@ -114,28 +115,27 @@ describe('expected ordinary enemies per wave, against the STATS tab', () => {
     expect(sdk).toBeLessThanOrEqual(range.high)
   })
 
-  it('Tier 10 with Enemy Balance at level 7: the card\'s 1.9 overstates the game by 10 to 25%', () => {
-    // A known gap, not a target: the battle had Enemy Balance (1.9) and Wave Accelerator level 2.
-    // Measured, the card brought about 1.66 times the enemies here, and 1.63 in a Tier 1 pair of runs.
+  it('Tier 10 with Enemy Balance at level 7, waves below 1000: the measured mean holds the SDK\'s', () => {
+    // The battle had Enemy Balance at level 7 and Wave Accelerator at level 2, no mastery. Past wave
+    // 1000 the tower fell behind: the STATS tab counts enemies destroyed, which then trail those spawned.
     const rows = playedWaves(t10).filter(row => row.wave < 1000)
-    const measured = rows.reduce((sum, row) => sum + row.ordinary, 0) / rows.length
-    const sdk = rows.reduce((sum, row) => sum + expectedEnemiesPerWaveFromAccount({ tier: 10, wave: row.wave, enemyBalanceMult: 1.9 }), 0) / rows.length
-    expect(sdk / measured).toBeGreaterThan(1.1)
-    expect(sdk / measured).toBeLessThan(1.25)
+    expect(rows.length).toBeGreaterThan(600)
+    const range = interval(rows.map(row => row.ordinary))
+    const sdk = rows.reduce((sum, row) => sum + expectedEnemiesPerWaveFromAccount({ tier: 10, wave: row.wave, enemyBalanceMult: enemyBalanceSpawnMultiplier(7) }), 0) / rows.length
+    expect(sdk, `measured ${range.mean.toFixed(1)} (${range.low.toFixed(1)}-${range.high.toFixed(1)})`).toBeGreaterThanOrEqual(range.low)
+    expect(sdk, `measured ${range.mean.toFixed(1)} (${range.low.toFixed(1)}-${range.high.toFixed(1)})`).toBeLessThanOrEqual(range.high)
   })
 
-  it('Tier 7 with Enemy Balance at level 7: the card\'s 1.9 overstates the game by 15 to 25% to wave 2000', () => {
-    // The same known gap, in three battles of 2026-12-05 and -06 (Enemy Balance 7, Wave Accelerator 2,
-    // no mastery). Below wave 2000 the card brought 1.57 to 1.62 times the enemies of the SDK's
-    // no-card figure. Past it the gap widens (1.24 to 1.31): STATS counts enemies destroyed, and the
+  it('Tier 7 with Enemy Balance at level 7, three battles below wave 2000: the measured mean holds the SDK\'s', () => {
+    // Three battles of 2026-12-05 and -06 (Enemy Balance 7, Wave Accelerator 2, no mastery), pooled.
+    // Each brought 1.59 to 1.61 times the SDK's no-card figure, a spread wider than each battle's own
+    // interval, so the pooled mean is what a single multiplier can be held to. Past wave 2000 the
     // tower falls behind.
-    for (const [name, fixture] of [['12-13', t7a], ['23-51', t7b], ['03-43', t7c]] as const) {
-      const rows = playedWaves(fixture).filter(row => row.wave < 2000)
-      expect(rows.length, name).toBeGreaterThan(800)
-      const measured = rows.reduce((sum, row) => sum + row.ordinary, 0) / rows.length
-      const sdk = rows.reduce((sum, row) => sum + expectedEnemiesPerWaveFromAccount({ tier: 7, wave: row.wave, enemyBalanceMult: 1.9 }), 0) / rows.length
-      expect(sdk / measured, name).toBeGreaterThan(1.15)
-      expect(sdk / measured, name).toBeLessThan(1.25)
-    }
+    const rows = [t7a, t7b, t7c].flatMap(fixture => playedWaves(fixture).filter(row => row.wave < 2000))
+    expect(rows.length).toBeGreaterThan(3000)
+    const range = interval(rows.map(row => row.ordinary))
+    const sdk = rows.reduce((sum, row) => sum + expectedEnemiesPerWaveFromAccount({ tier: 7, wave: row.wave, enemyBalanceMult: enemyBalanceSpawnMultiplier(7) }), 0) / rows.length
+    expect(sdk, `measured ${range.mean.toFixed(1)} (${range.low.toFixed(1)}-${range.high.toFixed(1)})`).toBeGreaterThanOrEqual(range.low)
+    expect(sdk, `measured ${range.mean.toFixed(1)} (${range.low.toFixed(1)}-${range.high.toFixed(1)})`).toBeLessThanOrEqual(range.high)
   })
 })

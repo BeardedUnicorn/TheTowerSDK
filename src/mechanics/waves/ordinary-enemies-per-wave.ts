@@ -14,9 +14,9 @@
  * The counts are enemies destroyed, which equal those spawned only while the tower keeps up. Late in
  * a battle the tower loses, destroyed falls behind spawned, and so does the measured yield.
  *
- * Enemy Balance multiplies the result by the caller's `enemyBalanceMult`. Two battles with the card
- * at level 7 measured about 1.65 times the enemies without it, not the card's 1.9: that is recorded
- * in the knowledge graph and not applied here.
+ * Enemy Balance multiplies the result by the caller's `enemyBalanceMult`, which is
+ * `enemyBalanceSpawnMultiplier` with the card equipped: a fitted 1.612 at any level (four battles on
+ * Tiers 7 and 10 and a Tier 1 pair measured 1.60 to 1.66), not the card's value, which is cash.
  */
 /* ── file map ─────────────────────────────────────────────────────────────────
  * exports    ORDINARY_ENEMIES_PER_SPAWN_RATE, TOURNAMENT_ORDINARY_ENEMIES_PER_SPAWN_RATE, expectedOrdinaryEnemiesPerWave
@@ -36,7 +36,7 @@ export const TOURNAMENT_ORDINARY_ENEMIES_PER_SPAWN_RATE = 2.37
 /**
  * Expected ordinary enemies in one played wave: `enemySpawnRateCap` (the panel's spawn rate, exact
  * on the tiers and leagues it was read on, the Wave Accelerator chart elsewhere) times the fitted
- * yield, times Enemy Balance.
+ * yield, times Enemy Balance's spawn multiplier.
  */
 export function expectedOrdinaryEnemiesPerWave(input: OrdinaryEnemiesPerWaveInput): number {
   const wave = Math.max(1, Math.floor(Number(input.wave) || 1))

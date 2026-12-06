@@ -131,10 +131,10 @@ function expectedThrough(tier: number, enemyBalanceMultiplier: number, wave: num
 /**
  * The account's rates as its runs measured them, each a median across the runs.
  *
- * `enemyBalanceMultiplier` is the Enemy Balance card's spawn multiplier, which the spawn model
- * needs before a real count can be compared with it. `packageAfterBoss` takes one package per
- * boss out of the package count, so what is left is the per-wave chance. Returns `null` with no
- * runs.
+ * `enemyBalanceMultiplier` is Enemy Balance's spawn multiplier (`enemyBalanceSpawnMultiplier`, not
+ * the card's cash value), which the spawn model needs before a real count can be compared with it.
+ * `packageAfterBoss` takes one package per boss out of the package count, so what is left is the
+ * per-wave chance. Returns `null` with no runs.
  */
 export function measureSurvivalProfile(
   runs: readonly SurvivalRunFacts[],

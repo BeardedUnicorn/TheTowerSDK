@@ -125,7 +125,7 @@ export interface OrdinaryEnemiesPerWaveInput {
   waveAcceleratorMastery?: number | null
   tournament?: boolean | null
   league?: TournamentLeague | null
-  /** Enemy Balance's spawn multiplier; 1 without the card. */
+  /** Enemy Balance's spawn multiplier (`enemyBalanceSpawnMultiplier`, not the card's cash value); 1 without the card. */
   enemyBalanceMult?: number | null
 }
 
