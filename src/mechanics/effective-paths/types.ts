@@ -375,6 +375,14 @@ export interface EffectiveHealthConfig {
   deathWave: {
     /** Whether the Death Wave health bonus is unlocked. */
     hasHealth: boolean
+    /**
+     * Enemies killed with Death Wave's effect active at the point in the battle being scored. The
+     * bonus grows with them up to the lab's cap; left out, it is x1, as at the start of a battle.
+     * `Infinity` takes it at the cap, as the sheet does.
+     */
+    taggedKills?: number
+    /** Max health gained per tagged kill: see `deathWaveHealthBonusPerTaggedKill`. */
+    bonusPerTaggedKill?: number
   }
 
   /**
@@ -577,7 +585,19 @@ export interface EffectiveHealthInput {
   vaultPct: number
   /** Death Wave health bonus is unlocked. */
   hasDeathWaveHealth: boolean
+  /** Death Wave Health lab level. It sets the bonus's cap, x5 + 0.25 a level, not the bonus. */
   deathWaveHealthLevel: number
+  /**
+   * Enemies killed with Death Wave's effect active so far in the battle. The bonus grows with them
+   * up to the cap. Left out, the bonus is x1, as at the start of a battle. `Infinity` is the bonus
+   * at its cap, which is what the Effective Paths sheet assumes from the first wave.
+   */
+  deathWaveTaggedKills?: number
+  /**
+   * Max health gained per tagged kill, as a fraction: `deathWaveHealthBonusPerTaggedKill` has the
+   * measured rates. Left out with a finite kill count, the bonus is x1.
+   */
+  deathWaveBonusPerTaggedKill?: number
   /** Dissonance multiplier, already resolved. Pass 1 when not in a dissonance run. */
   dissonance: number
 }

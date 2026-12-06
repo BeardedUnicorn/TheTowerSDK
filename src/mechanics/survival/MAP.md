@@ -7,7 +7,8 @@ How many waves the tower survives, and which upgrade adds more of them.
 | File | Purpose | Exports |
 |---|---|---|
 | `calibrate.ts` | Tunes the hit curves until simulated runs match real ones. | fitSurvivalCalibration |
-| `constants.ts` | The survival model's fixed numbers: | SURVIVAL_STATS, SURVIVAL_STAT_TAB_BY_STAT, SURVIVAL_FULL_HEALTH_MULTIPLE, SURVIVAL_MELEE_HEAT_UP_PER_HIT (+8 more) |
+| `constants.ts` | The survival model's fixed numbers: | SURVIVAL_STATS, SURVIVAL_STAT_TAB_BY_STAT, SURVIVAL_FULL_HEALTH_MULTIPLE, SURVIVAL_MELEE_HEAT_UP_PER_HIT (+10 more) |
+| `death-wave.ts` | The Death Wave health bonus at a point in a battle, which effective health and the survival model both need and which neither may assume is at its cap. | deathWaveHealthCap, deathWaveHealthMultiplier, deathWaveHealthBonusPerTaggedKill |
 | `healing.ts` | Healing as a clamped rate per wave, not a bigger pool. | survivalHealthAfterPackage, survivalHealthAfterCappedHeal, survivalExpectedPackagesForWave, survivalProjectileDamageForWave (+1 more) |
 | `hit-curves.ts` | How many hits one spawned enemy lands before it dies — the only term of incoming damage with no game data behind it. | SURVIVAL_MAX_HITS_PER_ENEMY, survivalRatioAtWave, survivalStateForCalibration, survivalReferenceRatio (+2 more) |
 | `incoming-damage.ts` | Damage reaching the tower in one wave: | survivalDamageAfterMitigation, survivalHitsForWave, incomingDamageForWave |
@@ -16,6 +17,6 @@ How many waves the tower survives, and which upgrade adds more of them.
 | `resolve.ts` | Turns a state and a set of in-run levels into the numbers a wave is fought with. | survivalStatLevelCap, resolveSurvivalStats, clampSurvivalLevels |
 | `simulate.ts` | Plays a run forward wave by wave, the way `simulateWaveEconRows` does for coins, and stops when health reaches zero. | survivalRunSeed, survivalPercentiles, simulateSurvivalRunOnce, simulateSurvivalRunOutcomes (+1 more) |
 | `spawns.ts` | How many enemies of each kind one wave spawns — the count the SDK had in pieces and not in one call. | survivalEnemyBaseAtLevel, survivalIsBossWave, survivalSpawnCountsForWave |
-| `types.ts` | The types `mechanics/survival/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | SurvivalStat, SurvivalLevels, SurvivalFreeUpgradeTab, SurvivalBonuses (+32 more) |
+| `types.ts` | The types `mechanics/survival/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | SurvivalStat, SurvivalLevels, SurvivalFreeUpgradeTab, SurvivalBonuses (+34 more) |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)

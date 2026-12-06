@@ -49,10 +49,10 @@ const WIKI_DEATH_WAVE_2026_11 = { origin: 'wiki', ref: 'Death Wave', verifiedAt:
  */
 const GAME_DEATH_WAVE_HEALTH = {
   origin: 'game',
-  ref: 'Health info pop-up Bonus from Death Wave, with STATS Killed With Effect Active / Death Wave, three battles',
+  ref: 'Health info pop-up Bonus from Death Wave, with STATS Killed With Effect Active / Death Wave, two Gold tournaments and three Tier 7 battles',
   sourceVersion: 'v29.2.3',
   verifiedAt: '2026-12-05',
-  note: 'Build 1301. Gold tournaments: 31 tagged kills x1.16, 39 x1.20, 46 x1.23, 53 x1.27, 65 x1.33, 155 x1.77, 182 x1.91, 190 x1.95, 197 x1.98, 227 x2.12. Tier 7: 6,590 tagged kills x5.23.',
+  note: 'Build 1301, lab level 18. Gold tournaments: 31 tagged kills x1.16, 39 x1.20, 46 x1.23, 53 x1.27, 65 x1.33, 155 x1.77, 182 x1.91, 190 x1.95, 197 x1.98, 227 x2.12. Tier 7, one battle: 1,520 tagged kills x1.98 (wave 61), 4,830 x4.02 (218), 7,130 x5.42 (1081), 13,550 x9.42 (2103); 76 readings in that battle and one other, highest x9.42; a third gave x5.23 at 6,590 (wave 1142).',
 } as const
 
 /**
@@ -299,16 +299,19 @@ export const SURVIVAL_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       + 'stops at full health. A Vampire disables it, and health regen, while it attacks.',
       'Death Wave\'s health bonus RAISES MAX HEALTH (0.05% per enemy destroyed at base); it is not a '
       + 'heal capped at 100%. A run record\'s healthFromDeathWaveThisRound is that growth.',
-      'THE DEATH WAVE HEALTH BONUS GROWS THROUGH A RUN; THE LAB\'S x(5 + 0.25 x level) IS ITS CAP. The eHP '
-      + 'model (`effectiveHealth`, a transcription of the Effective Paths sheet) applies the cap from the '
-      + 'first wave, and the survival model leaves the bonus out. In the game, at lab level 18 (cap x9.5), '
-      + 'the Health pop-up showed x1.16 to x2.12 through two Gold tournaments and x5.23 at wave 1142 of a '
-      + 'Tier 7 battle.',
+      'THE DEATH WAVE HEALTH BONUS GROWS THROUGH A RUN; THE LAB\'S x(5 + 0.25 x level) IS ITS CAP. The '
+      + 'Effective Paths sheet applies the cap from the first wave. `effectiveHealth` takes the bonus at a '
+      + 'tagged-kill count instead and is x1 without one; pass `deathWaveTaggedKills: Infinity` for the '
+      + 'sheet\'s reading. In the game, at lab level 18 (cap x9.5), a Tier 7 battle showed x1.98 at wave 61, '
+      + 'x4.02 at 218, x5.42 at 1081 and x9.42 at 2103, so the cap is not reached until past wave 2,100.',
       'THE BONUS PER TAGGED KILL IS NOT THE LAB\'S 0.05%, AND NOT ONE FIGURE. In two Gold tournaments it was '
-      + '1 + 0.5% for every enemy killed with Death Wave\'s effect active, at every reading from 31 to 227 '
-      + 'kills; in a Tier 7 battle 6,590 such kills gave x5.23, about 0.064% each. The patch notes give the '
-      + '0.05% per Effect Wave hit, so an enemy hit by several Effect Waves may count several times: not '
-      + 'confirmed. Do not model the bonus from one of these figures.',
+      + '0.5% for every enemy killed with Death Wave\'s effect active, at every reading from 31 to 227 '
+      + 'kills; in two Tier 7 battles it was 0.0617% to 0.0647% (76 readings, median 0.0626%). The patch '
+      + 'notes give 0.05% per enemy, so what multiplies it is not known. Use a rate only on the tier or '
+      + 'league it was measured on (`deathWaveHealthBonusPerTaggedKill` returns null elsewhere).',
+      'A DEATH WAVE HEALTH LAB LEVEL RAISES ONLY THE CAP. Below the cap the bonus is set by tagged kills, '
+      + 'so the next level adds nothing until a battle reaches it: about 13,600 tagged kills at level 18 '
+      + 'on Tier 7.',
       'Each melee hit an enemy lands is 4% stronger than its last. Ranged shots, the Ray beam and the '
       + 'Vampire drain do not heat up.',
       'A Vampire drains 2% of max health a second and no modifier changes it: Defense % does not apply.',
@@ -327,6 +330,8 @@ export const SURVIVAL_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'fitSurvivalCalibration',
       'rankSurvivalUpgrades',
       'calibrateSurvivalFromHistory',
+      'deathWaveHealthMultiplier',
+      'deathWaveHealthBonusPerTaggedKill',
     ],
     assertions: [
       { subject: 'waveSurvival', predicate: 'packageRollsPerWave', value: 1, provenance: WIKI_PACKAGES_2026_11 },
@@ -337,8 +342,8 @@ export const SURVIVAL_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       { subject: 'deathWaveHealth', predicate: 'bonusGrowsDuringARun', value: true, provenance: GAME_DEATH_WAVE_HEALTH, verification: 'verified_here' as const },
       // x1.16 at 31 tagged kills to x2.12 at 227, in two battles: (x - 1) / kills is 0.0048 to 0.0052.
       { subject: 'deathWaveHealth', predicate: 'bonusPerTaggedKillInGoldTournament', value: 0.005, provenance: GAME_DEATH_WAVE_HEALTH, verification: 'verified_here' as const },
-      // One reading: x5.23 after 6,590 tagged kills, Tier 7 wave 1142.
-      { subject: 'deathWaveHealth', predicate: 'bonusPerTaggedKillOnTier7', value: 0.00064, provenance: GAME_DEATH_WAVE_HEALTH, verification: 'verified_here' as const },
+      // 76 readings in two Tier 7 battles: (x - 1) / kills is 0.000617 to 0.000647, median 0.000626.
+      { subject: 'deathWaveHealth', predicate: 'bonusPerTaggedKillOnTier7', value: 0.000626, provenance: GAME_DEATH_WAVE_HEALTH, verification: 'verified_here' as const },
       // Read from the table, which disagrees with the wiki's stated base and step.
       { subject: 'waveSurvival', predicate: 'maxRecoveryAtWorkshopLevel45', value: (WORKSHOP_DATA as unknown as Record<string, Record<string, { value: number }>>)['Max Recovery']['45'].value, provenance: CATALOG_SURVIVAL, verification: 'verified_here' as const },
     ],

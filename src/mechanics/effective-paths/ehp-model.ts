@@ -367,6 +367,8 @@ export function computeEffectiveHealth(
     vaultPct: healthSource.vaultPct,
     hasDeathWaveHealth: config.deathWave.hasHealth,
     deathWaveHealthLevel: levels.deathWaveHealth,
+    deathWaveTaggedKills: config.deathWave.taggedKills,
+    deathWaveBonusPerTaggedKill: config.deathWave.bonusPerTaggedKill,
     dissonance,
   })
 

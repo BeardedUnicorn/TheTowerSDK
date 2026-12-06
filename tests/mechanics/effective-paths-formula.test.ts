@@ -70,6 +70,8 @@ const HAND_WRITTEN: Record<string, (a: Args) => number> = {
     hasPerk: !!a[7], perkBonusLabLevel: a[8], hasCoinTradeOffPerk: !!a[9],
     hasRegenTradeOffPerk: !!a[10], relicPct: a[11], vaultPct: a[12],
     hasDeathWaveHealth: !!a[13], deathWaveHealthLevel: a[14], dissonance: a[15],
+    // The sheet takes the Death Wave health bonus at its cap from the first wave.
+    deathWaveTaggedKills: Number.POSITIVE_INFINITY,
   }),
   EPH_REGEN: a => effectiveRegen({
     workshopValue: a[0], labLevel: a[1], hasRegenCard: !!a[2], cardValue: a[3],

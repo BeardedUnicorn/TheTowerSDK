@@ -68,6 +68,11 @@ export interface SurvivalRunFacts {
   lifestealHeal: number
   regenHeal: number
   deathWaveHealth: number
+  /**
+   * Enemies tagged by Death Wave in the run, `taggedByDeathwave`: within about 1% of STATS
+   * "Killed With Effect Active / Death Wave". `null` when the record does not carry it.
+   */
+  deathWaveTaggedKills: number | null
   deathDefies: number
   wavesSkipped: number
   attackLevelSkips: number
@@ -98,6 +103,8 @@ export interface SurvivalMeasuredProfile {
   eliteScale: number
   eliteShares: { vampire: number, ray: number, scatter: number }
   projectileKillShare: number
+  /** Death Wave tagged kills per played wave, or `null` when no run records them. */
+  deathWaveTaggedKillsPerPlayedWave: number | null
   /** Share of the runs in which lifesteal healed anything. */
   lifestealActiveShare: number
 }

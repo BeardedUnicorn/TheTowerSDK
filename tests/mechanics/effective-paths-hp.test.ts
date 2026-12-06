@@ -48,6 +48,8 @@ const ADAPTERS: Record<string, (args: Args) => number> = {
     vaultPct: num(a, 12),
     hasDeathWaveHealth: bool(a, 13),
     deathWaveHealthLevel: num(a, 14),
+    // The sheet takes the Death Wave health bonus at its cap from the first wave.
+    deathWaveTaggedKills: Number.POSITIVE_INFINITY,
     dissonance: num(a, 15),
   }),
 
@@ -273,9 +275,12 @@ describe('effective paths eHP branches the template does not exercise', () => {
     expect(effectiveHealth({
       ...base, hasHealthCard: true, cardValue: 2, hasCardMastery: true, masteryLevel: 0,
     })).toBeCloseTo(2 * (1 + 0.2) * 100, 9)
-    // Death Wave health starts at 500%, not 0.
-    expect(effectiveHealth({ ...base, hasDeathWaveHealth: true, deathWaveHealthLevel: 0 }))
-      .toBeCloseTo(500, 9)
+    // Death Wave health's cap starts at 500%, not 0, and the sheet takes the cap.
+    expect(effectiveHealth({
+      ...base, hasDeathWaveHealth: true, deathWaveHealthLevel: 0, deathWaveTaggedKills: Number.POSITIVE_INFINITY,
+    })).toBeCloseTo(500, 9)
+    // Without tagged kills the bonus is x1, as at the start of a battle.
+    expect(effectiveHealth({ ...base, hasDeathWaveHealth: true, deathWaveHealthLevel: 18 })).toBe(100)
   })
 
   it('caps defense percent at 98%', () => {

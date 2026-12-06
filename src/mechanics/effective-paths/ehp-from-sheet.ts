@@ -185,7 +185,12 @@ export function effectiveHealthConfigFromSheet(cells: SheetCells): EffectiveHeal
 
     chronoField: { unlocked: flag('AM26') },
     chainThunder: { has: flag('AM24'), damageShare: cell('AY12') },
-    deathWave: { hasHealth: flag('AM25') },
+    /*
+     * The sheet takes the Death Wave health bonus at the lab's cap from the first wave. The
+     * model's own default is x1, the start of a battle, so the sheet's reading is stated here as
+     * the cap rather than left to that default.
+     */
+    deathWave: { hasHealth: flag('AM25'), taggedKills: Number.POSITIVE_INFINITY },
 
     enemiesAttackingTogether: cell('AY11'),
 

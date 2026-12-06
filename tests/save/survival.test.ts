@@ -8,6 +8,7 @@
  */
 import { describe, expect, it } from 'vitest'
 import fixture from '../../fixtures/save/survival-t7.snapshots.json'
+import planningFixture from '../../fixtures/save/planning-t7.snapshots.json'
 import {
   buildSurvivalState,
   isSurvivalSnapshot,
@@ -217,5 +218,37 @@ describe('pairing a run with the state it was played with', () => {
   it('sees a Health purchase as a changed state', () => {
     expect(survivalReadingsMatch(readings[2], readings[3])).toBe(true)
     expect(survivalReadingsMatch(readings[3], readings[4])).toBe(false)
+  })
+})
+
+describe('the Death Wave health bonus a run grows', () => {
+  /* The same account's planning snapshots carry the Death Wave Health lab (level 18) and its runs' tagged counts. */
+  const planning = readSurvivalAccountFromSnapshot(planningFixture.snapshots.at(-1)) as SurvivalAccountReading
+  const built = buildSurvivalState(planning, 7)
+
+  it('grows from the tagged kills of the tier to the cap of the lab, rather than starting at the cap', () => {
+    /* Lab level 18: the cap is x9.5, so 8.5 of base max health on top of it. */
+    expect(built.state.deathWave.maxHealthFractionCap).toBeCloseTo(8.5, 12)
+    /* Eight Tier 7 runs tagged 8.96 to 11.16 enemies a played wave; the middle two give 10.004. */
+    expect(built.measured?.deathWaveTaggedKillsPerPlayedWave).toBeCloseTo(10.0038, 4)
+    /* At Tier 7's 0.0626% a tagged kill. */
+    expect(built.state.deathWave.maxHealthFractionPerWave).toBeCloseTo(10.0038 * 0.000626, 7)
+    expect(built.warnings.join(' ')).not.toMatch(/Death Wave/)
+  })
+
+  it('leaves the bonus out, and says why, where the rate per tagged kill is unknown', () => {
+    const tier6 = buildSurvivalState(planning, 6, { measureFrom: survivalRunsOnTier(planning, 7) })
+    expect(tier6.state.deathWave).toEqual({ maxHealthFractionPerWave: 0, maxHealthFractionCap: 0 })
+    expect(tier6.warnings.join(' ')).toMatch(/rate per tagged kill on tier 6 has not been measured/)
+  })
+
+  it('leaves it out when no run records what Death Wave tagged, or the lab is not researched', () => {
+    const untagged = { ...planning, runs: planning.runs.map(({ taggedByDeathwave: _, ...run }) => run) }
+    expect(buildSurvivalState(untagged, 7).warnings.join(' ')).toMatch(/no run on tier 7 records how many enemies Death Wave tagged/)
+    expect(built.measured).not.toBeNull()
+
+    const noLab = { ...planning, labLevels: { ...planning.labLevels, death_wave_health: 0 } }
+    expect(buildSurvivalState(noLab, 7).state.deathWave.maxHealthFractionPerWave).toBe(0)
+    expect(buildSurvivalState(noLab, 7).warnings.join(' ')).toMatch(/Death Wave Health lab is not researched/)
   })
 })

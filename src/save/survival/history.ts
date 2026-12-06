@@ -79,6 +79,7 @@ export function readSurvivalRunFacts(record: Record<string, unknown>): SurvivalR
     lifestealHeal: num(record, 'lifesteal'),
     regenHeal: num(record, 'towerHealthRegen'),
     deathWaveHealth: num(record, 'healthFromDeathWaveThisRound'),
+    deathWaveTaggedKills: coerceSaveNumber(field(record, 'taggedByDeathwave') ?? field(record, 'totalEnemiesTaggedByDeathwave')) ?? null,
     deathDefies: num(record, 'deathDefy'),
     wavesSkipped: num(record, 'wavesSkipped'),
     attackLevelSkips: num(record, 'attackLevelSkips'),
@@ -157,6 +158,7 @@ export function measureSurvivalProfile(
     ranged: share(run => run.spawned.ranged, ordinary),
     protector: share(run => run.spawned.protector, ordinary),
   }
+  const tagged = runs.filter(run => run.deathWaveTaggedKills !== null)
   const shareSum = shares.basic + shares.fast + shares.tank + shares.ranged + shares.protector || 1
   const eliteShares = {
     vampire: share(run => run.spawned.vampire, elites),
@@ -198,6 +200,7 @@ export function measureSurvivalProfile(
       scatter: eliteShares.scatter / eliteSum,
     },
     projectileKillShare: median(runs.map(run => run.projectileKillShare)),
+    deathWaveTaggedKillsPerPlayedWave: tagged.length > 0 ? median(tagged.map(run => (run.deathWaveTaggedKills ?? 0) / played(run))) : null,
     lifestealActiveShare: runs.filter(run => run.lifestealHeal > 0).length / runs.length,
   }
 }

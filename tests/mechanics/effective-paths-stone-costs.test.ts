@@ -57,7 +57,8 @@ function toConfig(c: ModelCase['cfg']): EffectiveHealthConfig {
     }),
     chronoField: { unlocked: c.chronoUnlocked },
     chainThunder: { has: c.hasChainThunder, damageShare: c.chainDamageShare },
-    deathWave: { hasHealth: c.hasDeathWave },
+    // The sheet takes the Death Wave health bonus at its cap from the first wave.
+    deathWave: { hasHealth: c.hasDeathWave, taggedKills: Number.POSITIVE_INFINITY },
     enemiesAttackingTogether: c.enemiesAttackingTogether,
     dissonance: { active: false, tierPersonalBest: 0, allTierPersonalBests: [] },
   }

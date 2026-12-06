@@ -8,6 +8,7 @@ first. Each section covers one step, so going from 1.x to 3.x means doing "1.x t
 
 | From | To | Released | What breaks |
 | --- | --- | --- | --- |
+| [3.x](#3x-to-40) | 4.0 | unreleased | `effectiveHealth` and the eHP model take the Death Wave health bonus at x1 unless told how many enemies Death Wave has tagged; the survival state grows the bonus through a run. |
 | [2.x](#2x-to-30) | 3.0 | 2026-11-27 | The resource-drops coin simulation returns different totals. |
 | [1.x](#1x-to-20) | 2.0 | 2026-11-26 | `workshopStatValue` answers in the game's units, the workshop damage and health regen curves and the Level Skip price return different numbers, and four calculator ids moved. |
 | [0.x](#0x-to-10) | 1.0 | 2026-11-20 | The package is renamed, three labs are gone from `LAB_CATALOG`, several save readers changed what they return, and the MCP server reports failures as errors. |
@@ -18,6 +19,77 @@ after 1.0 is a function that returns a different number, so nothing fails to com
 "How to check" part of each section.
 
 This guide covers breaking changes only. Features and fixes are in [CHANGELOG.md](CHANGELOG.md).
+
+## 3.x to 4.0
+
+### What changed
+
+The Death Wave health bonus starts every battle at x1 and grows with each enemy killed while Death
+Wave's effect is active, up to the Death Wave Health lab's cap of x5 + 0.25 a level. Before 4.0 the
+eHP model applied the cap from the first wave, as the Effective Paths sheet does. On Tier 7 at lab
+level 18 the game showed x1.98 at wave 61 and x9.42 at wave 2103, so the cap is a late-battle value.
+
+- **`effectiveHealth`** takes two new optional inputs, `deathWaveTaggedKills` and
+  `deathWaveBonusPerTaggedKill`. Without a kill count the Death Wave term is x1, not the cap.
+  `deathWaveTaggedKills: Infinity` is the sheet's at-cap reading.
+- **`EffectiveHealthConfig.deathWave`** takes the same two as `taggedKills` and
+  `bonusPerTaggedKill`, so `computeEffectiveHealth` and `planEffectiveHealthPath` follow suit.
+  `effectiveHealthConfigFromSheet` sets `taggedKills: Infinity`, so a config read from the sheet
+  still reproduces it.
+- **`planEffectiveHealthPath`** leaves the Death Wave Health lab out, with a reason in `excluded`,
+  while the bonus is below its cap: a lab level raises only the cap.
+- **`buildSurvivalState`** fills `state.deathWave` from the account's runs on the tier (tagged kills
+  per played wave), the Death Wave Health lab level and the per-kill rate measured for the tier.
+  Where any of the three is missing it leaves the bonus out and says why in `warnings`, as before.
+- **`SurvivalRunFacts`** gains `deathWaveTaggedKills` and **`SurvivalMeasuredProfile`** gains
+  `deathWaveTaggedKillsPerPlayedWave`. Code that builds either object by hand must add them.
+- New: `deathWaveHealthMultiplier`, `deathWaveHealthCap` and `deathWaveHealthBonusPerTaggedKill`
+  in `mechanics`. The per-kill rate is known for Tier 7 (0.0626%) and Gold tournaments (0.5%) and is
+  `null` everywhere else.
+
+The same input on 3.11.0 and on 4.0.0, a workshop health value of 1,000 with Death Wave health on at
+lab level 18 and nothing else:
+
+| `effectiveHealth` | 3.11.0 | 4.0.0 |
+| --- | --- | --- |
+| no tagged kills given | 9,500 | 1,000 |
+| `deathWaveTaggedKills: 7130, deathWaveBonusPerTaggedKill: 0.000626` | 9,500 | 5,463.38 |
+| `deathWaveTaggedKills: Infinity` | 9,500 | 9,500 |
+
+### Who is affected
+
+Anyone who passes `hasDeathWaveHealth: true` to `effectiveHealth`, or `deathWave.hasHealth: true` to
+the eHP model or planner, and does not say how far into the battle they mean. Their eHP falls by up to
+x12.5 (x9.5 at lab level 18), and the Death Wave Health lab stops appearing in their eHP paths.
+
+Survival simulations of a Tier 7 account with the Death Wave Health lab and runs that record
+`taggedByDeathwave` now grow max health through the run, so they last longer and calibrate
+differently.
+
+### How to migrate
+
+1. **Say where in the battle you mean.** Pass the tagged-kill count you have, from STATS "Killed
+   With Effect Active / Death Wave" or a run record's `taggedByDeathwave`, with the rate for the tier:
+
+   ```ts
+   import { deathWaveHealthBonusPerTaggedKill, effectiveHealth } from '@beardedunicorn/thetowersdk/mechanics'
+
+   const health = effectiveHealth({
+     ...input,
+     deathWaveTaggedKills: 7130,
+     // null on a tier nobody has measured: leave both out and the bonus stays at x1.
+     deathWaveBonusPerTaggedKill: deathWaveHealthBonusPerTaggedKill(7) ?? undefined,
+   })
+   ```
+
+2. **To keep the sheet's number**, pass `deathWaveTaggedKills: Infinity` (or `taggedKills: Infinity`
+   in the eHP config). That is eHP once the bonus has reached its cap, late in a long battle.
+
+### How to check
+
+`effectiveHealth` with the input in the table above returns 1,000 with no kills given and 9,500 with
+`deathWaveTaggedKills: Infinity`. `deathWaveHealthMultiplier({ labLevel: 18, taggedKills: 13550,
+bonusPerTaggedKill: 0.000626 }).multiplier` is about 9.48; the game showed x9.42.
 
 ## 2.x to 3.0
 
