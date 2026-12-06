@@ -93,7 +93,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/save/currencies`](save/currencies/MAP.md) | 3 | The currencies a player holds, and this cycle's earning and spending. |
 | [`src/save/current-run`](save/current-run/MAP.md) | 5 | Saved current-run upgrade arrays and position, distinct from purchased workshop. |
 | [`src/save/dissonance`](save/dissonance/MAP.md) | 3 | What a save says about dissonance. |
-| [`src/save/effective-paths`](save/effective-paths/MAP.md) | 4 | Effective Paths inputs recovered from a save. |
+| [`src/save/effective-paths`](save/effective-paths/MAP.md) | 5 | Effective Paths inputs recovered from a save. |
 | [`src/save/events`](save/events/MAP.md) | 5 | The events a player took part in, with medals and relics. |
 | [`src/save/export-info`](save/export-info/MAP.md) | 3 | What an official export says about itself, and whether it is newer than this SDK knows. |
 | [`src/save/guardians`](save/guardians/MAP.md) | 3 | What a save says about guardians. |

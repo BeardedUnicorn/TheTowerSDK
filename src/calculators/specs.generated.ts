@@ -1935,6 +1935,9 @@ import {
   readDissonanceCycleWavesFromSaveRoot,
 } from '../save/dissonance/waves'
 import {
+  economyCardsFromSave,
+} from '../save/effective-paths/economy-cards'
+import {
   buildEffectiveEconomyInputsFromSave,
 } from '../save/effective-paths/from-save'
 import {
@@ -25409,6 +25412,23 @@ const GENERATED_SAVE: readonly CalculatorSpec[] = [
     dependsOn: [],
   },
   {
+    id: 'save.economyCardsFromSave',
+    title: 'economyCardsFromSave',
+    entry: 'save',
+    module: 'src/save/effective-paths/economy-cards.ts',
+    symbol: 'economyCardsFromSave',
+    tier: 'generated',
+    because: 'Exported from save and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'root', kind: 'object', describes: 'Record<string, unknown>' },
+    ],
+    returns: { kind: 'object', nullable: true, describes: 'EffectiveEconomyConfig[\'cards\'] | null' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['save.economyCardsFromSave'],
+    dependsOn: [],
+  },
+  {
     id: 'save.buildEffectiveEconomyInputsFromSave',
     title: 'buildEffectiveEconomyInputsFromSave',
     entry: 'save',
@@ -31479,6 +31499,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'save.readDissonanceBoostWavesByType': a => readDissonanceBoostWavesByType(a.root as never),
   'save.readDissonanceBoostWaveForTierType': a => readDissonanceBoostWaveForTierType(a.boostWavesByType as never, a.tier as never, a.type as never),
   'save.countNonZeroDissonanceBoostWaves': a => countNonZeroDissonanceBoostWaves(a.boostWavesByType as never),
+  'save.economyCardsFromSave': a => economyCardsFromSave(a.root as never),
   'save.buildEffectiveEconomyInputsFromSave': a => buildEffectiveEconomyInputsFromSave(a.parsedRoot as never),
   'save.readEffectivePathsSettingsFromSaveRoot': a => readEffectivePathsSettingsFromSaveRoot(a.root as never),
   'save.readEventsFromSaveRoot': a => readEventsFromSaveRoot(a.root as never),

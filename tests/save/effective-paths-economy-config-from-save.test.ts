@@ -5,6 +5,7 @@ import { computeEffectiveEconomy } from '../../src/mechanics/effective-paths/eec
 import { planEffectiveEconomyPath } from '../../src/mechanics/effective-paths/eecon-plan'
 import { decodePlayerInfoSaveBytesAsync } from '../../src/node'
 import { buildEffectiveEconomyInputsFromSave } from '../../src/save/effective-paths/from-save'
+import { findCardCatalogFromSaveIndex } from '../../src/save/cards/read'
 import { readWorkshopFromSaveRoot } from '../../src/save/workshop/read'
 
 /**
@@ -138,6 +139,7 @@ describe('what the save could not say about the config', () => {
     }
     const inputs = unfilledConfig.map(entry => entry.input)
     expect(inputs).toContain('perks')
+    // This save has no card arrays at all, so no card is unlocked and none is equipped.
     expect(inputs).toContain('cards')
     expect(inputs).toContain('substats')
   })
@@ -177,5 +179,95 @@ describe.skipIf(!savePath)('a real export', () => {
     expect(computeEffectiveEconomy(config, levels).effectiveEconomy).toBeGreaterThan(0)
     expect(plan.steps.length).toBeGreaterThan(0)
     for (const step of plan.steps) expect(step.roi, step.name).toBeGreaterThan(0)
+  })
+})
+
+/**
+ * The game's own card values (`facts/v29.0.0/card-benefits.json`) and the wiki's workshop rows
+ * ("Free Upgrades": 0.5% a level to 49.5% at 99; "Recovery Packages": Package Chance 6% plus 0.4% a
+ * level to 30% at 60), against what the builder puts in the config from a save that has them.
+ */
+describe('cards and the free-upgrade and package workshop rows, as values', () => {
+  const facts = JSON.parse(readFileSync(new URL('../../facts/v29.0.0/card-benefits.json', import.meta.url), 'utf8')) as {
+    cards: { cardId: string, levelValues: number[] }[]
+  }
+  const game = (cardId: string, level: number) => facts.cards.find(card => card.cardId === cardId)!.levelValues[level - 1]!
+
+  const saveIndexOf = (slug: string): number => {
+    for (let index = 0; index < 64; index += 1) if (findCardCatalogFromSaveIndex(index).slug === slug) return index
+    throw new Error(`no save index for ${slug}`)
+  }
+
+  function saveWithCards(): Record<string, unknown> {
+    const cardLevel = Array.from({ length: 64 }, () => 1)
+    const cardUnlocked = Array.from({ length: 64 }, () => false)
+    const cardActive = Array.from({ length: 64 }, () => false)
+    const cardMasteryUnlocked = Array.from({ length: 64 }, () => false)
+    const set = (slug: string, level: number, active: boolean, mastery = false) => {
+      const at = saveIndexOf(slug)
+      cardLevel[at] = level
+      cardUnlocked[at] = true
+      cardActive[at] = active
+      cardMasteryUnlocked[at] = mastery
+    }
+    set('coins', 7, true, true)
+    set('freeups', 5, true)
+    set('ws', 6, true)
+    set('is', 3, false)
+    set('rpc', 7, true)
+    set('x-orb', 4, true, true)
+    set('wa', 2, true)
+
+    const utility = Array.from({ length: 20 }, () => 0)
+    utility[2] = COINS_KILL_WORKSHOP_LEVEL
+    utility[4] = 99 // Free Attack Upgrade
+    utility[5] = 40 // Free Defense Upgrade
+    utility[6] = 0 // Free Utility Upgrade
+    utility[10] = 30 // Package Chance
+    return saveWithAnEconomy({ cardLevel, cardUnlocked, cardActive, cardMasteryUnlocked, upgradeWorkshopUtilityLevel: utility })
+  }
+
+  it('fills each equipped card with the game\'s value at its level, in the sheet\'s units', () => {
+    const { config, unfilledConfig } = buildEffectiveEconomyInputsFromSave(saveWithCards())
+    expect(unfilledConfig.map(entry => entry.input)).not.toContain('cards')
+    expect(config.cards.coins.active).toBe(true)
+    expect(config.cards.coins.value).toBeCloseTo(game('Coins', 7), 6) // a multiplier, 1.45
+    expect(config.cards.freeUpgrades.value).toBeCloseTo(game('FreeUpgrades', 5) / 100, 10) // 8% as 0.08
+    expect(config.cards.waveSkip.value).toBeCloseTo(game('WaveSkip', 6), 6) // already a fraction, 0.17
+    expect(config.cards.waveSkip.level).toBe(6)
+    expect(config.cards.recoveryPackage.value).toBeCloseTo(game('RecoveryPackageChance', 7) / 100, 10) // 33% as 0.33
+  })
+
+  it('leaves a card that is unlocked but not equipped out, with no value', () => {
+    const { config } = buildEffectiveEconomyInputsFromSave(saveWithCards())
+    expect(config.cards.introSprint).toMatchObject({ active: false, level: 3, value: 0 })
+  })
+
+  it('counts a mastery only when it is unlocked and its card is equipped', () => {
+    const { config } = buildEffectiveEconomyInputsFromSave(saveWithCards())
+    expect(config.cards.coinsMastery.active).toBe(true)
+    expect(config.cards.extraOrbMastery.active).toBe(true)
+    expect(config.cards.waveSkipMastery.active).toBe(false)
+    expect(config.cards.waveAcceleratorMastery.active).toBe(false)
+    expect(config.cards.introSprintMastery.active).toBe(false)
+  })
+
+  it('fills the free-upgrade and Package Chance workshop rows as fractions', () => {
+    const { config, unfilledConfig } = buildEffectiveEconomyInputsFromSave(saveWithCards())
+    expect(config.freeUpgradeAttack.value).toBeCloseTo(0.495, 10)
+    expect(config.freeUpgradeDefense.value).toBeCloseTo(0.2, 10)
+    expect(config.freeUpgradeUtility.value).toBeCloseTo(0, 10)
+    // The game's table holds single precision: 0.1800000072.
+    expect(config.recoveryPackageChance.value).toBeCloseTo(0.06 + 0.004 * 30, 7)
+    expect(unfilledConfig.map(entry => entry.input).filter(input => /freeUpgrade|recoveryPackageChance/.test(input) && input.endsWith('.value'))).toEqual([])
+  })
+
+  it('moves the economy once the Coins card is equipped', () => {
+    const without = buildEffectiveEconomyInputsFromSave(saveWithAnEconomy())
+    const withCards = buildEffectiveEconomyInputsFromSave(saveWithCards())
+    const before = computeEffectiveEconomy(without.config, without.levels).effectiveEconomy
+    const after = computeEffectiveEconomy(withCards.config, withCards.levels).effectiveEconomy
+    // The Coins card alone is x1.45 here, before its mastery.
+    expect(after).toBeGreaterThan(before * 1.4)
   })
 })

@@ -6,6 +6,7 @@ Effective Paths inputs recovered from a save.
 
 | File | Purpose | Exports |
 |---|---|---|
+| `economy-cards.ts` | The cards an economy config reads, as VALUES in the Effective Paths sheet's units, from a save. | economyCardsFromSave |
 | `from-save.ts` | A save file to Effective Paths planner inputs. | buildEffectiveEconomyInputsFromSave |
 | `index.ts` | Effective Paths inputs taken from a save, and the settings that shape a plan. | — |
 | `settings.ts` | Effective Paths — the settings a save can answer for. | readEffectivePathsSettingsFromSaveRoot |
