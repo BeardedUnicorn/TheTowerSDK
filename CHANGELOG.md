@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.11.0 (2026-12-06)
+
+
+### Bug Fixes
+
+* **enemies:** a Gold tournament's Wave Info speed steps hold Saboteur's speed, and every row's, to the panel ([4ee9001](https://github.com/BeardedUnicorn/TheTowerSDK/commit/4ee9001aa5b42d7fffd1f857de1bcdef4a5edf6b))
+* **enemies:** Wave Info speed, chances, spawn rate and mass on Tiers 13 and 14 follow the panel ([5db94ce](https://github.com/BeardedUnicorn/TheTowerSDK/commit/5db94ce62dd4085fd68345bbaa49783e9c39ec0a))
+* **waves:** enemies per wave follow the Wave Info panel's spawn rate, 2.65 ordinary enemies a point (2.37 in a Gold tournament), fitted to the STATS tab ([669d9e0](https://github.com/BeardedUnicorn/TheTowerSDK/commit/669d9e0c95c75fb7be12e653f83cd624fce4d6d3))
+
+
+### Features
+
+* **save:** economy plans from a save count the equipped cards, their masteries, and the free-upgrade and Package Chance workshop values ([62abba9](https://github.com/BeardedUnicorn/TheTowerSDK/commit/62abba90a22695966742d5e1feefbc77c15d3d37))
+
 ## 3.10.0 (2026-12-05)
 
 
