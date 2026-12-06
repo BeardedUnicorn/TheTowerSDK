@@ -1,7 +1,7 @@
 /**
  * Wave Info panel values read from the game itself, for the tiers they were read on.
  *
- * Every number here comes from the in-game Wave Info panel, captured wave by wave on Tiers 1 to 12
+ * Every number here comes from the in-game Wave Info panel, captured wave by wave on Tiers 1 to 14
  * (build 1301, campaign runs, no enemy labs, no Wave Accelerator mastery, no trade-off perk). The
  * readings are the fixtures `fixtures/mechanics/wave-info-panel-t*-readings.fixtures.json`, and
  * `tests/mechanics/wave-info-panel-stats.*.test.ts` hold these tables to them at every wave.
@@ -9,13 +9,14 @@
  * What was read, and how far:
  *
  * - Tier 1 to wave 8031; Tier 8 to 2500; Tier 9 to 1823; Tier 10 to 1430; Tier 11 to 721; Tier 12
- *   to 180; Tiers 2 to 7 over their first 50 to 273 waves, and Tier 7 again at 39 waves up to 2504.
+ *   to 180; Tier 13 to 121; Tier 14 to 36, in three battles; Tiers 2 to 7 over their first 50 to
+ *   273 waves, and Tier 7 again at 39 waves up to 2504.
  * - Wherever two tiers were read at the same wave they agree, apart from the three tier rules
  *   stated below. Rows from wave 3000 up were read on Tier 1 alone.
  *
- * Tiers 13 and up were NOT read. Battle conditions start at Tier 14 and the two Tier 20 panel
- * readings the SDK holds do not follow these tables, so nothing here is applied above
- * `WAVE_INFO_MEASURED_MAX_TIER`.
+ * Tier 14 is the first tier with battle conditions; none of its conditions acts on these values.
+ * Tiers 15 and up were NOT read, and the two Tier 20 panel readings the SDK holds do not follow these
+ * tables, so nothing here is applied above `WAVE_INFO_MEASURED_MAX_TIER`.
  */
 /* ── file map ─────────────────────────────────────────────────────────────────
  * exports    WAVE_INFO_MEASURED_MAX_TIER, isWaveInfoMeasuredTier, WAVE_INFO_SPAWN_STATE_ROWS, waveInfoSpawnStateAt, WAVE_INFO_MEASURED_SPEED_WEIGHT_BY_TIER, waveInfoMeasuredSpeedTierWeight, WAVE_INFO_MEASURED_SPEED_RATIO_BY_TYPE, WAVE_INFO_FAST_SPEED_STEPS (+3 more)
@@ -28,7 +29,7 @@ import type { EnemyWaveEnemyType } from '../enemies/types'
 import type { WaveInfoSpawnStateRow } from './types'
 
 /** The highest tier the Wave Info panel was read on. Above it the older fitted formulas still apply. */
-export const WAVE_INFO_MEASURED_MAX_TIER = 12 as const
+export const WAVE_INFO_MEASURED_MAX_TIER = 14 as const
 
 /** Whether a tier is one the panel was read on. */
 export function isWaveInfoMeasuredTier(tier: number): boolean {
@@ -85,7 +86,8 @@ export function waveInfoSpawnStateAt(wave: number): WaveInfoSpawnStateRow {
 /**
  * Basic speed against Tier 1, by tier: nothing through Tier 8, then the game's tier weight.
  *
- * Read at wave 1 and at every wave after it on Tiers 1 to 12.
+ * Read at wave 1 and at every wave after it on Tiers 1 to 14. From Tier 9 each is the game's tier
+ * weight, the entry of `WAVE_INFO_TIER_SPAWN_WEIGHT_TABLE` for that tier.
  */
 export const WAVE_INFO_MEASURED_SPEED_WEIGHT_BY_TIER: Readonly<Record<number, number>> = {
   1: 1,
@@ -100,6 +102,8 @@ export const WAVE_INFO_MEASURED_SPEED_WEIGHT_BY_TIER: Readonly<Record<number, nu
   10: 1.1232,
   11: 1.257984,
   12: 1.484421,
+  13: 1.810994,
+  14: 2.209412,
 }
 
 /** The speed weight of a measured tier. */
