@@ -451,5 +451,6 @@ export function killsPerWaveAt(
     enemyBalanceMult,
     waveAcceleratorMastery,
     spawnYield,
+    tier: simulationInput?.tier,
   })
 }

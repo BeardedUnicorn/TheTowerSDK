@@ -83,6 +83,7 @@ export function forEachWaveEconRow(
       enemyBalanceMult: ctx.enemyBalanceMult,
       waveAcceleratorMastery: waMastery,
       spawnYield,
+      tier: input.tier,
     })
     const expectedKills = fullKills * spawnFraction * killScale
     const rawKillCoins = wave <= introCap

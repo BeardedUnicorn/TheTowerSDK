@@ -19,6 +19,7 @@ Wave scaling and pacing — enemy counts, spawn rates and skips.
 | `info-panel-tournament.ts` | Wave Info panel values read in tournaments, for the league they were read in. | WAVE_INFO_TOURNAMENT_MEASURED_LEAGUES, isWaveInfoTournamentMeasured, WAVE_INFO_TOURNAMENT_PROTECTOR_POINTS, WAVE_INFO_TOURNAMENT_MASS_GROWTH_PER_WAVE (+5 more) |
 | `main-spawn-type-chances-constants.ts` | — | COIN_MIX_TIER_SPAWN_COEFF_V29 |
 | `new-wave-spawn-type-chances.ts` | — | NEW_WAVE_PROTECTOR_SLOT_WAVE_BANDS_V29, NEW_WAVE_PROTECTOR_TIER_STEP_V29, NEW_WAVE_PROTECTOR_CHANCE_CAP_V29, NEW_WAVE_PROTECTOR_TIER12_FLOOR_V29 (+11 more) |
+| `ordinary-enemies-per-wave.ts` | How many ordinary enemies (Basic, Fast, Tank, Ranged, Protector) a played wave brings: | ORDINARY_ENEMIES_PER_SPAWN_RATE, TOURNAMENT_ORDINARY_ENEMIES_PER_SPAWN_RATE, expectedOrdinaryEnemiesPerWave |
 | `resolve-wave-spawn-yield.ts` | Bridge account + wave context -> WaveSpawnYieldInput for coin / drop simulators. | moreEnemiesResistanceFromHeat, waveSpawnDoubleChanceFromEliteChart, resolveWaveSpawnYieldFromAccount, expectedEnemiesPerSpawnTickFromAccount (+1 more) |
 | `scaling-regression-profile.ts` | Regression coefficients for wave scaling. | CAMPAIGN_TIER_PRESSURE, CAMPAIGN_COIN_REWARD_CURVE, DAMAGE_TIER_ATTENUATION, REGRESSION_HP_PROFILE (+3 more) |
 | `skip.ts` | — | getWavesToSkipForIntroSprint |
@@ -26,7 +27,7 @@ Wave scaling and pacing — enemy counts, spawn rates and skips.
 | `spawn-tick-constants.ts` | How many basic enemies one wave-spawn tick produces, as of v29. | WAVE_SPAWN_RANDOM_BASIC_CALL_SITE_COUNT_V29, WAVE_SPAWN_CALIBRATED_RANDOM_BASIC_GATE_PASS_RATE_V29, WAVE_SPAWN_CALIBRATED_ENEMY_DOUBLE_SPAWN_CHANCE_V29, defaultCalibratedWaveSpawnYieldV29 (+1 more) |
 | `spawn-type-chances-coin-mix.ts` | Ordinary spawn chances for coin-weight estimation - protector excluded. | ordinarySpawnChancesForCoinMix |
 | `spawn-yield.ts` | Expected enemy yield per spawn tick (v29). | WAVE_SPAWN_CALIBRATED_ENEMIES_PER_TICK, WAVE_SPAWN_RANDOM_BASIC_CALL_SITES_DEFAULT, expectedEnemiesPerSpawnTick, killsPerWaveFromSpawnContext (+4 more) |
-| `types.ts` | The types `mechanics/waves/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | WaveAcceleratorSpawnRateCapInput, WaveBaseScalingInput, WaveInfoEnemyStatsInput, WaveInfoPanelStatsInput (+9 more) |
+| `types.ts` | The types `mechanics/waves/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | WaveAcceleratorSpawnRateCapInput, WaveBaseScalingInput, WaveInfoEnemyStatsInput, WaveInfoPanelStatsInput (+10 more) |
 | `update-spawn-gate-pass.ts` | Pass rates for the three gates on a wave's basic-enemy spawn attempts (game v29.0.0). | waveUpdateTickCapGatePassRate, waveUpdateThresholdGtPassRate, waveUpdateThresholdGtePassRate, waveUpdateFixedIntGatePassRate (+6 more) |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)

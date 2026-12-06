@@ -1651,6 +1651,9 @@ import {
   newWaveProtectorWavesUntilNextCanSpawnV29,
 } from '../mechanics/waves/new-wave-spawn-type-chances'
 import {
+  expectedOrdinaryEnemiesPerWave,
+} from '../mechanics/waves/ordinary-enemies-per-wave'
+import {
   legacyDmgExponent,
   legacyHpExponent,
   legacyNewDmg,
@@ -18556,6 +18559,23 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     dependsOn: [],
   },
   {
+    id: 'mechanics.expectedOrdinaryEnemiesPerWave',
+    title: 'expectedOrdinaryEnemiesPerWave',
+    entry: 'mechanics',
+    module: 'src/mechanics/waves/ordinary-enemies-per-wave.ts',
+    symbol: 'expectedOrdinaryEnemiesPerWave',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'input', kind: 'object', describes: 'OrdinaryEnemiesPerWaveInput' },
+    ],
+    returns: { kind: 'number', describes: 'number' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.expectedOrdinaryEnemiesPerWave'],
+    dependsOn: [],
+  },
+  {
     id: 'mechanics.legacyTierDiff',
     title: 'legacyTierDiff',
     entry: 'mechanics',
@@ -18840,7 +18860,7 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     tier: 'generated',
     because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
     params: [
-      { name: 'input', kind: 'object', describes: '{ wave: number enemyBalanceMult: number waveAcceleratorMastery: number | null spawnYield?: WaveSpawnYieldInput }' },
+      { name: 'input', kind: 'object', describes: '{ wave: number enemyBalanceMult: number waveAcceleratorMastery: number | null spawnYield?: WaveSpawnYieldInput tier?: number }' },
     ],
     returns: { kind: 'number', describes: 'number' },
     invariants: ['not yet checked — this entry is generated, not curated'],
@@ -31061,6 +31081,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'mechanics.newWaveProtectorGateOpenV29': a => newWaveProtectorGateOpenV29(a.state as never),
   'mechanics.advanceNewWaveProtectorGateV29': a => advanceNewWaveProtectorGateV29(a.state as never),
   'mechanics.initialNewWaveProtectorGateStateV29': a => initialNewWaveProtectorGateStateV29(a.tier as never),
+  'mechanics.expectedOrdinaryEnemiesPerWave': a => expectedOrdinaryEnemiesPerWave(a.input as never),
   'mechanics.legacyTierDiff': a => legacyTierDiff(a.tier as never),
   'mechanics.legacyNewDmg': a => legacyNewDmg(a.tier as never),
   'mechanics.legacyHpExponent': a => legacyHpExponent(a.tier as never, a.tournament as never),

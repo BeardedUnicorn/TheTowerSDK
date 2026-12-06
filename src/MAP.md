@@ -76,7 +76,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/mechanics/survival`](mechanics/survival/MAP.md) | 11 | How many waves the tower survives, and which upgrade adds more of them. |
 | [`src/mechanics/uptime`](mechanics/uptime/MAP.md) | 4 | How long a thing is active, and how often it comes back. |
 | [`src/mechanics/vault`](mechanics/vault/MAP.md) | 5 | Source-qualified v29 Power Vault effect fractions, distinct from legacy identities and costs. |
-| [`src/mechanics/waves`](mechanics/waves/MAP.md) | 22 | Wave scaling and pacing — enemy counts, spawn rates and skips. |
+| [`src/mechanics/waves`](mechanics/waves/MAP.md) | 23 | Wave scaling and pacing — enemy counts, spawn rates and skips. |
 | [`src/mechanics/waves/reference`](mechanics/waves/reference/MAP.md) | 5 | Earlier public wave formulas, kept as the reference the current ones are checked against. |
 | [`src/mechanics/workshop`](mechanics/workshop/MAP.md) | 12 | Workshop upgrades: their stats, costs and the tables that describe them. |
 | [`src/node`](node/MAP.md) | 5 | Decoding playerInfo.dat in Node. |

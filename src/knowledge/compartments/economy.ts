@@ -227,6 +227,18 @@ export const KILL_VOLUME_INPUTS: readonly string[] = [
   'boss and fleet waves, which are composed differently from ordinary ones',
 ]
 
+/**
+ * The STATS tab's per-type enemy counts read at the end of every wave of whole battles, beside the
+ * Wave Info panel's spawn rate for the wave (`fixtures/mechanics/enemy-counts-*.fixtures.json`).
+ */
+const GAME_ENEMY_COUNTS = {
+  origin: 'game',
+  ref: 'STATS tab Total Enemies section at every wave end, Tier 5 (waves 1-2360), 10, 13, 14 and Gold tournaments',
+  sourceVersion: 'v29.2.3',
+  verifiedAt: '2026-12-05',
+  note: 'Build 1301. Tier 10 had Enemy Balance level 7 and Wave Accelerator level 2 equipped; the others neither.',
+} as const
+
 /** Twenty stored exports of one tier-7 account, 2026-11-21 to 2026-11-26, and its run records. */
 const PLANNING_EXPORTS = {
   origin: 'save',
@@ -242,8 +254,10 @@ summary: 'Coins from kills cannot be reasoned from an average wave payout — th
       + 'enemies of which TYPES a wave produces, which depends on the spawn ladder, the spawn '
       + 'caps, Wave Accelerator and its mastery, and Enemy Balance. The coin simulation currently '
       + 'modelled this as one spawn-cap lookup times one Enemy Balance multiplier and landed '
-      + 'three to four times low until 2026-08-18; it now reproduces a real round to within 10% '
-      + 'from two independent directions.',
+      + 'three to four times low until 2026-08-18, then ramped a Wave Accelerator chart cap from 1 '
+      + 'at wave 1, which gave a tenth of the enemies early in a run and too many late. Since '
+      + '2026-12-05 a played wave brings the Wave Info panel\'s spawn rate times 2.65 ordinary '
+      + 'enemies (2.37 in a Gold tournament), fitted to the STATS tab at every wave of whole battles.',
 claimType: 'objective',
 verification: 'unverified',
 sources: [{ origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }],
@@ -253,12 +267,16 @@ traps: ['A SKIPPED WAVE PAYS IMMEDIATELY AND SPAWNS NOTHING. Over half this fixt
       + 'those waves paid.', `THERE ARE AT LEAST ${KILL_VOLUME_INPUTS.length} INPUTS TO THIS. Wave Accelerator changes the `
       + 'gap between waves; its MASTERY changes how early each spawn cap is reached — those are '
       + 'different effects, and only the second one appears in the current model.'],
-implementedBy: ['RESOURCE_DROPS_ENEMIES_PER_SPAWN_TICK', 'RESOURCE_DROPS_AVG_ENEMY_COIN_WEIGHT', 'accumulateResourceDropsKillYields'],
+implementedBy: ['expectedOrdinaryEnemiesPerWave', 'RESOURCE_DROPS_ENEMIES_PER_SPAWN_TICK', 'RESOURCE_DROPS_AVG_ENEMY_COIN_WEIGHT', 'accumulateResourceDropsKillYields'],
 assertions: [{ subject: 'roundKillVolume', predicate: 'namedInputCount', value: KILL_VOLUME_INPUTS.length, provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const },
 { subject: 'roundKillVolume', predicate: 'shippedModelUndercountsKills', value: false, provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const },
 { subject: 'roundKillVolume', predicate: 'perEnemyCoinWeightIsMeasured', value: true, provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const },
 { subject: 'roundKillVolume', predicate: 'enemiesPerSpawnTickIsCalibratedNotDerived', value: true, provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const },
-{ subject: 'roundKillVolume', predicate: 'skippedWavesSpawnEnemies', value: false, provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const }]
+{ subject: 'roundKillVolume', predicate: 'skippedWavesSpawnEnemies', value: false, provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const },
+// 2.64 over 1,468 played waves of one Tier 5 battle (95% 2.61-2.69), steady in every band of 250 waves.
+{ subject: 'roundKillVolume', predicate: 'ordinaryEnemiesPerSpawnRatePoint', value: 2.65, provenance: GAME_ENEMY_COUNTS, verification: 'verified_here' as const },
+// 2.37 over 35 played waves of three Gold tournaments past the Intro Sprint (2.11-2.62).
+{ subject: 'roundKillVolume', predicate: 'tournamentOrdinaryEnemiesPerSpawnRatePoint', value: 2.37, provenance: GAME_ENEMY_COUNTS, verification: 'verified_here' as const }]
 ,
 units: 'enemies per wave',
 disambiguation:
@@ -544,6 +562,11 @@ units: 'multiplier'},
       + 'are more enemies to kill. Applying the card multiplier to coins double-counts a benefit '
       + 'the card does not give.',
       'More enemies also means more incoming damage and more pressure on the spawn cap.',
+      'AT LEVEL 7 IT BRINGS ABOUT 1.65 TIMES THE ORDINARY ENEMIES, NOT THE CARD\'S 1.9 OR THE WIKI\'S 1.8. '
+      + 'Measured twice: a Tier 10 battle counted on the STATS tab at every wave (4.39 ordinary enemies a '
+      + 'point of spawn rate against 2.65 without the card, waves 1 to 1000: x1.66), and two Tier 1 runs to '
+      + 'wave 100 on one card preset, 7,584 kills with the card against 4,642 without (x1.63). `enemyBalanceSpawnMultiplier` '
+      + 'still returns the card\'s value, so a model that applies it to enemy counts is 10 to 25% high.',
     ],
     implementedBy: ['ENEMY_BALANCE_SPAWN_MULTIPLIER'],
     assertions: [
@@ -551,6 +574,8 @@ units: 'multiplier'},
       // More enemies is more income AND more danger. Recording it as an economy
       // lever alone is half the mechanic.
       { subject: 'enemyBalance', predicate: 'raisesIncomeAndThreatTogether', value: true, provenance: { origin: 'wiki', ref: 'Enemy Balance', verifiedAt: '2026-08-16' } },
+      // 4.39 / 2.65 = 1.66 on Tier 10 (waves 1-1000), and 7,584 / 4,642 = 1.63 over two Tier 1 runs to wave 100.
+      { subject: 'enemyBalance', predicate: 'ordinaryEnemyMultiplierMeasuredAtLevel7', value: 1.65, provenance: GAME_ENEMY_COUNTS, verification: 'verified_here' as const },
     ],
     sources: [WIKI_BALANCE],
   },
@@ -712,11 +737,13 @@ units: 'multiplier'},
       + 'since. The coin mix does not use it yet, so the planning tools still measure base coins per '
       + 'ordinary kill from the run records and pass it in (`ordinaryCoinWeight`); without that the '
       + 'simulation pays about a third as much per kill.',
-      'ENEMIES PER WAVE DO NOT FOLLOW THE SPAWN CHANCE CHART. The simulation has spawn chance x Enemy Balance '
-      + 'x 3.25 a played wave, calibrated on one run at wave 4,875: 6 at wave 48 and 259 at wave 2,697. One '
-      + 'account recorded 63 a played wave by wave 48, 130 by wave 1,077, then 121 to 126 in every run to '
-      + 'wave 2,697. Planning measures recorded over modelled kills from the run records and passes it in '
-      + '(`ordinaryKillScale`); nothing here says what holds the figure near 125.',
+      'ENEMIES PER WAVE FOLLOW THE WAVE INFO PANEL\'S SPAWN RATE, NOT THE WAVE ACCELERATOR CHART. Until '
+      + '2026-12-05 the simulation had the chart\'s cap x Enemy Balance x 3.25 a played wave, with the cap '
+      + 'ramped from 1 at wave 1: 6 at wave 48 and 259 at wave 2,697, where one account recorded 63 by wave '
+      + '48 and 121 to 126 in every run to wave 2,697. The panel\'s spawn rate steps from 10 at wave 1 to '
+      + '40 by wave 2,000 and levels off, which is what holds the figure near 125. Planning still measures '
+      + 'recorded over modelled kills and passes it in (`ordinaryKillScale`); it is now 0.6 to 1 at every '
+      + 'depth, the rest mostly Enemy Balance.',
       'A SKIPPED WAVE SPAWNS NOTHING, THE FIRST OF A CHAIN INCLUDED. The spawn fraction counted only the '
       + 'skips beyond the first until 2026-11-26: 3.8% of waves at a 17% Wave Skip card, where 78,771 waves '
       + 'of one account\'s runs had 19.8% skipped. It is now one over one plus chance x skips per proc, '

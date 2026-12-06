@@ -112,12 +112,19 @@ describe('predicted against recorded coins', () => {
   })
 
   it('counts the run\'s enemies as the run records do, at every depth', () => {
-    // By hand: the run to wave 2,230 recorded 216,892 ordinary enemies, and the spawn chance
-    // chart gives about half as many again; the 48-wave run recorded 2,405 where it gives 250.
+    // The model follows the Wave Info panel's spawn rate, so its error no longer depends on how deep
+    // a run went: every run's recorded ordinary enemies are 0.6 to 1 times the model's. Until the
+    // model followed the panel, the 48-wave run recorded 2,405 where it gave 250 (a scale above 5)
+    // and the run to wave 2,230 about two thirds of what it gave. What is left is these runs'
+    // Enemy Balance card: the model applies its 1.9, where the game was measured at about 1.64.
     const scales = check.killScales
-    expect(scales.find(row => row.wave === 2230)!.scale).toBeGreaterThan(0.55)
-    expect(scales.find(row => row.wave === 2230)!.scale).toBeLessThan(0.8)
-    expect(scales.find(row => row.wave === 48)!.scale).toBeGreaterThan(5)
+    expect(scales.length).toBeGreaterThan(30)
+    for (const row of scales) {
+      expect(row.scale, `run to wave ${row.wave}`).toBeGreaterThan(0.55)
+      expect(row.scale, `run to wave ${row.wave}`).toBeLessThan(1)
+    }
+    expect(scales.find(row => row.wave === 48)!.scale).toBeCloseTo(0.84, 2)
+    expect(scales.find(row => row.wave === 2230)!.scale).toBeCloseTo(0.67, 2)
     expect(measureOrdinaryKills(toExportSnapshot(PLANNING_SAVE)!.runs, 7).find(row => row.wave === 2230)?.kills).toBe(216_892)
     expect(ordinaryKillScaleAtWave([{ wave: 1000, scale: 1 }, { wave: 2000, scale: 0.6 }], 1500)).toBeCloseTo(0.8, 12)
     expect(ordinaryKillScaleAtWave([], 1500)).toBeNull()

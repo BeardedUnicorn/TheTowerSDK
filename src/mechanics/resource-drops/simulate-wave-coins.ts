@@ -92,6 +92,7 @@ export function forEachWaveCoinRow(
       enemyBalanceMult: ctx.enemyBalanceMult,
       waveAcceleratorMastery: waMastery,
       spawnYield,
+      tier: input.tier,
     })
     const expectedKills = fullKills * spawnFraction * killScale
     /*
