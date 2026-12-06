@@ -195,11 +195,17 @@ assertions: [{ subject: 'perk.applicationForm', predicate: 'perksCovered', value
 { subject: 'perk.applicationForm', predicate: 'additivePerksOmittedByWiki', value: PERK_ADDITIVE_MISSING_FROM_WIKI.length, provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const },
 { subject: 'perk.applicationForm', predicate: 'integerOnlyBenefits', value: PERK_INTEGER_BENEFIT_INDICES.length, provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const },
 { subject: 'perk.perkWaveRequirement', predicate: 'appliedAs', value: 'multiply', provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const },
-{ subject: 'perk.perkWaveRequirement', predicate: 'appliedAs', value: 'add', provenance: {
+// The wiki read 'add' on 2026-08-16; its Waves Required section now gives the multiplying formula.
+{ subject: 'perk.perkWaveRequirement', predicate: 'appliedAs', value: 'multiply', provenance: {
   origin: 'wiki',
   ref: 'Perks',
-  verifiedAt: '2026-08-16',
+  section: 'Waves Required',
+  verifiedAt: '2026-12-05',
 }, verification: 'unverified' as const },
+// One Tier 5 battle with the perk at -65.40% (three picks at Standard Perk Bonus 9%) and the Waves
+// Required lab at 8: perks fell due 150 waves apart with one pick, 83 apart after the 20th perk and
+// 101 after the 30th, which (base - 8) x (1 - picks x 20% x 1.09) gives and no fixed step can.
+{ subject: 'perk.perkWaveRequirement', predicate: 'appliedAs', value: 'multiply', provenance: GAME_PERKS_PANEL, verification: 'verified_here' as const },
 { subject: 'perk.defensePercent', predicate: 'appliedAs', value: 'add', provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const },
 { subject: 'perk.defensePercent', predicate: 'appliedAs', value: 'add', provenance: {
   origin: 'wiki',

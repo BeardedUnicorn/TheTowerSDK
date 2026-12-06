@@ -105,6 +105,19 @@ const CATALOG_TOWER = {
   verifiedAt: '2026-08-17',
 } as const
 const WIKI_GAME_SPEED = { origin: 'wiki', ref: 'Game Speed', verifiedAt: '2026-08-16' } as const
+
+/**
+ * The game's own clocks (gameplayTimeThisRound against realTimeThisRound) between the copies of its
+ * export written every five minutes through one Tier 5 battle at x5, and that battle's waves timed
+ * on screen.
+ */
+const GAME_EXPORT_CLOCKS = {
+  origin: 'game',
+  ref: 'Export clocks across 49 five-minute intervals of one Tier 5 battle at x5, and 913 played waves timed on screen',
+  sourceVersion: 'v29.2.3',
+  verifiedAt: '2026-12-05',
+  note: 'Build 1301. 3.895 game seconds a real second (95% 3.871-3.918); a wave of 26 s plus its 8.7 s cooldown took a median 8.69 s, x3.99.',
+} as const
 const WIKI_DEFENSE_PERCENT = { origin: 'wiki', ref: 'Defense Percent', verifiedAt: '2026-08-16' } as const
 
 /** The basic effective-HP formula. */
@@ -418,6 +431,10 @@ units: 'percent'},
       + 'thresholds rather than scaling time linearly.',
       'Because it scales timers, it changes ultimate weapon and bot uptime as well as wave pace — '
       + 'it is not merely a wall-clock convenience.',
+      'MEASURED AT x5: 3.9 TO 4.0. The game\'s own clocks gave 3.895 game seconds a real second through '
+      + 'a Tier 5 battle, and its waves (26 s and an 8.7 s cooldown) took 8.69 s, x3.99. Gold tournaments '
+      + 'measured 3.45 to 3.52 on the clocks, over a few intervals that included pauses made by the '
+      + 'capture tool; whether a tournament runs slower is not settled.',
     ],
     implementedBy: ['TOWER_HARD_CAPS'],
     assertions: [
@@ -428,8 +445,10 @@ units: 'percent'},
       // What IS primary: the top of the base ladder, before any perk.
       { subject: 'rule.gameSpeed', predicate: 'baseLadderTopMultiplier', value: 5, provenance: GAME_SPEED_LADDER, verification: 'unverified' as const },
       { subject: 'rule.gameSpeed', predicate: 'scalesViaPerSpeedModifierLookup', value: true, provenance: GAME_SPEED_LADDER, verification: 'unverified' as const },
+      // 3.895 by the export's clocks, 3.99 by wave length: the wiki's "closer to x4.0" at x5.
+      { subject: 'rule.gameSpeed', predicate: 'gameSecondsPerRealSecondAtDisplayedFive', value: 3.9, provenance: GAME_EXPORT_CLOCKS, verification: 'verified_here' as const },
     ],
-    sources: [{ ...WIKI_GAME_SPEED, section: 'Rounds' }, GAME_SPEED_LADDER],
+    sources: [{ ...WIKI_GAME_SPEED, section: 'Rounds' }, GAME_SPEED_LADDER, GAME_EXPORT_CLOCKS],
   },
   {
     id: 'wall',

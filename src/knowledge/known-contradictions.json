@@ -23,16 +23,6 @@
       "needsInGameConfirmation": false
     },
     {
-      "subject": "perk.perkWaveRequirement",
-      "predicate": "appliedAs",
-      "resolvedTo": "multiply",
-      "origin": "code",
-      "ref": "SDK reference model, carried from the v28.3.0 build; no in-game observation is recorded",
-      "supersedes": "wiki value of 'add' -- a factor rather than a step, so anything modelling perk timing from the wiki is wrong by a multiple",
-      "reviewedAt": "2026-11-18",
-      "needsInGameConfirmation": true
-    },
-    {
       "subject": "thorns",
       "predicate": "protectorPenaltyPercent",
       "resolvedTo": 30,

@@ -31,14 +31,15 @@ describe('perk application form is in the graph', () => {
     expect(find('appliedAsGrant')).toBe(forms.filter(f => f === 'grant').length)
   })
 
-  it('records the wiki disagreement where findContradictions can see it', () => {
+  it('has the game, the wiki and the code agree that Perk Wave Requirement multiplies', () => {
+    // The wiki read 'add' until its Waves Required section was read again on 2026-12-05, and a
+    // battle's perk spacing settled it: 150, 83 and 101 waves apart, as the multiplying rule gives.
     const found = findContradictions(GAME_KNOWLEDGE)
-    const perkWave = found.find(c => c.subject === 'perk.perkWaveRequirement' && c.predicate === 'appliedAs')
-    expect(perkWave, 'the Perk Wave Requirement disagreement is not detected').toBeDefined()
-    const values = perkWave!.claims.map(c => c.value).sort()
-    expect(values).toEqual(['add', 'multiply'])
-    // Retain the disagreement without upgrading the SDK model to independent evidence.
-    expect(perkWave!.claims.find(claim => claim.origin === 'code')?.value).toBe('multiply')
+    expect(found.find(c => c.subject === 'perk.perkWaveRequirement' && c.predicate === 'appliedAs')).toBeUndefined()
+    const claims = GAME_KNOWLEDGE.compartments.flatMap(c => c.nodes).flatMap(node => node.assertions ?? [])
+      .filter(a => a.subject === 'perk.perkWaveRequirement' && a.predicate === 'appliedAs')
+    expect(claims.map(a => a.provenance.origin).sort()).toEqual(['code', 'game', 'wiki'])
+    expect(new Set(claims.map(a => a.value))).toEqual(new Set(['multiply']))
   })
 
   it('does NOT report a contradiction where the two sources agree', () => {
