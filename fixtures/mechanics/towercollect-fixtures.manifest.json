@@ -1,5 +1,6 @@
 {
-  "about": "The fixtures TowerCollect handed to this folder (its sdk-handoff.ts), by battle. key names the battle across handoffs (its first capture run, and battle number); tag is the suffix of its file names (null for the plain name). tests/mechanics/towercollect-fixtures.test.ts checks every file listed.",
+  "about": "The fixtures TowerCollect handed to this folder (its sdk-handoff.ts), by battle. key names the battle across handoffs (its first capture run, and battle number); tag is the suffix of its file names (null for the plain name). keep names, by kind, the row fields this package's tests read: a handoff writes only those (with wave), so a file holds a summary and no more of the player's runs than a test needs. tests/mechanics/towercollect-fixtures.test.ts checks every file listed.",
+  "keep": {},
   "battles": [
     {
       "key": "2026-12-05T12-13-20",
@@ -32,7 +33,7 @@
         "perk-reads": "perk-reads-t7-2026-12-05T12-13-20.fixtures.json",
         "game-clock": "game-clock-t7-2026-12-05T12-13-20.fixtures.json"
       },
-      "handedOffAt": "2026-12-07T09:57:10.020Z"
+      "handedOffAt": "2026-12-07T10:05:59.790Z"
     },
     {
       "key": "2026-12-05T23-51-07",
@@ -62,7 +63,7 @@
         "perk-reads": "perk-reads-t7-2026-12-05T23-51-07.fixtures.json",
         "game-clock": "game-clock-t7-2026-12-05T23-51-07.fixtures.json"
       },
-      "handedOffAt": "2026-12-07T09:57:10.020Z"
+      "handedOffAt": "2026-12-07T10:05:59.790Z"
     },
     {
       "key": "2026-12-05T23-51-42 battle 2",
@@ -89,7 +90,7 @@
         "perk-reads": "perk-reads-t7-2026-12-06T03-43-18.fixtures.json",
         "game-clock": "game-clock-t7-2026-12-06T03-43-18.fixtures.json"
       },
-      "handedOffAt": "2026-12-07T09:57:10.020Z"
+      "handedOffAt": "2026-12-07T10:05:59.790Z"
     },
     {
       "key": "2026-12-06T12-17-41",
@@ -125,7 +126,7 @@
         "perk-reads": "perk-reads-t7-2026-12-06T12-17-41.fixtures.json",
         "game-clock": "game-clock-t7-2026-12-06T12-17-41.fixtures.json"
       },
-      "handedOffAt": "2026-12-07T09:57:10.020Z"
+      "handedOffAt": "2026-12-07T10:05:59.790Z"
     },
     {
       "key": "2026-12-06T15-45-58 battle 1",
@@ -155,7 +156,7 @@
         "perk-reads": "perk-reads-t7-2026-12-06T15-45-58.fixtures.json",
         "game-clock": "game-clock-t7-2026-12-06T15-45-58.fixtures.json"
       },
-      "handedOffAt": "2026-12-07T09:57:10.020Z"
+      "handedOffAt": "2026-12-07T10:05:59.790Z"
     },
     {
       "key": "2026-12-06T15-45-58 battle 2",
@@ -186,7 +187,7 @@
         "perk-reads": "perk-reads-t7-2026-12-06T23-22-30.fixtures.json",
         "game-clock": "game-clock-t7-2026-12-06T23-22-30.fixtures.json"
       },
-      "handedOffAt": "2026-12-07T09:57:10.020Z"
+      "handedOffAt": "2026-12-07T10:05:59.790Z"
     },
     {
       "key": "2026-12-07T02-43-48",
@@ -214,7 +215,7 @@
         "survival-rows": "survival-rows-t7-2026-12-07T02-43-48.fixtures.json",
         "game-clock": "game-clock-t7-2026-12-07T02-43-48.fixtures.json"
       },
-      "handedOffAt": "2026-12-07T09:57:10.020Z"
+      "handedOffAt": "2026-12-07T10:05:59.790Z"
     },
     {
       "key": "2026-12-06T14-55-11 battle 1",
@@ -244,7 +245,7 @@
         "perk-reads": "perk-reads-t14-2026-12-06T14-55-11.fixtures.json",
         "game-clock": "game-clock-t14-2026-12-06T14-55-11.fixtures.json"
       },
-      "handedOffAt": "2026-12-07T09:57:10.020Z"
+      "handedOffAt": "2026-12-07T10:05:59.790Z"
     },
     {
       "key": "2026-12-06T15-03-04 battle 1",
@@ -274,7 +275,7 @@
         "perk-reads": "perk-reads-t14-2026-12-06T15-03-04.fixtures.json",
         "game-clock": "game-clock-t14-2026-12-06T15-03-04.fixtures.json"
       },
-      "handedOffAt": "2026-12-07T09:57:10.020Z"
+      "handedOffAt": "2026-12-07T10:05:59.790Z"
     },
     {
       "key": "2026-12-06T15-03-04 battle 2",
@@ -304,7 +305,7 @@
         "perk-reads": "perk-reads-t14-2026-12-06T15-10-54.fixtures.json",
         "game-clock": "game-clock-t14-2026-12-06T15-10-54.fixtures.json"
       },
-      "handedOffAt": "2026-12-07T09:57:10.020Z"
+      "handedOffAt": "2026-12-07T10:05:59.790Z"
     },
     {
       "key": "2026-12-06T15-03-04 battle 3",
@@ -334,7 +335,7 @@
         "perk-reads": "perk-reads-t14-2026-12-06T15-23-03.fixtures.json",
         "game-clock": "game-clock-t14-2026-12-06T15-23-03.fixtures.json"
       },
-      "handedOffAt": "2026-12-07T09:57:10.020Z"
+      "handedOffAt": "2026-12-07T10:05:59.790Z"
     },
     {
       "key": "2026-12-06T15-03-04 battle 4",
@@ -364,7 +365,7 @@
         "perk-reads": "perk-reads-t14-2026-12-06T15-30-38.fixtures.json",
         "game-clock": "game-clock-t14-2026-12-06T15-30-38.fixtures.json"
       },
-      "handedOffAt": "2026-12-07T09:57:10.020Z"
+      "handedOffAt": "2026-12-07T10:05:59.790Z"
     },
     {
       "key": "2026-12-06T15-03-04 battle 5",
@@ -392,7 +393,7 @@
         "survival-rows": "survival-rows-t14-2026-12-06T15-37-53.fixtures.json",
         "game-clock": "game-clock-t14-2026-12-06T15-37-53.fixtures.json"
       },
-      "handedOffAt": "2026-12-07T09:57:10.020Z"
+      "handedOffAt": "2026-12-07T10:05:59.790Z"
     }
   ]
 }

@@ -14,30 +14,13 @@
     "level and maxLevel are the pop-up's Current and Max Level. details are its OTHER DETAILS rows as written, such as \"Bonus from Death Wave\". why is \"survey\" for a read on TowerCollect's schedule and \"before buying\" for one at a buy.",
     "descriptions holds each upgrade's description text once."
   ],
-  "descriptions": {
-    "Health": "Maximum Tower Health.",
-    "Damage": "Damage each Projectile deals to enemies.",
-    "Critical Factor": "Damage multiplier for Crits.",
-    "Damage / Meter": "Bonus Damage based on enemy distance from Tower.",
-    "Bounce Shot Range": "Range that a projectile can bounce from enemy to enemy if activated",
-    "Enemy Health Level Skip": "On Wave End: Chance to skip Enemy Health scaling."
-  },
-  "reads": [
-    { "wave": 1, "stat": "Health", "why": "survey", "level": 2200, "maxLevel": 6000, "details": [{ "label": "Bonus from Death Wave", "value": "x1.00" }] },
-    { "wave": 1, "stat": "Damage", "why": "survey", "level": 1505, "maxLevel": 6000 },
-    { "wave": 11, "stat": "Critical Factor", "why": "before buying", "level": 130, "maxLevel": 150 },
-    { "wave": 11, "stat": "Damage / Meter", "why": "before buying", "level": 120, "maxLevel": 200 },
-    { "wave": 11, "stat": "Bounce Shot Range", "why": "before buying", "level": 52, "maxLevel": 60 },
-    { "wave": 11, "stat": "Damage", "why": "survey", "level": 1507, "maxLevel": 6000, "details": [{ "label": "Damage absorbed this round (Berserker Card)", "value": "0" }, { "label": "Bonus damage for Berserker card", "value": "x1.00" }] },
-    { "wave": 16, "stat": "Damage", "why": "survey", "level": 1509, "maxLevel": 6000 },
-    { "wave": 19, "stat": "Enemy Health Level Skip", "why": "before buying", "maxLevel": 699 },
-    { "wave": 19, "stat": "Damage", "why": "survey", "level": 1510, "maxLevel": 6000 },
-    { "wave": 23, "stat": "Enemy Health Level Skip", "why": "before buying", "level": 20, "maxLevel": 699 },
-    { "wave": 23, "stat": "Damage", "why": "survey", "level": 1512, "maxLevel": 6000, "details": [{ "label": "Damage absorbed this round (Berserker Card)", "value": "0" }, { "label": "Bonus damage for Berserker card", "value": "x1.00" }] },
-    { "wave": 28, "stat": "Damage", "why": "survey", "level": 1512, "maxLevel": 6000 },
-    { "wave": 32, "stat": "Damage", "why": "survey", "level": 1513, "maxLevel": 6000, "details": [{ "label": "Damage absorbed this round (Berserker Card)", "value": "0" }, { "label": "Bonus damage for Berserker card", "value": "x1.00" }] },
-    { "wave": 35, "stat": "Damage", "why": "survey", "level": 1513, "maxLevel": 6000, "details": [{ "label": "Damage absorbed this round (Berserker Card)", "value": "0" }, { "label": "Bonus damage for Berserker card", "value": "x1.00" }] },
-    { "wave": 39, "stat": "Damage", "why": "survey", "level": 1514, "maxLevel": 6000 },
-    { "wave": 44, "stat": "Damage", "why": "survey", "level": 1515, "maxLevel": 6000 }
-  ]
+  "trimmed": {
+    "note": "Handed over by TowerCollect's sdk-handoff with only the row fields this package's tests read (the manifest's keep for upgrade-info: none, so no rows). The full file stays with the runs.",
+    "rows": 16,
+    "waves": [
+      1,
+      44
+    ],
+    "kept": []
+  }
 }

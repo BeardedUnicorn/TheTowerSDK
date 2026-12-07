@@ -14,8 +14,13 @@
   "notes": [
     "multiplier is the \"xN\" left of the Tier / Wave tile; total and rows are the All Coins Bonuses pop-up it opens, each row as written (\"Inactive\" where the game says so)."
   ],
-  "reads": [
-    { "wave": 539, "multiplier": "x194.25", "opened": true, "total": "x194.25", "rows": [{ "label": "Disable ads", "value": "x1.50" }, { "label": "Starter pack", "value": "x2.00" }, { "label": "Epic pack", "value": "x3.00" }, { "label": "Active cards", "value": "x1.45" }, { "label": "Modules", "value": "x1.262" }, { "label": "Difficulty Tier", "value": "x5.80" }, { "label": "Themes Bonus", "value": "x1.346" }, { "label": "Relics Bonus", "value": "x1.16" }, { "label": "Enhancement Bonus", "value": "Inactive" }, { "label": "Dissonant Coin Bonus", "value": "x1.30" }] },
-    { "wave": 539, "multiplier": "x194.25", "opened": true, "total": "x194.25", "rows": [{ "label": "Disable ads", "value": "x1.50" }, { "label": "Starter pack", "value": "x2.00" }, { "label": "Epic pack", "value": "x3.00" }, { "label": "Active cards", "value": "x1.45" }, { "label": "Modules", "value": "x1.262" }, { "label": "Difficulty Tier", "value": "x5.80" }, { "label": "Themes Bonus", "value": "x1.346" }, { "label": "Relics Bonus", "value": "x1.16" }, { "label": "Enhancement Bonus", "value": "Inactive" }, { "label": "Dissonant Coin Bonus", "value": "x1.30" }] }
-  ]
+  "trimmed": {
+    "note": "Handed over by TowerCollect's sdk-handoff with only the row fields this package's tests read (the manifest's keep for coin-bonuses: none, so no rows). The full file stays with the runs.",
+    "rows": 2,
+    "waves": [
+      539,
+      539
+    ],
+    "kept": []
+  }
 }

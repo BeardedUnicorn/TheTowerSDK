@@ -13,39 +13,13 @@
   "notes": [
     "Each read is one rewrite of the game's export during the battle: writtenAt is when the file was written (the Mac's local time), gameplayTime and realTime the battle's two clocks in seconds, wavesSkipped and the free upgrades the battle's counters, as the export stores them."
   ],
-  "reads": [
-    { "wave": 28, "writtenAt": "2026-12-06T12-21-59-453", "gameplayTime": 674.3, "realTime": 171, "wavesSkipped": 6, "attackFree": 20, "defenseFree": 16, "utilityFree": 17, "gameVersion": 1301 },
-    { "wave": 65, "writtenAt": "2026-12-06T12-26-59-530", "gameplayTime": 1680.7, "realTime": 426.2, "wavesSkipped": 12, "attackFree": 47, "defenseFree": 40, "utilityFree": 44, "gameVersion": 1301 },
-    { "wave": 106, "writtenAt": "2026-12-06T12-31-59-583", "gameplayTime": 2775.6, "realTime": 702.6, "wavesSkipped": 19, "attackFree": 62, "defenseFree": 70, "utilityFree": 78, "gameVersion": 1301 },
-    { "wave": 150, "writtenAt": "2026-12-06T12-36-59-657", "gameplayTime": 3892.1, "realTime": 984.2, "wavesSkipped": 28, "attackFree": 92, "defenseFree": 102, "utilityFree": 107, "gameVersion": 1301 },
-    { "wave": 190, "writtenAt": "2026-12-06T12-41-59-692", "gameplayTime": 4937.2, "realTime": 1249.3, "wavesSkipped": 35, "attackFree": 115, "defenseFree": 129, "utilityFree": 134, "gameVersion": 1301 },
-    { "wave": 231, "writtenAt": "2026-12-06T12-46-59-722", "gameplayTime": 6017.9, "realTime": 1522.7, "wavesSkipped": 42, "attackFree": 141, "defenseFree": 158, "utilityFree": 163, "gameVersion": 1301 },
-    { "wave": 277, "writtenAt": "2026-12-06T12-51-59-752", "gameplayTime": 7024.6, "realTime": 1777.6, "wavesSkipped": 56, "attackFree": 167, "defenseFree": 186, "utilityFree": 192, "gameVersion": 1301 },
-    { "wave": 316, "writtenAt": "2026-12-06T12-56-59-810", "gameplayTime": 8067.2, "realTime": 2042.3, "wavesSkipped": 63, "attackFree": 191, "defenseFree": 215, "utilityFree": 216, "gameVersion": 1301 },
-    { "wave": 358, "writtenAt": "2026-12-06T13-01-59-861", "gameplayTime": 9177.6, "realTime": 2315.6, "wavesSkipped": 70, "attackFree": 222, "defenseFree": 246, "utilityFree": 247, "gameVersion": 1301 },
-    { "wave": 400, "writtenAt": "2026-12-06T13-06-59-943", "gameplayTime": 10219.7, "realTime": 2580.1, "wavesSkipped": 79, "attackFree": 250, "defenseFree": 270, "utilityFree": 278, "gameVersion": 1301 },
-    { "wave": 443, "writtenAt": "2026-12-06T13-12-00-111", "gameplayTime": 11258.6, "realTime": 2843.8, "wavesSkipped": 89, "attackFree": 280, "defenseFree": 299, "utilityFree": 311, "gameVersion": 1301 },
-    { "wave": 443, "writtenAt": "2026-12-06T13-12-00-111", "gameplayTime": 11258.6, "realTime": 2843.8, "wavesSkipped": 89, "attackFree": 280, "defenseFree": 299, "utilityFree": 311, "gameVersion": 1301 },
-    { "wave": 477, "writtenAt": "2026-12-06T13-17-00-292", "gameplayTime": 12176.8, "realTime": 3077.2, "wavesSkipped": 95, "attackFree": 303, "defenseFree": 322, "utilityFree": 335, "gameVersion": 1301 },
-    { "wave": 509, "writtenAt": "2026-12-06T13-22-00-458", "gameplayTime": 13060.6, "realTime": 3312.3, "wavesSkipped": 99, "attackFree": 323, "defenseFree": 338, "utilityFree": 357, "gameVersion": 1301 },
-    { "wave": 550, "writtenAt": "2026-12-06T13-27-00-531", "gameplayTime": 13975.5, "realTime": 3563.6, "wavesSkipped": 111, "attackFree": 349, "defenseFree": 364, "utilityFree": 380, "gameVersion": 1301 },
-    { "wave": 587, "writtenAt": "2026-12-06T13-32-00-580", "gameplayTime": 14949, "realTime": 3830.7, "wavesSkipped": 118, "attackFree": 372, "defenseFree": 393, "utilityFree": 411, "gameVersion": 1301 },
-    { "wave": 587, "writtenAt": "2026-12-06T13-32-00-580", "gameplayTime": 14949, "realTime": 3830.7, "wavesSkipped": 118, "attackFree": 372, "defenseFree": 393, "utilityFree": 411, "gameVersion": 1301 },
-    { "wave": 622, "writtenAt": "2026-12-06T13-37-00-689", "gameplayTime": 15868.6, "realTime": 4082.8, "wavesSkipped": 124, "attackFree": 397, "defenseFree": 419, "utilityFree": 438, "gameVersion": 1301 },
-    { "wave": 622, "writtenAt": "2026-12-06T13-37-00-689", "gameplayTime": 15868.6, "realTime": 4082.8, "wavesSkipped": 124, "attackFree": 397, "defenseFree": 419, "utilityFree": 438, "gameVersion": 1301 },
-    { "wave": 652, "writtenAt": "2026-12-06T13-42-00-903", "gameplayTime": 16633.4, "realTime": 4276.1, "wavesSkipped": 130, "attackFree": 417, "defenseFree": 441, "utilityFree": 462, "gameVersion": 1301 },
-    { "wave": 691, "writtenAt": "2026-12-06T13-47-01-034", "gameplayTime": 17554.1, "realTime": 4509.7, "wavesSkipped": 140, "attackFree": 446, "defenseFree": 471, "utilityFree": 489, "gameVersion": 1301 },
-    { "wave": 732, "writtenAt": "2026-12-06T13-52-01-183", "gameplayTime": 18617.9, "realTime": 4778.9, "wavesSkipped": 147, "attackFree": 474, "defenseFree": 495, "utilityFree": 524, "gameVersion": 1301 },
-    { "wave": 771, "writtenAt": "2026-12-06T13-57-01-248", "gameplayTime": 19657.4, "realTime": 5042.6, "wavesSkipped": 154, "attackFree": 501, "defenseFree": 523, "utilityFree": 552, "gameVersion": 1301 },
-    { "wave": 816, "writtenAt": "2026-12-06T14-02-01-310", "gameplayTime": 20705.5, "realTime": 5308.5, "wavesSkipped": 166, "attackFree": 532, "defenseFree": 559, "utilityFree": 580, "gameVersion": 1301 },
-    { "wave": 857, "writtenAt": "2026-12-06T14-07-01-475", "gameplayTime": 21786.2, "realTime": 5582.3, "wavesSkipped": 173, "attackFree": 560, "defenseFree": 584, "utilityFree": 613, "gameVersion": 1301 },
-    { "wave": 897, "writtenAt": "2026-12-06T14-12-01-535", "gameplayTime": 22849.4, "realTime": 5851.7, "wavesSkipped": 180, "attackFree": 591, "defenseFree": 613, "utilityFree": 644, "gameVersion": 1301 },
-    { "wave": 939, "writtenAt": "2026-12-06T14-17-01-635", "gameplayTime": 23860.4, "realTime": 6108.2, "wavesSkipped": 190, "attackFree": 626, "defenseFree": 646, "utilityFree": 675, "gameVersion": 1301 },
-    { "wave": 979, "writtenAt": "2026-12-06T14-22-01-699", "gameplayTime": 24902.7, "realTime": 6372.7, "wavesSkipped": 197, "attackFree": 655, "defenseFree": 674, "utilityFree": 708, "gameVersion": 1301 },
-    { "wave": 1019, "writtenAt": "2026-12-06T14-27-01-744", "gameplayTime": 25942.5, "realTime": 6636.6, "wavesSkipped": 204, "attackFree": 679, "defenseFree": 707, "utilityFree": 741, "gameVersion": 1301 },
-    { "wave": 1064, "writtenAt": "2026-12-06T14-32-01-761", "gameplayTime": 26995.4, "realTime": 6903.8, "wavesSkipped": 216, "attackFree": 706, "defenseFree": 741, "utilityFree": 777, "gameVersion": 1301 },
-    { "wave": 1064, "writtenAt": "2026-12-06T14-32-01-761", "gameplayTime": 26995.4, "realTime": 6903.8, "wavesSkipped": 216, "attackFree": 706, "defenseFree": 741, "utilityFree": 777, "gameVersion": 1301 },
-    { "wave": 1092, "writtenAt": "2026-12-06T14-37-01-895", "gameplayTime": 27806.6, "realTime": 7107.6, "wavesSkipped": 219, "attackFree": 727, "defenseFree": 766, "utilityFree": 801, "gameVersion": 1301 },
-    { "wave": 1105, "writtenAt": "2026-12-06T14-42-02-053", "gameplayTime": 28131.7, "realTime": 7194.1, "wavesSkipped": 222, "attackFree": 737, "defenseFree": 774, "utilityFree": 811, "gameVersion": 1301 }
-  ]
+  "trimmed": {
+    "note": "Handed over by TowerCollect's sdk-handoff with only the row fields this package's tests read (the manifest's keep for game-clock: none, so no rows). The full file stays with the runs.",
+    "rows": 33,
+    "waves": [
+      28,
+      1105
+    ],
+    "kept": []
+  }
 }
