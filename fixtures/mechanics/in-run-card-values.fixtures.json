@@ -1,0 +1,1044 @@
+{
+ "description": "In-run upgrade cards as the game showed them at a battle's set-up (wave 1, before any perk), with the account inputs that computeWorkshopScreenValue takes. Two accounts states of one player: a1 is a Tier 7 battle on the Farm card preset, a3 a Tier 14 battle on the Push preset.",
+ "provenance": "TowerCollect towerStats events, game build 1301; a1 from the run of 2026-12-06 12:17, a3 from the run of 2026-12-06 15:03. Account inputs read from the battle's first export copy with the SDK's save readers.",
+ "agreement": "The shown text agrees when the value, cut or rounded to the digits shown, gives it.",
+ "accounts": {
+  "a1": {
+   "labLevels": {
+    "damage": 40,
+    "attack_speed": 52,
+    "critical_factor": 37,
+    "range": 28,
+    "damage_meter": 38,
+    "super_crit_chance": 2,
+    "super_crit_mult": 3,
+    "health": 38,
+    "health_regen": 11,
+    "defense_absolute": 28,
+    "defense": 18,
+    "orbs_speed": 20,
+    "land_mine_damage": 2,
+    "land_mine_decay": 2,
+    "shockwave_size": 2,
+    "cash_bonus": 44,
+    "cash_wave": 23,
+    "coins_kill_bonus": 65,
+    "coins_wave": 58,
+    "interest": 8,
+    "max_interest": 11,
+    "package_after_boss": 1,
+    "game_speed": 7,
+    "starting_cash": 9,
+    "workshop_attack_discount": 32,
+    "workshop_defense_discount": 30,
+    "workshop_utility_discount": 30,
+    "labs_coin_discount": 44,
+    "labs_speed": 56,
+    "buy_multiplier": 4,
+    "more_round_stats": 1,
+    "target_priority": 1,
+    "card_presets": 2,
+    "workshop_respec": 1,
+    "golden_tower_bonus": 16,
+    "golden_tower_duration": 17,
+    "chain_lightning_shock": 1,
+    "shock_chance": 7,
+    "shock_multiplier": 12,
+    "death_wave_health": 18,
+    "death_wave_coin_bonus": 12,
+    "second_wind_blast": 1,
+    "double_death_ray": 4,
+    "extra_orb_adjuster": 1,
+    "extra_extra_orbs": 2,
+    "unlock_perks": 1,
+    "waves_required": 8,
+    "auto_pick_perks": 1,
+    "standard_perks_bonus": 9,
+    "perk_option_quantity": 2,
+    "first_perk_choice": 1,
+    "ban_perks": 2,
+    "improve_trade_off_perks": 1,
+    "missile_barrage": 1,
+    "inner_mine_stun": 1,
+    "spotlight_coin_bonus": 14,
+    "light_speed_shots": 1,
+    "common_drop_chance": 1,
+    "reroll_shards": 7,
+    "daily_mission_shards": 7,
+    "reroll_daily_mission": 1,
+    "unmerge_module": 1,
+    "auto_pick_ranking": 7,
+    "death_wave_cells_bonus": 1,
+    "garlic_thorns": 10
+   },
+   "relicBenefitByStat": {
+    "TowerDamage": 0.18,
+    "CoinBonus": 0.16000000000000003,
+    "TowerHealth": 0.15,
+    "TowerDefenseAbs": 0.21,
+    "LabSpeed": 0.035,
+    "DamagePerMeter": 0.17,
+    "TowerCritFactor": 0.1,
+    "OrbSpeed": 0.05,
+    "FreeDefenseUpgrade": 0.04,
+    "HealthRegen": 0.04,
+    "RecoveryAmount": 0.08,
+    "DefensePercent": 0.01,
+    "KnockbackForce": 0.02,
+    "CashBonus": 0.16,
+    "FreeAttackUpgrade": 0.08,
+    "FreeUtilityUpgrade": 0.04,
+    "AttackSpeed": 0.04,
+    "Thorns": 0.02
+   },
+   "cards": [
+    {
+     "slug": "dmg",
+     "level": 7,
+     "active": true
+    },
+    {
+     "slug": "as",
+     "level": 7,
+     "active": true
+    },
+    {
+     "slug": "hp",
+     "level": 7,
+     "active": true
+    },
+    {
+     "slug": "coins",
+     "level": 7,
+     "active": true
+    },
+    {
+     "slug": "crit-chance",
+     "level": 7,
+     "active": true
+    },
+    {
+     "slug": "eb",
+     "level": 7,
+     "active": true
+    },
+    {
+     "slug": "def",
+     "level": 7,
+     "active": true
+    },
+    {
+     "slug": "freeups",
+     "level": 6,
+     "active": true
+    },
+    {
+     "slug": "x-orb",
+     "level": 6,
+     "active": true
+    },
+    {
+     "slug": "pc",
+     "level": 6,
+     "active": true
+    },
+    {
+     "slug": "crit-coin",
+     "level": 6,
+     "active": true
+    },
+    {
+     "slug": "ws",
+     "level": 6,
+     "active": true
+    },
+    {
+     "slug": "rpc",
+     "level": 6,
+     "active": true
+    },
+    {
+     "slug": "wa",
+     "level": 2,
+     "active": true
+    },
+    {
+     "slug": "zerk",
+     "level": 1,
+     "active": true
+    },
+    {
+     "slug": "cells",
+     "level": 5,
+     "active": true
+    }
+   ],
+   "modules": [
+    {
+     "category": "Cannon",
+     "rarityLabel": "Legendary +",
+     "level": 96,
+     "substatEffectIds": [
+      3,
+      36,
+      55,
+      20,
+      13,
+      7,
+      0,
+      0
+     ],
+     "role": "primary"
+    },
+    {
+     "category": "Armor",
+     "rarityLabel": "Legendary",
+     "level": 96,
+     "substatEffectIds": [
+      144,
+      115,
+      89,
+      134,
+      139,
+      93,
+      0,
+      0
+     ],
+     "role": "primary"
+    },
+    {
+     "category": "Generator",
+     "rarityLabel": "Legendary +",
+     "level": 96,
+     "substatEffectIds": [
+      194,
+      169,
+      188,
+      180,
+      161,
+      155,
+      0,
+      0
+     ],
+     "role": "primary"
+    },
+    {
+     "category": "Core",
+     "rarityLabel": "Legendary",
+     "level": 70,
+     "substatEffectIds": [
+      281,
+      323,
+      319,
+      291,
+      246,
+      217,
+      0,
+      0
+     ],
+     "role": "primary"
+    }
+   ],
+   "dissonantBoost": {
+    "attack": 1.00846381692132,
+    "defense": 1
+   }
+  },
+  "a3": {
+   "labLevels": {
+    "damage": 40,
+    "attack_speed": 52,
+    "critical_factor": 37,
+    "range": 28,
+    "damage_meter": 38,
+    "super_crit_chance": 2,
+    "super_crit_mult": 3,
+    "health": 38,
+    "health_regen": 11,
+    "defense_absolute": 28,
+    "defense": 18,
+    "orbs_speed": 20,
+    "land_mine_damage": 2,
+    "land_mine_decay": 2,
+    "shockwave_size": 2,
+    "cash_bonus": 44,
+    "cash_wave": 23,
+    "coins_kill_bonus": 65,
+    "coins_wave": 58,
+    "interest": 8,
+    "max_interest": 11,
+    "package_after_boss": 1,
+    "game_speed": 7,
+    "starting_cash": 9,
+    "workshop_attack_discount": 32,
+    "workshop_defense_discount": 30,
+    "workshop_utility_discount": 30,
+    "labs_coin_discount": 44,
+    "labs_speed": 56,
+    "buy_multiplier": 4,
+    "more_round_stats": 1,
+    "target_priority": 1,
+    "card_presets": 2,
+    "workshop_respec": 1,
+    "golden_tower_bonus": 16,
+    "golden_tower_duration": 17,
+    "chain_lightning_shock": 1,
+    "shock_chance": 7,
+    "shock_multiplier": 12,
+    "death_wave_health": 18,
+    "death_wave_coin_bonus": 12,
+    "second_wind_blast": 1,
+    "double_death_ray": 4,
+    "extra_orb_adjuster": 1,
+    "extra_extra_orbs": 2,
+    "unlock_perks": 1,
+    "waves_required": 8,
+    "auto_pick_perks": 1,
+    "standard_perks_bonus": 9,
+    "perk_option_quantity": 2,
+    "first_perk_choice": 1,
+    "ban_perks": 2,
+    "improve_trade_off_perks": 1,
+    "missile_barrage": 1,
+    "inner_mine_stun": 1,
+    "spotlight_coin_bonus": 14,
+    "light_speed_shots": 1,
+    "common_drop_chance": 1,
+    "reroll_shards": 7,
+    "daily_mission_shards": 7,
+    "reroll_daily_mission": 1,
+    "unmerge_module": 1,
+    "auto_pick_ranking": 7,
+    "death_wave_cells_bonus": 1,
+    "garlic_thorns": 10
+   },
+   "relicBenefitByStat": {
+    "TowerDamage": 0.18,
+    "CoinBonus": 0.16000000000000003,
+    "TowerHealth": 0.15,
+    "TowerDefenseAbs": 0.21,
+    "LabSpeed": 0.035,
+    "DamagePerMeter": 0.17,
+    "TowerCritFactor": 0.1,
+    "OrbSpeed": 0.05,
+    "FreeDefenseUpgrade": 0.04,
+    "HealthRegen": 0.04,
+    "RecoveryAmount": 0.08,
+    "DefensePercent": 0.01,
+    "KnockbackForce": 0.02,
+    "CashBonus": 0.16,
+    "FreeAttackUpgrade": 0.08,
+    "FreeUtilityUpgrade": 0.04,
+    "AttackSpeed": 0.04,
+    "Thorns": 0.02
+   },
+   "cards": [
+    {
+     "slug": "dmg",
+     "level": 7,
+     "active": true
+    },
+    {
+     "slug": "as",
+     "level": 7,
+     "active": true
+    },
+    {
+     "slug": "hp",
+     "level": 7,
+     "active": true
+    },
+    {
+     "slug": "range",
+     "level": 7,
+     "active": true
+    },
+    {
+     "slug": "cash",
+     "level": 7,
+     "active": true
+    },
+    {
+     "slug": "sa",
+     "level": 7,
+     "active": true
+    },
+    {
+     "slug": "crit-chance",
+     "level": 7,
+     "active": true
+    },
+    {
+     "slug": "def",
+     "level": 7,
+     "active": true
+    },
+    {
+     "slug": "freeups",
+     "level": 6,
+     "active": true
+    },
+    {
+     "slug": "x-orb",
+     "level": 6,
+     "active": true
+    },
+    {
+     "slug": "pc",
+     "level": 6,
+     "active": true
+    },
+    {
+     "slug": "rpc",
+     "level": 6,
+     "active": true
+    },
+    {
+     "slug": "dr",
+     "level": 2,
+     "active": true
+    },
+    {
+     "slug": "sw",
+     "level": 2,
+     "active": true
+    },
+    {
+     "slug": "es",
+     "level": 2,
+     "active": true
+    },
+    {
+     "slug": "zerk",
+     "level": 1,
+     "active": true
+    }
+   ],
+   "modules": [
+    {
+     "category": "Cannon",
+     "rarityLabel": "Legendary +",
+     "level": 96,
+     "substatEffectIds": [
+      3,
+      36,
+      55,
+      20,
+      13,
+      7,
+      0,
+      0
+     ],
+     "role": "primary"
+    },
+    {
+     "category": "Armor",
+     "rarityLabel": "Legendary",
+     "level": 96,
+     "substatEffectIds": [
+      144,
+      115,
+      89,
+      134,
+      139,
+      93,
+      0,
+      0
+     ],
+     "role": "primary"
+    },
+    {
+     "category": "Generator",
+     "rarityLabel": "Legendary +",
+     "level": 96,
+     "substatEffectIds": [
+      194,
+      169,
+      188,
+      180,
+      161,
+      155,
+      0,
+      0
+     ],
+     "role": "primary"
+    },
+    {
+     "category": "Core",
+     "rarityLabel": "Legendary",
+     "level": 70,
+     "substatEffectIds": [
+      281,
+      323,
+      319,
+      291,
+      246,
+      217,
+      0,
+      0
+     ],
+     "role": "primary"
+    }
+   ],
+   "dissonantBoost": {
+    "attack": 1.0044501983323162,
+    "defense": 1
+   }
+  }
+ },
+ "rows": [
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Attack Speed",
+   "level": 99,
+   "shown": "27.87"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Bounce Shot Chance",
+   "level": 85,
+   "shown": "68.00%"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Bounce Shot Range",
+   "level": 52,
+   "shown": "7.20m"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Bounce Shot Targets",
+   "level": 7,
+   "shown": "9"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Cash / Wave",
+   "level": 149,
+   "shown": "870"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Cash Bonus",
+   "level": 149,
+   "shown": "x5.43"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Coins / Kill Bonus",
+   "level": 149,
+   "shown": "x6.03"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Coins / Wave",
+   "level": 149,
+   "shown": "324"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Critical Chance",
+   "level": 79,
+   "shown": "91.00%"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Critical Factor",
+   "level": 130,
+   "shown": "x32.96"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Damage",
+   "level": 1505,
+   "shown": "4.04M"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Damage / Meter",
+   "level": 118,
+   "shown": "x1.0877 / m"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Death Defy",
+   "level": 75,
+   "shown": "31.50%"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Defense Percent",
+   "level": 99,
+   "shown": "68.10%"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Defense Absolute",
+   "level": 0,
+   "shown": "0.00"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Free Attack Upgrade",
+   "level": 99,
+   "shown": "63.18%"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Free Defense Upgrade",
+   "level": 99,
+   "shown": "69.16%"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Free Utility Upgrade",
+   "level": 99,
+   "shown": "69.16%"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Health",
+   "level": 2000,
+   "shown": "1.59B"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Health Regen",
+   "level": 0,
+   "shown": "0.00/sec"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Interest / Wave",
+   "level": 99,
+   "shown": "6.89%"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Knockback Chance",
+   "level": 80,
+   "shown": "80.00%"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Land Mine Chance",
+   "level": 50,
+   "shown": "30.00%"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Land Mine Radius",
+   "level": 40,
+   "shown": "1.30"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Lifesteal",
+   "level": 80,
+   "shown": "4.46%"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Max Recovery",
+   "level": 96,
+   "shown": "x4.38"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Multishot Chance",
+   "level": 99,
+   "shown": "49.50%"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Multishot Targets",
+   "level": 7,
+   "shown": "10"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Orb Speed",
+   "level": 38,
+   "shown": "9.56"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Package Chance",
+   "level": 60,
+   "shown": "60.00%"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Rapid Fire Chance",
+   "level": 85,
+   "shown": "34.00%"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Rapid Fire Duration",
+   "level": 99,
+   "shown": "5.55 sec"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Recovery Amount",
+   "level": 100,
+   "shown": "58.32%"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Shockwave Frequency",
+   "level": 40,
+   "shown": "14.00s"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Super Crit Chance",
+   "level": 34,
+   "shown": "7.00%"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Super Crit Mult",
+   "level": 25,
+   "shown": "x3.92"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Thorns",
+   "level": 99,
+   "shown": "101%"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Attack Speed",
+   "level": 99,
+   "shown": "27.87"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Bounce Shot Chance",
+   "level": 85,
+   "shown": "68.00%"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Bounce Shot Range",
+   "level": 52,
+   "shown": "7.20m"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Bounce Shot Targets",
+   "level": 7,
+   "shown": "9"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Cash / Wave",
+   "level": 149,
+   "shown": "870"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Cash Bonus",
+   "level": 149,
+   "shown": "x13.03"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Coins / Kill Bonus",
+   "level": 149,
+   "shown": "x6.03"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Coins / Wave",
+   "level": 149,
+   "shown": "324"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Critical Chance",
+   "level": 79,
+   "shown": "91.00%"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Critical Factor",
+   "level": 130,
+   "shown": "x32.96"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Damage",
+   "level": 1505,
+   "shown": "4.03M"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Damage / Meter",
+   "level": 118,
+   "shown": "x1.0877 / m"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Death Defy",
+   "level": 75,
+   "shown": "31.50%"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Defense Percent",
+   "level": 99,
+   "shown": "68.10%"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Defense Absolute",
+   "level": 0,
+   "shown": "0.00"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Free Attack Upgrade",
+   "level": 99,
+   "shown": "63.18%"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Free Defense Upgrade",
+   "level": 99,
+   "shown": "69.16%"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Free Utility Upgrade",
+   "level": 99,
+   "shown": "69.16%"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Health",
+   "level": 2100,
+   "shown": "1.82B"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Health Regen",
+   "level": 0,
+   "shown": "0.00/sec"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Interest / Wave",
+   "level": 99,
+   "shown": "6.89%"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Knockback Chance",
+   "level": 80,
+   "shown": "80.00%"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Land Mine Chance",
+   "level": 50,
+   "shown": "30.00%"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Land Mine Radius",
+   "level": 40,
+   "shown": "1.30"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Lifesteal",
+   "level": 80,
+   "shown": "4.46%"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Max Recovery",
+   "level": 96,
+   "shown": "x4.38"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Multishot Chance",
+   "level": 99,
+   "shown": "49.50%"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Multishot Targets",
+   "level": 7,
+   "shown": "10"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Orb Speed",
+   "level": 38,
+   "shown": "9.56"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Orbs",
+   "level": 4,
+   "shown": "4"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Package Chance",
+   "level": 60,
+   "shown": "60.00%"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Rapid Fire Chance",
+   "level": 85,
+   "shown": "34.00%"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Rapid Fire Duration",
+   "level": 99,
+   "shown": "5.55 sec"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Recovery Amount",
+   "level": 100,
+   "shown": "58.32%"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Shockwave Frequency",
+   "level": 40,
+   "shown": "14.00s"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Shockwave Size",
+   "level": 35,
+   "shown": "2.45"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Super Crit Chance",
+   "level": 34,
+   "shown": "7.00%"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Super Crit Mult",
+   "level": 25,
+   "shown": "x3.92"
+  },
+  {
+   "account": "a3",
+   "tier": 14,
+   "stat": "Thorns",
+   "level": 99,
+   "shown": "101%"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Health",
+   "level": 2100,
+   "shown": "1.82B"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Orbs",
+   "level": 4,
+   "shown": "4"
+  },
+  {
+   "account": "a1",
+   "tier": 7,
+   "stat": "Shockwave Size",
+   "level": 35,
+   "shown": "2.45"
+  }
+ ]
+}

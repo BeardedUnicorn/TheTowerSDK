@@ -102,6 +102,7 @@ export const CALCULATOR_ORACLE_LINKS: Readonly<Record<string, readonly string[]>
   'coinBonus.fromSave': ['coinsBonusTotal'],
   'card.drawOdds': ['card.rarity', 'card.rarityGrouping'],
   'workshop.screenValue': ['workshop', 'workshop.upgradeTable'],
+  'workshop.inRunCardValue': ['workshop', 'workshop.upgradeTable'],
   'workshop.relicBenefitByStat': ['relic', 'workshop'],
   'workshop.nextUnlock': ['workshop'],
   'workshop.statValue': ['workshop', 'workshop.upgradeTable'],
