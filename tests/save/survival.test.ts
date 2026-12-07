@@ -105,6 +105,16 @@ describe('run facts', () => {
     expect(readSurvivalRunFacts({ ...base, damageTaken: 0 })).toBeNull()
   })
 
+  it('leaves out runs no enemy ended, which the player stopped', () => {
+    const base = { battleDate: '2026-11-03T10:00:00.000Z', tier: 7, wave: 1199, damageTaken: 10 }
+    expect(readSurvivalRunFacts({ ...base, killedBy: 99 })).toBeNull()
+    expect(readSurvivalRunFacts({ ...base, KilledBy: { value__: 99 } })).toBeNull()
+    expect(readSurvivalRunFacts({ ...base, killedBy: -1 })).toBeNull()
+    expect(readSurvivalRunFacts({ ...base, killedBy: 1 })).not.toBeNull()
+    expect(readSurvivalRunFacts({ ...base, killedBy: 0 })).not.toBeNull()
+    expect(readSurvivalRunFacts(base)).not.toBeNull()
+  })
+
   it('orders runs oldest first and filters by tier and length', () => {
     const all = listSurvivalRunFacts(latest.runs)
     expect(all.map(r => r.wave)).toEqual([2697, 2193, 2230, 1826, 2039])
