@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.0.1 (2026-12-07)
+
+
+### Bug Fixes
+
+* **survival:** leave runs the player ended out of the survival fit ([7940e5e](https://github.com/BeardedUnicorn/TheTowerSDK/commit/7940e5e5b5e680b4eb63f8a83d112f31332ffdff))
+
 ## 4.0.0 (2026-12-06)
 
 
