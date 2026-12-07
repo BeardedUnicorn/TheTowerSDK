@@ -620,6 +620,13 @@ units: 'multiplier'},
       + 'measured per-second does not.',
       'Free Upgrades test per wave COMPLETED after the skips, so skipped waves grant extra rolls.',
       'A skipped boss wave still rolls reroll shards and module chances.',
+      'The game skips MORE waves than the card value says. With the card at level 6 (17%, no '
+      + 'mastery) a Tier 7 account skipped 20.0% to 20.5% of wave numbers in each of 15 battles '
+      + 'past wave 800 (about 30,000 waves, the run records\' WavesSkipped over Wave). Read wave by '
+      + 'wave, a skip starts after about 21% of played waves, while chain lengths fit 17% '
+      + '(83.5% of skips are single). No source of the extra chance is known, and '
+      + '`waveSkipChance` keeps the card\'s table; a model of skipped waves on this account is about '
+      + '3 points low.',
     ],
     implementedBy: ['WAVE_SKIP_INCOME_MULTIPLIER', 'WAVE_SKIP_CARD_INDEX'],
     assertions: [

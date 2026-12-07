@@ -592,7 +592,14 @@ traps: ['IT IS NOT RANDOM. Both Attack and Health level skip are deterministic, 
       + '1301) and the table holds 0.0005 a level. The Effective Paths sheet has ten times that, '
       + 'and `workshopStatValue` used to pass the sheet\'s figure on.',
 'The price of a level is on the row being left. Level 0 to 1 is 300M before the Workshop '
-      + 'Utility Discount (255.00M at 15%), which is row 0; row 1 is the price of level 2.'],
+      + 'Utility Discount (255.00M at 15%), which is row 0; row 1 is the price of level 2.',
+'The ATTACK counter runs one skip ahead of `simulateEnemyLevelSkips` early in a battle. In six '
+      + 'Tier 7 battles (TowerCollect, 2026-12-05 to 07) the game counted its first attack skip by '
+      + 'wave 27 to 44 while the simulation, fed the in-run levels from the game\'s exports, gave '
+      + '0; 384 of 20,938 readings were one skip high, all on the attack track and 95% before wave '
+      + '200, and none were low. The health track matched. Starting the counter at a fraction or '
+      + 'firing at >= 1 does not remove it, so the cause is not settled: treat a low attack count '
+      + 'early in a battle as off by one, not as a different chance.'],
 assertions: [{ subject: 'enemyLevelSkip', predicate: 'isDeterministic', value: true, provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const },
 { subject: 'enemyLevelSkip', predicate: 'workshopMaxPercent', value: 35, provenance: {
   origin: 'wiki',
