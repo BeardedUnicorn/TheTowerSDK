@@ -1,0 +1,21 @@
+{
+  "description": "The coin multiplier and the All Coins Bonuses pop-up, from the battle in wave-info-panel-t7-readings-2026-12-06T23-22-30.fixtures.json, waves 1 to 1489: 2 reads. Every value is what the game showed.",
+  "provenance": {
+    "source": "The coin multiplier beside the Tier / Wave tile and the All Coins Bonuses pop-up it opens, read by TowerCollect (coinBonuses)",
+    "capturedOn": [
+      "2026-12-06",
+      "2026-12-07"
+    ],
+    "gameBuild": 1301,
+    "tier": 7,
+    "tournament": false,
+    "runs": "TowerCollect runs 2026-12-06T15-45-58 battle 2 (tool commit 11b20b4; waves 1 to 1473) and 2026-12-07T02-23-03 (tool commit bfda87c; waves 1489 to 1500): one battle. It was started at wave 1 with the first run. 2026-12-07T02-23-03 met it again at wave 1489. The capture was stopped at wave 1500."
+  },
+  "notes": [
+    "multiplier is the \"xN\" left of the Tier / Wave tile; total and rows are the All Coins Bonuses pop-up it opens, each row as written (\"Inactive\" where the game says so)."
+  ],
+  "reads": [
+    { "wave": 1, "multiplier": "x194.25", "opened": true, "total": "x194.25", "rows": [{ "label": "Disable ads", "value": "x1.50" }, { "label": "Starter pack", "value": "x2.00" }, { "label": "Epic pack", "value": "x3.00" }, { "label": "Active cards", "value": "x1.45" }, { "label": "Modules", "value": "x1.262" }, { "label": "Difficulty Tier", "value": "x5.80" }, { "label": "Themes Bonus", "value": "x1.346" }, { "label": "Relics Bonus", "value": "x1.16" }, { "label": "Enhancement Bonus", "value": "Inactive" }, { "label": "Dissonant Coin Bonus", "value": "x1.30" }] },
+    { "wave": 1489, "multiplier": "x194.25", "opened": true, "total": "x194.25", "rows": [{ "label": "Disable ads", "value": "x1.50" }, { "label": "Starter pack", "value": "x2.00" }, { "label": "Epic pack", "value": "x3.00" }, { "label": "Active cards", "value": "x1.45" }, { "label": "Modules", "value": "x1.262" }, { "label": "Difficulty Tier", "value": "x5.80" }, { "label": "Themes Bonus", "value": "x1.346" }, { "label": "Relics Bonus", "value": "x1.16" }, { "label": "Enhancement Bonus", "value": "Inactive" }, { "label": "Dissonant Coin Bonus", "value": "x1.30" }] }
+  ]
+}

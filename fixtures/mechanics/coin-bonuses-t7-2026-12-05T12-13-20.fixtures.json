@@ -1,0 +1,19 @@
+{
+  "description": "The coin multiplier and the All Coins Bonuses pop-up, from the battle in wave-info-panel-t7-readings-2026-12-05T12-13-20.fixtures.json, waves 2963 to 2963: 1 read. Every value is what the game showed.",
+  "provenance": {
+    "source": "The coin multiplier beside the Tier / Wave tile and the All Coins Bonuses pop-up it opens, read by TowerCollect (coinBonuses)",
+    "capturedOn": [
+      "2026-12-05"
+    ],
+    "gameBuild": 1301,
+    "tier": 7,
+    "tournament": false,
+    "runs": "TowerCollect runs 2026-12-05T12-13-20 (tool commit cfd00bf; waves 1 to 2590), 2026-12-05T20-15-42 (tool commit d56f183; waves 2681 to 2909) and 2026-12-05T20-56-24 (tool commit 9f9ae95; waves 2963 to 2984): one battle. It was started at wave 1 with the first run. 2026-12-05T20-15-42 met it again at wave 2681. 2026-12-05T20-56-24 met it again at wave 2963. The capture was stopped at wave 2984."
+  },
+  "notes": [
+    "multiplier is the \"xN\" left of the Tier / Wave tile; total and rows are the All Coins Bonuses pop-up it opens, each row as written (\"Inactive\" where the game says so)."
+  ],
+  "reads": [
+    { "wave": 2963, "multiplier": "x194.25", "opened": true, "total": "x194.25", "rows": [{ "label": "Disable ads", "value": "x1.50" }, { "label": "Starter pack", "value": "x2.00" }, { "label": "Epic pack", "value": "x3.00" }, { "label": "Active cards", "value": "x1.45" }, { "label": "Modules", "value": "x1.262" }, { "label": "Difficulty Tier", "value": "x5.80" }, { "label": "Themes Bonus", "value": "x1.346" }, { "label": "Relics Bonus", "value": "x1.16" }, { "label": "Enhancement Bonus", "value": "Inactive" }, { "label": "Dissonant Coin Bonus", "value": "x1.30" }] }
+  ]
+}

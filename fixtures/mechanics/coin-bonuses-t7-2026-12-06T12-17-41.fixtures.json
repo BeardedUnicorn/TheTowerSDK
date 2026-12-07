@@ -1,0 +1,24 @@
+{
+  "description": "The coin multiplier and the All Coins Bonuses pop-up, from the battle in wave-info-panel-t7-readings-2026-12-06T12-17-41.fixtures.json, waves 1 to 1105: 6 reads. Every value is what the game showed.",
+  "provenance": {
+    "source": "The coin multiplier beside the Tier / Wave tile and the All Coins Bonuses pop-up it opens, read by TowerCollect (coinBonuses)",
+    "capturedOn": [
+      "2026-12-06"
+    ],
+    "gameBuild": 1301,
+    "tier": 7,
+    "tournament": false,
+    "runs": "TowerCollect runs 2026-12-06T12-17-41 (tool commit 6e20691; waves 1 to 463), 2026-12-06T13-14-39 (tool commit 6e20691; waves 465 to 617), 2026-12-06T13-36-35 (tool commit 0d38ed2-dirty; waves 622 to 640), 2026-12-06T13-40-57 (tool commit 3208747; waves 652 to 1071), 2026-12-06T14-35-18 (tool commit 3208747; waves 1092 to 1092) and 2026-12-06T14-39-55 (tool commit 3208747; waves 1105 to 1112): one battle. It was started at wave 1 with the first run. 2026-12-06T13-14-39 met it again at wave 465. 2026-12-06T13-36-35 met it again at wave 622. 2026-12-06T13-40-57 met it again at wave 652. 2026-12-06T14-35-18 met it again at wave 1092. 2026-12-06T14-39-55 met it again at wave 1105. The capture was stopped at wave 1112."
+  },
+  "notes": [
+    "multiplier is the \"xN\" left of the Tier / Wave tile; total and rows are the All Coins Bonuses pop-up it opens, each row as written (\"Inactive\" where the game says so)."
+  ],
+  "reads": [
+    { "wave": 1, "multiplier": "x194.25", "opened": true, "total": "x194.25", "rows": [{ "label": "Disable ads", "value": "x1.50" }, { "label": "Starter pack", "value": "x2.00" }, { "label": "Epic pack", "value": "x3.00" }, { "label": "Active cards", "value": "x1.45" }, { "label": "Modules", "value": "x1.262" }, { "label": "Difficulty Tier", "value": "x5.80" }, { "label": "Themes Bonus", "value": "x1.346" }, { "label": "Relics Bonus", "value": "x1.16" }, { "label": "Enhancement Bonus", "value": "Inactive" }, { "label": "Dissonant Coin Bonus", "value": "x1.30" }] },
+    { "wave": 465, "multiplier": "x194.25", "opened": true, "total": "x194.25", "rows": [{ "label": "Disable ads", "value": "x1.50" }, { "label": "Starter pack", "value": "x2.00" }, { "label": "Epic pack", "value": "x3.00" }, { "label": "Active cards", "value": "x1.45" }, { "label": "Modules", "value": "x1.262" }, { "label": "Difficulty Tier", "value": "x5.80" }, { "label": "Themes Bonus", "value": "x1.346" }, { "label": "Relics Bonus", "value": "x1.16" }, { "label": "Enhancement Bonus", "value": "Inactive" }, { "label": "Dissonant Coin Bonus", "value": "x1.30" }] },
+    { "wave": 622, "multiplier": "x194.25", "opened": true, "total": "x194.25", "rows": [{ "label": "Disable ads", "value": "x1.50" }, { "label": "Starter pack", "value": "x2.00" }, { "label": "Epic pack", "value": "x3.00" }, { "label": "Active cards", "value": "x1.45" }, { "label": "Modules", "value": "x1.262" }, { "label": "Difficulty Tier", "value": "x5.80" }, { "label": "Themes Bonus", "value": "x1.346" }, { "label": "Relics Bonus", "value": "x1.16" }, { "label": "Enhancement Bonus", "value": "Inactive" }, { "label": "Dissonant Coin Bonus", "value": "x1.30" }] },
+    { "wave": 652, "multiplier": "x194.25", "opened": true, "total": "x194.25", "rows": [{ "label": "Disable ads", "value": "x1.50" }, { "label": "Starter pack", "value": "x2.00" }, { "label": "Epic pack", "value": "x3.00" }, { "label": "Active cards", "value": "x1.45" }, { "label": "Modules", "value": "x1.262" }, { "label": "Difficulty Tier", "value": "x5.80" }, { "label": "Themes Bonus", "value": "x1.346" }, { "label": "Relics Bonus", "value": "x1.16" }, { "label": "Enhancement Bonus", "value": "Inactive" }, { "label": "Dissonant Coin Bonus", "value": "x1.30" }] },
+    { "wave": 1092, "multiplier": "x194.25", "opened": true, "total": "x194.25", "rows": [{ "label": "Disable ads", "value": "x1.50" }, { "label": "Starter pack", "value": "x2.00" }, { "label": "Epic pack", "value": "x3.00" }, { "label": "Active cards", "value": "x1.45" }, { "label": "Modules", "value": "x1.262" }, { "label": "Difficulty Tier", "value": "x5.80" }, { "label": "Themes Bonus", "value": "x1.346" }, { "label": "Relics Bonus", "value": "x1.16" }, { "label": "Enhancement Bonus", "value": "Inactive" }, { "label": "Dissonant Coin Bonus", "value": "x1.30" }] },
+    { "wave": 1105, "multiplier": "x194.25", "opened": true, "total": "x194.25", "rows": [{ "label": "Disable ads", "value": "x1.50" }, { "label": "Starter pack", "value": "x2.00" }, { "label": "Epic pack", "value": "x3.00" }, { "label": "Active cards", "value": "x1.45" }, { "label": "Modules", "value": "x1.262" }, { "label": "Difficulty Tier", "value": "x5.80" }, { "label": "Themes Bonus", "value": "x1.346" }, { "label": "Relics Bonus", "value": "x1.16" }, { "label": "Enhancement Bonus", "value": "Inactive" }, { "label": "Dissonant Coin Bonus", "value": "x1.30" }] }
+  ]
+}

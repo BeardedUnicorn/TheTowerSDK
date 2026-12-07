@@ -1,0 +1,19 @@
+{
+  "description": "The game's export, as it was rewritten through the battle, from the battle in wave-info-panel-t14-readings-2026-12-06T14-55-11.fixtures.json, waves 11 to 11: 1 read. Every value is what the game showed.",
+  "provenance": {
+    "source": "The game's own export file as it was rewritten through the battle, read by TowerCollect (gameExport): its battle clocks and counters",
+    "capturedOn": [
+      "2026-12-06"
+    ],
+    "gameBuild": 1301,
+    "tier": 14,
+    "tournament": false,
+    "runs": "TowerCollect run 2026-12-06T14-55-11 battle 1 (tool commit 11b20b4; waves 1 to 28): one battle. It was started at wave 1. It ended at wave 28, killed by Boss, per the game's GAME STATS box."
+  },
+  "notes": [
+    "Each read is one rewrite of the game's export during the battle: writtenAt is when the file was written (the Mac's local time), gameplayTime and realTime the battle's two clocks in seconds, wavesSkipped and the free upgrades the battle's counters, as the export stores them."
+  ],
+  "reads": [
+    { "wave": 11, "writtenAt": "2026-12-06T14-57-02-559", "gameplayTime": 314.8, "realTime": 79.6, "wavesSkipped": 1, "attackFree": 6, "defenseFree": 5, "utilityFree": 6, "gameVersion": 1301 }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "description": "The coin multiplier and the All Coins Bonuses pop-up, from the battle in wave-info-panel-t7-readings-2026-12-05T23-51-07.fixtures.json, waves 539 to 539: 2 reads. Every value is what the game showed.",
+  "provenance": {
+    "source": "The coin multiplier beside the Tier / Wave tile and the All Coins Bonuses pop-up it opens, read by TowerCollect (coinBonuses)",
+    "capturedOn": [
+      "2026-12-05",
+      "2026-12-06"
+    ],
+    "gameBuild": 1301,
+    "tier": 7,
+    "tournament": false,
+    "runs": "TowerCollect runs 2026-12-05T23-51-07 (tool commit 9dd860a; waves 539 to 539) and 2026-12-05T23-51-42 battle 1 (tool commit 9dd860a; waves 539 to 2527): one battle. The first run met the battle part way, at wave 539: waves 1 to 538 were over before TowerCollect could pause it. 2026-12-05T23-51-42 met it again at wave 539. The capture was stopped at wave 2527. TowerCollect commit 9dd860a wrote battle 1 on every event of run 2026-12-05T23-51-42, though its readings have 2 battles: before commit 9c73688 a battle the tool did not start went on as the one before. Its events are put in battles here by time: battle 2's from 2026-12-06T03-43-16 (a statsSweep titled Tier7-Wave1, the first event at or below wave 1 after battle 1's last reading, wave 2527 at 2026-12-06T03-39-42)."
+  },
+  "notes": [
+    "multiplier is the \"xN\" left of the Tier / Wave tile; total and rows are the All Coins Bonuses pop-up it opens, each row as written (\"Inactive\" where the game says so)."
+  ],
+  "reads": [
+    { "wave": 539, "multiplier": "x194.25", "opened": true, "total": "x194.25", "rows": [{ "label": "Disable ads", "value": "x1.50" }, { "label": "Starter pack", "value": "x2.00" }, { "label": "Epic pack", "value": "x3.00" }, { "label": "Active cards", "value": "x1.45" }, { "label": "Modules", "value": "x1.262" }, { "label": "Difficulty Tier", "value": "x5.80" }, { "label": "Themes Bonus", "value": "x1.346" }, { "label": "Relics Bonus", "value": "x1.16" }, { "label": "Enhancement Bonus", "value": "Inactive" }, { "label": "Dissonant Coin Bonus", "value": "x1.30" }] },
+    { "wave": 539, "multiplier": "x194.25", "opened": true, "total": "x194.25", "rows": [{ "label": "Disable ads", "value": "x1.50" }, { "label": "Starter pack", "value": "x2.00" }, { "label": "Epic pack", "value": "x3.00" }, { "label": "Active cards", "value": "x1.45" }, { "label": "Modules", "value": "x1.262" }, { "label": "Difficulty Tier", "value": "x5.80" }, { "label": "Themes Bonus", "value": "x1.346" }, { "label": "Relics Bonus", "value": "x1.16" }, { "label": "Enhancement Bonus", "value": "Inactive" }, { "label": "Dissonant Coin Bonus", "value": "x1.30" }] }
+  ]
+}
