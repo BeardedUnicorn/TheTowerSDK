@@ -1,5 +1,5 @@
 {
-  "description": "In-game Wave Info panel readings from one Tier 7 campaign run, waves 1 to 43, one reading per wave the game showed. Every value is what the panel displayed; nothing is derived.",
+  "description": "In-game Wave Info panel readings from one Tier 7 campaign run, waves 1 to 316, one reading per wave the game showed. Every value is what the panel displayed; nothing is derived.",
   "provenance": {
     "source": "Screenshots of the game's Wave Info panel, read by TowerCollect (glyph matching, each reading validated by format, chance total and repeated cells)",
     "capturedOn": [
@@ -8,21 +8,21 @@
     "gameBuild": 1301,
     "tier": 7,
     "tournament": false,
-    "runs": "TowerCollect run 2026-12-07T02-43-48 (tool commit bfda87c; waves 1 to 43): one battle. It was started at wave 1. The capture was stopped at wave 43."
+    "runs": "TowerCollect run 2026-12-07T02-43-48 (tool commit bfda87c; waves 1 to 316): one battle. It was started at wave 1. The capture was stopped at wave 316."
   },
   "notes": [
     "Health and attack are the panel's text: a mantissa cut (not rounded) to two decimals, and a suffix from 1,000 up. A speed is rounded to two decimals.",
     "attackSkips and healthSkips are the panel's Enemy Attack / Health Level Skip counters. The enemy level for a stat is the wave less that counter.",
-    "eliteEach is the chance shown on each of the Vampire, Scatter and Ray rows, which agree at every reading kept. The values it took: 0.",
+    "eliteEach is the chance shown on each of the Vampire, Scatter and Ray rows, which agree at every reading kept. The values it took: 0, 0.33.",
     "The speed of every row (Fast, Tank, Ranged, Protector, Boss, Vampire, Scatter, Ray, Saboteur, Commander, Overcharge) is recorded beside Basic so the per-type ratios can be checked.",
-    "13 wave numbers in the range were never shown: TowerCollect saw the title jump over them (wavesSkippedBefore on the next row). They are not in missingWaves."
+    "67 wave numbers in the range were never shown: TowerCollect saw the title jump over them (wavesSkippedBefore on the next row). They are not in missingWaves."
   ],
   "trimmed": {
     "note": "Handed over by TowerCollect's sdk-handoff with only the row fields this package's tests read (the manifest's keep for wave-info-panel: none, so no rows). The full file stays with the runs.",
-    "rows": 30,
+    "rows": 249,
     "waves": [
       1,
-      43
+      316
     ],
     "kept": []
   }

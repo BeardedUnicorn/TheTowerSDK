@@ -1,0 +1,26 @@
+{
+  "description": "In-run upgrade info pop-ups, from the battle in wave-info-panel-t7-readings-2026-12-07T09-57-22.fixtures.json, waves 1 to 3124: 404 reads. Every value is what the game showed.",
+  "provenance": {
+    "source": "An in-run upgrade's info pop-up (level, max level and OTHER DETAILS), read by TowerCollect (upgradeInfo)",
+    "capturedOn": [
+      "2026-12-07"
+    ],
+    "gameBuild": 1301,
+    "tier": 7,
+    "tournament": false,
+    "runs": "TowerCollect runs 2026-12-07T03-30-22 battle 2 (tool commit bfda87c; waves 1 to 2198) and 2026-12-07T15-35-05 battle 1 (tool commit 4e1af94; waves 2968 to 3137): one battle. It was started at wave 1 with the first run. 2026-12-07T15-35-05 met it again at wave 2968. It ended at wave 3137, killed by Fast, per the game's GAME STATS box."
+  },
+  "notes": [
+    "level and maxLevel are the pop-up's Current and Max Level. details are its OTHER DETAILS rows as written, such as \"Bonus from Death Wave\". why is \"survey\" for a read on TowerCollect's schedule and \"before buying\" for one at a buy.",
+    "descriptions holds each upgrade's description text once."
+  ],
+  "trimmed": {
+    "note": "Handed over by TowerCollect's sdk-handoff with only the row fields this package's tests read (the manifest's keep for upgrade-info: none, so no rows). The full file stays with the runs.",
+    "rows": 404,
+    "waves": [
+      1,
+      3124
+    ],
+    "kept": []
+  }
+}

@@ -1045,6 +1045,18 @@ async function extractFromSave(extractor, savePath) {
 
 /** Warnings an extractor reported, capped: they travel beside the data, not instead of it. */
 const WARNINGS_SHOWN = 20
+
+/**
+ * `snapshotsDir` as the survival and planning tools take it: one folder or a list of them, `~`
+ * expanded. Returns the folders, or an `error` answer for anything else.
+ */
+function snapshotFolders(given) {
+  const list = typeof given === 'string' ? [given] : Array.isArray(given) ? given : null
+  if (!list || list.length === 0 || list.some(entry => typeof entry !== 'string' || entry.trim().length === 0)) {
+    return { error: 'snapshotsDir must be the path of a folder of stored readings, or a list of such paths.' }
+  }
+  return { folders: list.map(entry => /^~(?=$|[\\/])/.test(entry) ? path.join(os.homedir(), entry.slice(1)) : entry) }
+}
 function warningsOf(result) {
   const all = Array.isArray(result?.warnings) ? result.warnings : []
   return {
@@ -3740,10 +3752,13 @@ export const TOOLS = {
           },
         },
         snapshotsDir: {
-          type: 'string',
+          anyOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' } }],
           description:
             'A folder of earlier readings of the same account, one JSON file each: stored snapshots or '
-            + 'kept exports. Without it every run is fitted against today\'s workshop and cards',
+            + 'kept exports; or a list of such folders (a capture tool\'s export copies beside the stored '
+            + 'snapshots). Every file is read and the first and last reading of each unchanged stretch kept, '
+            + 'so a folder of thousands of copies brackets each run. Without it every run is fitted against '
+            + 'today\'s workshop and cards',
         },
         tier: { type: 'number', description: 'The tier to rank for. Omit it for the tier of the most recent farming run' },
         mode: { type: 'string', enum: ['afk', 'active'], description: 'afk (default): workshop levels plus free upgrades' },
@@ -3785,15 +3800,12 @@ export const TOOLS = {
       const warnings = []
       let snapshots
       if (input.snapshotsDir !== undefined) {
-        if (typeof input.snapshotsDir !== 'string' || input.snapshotsDir.trim().length === 0) {
-          return { error: 'snapshotsDir must be text: the path of a folder of stored readings.' }
-        }
-        const directory = /^~(?=$|[\\/])/.test(input.snapshotsDir)
-          ? path.join(os.homedir(), input.snapshotsDir.slice(1))
-          : input.snapshotsDir
-        const read = sdk.node.readSurvivalSnapshotDirectory(directory)
+        const given = snapshotFolders(input.snapshotsDir)
+        if (given.error) return given
+        /* The fit needs a reading either side of each run, not every copy: keep where the state changed. */
+        const read = sdk.node.readSurvivalSnapshotDirectory(given.folders, { keep: 'stateChanges' })
         if (read.snapshots.length === 0) {
-          return { error: `no usable readings in ${directory}`, ...(read.warnings.length > 0 ? { warnings: read.warnings.slice(0, WARNINGS_SHOWN) } : {}) }
+          return { error: `no usable readings in ${given.folders.join(', ')}`, ...(read.warnings.length > 0 ? { warnings: read.warnings.slice(0, WARNINGS_SHOWN) } : {}) }
         }
         snapshots = read.snapshots
         warnings.push(...read.warnings)
@@ -3876,10 +3888,12 @@ export const TOOLS = {
       properties: {
         path: { type: 'string', description: SAVE_PATH_DESCRIPTION },
         snapshotsDir: {
-          type: 'string',
+          anyOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' } }],
           description:
             'A folder of earlier readings of the same account, one JSON file each: stored snapshots or kept '
-            + 'exports. Without it a change in income is found only as a step in the runs',
+            + 'exports; or a list of such folders. Income reads the 60 most recent files; the survival fit '
+            + 'reads them all for the readings around each run. Without it a change in income is found only '
+            + 'as a step in the runs',
         },
         timeZone: { type: 'string', description: 'IANA time zone for the schedule\'s local times, such as America/Denver. UTC when omitted: the export carries none' },
         horizonDays: { type: 'number', description: 'How far ahead to schedule labs, in days (default 3, at most 14)' },
@@ -3925,19 +3939,21 @@ export const TOOLS = {
 
       const warnings = []
       let snapshots
+      let survivalSnapshots
       if (input.snapshotsDir !== undefined) {
-        if (typeof input.snapshotsDir !== 'string' || input.snapshotsDir.trim().length === 0) {
-          return { error: 'snapshotsDir must be text: the path of a folder of stored readings.' }
-        }
-        const directory = /^~(?=$|[\\/])/.test(input.snapshotsDir)
-          ? path.join(os.homedir(), input.snapshotsDir.slice(1))
-          : input.snapshotsDir
-        const read = sdk.node.readSurvivalSnapshotDirectory(directory)
+        const given = snapshotFolders(input.snapshotsDir)
+        if (given.error) return given
+        const read = sdk.node.readSurvivalSnapshotDirectory(given.folders)
         if (read.snapshots.length === 0) {
-          return { error: `no usable readings in ${directory}`, ...(read.warnings.length > 0 ? { warnings: read.warnings.slice(0, WARNINGS_SHOWN) } : {}) }
+          return { error: `no usable readings in ${given.folders.join(', ')}`, ...(read.warnings.length > 0 ? { warnings: read.warnings.slice(0, WARNINGS_SHOWN) } : {}) }
         }
         snapshots = read.snapshots
         warnings.push(...read.warnings)
+        /* The survival fit reads every folder for the readings around each run; income reads the recent ones. */
+        if (input.survival !== false) {
+          const changes = sdk.node.readSurvivalSnapshotDirectory(given.folders, { keep: 'stateChanges' })
+          if (changes.snapshots.length > 0) survivalSnapshots = changes.snapshots
+        }
       }
 
       let plan
@@ -3953,6 +3969,7 @@ export const TOOLS = {
           dissonantWave: typeof input.dissonantWave === 'number' ? input.dissonantWave : undefined,
           includeSurvival: input.survival !== false,
           workshopTargets: input.workshopTargets,
+          ...(survivalSnapshots ? { survivalFit: { snapshots: survivalSnapshots } } : {}),
         })
       }
       catch (error) {

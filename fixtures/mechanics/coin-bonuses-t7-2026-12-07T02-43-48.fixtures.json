@@ -8,7 +8,7 @@
     "gameBuild": 1301,
     "tier": 7,
     "tournament": false,
-    "runs": "TowerCollect run 2026-12-07T02-43-48 (tool commit bfda87c; waves 1 to 43): one battle. It was started at wave 1. The capture was stopped at wave 43."
+    "runs": "TowerCollect run 2026-12-07T02-43-48 (tool commit bfda87c; waves 1 to 316): one battle. It was started at wave 1. The capture was stopped at wave 316."
   },
   "notes": [
     "multiplier is the \"xN\" left of the Tier / Wave tile; total and rows are the All Coins Bonuses pop-up it opens, each row as written (\"Inactive\" where the game says so)."

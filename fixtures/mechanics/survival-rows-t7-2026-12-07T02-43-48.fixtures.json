@@ -1,5 +1,5 @@
 {
-  "description": "The STATS tab's damage and healing rows at each wave's end, from the battle in wave-info-panel-t7-readings-2026-12-07T02-43-48.fixtures.json, waves 1 to 43: 30 waves. Every value is what the game showed.",
+  "description": "The STATS tab's damage and healing rows at each wave's end, from the battle in wave-info-panel-t7-readings-2026-12-07T02-43-48.fixtures.json, waves 1 to 316: 249 waves. Every value is what the game showed.",
   "provenance": {
     "source": "The STATS tab's Damage Taken, Bonus Health Gained, Health Regenerated and Damage Blocked rows, read by TowerCollect as each wave ended (survival)",
     "capturedOn": [
@@ -8,17 +8,17 @@
     "gameBuild": 1301,
     "tier": 7,
     "tournament": false,
-    "runs": "TowerCollect run 2026-12-07T02-43-48 (tool commit bfda87c; waves 1 to 43): one battle. It was started at wave 1. The capture was stopped at wave 43."
+    "runs": "TowerCollect run 2026-12-07T02-43-48 (tool commit bfda87c; waves 1 to 316): one battle. It was started at wave 1. The capture was stopped at wave 316."
   },
   "notes": [
     "rows are the running totals of the four sections, under \"Section/Row\" as the game names them, read as the wave ended. A wave a run did not read them on has no entry."
   ],
   "trimmed": {
     "note": "Handed over by TowerCollect's sdk-handoff with only the row fields this package's tests read (the manifest's keep for survival-rows: none, so no rows). The full file stays with the runs.",
-    "rows": 30,
+    "rows": 249,
     "waves": [
       1,
-      43
+      316
     ],
     "kept": []
   }

@@ -1,0 +1,30 @@
+{
+  "description": "In-game Wave Info panel readings from one Tier 7 campaign run, waves 1 to 3137, one reading per wave the game showed. Every value is what the panel displayed; nothing is derived.",
+  "provenance": {
+    "source": "Screenshots of the game's Wave Info panel, read by TowerCollect (glyph matching, each reading validated by format, chance total and repeated cells)",
+    "capturedOn": [
+      "2026-12-07"
+    ],
+    "gameBuild": 1301,
+    "tier": 7,
+    "tournament": false,
+    "runs": "TowerCollect runs 2026-12-07T03-30-22 battle 2 (tool commit bfda87c; waves 1 to 2198) and 2026-12-07T15-35-05 battle 1 (tool commit 4e1af94; waves 2968 to 3137): one battle. It was started at wave 1 with the first run. 2026-12-07T15-35-05 met it again at wave 2968. It ended at wave 3137, killed by Fast, per the game's GAME STATS box."
+  },
+  "notes": [
+    "Health and attack are the panel's text: a mantissa cut (not rounded) to two decimals, and a suffix from 1,000 up. A speed is rounded to two decimals.",
+    "attackSkips and healthSkips are the panel's Enemy Attack / Health Level Skip counters. The enemy level for a stat is the wave less that counter.",
+    "eliteEach is the chance shown on each of the Vampire, Scatter and Ray rows, which agree at every reading kept. The values it took: 0, 0.33, 1.33, 3, 5, 8, 12, 16.",
+    "The speed of every row (Fast, Tank, Ranged, Protector, Boss, Vampire, Scatter, Ray, Saboteur, Commander, Overcharge) is recorded beside Basic so the per-type ratios can be checked.",
+    "471 wave numbers in the range were never shown: TowerCollect saw the title jump over them (wavesSkippedBefore on the next row). They are not in missingWaves.",
+    "775 waves have no reading: 769 fell between two capture runs (2199 to 2967); 4 are in gaps the next row's counts do not wholly account for (1065 to 1067, 2 skipped of 3; 1265, none counted of 1), whose other waves were shown and not recorded, and which waves those were is not known; 2 were read and left out because the panel was marked stale (414, 854). The list is in missingWaves."
+  ],
+  "trimmed": {
+    "note": "Handed over by TowerCollect's sdk-handoff with only the row fields this package's tests read (the manifest's keep for wave-info-panel: none, so no rows). The full file stays with the runs.",
+    "rows": 1891,
+    "waves": [
+      1,
+      3137
+    ],
+    "kept": []
+  }
+}

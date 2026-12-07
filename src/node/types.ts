@@ -54,8 +54,17 @@ export interface SurvivalSnapshotFs {
 }
 
 export interface SurvivalSnapshotDirectoryOptions {
-  /** Read at most this many of the most recently written files. Defaults to 60. */
+  /** Return at most this many readings, the most recent ones. Defaults to 60. */
   limit?: number
+  /**
+   * Which readings to return. `recent` (the default) reads the `limit` most recently written
+   * files. `stateChanges` reads every file and keeps, of each stretch of readings with the same
+   * workshop and cards (as the survival model compares them), only the first and the last, then
+   * the `limit` most recent of those: what the survival fit needs to bracket a run, from a
+   * folder far larger than `limit`, such as the export copies a capture tool keeps every few
+   * minutes. Readings in the middle of a stretch carry no state the fit could use.
+   */
+  keep?: 'recent' | 'stateChanges'
   fs?: SurvivalSnapshotFs
 }
 
@@ -63,7 +72,7 @@ export interface SurvivalSnapshotDirectoryOptions {
 export interface SurvivalSnapshotDirectory {
   /** Stored snapshots and decoded exports, oldest file first. */
   snapshots: unknown[]
-  /** The file each reading came from, in the same order. */
+  /** The file each reading came from, in the same order (with its folder when several were read). */
   files: string[]
   warnings: string[]
 }

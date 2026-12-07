@@ -1,0 +1,28 @@
+{
+  "description": "Enemy counts from the game's STATS tab for the battle in wave-info-panel-t7-readings-2026-12-07T03-30-22.fixtures.json: the running count of each enemy type as each wave ended, and what the wave added. Every count is what the tab displayed.",
+  "provenance": {
+    "source": "Screenshots of the game's STATS tab (Total Enemies section), read by TowerCollect, each count kept only when its type rows add up to Total Enemies",
+    "capturedOn": [
+      "2026-12-07"
+    ],
+    "gameBuild": 1301,
+    "tier": 7,
+    "tournament": false,
+    "runs": "TowerCollect run 2026-12-07T03-30-22 battle 1 (tool commit bfda87c; waves 1 to 3272): one battle. It was started at wave 1. It ended at wave 3272, killed by Fast, per the game's GAME STATS box."
+  },
+  "notes": [
+    "total and byType are the battle's running counts on the STATS tab: Total Enemies and the twelve type rows, under the game's names. Each is the last count read before the wave's title turned, so it includes the wave's own enemies and is short of the wave's end by up to one look (0.5 s). total can be more than the twelve rows together: by 6072 at most here.",
+    "gain is the change from the row before: given only where that row is the wave before, or every wave between was skipped (wavesSkippedBefore); otherwise null.",
+    "wavesSkippedBefore and wavesUnseenBefore are TowerCollect's: wave numbers it saw the title jump over to reach this wave, and wave numbers that went by while it was away from the title (skipped or played unseen). spawnRate is the panel's for the wave (null where that reading was left out); waveSeconds is how long the wave's title showed, less any pause the tool made.",
+    "Left out: 16 rows without a count read as the wave ended (statsAt)."
+  ],
+  "trimmed": {
+    "note": "Handed over by TowerCollect's sdk-handoff with only the row fields this package's tests read (the manifest's keep for enemy-counts: none, so no rows). The full file stays with the runs.",
+    "rows": 2593,
+    "waves": [
+      1,
+      3270
+    ],
+    "kept": []
+  }
+}

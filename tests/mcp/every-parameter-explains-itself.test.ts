@@ -41,7 +41,7 @@ const EVERY_TOOL = everyTool()
  * and a description that names both cases already tells a caller what to send. Listed rather than
  * silently exempted, so the next typeless parameter has to argue for itself.
  */
-const POLYMORPHIC = new Set(['sdk_sandbox_run.value'])
+const POLYMORPHIC = new Set(['sdk_sandbox_run.value', 'survival_rank.snapshotsDir', 'plan_spending.snapshotsDir'])
 
 const JSON_SCHEMA_TYPES = new Set([
   'string', 'number', 'integer', 'boolean', 'object', 'array', 'null',

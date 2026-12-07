@@ -1,5 +1,5 @@
 {
-  "description": "In-run upgrade info pop-ups, from the battle in wave-info-panel-t7-readings-2026-12-07T02-43-48.fixtures.json, waves 1 to 44: 16 reads. Every value is what the game showed.",
+  "description": "In-run upgrade info pop-ups, from the battle in wave-info-panel-t7-readings-2026-12-07T02-43-48.fixtures.json, waves 1 to 313: 80 reads. Every value is what the game showed.",
   "provenance": {
     "source": "An in-run upgrade's info pop-up (level, max level and OTHER DETAILS), read by TowerCollect (upgradeInfo)",
     "capturedOn": [
@@ -8,7 +8,7 @@
     "gameBuild": 1301,
     "tier": 7,
     "tournament": false,
-    "runs": "TowerCollect run 2026-12-07T02-43-48 (tool commit bfda87c; waves 1 to 43): one battle. It was started at wave 1. The capture was stopped at wave 43."
+    "runs": "TowerCollect run 2026-12-07T02-43-48 (tool commit bfda87c; waves 1 to 316): one battle. It was started at wave 1. The capture was stopped at wave 316."
   },
   "notes": [
     "level and maxLevel are the pop-up's Current and Max Level. details are its OTHER DETAILS rows as written, such as \"Bonus from Death Wave\". why is \"survey\" for a read on TowerCollect's schedule and \"before buying\" for one at a buy.",
@@ -16,10 +16,10 @@
   ],
   "trimmed": {
     "note": "Handed over by TowerCollect's sdk-handoff with only the row fields this package's tests read (the manifest's keep for upgrade-info: none, so no rows). The full file stays with the runs.",
-    "rows": 16,
+    "rows": 80,
     "waves": [
       1,
-      44
+      313
     ],
     "kept": []
   }

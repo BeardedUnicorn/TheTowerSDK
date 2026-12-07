@@ -8,19 +8,20 @@
     "gameBuild": 1301,
     "tier": 7,
     "tournament": false,
-    "runs": "TowerCollect run 2026-12-07T02-43-48 (tool commit bfda87c; waves 1 to 43): one battle. It was started at wave 1. The capture was stopped at wave 43."
+    "runs": "TowerCollect run 2026-12-07T02-43-48 (tool commit bfda87c; waves 1 to 316): one battle. It was started at wave 1. The capture was stopped at wave 316."
   },
   "notes": [
     "total and byType are the battle's running counts on the STATS tab: Total Enemies and the twelve type rows, under the game's names. Each is the last count read before the wave's title turned, so it includes the wave's own enemies and is short of the wave's end by up to one look (0.5 s). total can be more than the twelve rows together: by 0 at most here.",
     "gain is the change from the row before: given only where that row is the wave before, or every wave between was skipped (wavesSkippedBefore); otherwise null.",
-    "wavesSkippedBefore and wavesUnseenBefore are TowerCollect's: wave numbers it saw the title jump over to reach this wave, and wave numbers that went by while it was away from the title (skipped or played unseen). spawnRate is the panel's for the wave (null where that reading was left out); waveSeconds is how long the wave's title showed, less any pause the tool made."
+    "wavesSkippedBefore and wavesUnseenBefore are TowerCollect's: wave numbers it saw the title jump over to reach this wave, and wave numbers that went by while it was away from the title (skipped or played unseen). spawnRate is the panel's for the wave (null where that reading was left out); waveSeconds is how long the wave's title showed, less any pause the tool made.",
+    "Left out: 1 row written when a capture stopped (the last of a run, whose wave had not ended)."
   ],
   "trimmed": {
     "note": "Handed over by TowerCollect's sdk-handoff with only the row fields this package's tests read (the manifest's keep for enemy-counts: none, so no rows). The full file stays with the runs.",
-    "rows": 30,
+    "rows": 248,
     "waves": [
       1,
-      43
+      315
     ],
     "kept": []
   }

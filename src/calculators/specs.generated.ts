@@ -29856,7 +29856,7 @@ const GENERATED_NODE: readonly CalculatorSpec[] = [
     tier: 'generated',
     because: 'Exported from node and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
     params: [
-      { name: 'directory', kind: 'string', describes: 'string' },
+      { name: 'directory', kind: 'unknown', describes: 'string | readonly string[]' },
       { name: 'options', kind: 'object', optional: true, describes: 'SurvivalSnapshotDirectoryOptions' },
     ],
     returns: { kind: 'object', describes: 'SurvivalSnapshotDirectory' },

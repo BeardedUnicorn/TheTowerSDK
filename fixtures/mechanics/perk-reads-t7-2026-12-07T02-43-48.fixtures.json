@@ -1,0 +1,25 @@
+{
+  "description": "The battle's list of perks, from the battle in wave-info-panel-t7-readings-2026-12-07T02-43-48.fixtures.json, waves 192 to 301: 2 reads. Every value is what the game showed.",
+  "provenance": {
+    "source": "The battle's list of perks, read by TowerCollect from the Perks pop-up (perks)",
+    "capturedOn": [
+      "2026-12-07"
+    ],
+    "gameBuild": 1301,
+    "tier": 7,
+    "tournament": false,
+    "runs": "TowerCollect run 2026-12-07T02-43-48 (tool commit bfda87c; waves 1 to 316): one battle. It was started at wave 1. The capture was stopped at wave 316."
+  },
+  "notes": [
+    "active is the list of perks as read; new is the perks it lists that the read before did not. raw is the perk's text as the game wrote it, perk the SDK's name TowerCollect matched it to (with the base value), pool its pool."
+  ],
+  "trimmed": {
+    "note": "Handed over by TowerCollect's sdk-handoff with only the row fields this package's tests read (the manifest's keep for perk-reads: none, so no rows). The full file stays with the runs.",
+    "rows": 2,
+    "waves": [
+      192,
+      301
+    ],
+    "kept": []
+  }
+}

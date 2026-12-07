@@ -196,7 +196,7 @@
       "tournament": false,
       "waves": [
         1,
-        43
+        316
       ],
       "gameBuild": 1301,
       "toolCommits": [
@@ -213,9 +213,72 @@
         "upgrade-info": "upgrade-info-t7-2026-12-07T02-43-48.fixtures.json",
         "stats-sweeps": "stats-sweeps-t7-2026-12-07T02-43-48.fixtures.json",
         "survival-rows": "survival-rows-t7-2026-12-07T02-43-48.fixtures.json",
-        "game-clock": "game-clock-t7-2026-12-07T02-43-48.fixtures.json"
+        "game-clock": "game-clock-t7-2026-12-07T02-43-48.fixtures.json",
+        "perk-reads": "perk-reads-t7-2026-12-07T02-43-48.fixtures.json"
       },
-      "handedOffAt": "2026-12-07T10:05:59.790Z"
+      "handedOffAt": "2026-12-07T23:10:32.115Z"
+    },
+    {
+      "key": "2026-12-07T03-30-22 battle 1",
+      "tag": "2026-12-07T03-30-22",
+      "tier": 7,
+      "tournament": false,
+      "waves": [
+        1,
+        3272
+      ],
+      "gameBuild": 1301,
+      "toolCommits": [
+        "bfda87c"
+      ],
+      "runs": [
+        "2026-12-07T03-30-22"
+      ],
+      "files": {
+        "wave-info-panel": "wave-info-panel-t7-readings-2026-12-07T03-30-22.fixtures.json",
+        "enemy-counts": "enemy-counts-t7-2026-12-07T03-30-22.fixtures.json",
+        "tower-stats": "tower-stats-t7-2026-12-07T03-30-22.fixtures.json",
+        "coin-bonuses": "coin-bonuses-t7-2026-12-07T03-30-22.fixtures.json",
+        "upgrade-info": "upgrade-info-t7-2026-12-07T03-30-22.fixtures.json",
+        "stats-sweeps": "stats-sweeps-t7-2026-12-07T03-30-22.fixtures.json",
+        "survival-rows": "survival-rows-t7-2026-12-07T03-30-22.fixtures.json",
+        "round-stats": "round-stats-t7-2026-12-07T03-30-22.fixtures.json",
+        "perk-reads": "perk-reads-t7-2026-12-07T03-30-22.fixtures.json",
+        "game-clock": "game-clock-t7-2026-12-07T03-30-22.fixtures.json"
+      },
+      "handedOffAt": "2026-12-07T23:10:32.115Z"
+    },
+    {
+      "key": "2026-12-07T03-30-22 battle 2",
+      "tag": "2026-12-07T09-57-22",
+      "tier": 7,
+      "tournament": false,
+      "waves": [
+        1,
+        3137
+      ],
+      "gameBuild": 1301,
+      "toolCommits": [
+        "bfda87c",
+        "4e1af94"
+      ],
+      "runs": [
+        "2026-12-07T03-30-22",
+        "2026-12-07T15-35-05"
+      ],
+      "files": {
+        "wave-info-panel": "wave-info-panel-t7-readings-2026-12-07T09-57-22.fixtures.json",
+        "enemy-counts": "enemy-counts-t7-2026-12-07T09-57-22.fixtures.json",
+        "tower-stats": "tower-stats-t7-2026-12-07T09-57-22.fixtures.json",
+        "coin-bonuses": "coin-bonuses-t7-2026-12-07T09-57-22.fixtures.json",
+        "upgrade-info": "upgrade-info-t7-2026-12-07T09-57-22.fixtures.json",
+        "stats-sweeps": "stats-sweeps-t7-2026-12-07T09-57-22.fixtures.json",
+        "survival-rows": "survival-rows-t7-2026-12-07T09-57-22.fixtures.json",
+        "round-stats": "round-stats-t7-2026-12-07T09-57-22.fixtures.json",
+        "perk-reads": "perk-reads-t7-2026-12-07T09-57-22.fixtures.json",
+        "game-clock": "game-clock-t7-2026-12-07T09-57-22.fixtures.json"
+      },
+      "handedOffAt": "2026-12-07T23:10:32.115Z"
     },
     {
       "key": "2026-12-06T14-55-11 battle 1",
