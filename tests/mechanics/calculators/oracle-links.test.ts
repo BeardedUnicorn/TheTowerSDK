@@ -138,7 +138,9 @@ describe('what the link is for', () => {
     // Now 107 of 156: effective health and effective economy, curated so their scope can be read.
     //
     // Now 108 of 157: the cash price of a run of in-run levels, linked to the workshop and its table.
-    expect(curated).toHaveLength(157)
-    expect(linked).toBe(108)
+    //
+    // Now 109 of 158: an in-run upgrade card's value, linked to the workshop and its table.
+    expect(curated).toHaveLength(158)
+    expect(linked).toBe(109)
   })
 })

@@ -29,6 +29,17 @@ const PAID_COSMETIC_FIELDS = [
   { name: 'song', kind: 'number', describes: 'event-store songs owned' },
 ] as const
 
+/** What `computeWorkshopScreenValue` and `computeInRunCardValue` both take. */
+const SCREEN_INPUT_FIELDS = [
+  { name: 'stat', kind: 'string', describes: 'a WORKSHOP_DATA key, such as Damage' },
+  { name: 'level', kind: 'number', describes: 'the bought workshop level, or the card\'s in-run level in a battle' },
+  { name: 'labLevels', kind: 'object', describes: 'completed level per lab, by any lab name or slug' },
+  { name: 'relicBenefitByStat', kind: 'object', describes: 'from workshop.relicBenefitByStat' },
+  { name: 'cards', kind: 'object', describes: 'array of { slug, level, active }' },
+  { name: 'modules', kind: 'object', describes: 'array of { category, rarityLabel, level, substatEffectIds }' },
+  { name: 'dissonantBoost', kind: 'object', describes: '{ attack?, defense? } for the tier selected' },
+] as const
+
 export const SCREEN_CALCULATORS: readonly CalculatorSpec[] = [
   // ----------------------------------------------------------- coin bonus ---
   {
@@ -159,15 +170,7 @@ export const SCREEN_CALCULATORS: readonly CalculatorSpec[] = [
       name: 'input',
       kind: 'object',
       describes: 'the upgrade, its level, and what adds to it',
-      fields: [
-        { name: 'stat', kind: 'string', describes: 'a WORKSHOP_DATA key, such as Damage' },
-        { name: 'level', kind: 'number', describes: 'the bought workshop level' },
-        { name: 'labLevels', kind: 'object', describes: 'completed level per lab, by any lab name or slug' },
-        { name: 'relicBenefitByStat', kind: 'object', describes: 'from workshop.relicBenefitByStat' },
-        { name: 'cards', kind: 'object', describes: 'array of { slug, level, active }' },
-        { name: 'modules', kind: 'object', describes: 'array of { category, rarityLabel, level, substatEffectIds }' },
-        { name: 'dissonantBoost', kind: 'object', describes: '{ attack?, defense? } for the tier selected' },
-      ],
+      fields: SCREEN_INPUT_FIELDS,
     }],
     returns: {
       kind: 'object',
@@ -181,6 +184,26 @@ export const SCREEN_CALCULATORS: readonly CalculatorSpec[] = [
     reads: ['workshop.level', 'lab.level', 'relic.benefit', 'card.level', 'module.subEffect'],
     produces: ['workshop.screenValue'],
     dependsOn: ['module.stat'],
+  },
+  {
+    id: 'workshop.inRunCardValue',
+    title: 'The number an in-run upgrade card shows',
+    entry: 'mechanics',
+    module: `${MECH}/workshop/in-run-value.ts`,
+    symbol: 'computeInRunCardValue',
+    because: 'An in-run card is the Workshop screen\'s number at the in-run level with the Damage and '
+      + 'Cash cards and the Armor Death Defy and Orb Speed substats folded in; perks are not applied.',
+    params: [{
+      name: 'input',
+      kind: 'object',
+      describes: 'the workshop.screenValue input, with level the in-run level and cards the preset in use',
+      fields: SCREEN_INPUT_FIELDS,
+    }],
+    returns: { kind: 'object', nullable: true, describes: 'as workshop.screenValue; unread names in-run sources not settled' },
+    invariants: ['null wherever workshop.screenValue is null; a stat with no in-run rule returns the screen value'],
+    reads: ['workshop.level', 'lab.level', 'relic.benefit', 'card.level', 'module.subEffect'],
+    produces: ['workshop.inRunCardValue'],
+    dependsOn: ['workshop.screenValue'],
   },
   {
     id: 'workshop.relicBenefitByStat',

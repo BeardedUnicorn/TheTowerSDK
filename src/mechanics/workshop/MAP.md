@@ -9,6 +9,7 @@ Workshop upgrades: their stats, costs and the tables that describe them.
 | `attack-stats.ts` | Workshop attack preview stats. | WORKSHOP_DAMAGE_TIERS, workshopDamageCurve, getOutOfRoundDamagePreview, getOutOfRoundCriticalMultiplier |
 | `damage.ts` | Tower damage from the workshop Damage upgrade, in closed form. | WORKSHOP_DAMAGE_BANDS, WORKSHOP_DAMAGE_BASE, WORKSHOP_DAMAGE_LINEAR, WORKSHOP_DAMAGE_QUADRATIC (+10 more) |
 | `defense-stats.ts` | Workshop defense / utility preview stats. | healthRegenTier249, healthRegenTier499, healthRegenTier5k, healthRegenCurve (+4 more) |
+| `in-run-value.ts` | The number an in-run upgrade card shows above its price, before any perk is picked. | IN_RUN_CARD_RULE_BY_STAT, computeInRunCardValue |
 | `index.ts` | How workshop stats behave: | — |
 | `lab-workshop-calculations.ts` | Lab workshop values for research-cost and enemy-stat calculations. | f32Pow, labWorkshopSlotFloat, labWorkshopDivisorS13, labWorkshopMetaSlots (+3 more) |
 | `lab-workshop-constants.ts` | The constants shared by the lab-workshop calculations: | LAB_WORKSHOP_SCALE, LAB_WORKSHOP_MAIN_LOOP_POW_EXP, LAB_WORKSHOP_FALLBACK_DIVISOR_S13, LAB_WORKSHOP_COIN_DISCOUNT_POW_EXP (+7 more) |

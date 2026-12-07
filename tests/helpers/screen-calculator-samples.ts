@@ -37,6 +37,10 @@ export const SCREEN_CALCULATOR_SAMPLES: Record<string, { args: Record<string, un
     args: { input: { stat: 'Damage', level: 10 } },
     moved: { input: { stat: 'Damage', level: 200 } },
   },
+  'workshop.inRunCardValue': {
+    args: { input: { stat: 'Damage', level: 10, cards: [{ slug: 'dmg', level: 7, active: true }] } },
+    moved: { input: { stat: 'Damage', level: 10, cards: [{ slug: 'dmg', level: 7, active: false }] } },
+  },
   'workshop.relicBenefitByStat': { args: { relicIndices: [] }, moved: { relicIndices: [0, 1, 2, 3, 4] } },
   'workshop.nextUnlock': { args: { category: 'attack', unlocked: 5 }, moved: { category: 'defense', unlocked: 8 } },
   'workshop.statValue': {
