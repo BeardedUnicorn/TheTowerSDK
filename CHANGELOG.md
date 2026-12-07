@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.2.0 (2026-12-07)
+
+
+### Features
+
+* **survival:** fit from every kept export, not the 60 newest files ([c917c6e](https://github.com/BeardedUnicorn/TheTowerSDK/commit/c917c6eaa33e86d3b5c90813c2782dcd112b2e27))
+
 ## 4.1.0 (2026-12-07)
 
 
