@@ -231,7 +231,7 @@ export interface SpendRankOptions extends PlanningSources {
   /** The survival fit's leave-one-out error, reported as the confidence of survival gains. */
   survivalError?: number | null
   /** Options for fitting the survival model when no calibration is given. */
-  survivalFit?: Partial<Pick<SurvivalHistoryOptions, 'maxRuns' | 'seeds' | 'passes' | 'skipLeaveOneOut'>>
+  survivalFit?: Partial<Pick<SurvivalHistoryOptions, 'maxRuns' | 'seeds' | 'passes' | 'skipLeaveOneOut' | 'snapshots'>>
   /** Seeds for each survival candidate's simulation. 100 when omitted. */
   survivalSeeds?: number
   /** Kinds of spend to include. All of them when omitted. */

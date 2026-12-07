@@ -116,6 +116,14 @@ describe('survival_rank', () => {
     expect((await run({ path: savePath, candidates: [], seed: 3 })).error).toMatch(/does not read "seed"/)
   })
 
+  it('takes a list of snapshot folders, and refuses one that is not text', async () => {
+    const answer = await run({ path: savePath, candidates: [{ stat: 'Health', toLevel: 400 }], snapshotsDir: [snapshotsDir, path.join(directory, 'absent')], fitSeeds: 2, seeds: 4 })
+    /* The stored readings are of another account, so no run is bracketed: what matters is that the list was read. */
+    expect(answer.error ?? '').not.toMatch(/snapshotsDir/)
+    expect(answer.warnings.join(' ')).toMatch(/could not list/)
+    expect((await run({ path: savePath, candidates: [{ stat: 'Health', toLevel: 400 }], snapshotsDir: [3] })).error).toMatch(/list of such paths/)
+  }, 60_000)
+
   it('explains a snapshot folder with nothing usable in it', async () => {
     const answer = await run({ path: savePath, candidates: [{ stat: 'Health', toLevel: 400 }], snapshotsDir: path.join(directory, 'absent') })
     expect(answer.error).toMatch(/no usable readings/)
@@ -137,6 +145,35 @@ describe('readSurvivalSnapshotDirectory', () => {
     expect(read.snapshots).toHaveLength(2)
     expect(read.warnings.join(' ')).toMatch(/only the 3 most recent/)
     expect(read.warnings.join(' ')).toMatch(/notes\.json/)
+  })
+
+  it('keeps the first and last reading of each unchanged stretch, across several folders', () => {
+    /* Five copies of each reading, as a capture tool writes them every few minutes, in a second folder. */
+    const copies = path.join(directory, 'copies')
+    fs.mkdirSync(copies)
+    let second = 1_700_000_100
+    fixture.snapshots.forEach((snapshot, index) => {
+      for (let copy = 0; copy < 5; copy += 1) {
+        const file = path.join(copies, `copy-${index}-${copy}.json`)
+        fs.writeFileSync(file, JSON.stringify(snapshot))
+        fs.utimesSync(file, second, second)
+        second += 1
+      }
+    })
+    const all = readSurvivalSnapshotDirectory([snapshotsDir, copies], { keep: 'stateChanges', limit: 1000 })
+    const recent = readSurvivalSnapshotDirectory([snapshotsDir, copies], { limit: 1000 })
+    expect(recent.snapshots).toHaveLength(fixture.snapshots.length * 6)
+    /* Never more than two of a stretch, never fewer readings than states, and the newest copy is last. */
+    expect(all.snapshots.length).toBeLessThan(recent.snapshots.length)
+    expect(all.snapshots.length).toBeGreaterThanOrEqual(2)
+    expect(all.files.at(-1)).toBe(path.join(copies, `copy-${fixture.snapshots.length - 1}-4.json`))
+    expect(all.warnings.join(' ')).toMatch(/kept, the first and last of each stretch/)
+    expect(all.warnings.join(' ')).toMatch(/notes\.json/)
+
+    const limited = readSurvivalSnapshotDirectory([snapshotsDir, copies], { keep: 'stateChanges', limit: 2 })
+    expect(limited.snapshots).toHaveLength(2)
+    expect(limited.files.at(-1)).toBe(all.files.at(-1))
+    fs.rmSync(copies, { recursive: true, force: true })
   })
 
   it('never throws on a folder it cannot list', () => {
