@@ -1,0 +1,39 @@
+{
+  "description": "In-run upgrade info pop-ups, from the battle in wave-info-panel-t14-readings-2026-12-06T14-55-11.fixtures.json, waves 1 to 27: 13 reads. Every value is what the game showed.",
+  "provenance": {
+    "source": "An in-run upgrade's info pop-up (level, max level and OTHER DETAILS), read by TowerCollect (upgradeInfo)",
+    "capturedOn": [
+      "2026-12-06"
+    ],
+    "gameBuild": 1301,
+    "tier": 14,
+    "tournament": false,
+    "runs": "TowerCollect run 2026-12-06T14-55-11 battle 1 (tool commit 11b20b4; waves 1 to 28): one battle. It was started at wave 1. It ended at wave 28, killed by Boss, per the game's GAME STATS box."
+  },
+  "notes": [
+    "level and maxLevel are the pop-up's Current and Max Level. details are its OTHER DETAILS rows as written, such as \"Bonus from Death Wave\". why is \"survey\" for a read on TowerCollect's schedule and \"before buying\" for one at a buy.",
+    "descriptions holds each upgrade's description text once."
+  ],
+  "descriptions": {
+    "Health": "Maximum Tower Health.",
+    "Damage": "Damage each Projectile deals to enemies.",
+    "Critical Factor": "Damage multiplier for Crits.",
+    "Bounce Shot Range": "Range that a projectile can bounce from enemy to enemy if activated",
+    "Enemy Health Level Skip": "On Wave End: Chance to skip Enemy Health scaling."
+  },
+  "reads": [
+    { "wave": 1, "stat": "Health", "why": "survey", "level": 2000, "maxLevel": 6000, "details": [{ "label": "Bonus from Death Wave", "value": "x1.00" }] },
+    { "wave": 1, "stat": "Damage", "why": "survey", "level": 1505, "maxLevel": 6000 },
+    { "wave": 11, "stat": "Critical Factor", "why": "before buying", "level": 132, "maxLevel": 150 },
+    { "wave": 11, "stat": "Bounce Shot Range", "why": "before buying", "level": 52, "maxLevel": 60 },
+    { "wave": 11, "stat": "Damage", "why": "survey", "level": 1506, "maxLevel": 6000, "details": [{ "label": "Damage absorbed this round (Berserker Card)", "value": "6.66B" }, { "label": "Bonus damage for Berserker card (Maxed)", "value": "x8.00" }] },
+    { "wave": 13, "stat": "Damage", "why": "survey", "level": 1507, "maxLevel": 6000, "details": [{ "label": "Damage absorbed this round (Berserker Card)", "value": "6.66B" }, { "label": "Bonus damage for Berserker card (Maxed)", "value": "x8.00" }] },
+    { "wave": 16, "stat": "Enemy Health Level Skip", "why": "before buying", "maxLevel": 699 },
+    { "wave": 16, "stat": "Damage", "why": "survey", "level": 1507, "maxLevel": 6000, "details": [{ "label": "Damage absorbed this round (Berserker Card)", "value": "6.66B" }, { "label": "Bonus damage for Berserker card (Maxed)", "value": "x8.00" }] },
+    { "wave": 20, "stat": "Enemy Health Level Skip", "why": "before buying", "level": 15, "maxLevel": 699 },
+    { "wave": 20, "stat": "Damage", "why": "survey", "level": 1509, "maxLevel": 6000, "details": [{ "label": "Damage absorbed this round (Berserker Card)", "value": "26.22B" }, { "label": "Bonus damage for Berserker card (Maxed)", "value": "x8.00" }] },
+    { "wave": 24, "stat": "Enemy Health Level Skip", "why": "before buying", "level": 21, "maxLevel": 699 },
+    { "wave": 24, "stat": "Damage", "why": "survey", "level": 1510, "maxLevel": 6000, "details": [{ "label": "Damage absorbed this round (Berserker Card)", "value": "26.22B" }, { "label": "Bonus damage for Berserker card (Maxed)", "value": "x8.00" }] },
+    { "wave": 27, "stat": "Damage", "why": "survey", "level": 1511, "maxLevel": 6000, "details": [{ "label": "Damage absorbed this round (Berserker Card)", "value": "26.22B" }, { "label": "Bonus damage for Berserker card (Maxed)", "value": "x8.00" }] }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "description": "The coin multiplier and the All Coins Bonuses pop-up, from the battle in wave-info-panel-t14-readings-2026-12-06T15-30-38.fixtures.json, waves 1 to 1: 1 read. Every value is what the game showed.",
+  "provenance": {
+    "source": "The coin multiplier beside the Tier / Wave tile and the All Coins Bonuses pop-up it opens, read by TowerCollect (coinBonuses)",
+    "capturedOn": [
+      "2026-12-06"
+    ],
+    "gameBuild": 1301,
+    "tier": 14,
+    "tournament": false,
+    "runs": "TowerCollect run 2026-12-06T15-03-04 battle 4 (tool commit 11b20b4; waves 1 to 36): one battle. It was started at wave 1. It ended at wave 36, killed by Boss, per the game's GAME STATS box."
+  },
+  "notes": [
+    "multiplier is the \"xN\" left of the Tier / Wave tile; total and rows are the All Coins Bonuses pop-up it opens, each row as written (\"Inactive\" where the game says so)."
+  ],
+  "reads": [
+    { "wave": 1, "multiplier": "x315.37", "opened": true, "total": "x315.37", "rows": [{ "label": "Disable ads", "value": "x1.50" }, { "label": "Starter pack", "value": "x2.00" }, { "label": "Epic pack", "value": "x3.00" }, { "label": "Active cards", "value": "Inactive" }, { "label": "Modules", "value": "x1.262" }, { "label": "Difficulty Tier", "value": "x17.60" }, { "label": "Themes Bonus", "value": "x1.346" }, { "label": "Relics Bonus", "value": "x1.16" }, { "label": "Enhancement Bonus", "value": "Inactive" }, { "label": "Dissonant Coin Bonus", "value": "x1.01" }] }
+  ]
+}

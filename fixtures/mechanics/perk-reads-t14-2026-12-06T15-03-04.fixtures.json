@@ -1,0 +1,19 @@
+{
+  "description": "The battle's list of perks, from the battle in wave-info-panel-t14-readings-2026-12-06T15-03-04.fixtures.json, waves 36 to 36: 1 read. Every value is what the game showed.",
+  "provenance": {
+    "source": "The battle's list of perks, read by TowerCollect from the Perks pop-up (perks)",
+    "capturedOn": [
+      "2026-12-06"
+    ],
+    "gameBuild": 1301,
+    "tier": 14,
+    "tournament": false,
+    "runs": "TowerCollect run 2026-12-06T15-03-04 battle 1 (tool commit 11b20b4; waves 1 to 36): one battle. It was started at wave 1. It ended at wave 36, killed by Boss, per the game's GAME STATS box."
+  },
+  "notes": [
+    "active is the list of perks as read; new is the perks it lists that the read before did not. raw is the perk's text as the game wrote it, perk the SDK's name TowerCollect matched it to (with the base value), pool its pool."
+  ],
+  "reads": [
+    { "wave": 36, "autoPick": true, "where": "GAME STATS", "active": [], "new": [] }
+  ]
+}
