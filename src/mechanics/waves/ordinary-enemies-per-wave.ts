@@ -12,7 +12,11 @@
  * - Gold tournament: 2.37 over 35 waves past the Intro Sprint (2.11-2.62).
  *
  * The counts are enemies destroyed, which equal those spawned only while the tower keeps up. Late in
- * a battle the tower loses, destroyed falls behind spawned, and so does the measured yield.
+ * a battle the tower loses, destroyed falls behind spawned, and so does the measured yield. On
+ * Tier 7 with Enemy Balance (six battles, 2026-12-05 to 07) this stays inside the measured 95%
+ * interval to wave 2,000; from 2,250 the STATS counts are 5% to 22% below it (141 to 166 a wave
+ * against 171 to 179), in battles that ended at waves 2,527 to 3,621. Use this for enemies
+ * spawned, and a run's own counts for enemies killed late in a battle.
  *
  * Enemy Balance multiplies the result by the caller's `enemyBalanceMult`, which is
  * `enemyBalanceSpawnMultiplier` with the card equipped: a fitted 1.612 at any level (four battles on
