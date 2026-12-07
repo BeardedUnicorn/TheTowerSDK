@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.1.0 (2026-12-07)
+
+
+### Features
+
+* **workshop:** computeInRunCardValue gives the number an in-run upgrade card shows ([17fc907](https://github.com/BeardedUnicorn/TheTowerSDK/commit/17fc907eb73cecc502dbbab7ab1fd860386b24e2))
+
 ## 4.0.1 (2026-12-07)
 
 
