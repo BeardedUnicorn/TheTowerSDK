@@ -13,7 +13,13 @@
   "notes": [
     "Each read is one rewrite of the game's export during the battle: writtenAt is when the file was written (the Mac's local time), gameplayTime and realTime the battle's two clocks in seconds, wavesSkipped and the free upgrades the battle's counters, as the export stores them."
   ],
-  "reads": [
-    { "wave": 18, "writtenAt": "2026-12-06T15-07-02-620", "gameplayTime": 611.4, "realTime": 154.8, "wavesSkipped": 0, "attackFree": 7, "defenseFree": 12, "utilityFree": 9, "gameVersion": 1301 }
-  ]
+  "trimmed": {
+    "note": "Handed over by TowerCollect's sdk-handoff with only the row fields this package's tests read (the manifest's keep for game-clock: none, so no rows). The full file stays with the runs.",
+    "rows": 1,
+    "waves": [
+      18,
+      18
+    ],
+    "kept": []
+  }
 }

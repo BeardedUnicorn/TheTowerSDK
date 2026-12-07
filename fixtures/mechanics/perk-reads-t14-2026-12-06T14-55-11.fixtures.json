@@ -13,7 +13,13 @@
   "notes": [
     "active is the list of perks as read; new is the perks it lists that the read before did not. raw is the perk's text as the game wrote it, perk the SDK's name TowerCollect matched it to (with the base value), pool its pool."
   ],
-  "reads": [
-    { "wave": 28, "autoPick": true, "where": "GAME STATS", "active": [], "new": [] }
-  ]
+  "trimmed": {
+    "note": "Handed over by TowerCollect's sdk-handoff with only the row fields this package's tests read (the manifest's keep for perk-reads: none, so no rows). The full file stays with the runs.",
+    "rows": 1,
+    "waves": [
+      28,
+      28
+    ],
+    "kept": []
+  }
 }
