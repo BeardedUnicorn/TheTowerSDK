@@ -1,0 +1,26 @@
+{
+  "description": "Every section of the STATS tab, from the battle in wave-info-panel-t7-readings-2026-12-07T09-57-22.fixtures.json, waves 1 to 3137: 190 sweeps. Every value is what the game showed.",
+  "provenance": {
+    "source": "Every section of the game's STATS tab, read by TowerCollect in one sweep (stats-sections.jsonl)",
+    "capturedOn": [
+      "2026-12-07"
+    ],
+    "gameBuild": 1301,
+    "tier": 7,
+    "tournament": false,
+    "runs": "TowerCollect runs 2026-12-07T03-30-22 battle 2 (tool commit bfda87c; waves 1 to 2198) and 2026-12-07T15-35-05 battle 1 (tool commit 4e1af94; waves 2968 to 3137): one battle. It was started at wave 1 with the first run. 2026-12-07T15-35-05 met it again at wave 2968. It ended at wave 3137, killed by Fast, per the game's GAME STATS box."
+  },
+  "notes": [
+    "sections is every STATS section as one sweep read it, each row the game's text. Of the 1878 sweeps of the battle, one is kept at wave 1, at each wave divisible by 10 and at the battle's last swept wave (3137), the first sweep of each wave where there were more.",
+    "Coins Per Hour and Cells Per Hour read \"NaN\" where the game wrote that, before any time had passed."
+  ],
+  "trimmed": {
+    "note": "Handed over by TowerCollect's sdk-handoff with only the row fields this package's tests read (the manifest's keep for stats-sweeps: none, so no rows). The full file stays with the runs.",
+    "rows": 190,
+    "waves": [
+      1,
+      3137
+    ],
+    "kept": []
+  }
+}

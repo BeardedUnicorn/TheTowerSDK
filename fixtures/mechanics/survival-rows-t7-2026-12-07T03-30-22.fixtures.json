@@ -1,0 +1,26 @@
+{
+  "description": "The STATS tab's damage and healing rows at each wave's end, from the battle in wave-info-panel-t7-readings-2026-12-07T03-30-22.fixtures.json, waves 1 to 3272: 2598 waves. Every value is what the game showed.",
+  "provenance": {
+    "source": "The STATS tab's Damage Taken, Bonus Health Gained, Health Regenerated and Damage Blocked rows, read by TowerCollect as each wave ended (survival)",
+    "capturedOn": [
+      "2026-12-07"
+    ],
+    "gameBuild": 1301,
+    "tier": 7,
+    "tournament": false,
+    "runs": "TowerCollect run 2026-12-07T03-30-22 battle 1 (tool commit bfda87c; waves 1 to 3272): one battle. It was started at wave 1. It ended at wave 3272, killed by Fast, per the game's GAME STATS box."
+  },
+  "notes": [
+    "rows are the running totals of the four sections, under \"Section/Row\" as the game names them, read as the wave ended. A wave a run did not read them on has no entry.",
+    "11 reads TowerCollect did not find complete are left out."
+  ],
+  "trimmed": {
+    "note": "Handed over by TowerCollect's sdk-handoff with only the row fields this package's tests read (the manifest's keep for survival-rows: none, so no rows). The full file stays with the runs.",
+    "rows": 2598,
+    "waves": [
+      1,
+      3272
+    ],
+    "kept": []
+  }
+}

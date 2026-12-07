@@ -1,5 +1,5 @@
 {
-  "description": "The game's export, as it was rewritten through the battle, from the battle in wave-info-panel-t7-readings-2026-12-07T02-43-48.fixtures.json, waves 19 to 19: 1 read. Every value is what the game showed.",
+  "description": "The game's export, as it was rewritten through the battle, from the battle in wave-info-panel-t7-readings-2026-12-07T02-43-48.fixtures.json, waves 19 to 311: 8 reads. Every value is what the game showed.",
   "provenance": {
     "source": "The game's own export file as it was rewritten through the battle, read by TowerCollect (gameExport): its battle clocks and counters",
     "capturedOn": [
@@ -8,17 +8,17 @@
     "gameBuild": 1301,
     "tier": 7,
     "tournament": false,
-    "runs": "TowerCollect run 2026-12-07T02-43-48 (tool commit bfda87c; waves 1 to 43): one battle. It was started at wave 1. The capture was stopped at wave 43."
+    "runs": "TowerCollect run 2026-12-07T02-43-48 (tool commit bfda87c; waves 1 to 316): one battle. It was started at wave 1. The capture was stopped at wave 316."
   },
   "notes": [
     "Each read is one rewrite of the game's export during the battle: writtenAt is when the file was written (the Mac's local time), gameplayTime and realTime the battle's two clocks in seconds, wavesSkipped and the free upgrades the battle's counters, as the export stores them."
   ],
   "trimmed": {
     "note": "Handed over by TowerCollect's sdk-handoff with only the row fields this package's tests read (the manifest's keep for game-clock: none, so no rows). The full file stays with the runs.",
-    "rows": 1,
+    "rows": 8,
     "waves": [
       19,
-      19
+      311
     ],
     "kept": []
   }

@@ -1,5 +1,5 @@
 {
-  "description": "Every section of the STATS tab, from the battle in wave-info-panel-t7-readings-2026-12-07T02-43-48.fixtures.json, waves 1 to 43: 6 sweeps. Every value is what the game showed.",
+  "description": "Every section of the STATS tab, from the battle in wave-info-panel-t7-readings-2026-12-07T02-43-48.fixtures.json, waves 1 to 316: 27 sweeps. Every value is what the game showed.",
   "provenance": {
     "source": "Every section of the game's STATS tab, read by TowerCollect in one sweep (stats-sections.jsonl)",
     "capturedOn": [
@@ -8,18 +8,18 @@
     "gameBuild": 1301,
     "tier": 7,
     "tournament": false,
-    "runs": "TowerCollect run 2026-12-07T02-43-48 (tool commit bfda87c; waves 1 to 43): one battle. It was started at wave 1. The capture was stopped at wave 43."
+    "runs": "TowerCollect run 2026-12-07T02-43-48 (tool commit bfda87c; waves 1 to 316): one battle. It was started at wave 1. The capture was stopped at wave 316."
   },
   "notes": [
-    "sections is every STATS section as one sweep read it, each row the game's text. Of the 30 sweeps of the battle, one is kept at wave 1, at each wave divisible by 10 and at the battle's last swept wave (43), the first sweep of each wave where there were more.",
+    "sections is every STATS section as one sweep read it, each row the game's text. Of the 249 sweeps of the battle, one is kept at wave 1, at each wave divisible by 10 and at the battle's last swept wave (316), the first sweep of each wave where there were more.",
     "Coins Per Hour and Cells Per Hour read \"NaN\" where the game wrote that, before any time had passed."
   ],
   "trimmed": {
     "note": "Handed over by TowerCollect's sdk-handoff with only the row fields this package's tests read (the manifest's keep for stats-sweeps: none, so no rows). The full file stays with the runs.",
-    "rows": 6,
+    "rows": 27,
     "waves": [
       1,
-      43
+      316
     ],
     "kept": []
   }
