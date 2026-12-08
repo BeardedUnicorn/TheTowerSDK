@@ -72,6 +72,7 @@ const messages = archive.messages ?? []
  */
 const V_PREFIXED = /\bv(\d+\.\d+(?:\.\d+)?)\b/i
 const BARE = /(?<![x×\d.])\b(\d+\.\d+(?:\.\d+)?)\b(?![x×%])/
+const MAJOR_ONLY = /^v(\d{1,2})\b(?![.\d])/i
 
 function versionOf(content) {
   // A later section can discuss the NEXT release (for example "A Look Ahead" in
@@ -88,8 +89,13 @@ function versionOf(content) {
   // A heading is where a release states itself; body prose is where multipliers live.
   const heading = content.split('\n').find(line => /^#+\s/.test(line))
   if (heading) {
-    const bare = BARE.exec(heading.replace(/^#+\s*/, ''))
+    const text = heading.replace(/^#+\s*/, '')
+    const bare = BARE.exec(text)
     if (bare) return bare[1]
+    // A major release is announced without a minor: "v30 Patch Notes", "V27 Update". Taken only
+    // when the heading opens with it, so a `v2` buried in a sentence is not a version.
+    const major = MAJOR_ONLY.exec(text)
+    if (major) return major[1]
   }
   return null
 }
@@ -165,10 +171,10 @@ if (notes.length > 50 && busiestCount > notes.length * 0.5) {
   )
 }
 
-const IMPLAUSIBLE = notes.filter(note => note.version && !/^(0|[1-9]|1[0-9]|2[0-9])\./.test(note.version))
+const IMPLAUSIBLE = notes.filter(note => note.version && !/^(0|[1-9]|[12][0-9]|30)(\.|$)/.test(note.version))
 if (IMPLAUSIBLE.length) {
   failures.push(
-    `${IMPLAUSIBLE.length} note(s) carry a version outside 0.x-29.x `
+    `${IMPLAUSIBLE.length} note(s) carry a version outside 0.x-30.x `
     + `(${IMPLAUSIBLE.slice(0, 3).map(n => n.version).join(', ')}). A number cut out of the middle `
     + 'of a string reads exactly like a version.',
   )

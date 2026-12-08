@@ -24,7 +24,7 @@ import type { KnowledgeEdge, KnowledgeNode } from '../substrate/types'
 const ARCHIVE = {
   origin: 'code',
   ref: '@beardedunicorn/thetowersdk/knowledge PATCH_NOTES, ingested from the official announcement channel',
-  verifiedAt: '2026-11-25',
+  verifiedAt: '2026-12-07',
 } as const
 
 const COVERAGE = `${PATCH_NOTES_SOURCE.notes} notes, ${PATCH_NOTES_SOURCE.earliest.slice(0, 10)} to ${PATCH_NOTES_SOURCE.latest.slice(0, 10)}`
@@ -44,8 +44,13 @@ const LATEST_ARCHIVED_VERSION = [...PATCH_NOTES].reverse().find(note => note.ver
  *
  * On 2026-11-25 the channel was read again and the archive brought level with it: 29.2.2
  * (1573850127008014367) and 29.2.3 (1574821572844200137, posted 2026-11-24) are both in.
+ *
+ * On 2026-12-07, the day v30 (build 1320) reached players, the channel was read again and the
+ * three-message v30 preview forwarded on 2026-12-04 was added: 1578514616563007539 (The Dome, Perk
+ * Presets, dual game instances), 1578514617842278462 (changelog, gameplay bugfixes) and
+ * 1578514619566391398 (visual and UI fixes). No separate release-day post existed yet.
  */
-const NEWEST_KNOWN_NOTE_POSTED = '2026-11-24'
+const NEWEST_KNOWN_NOTE_POSTED = '2026-12-04'
 const ARCHIVE_IS_BEHIND = PATCH_NOTES_SOURCE.latest.slice(0, 10) < NEWEST_KNOWN_NOTE_POSTED
 
 export const PATCH_NOTE_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [

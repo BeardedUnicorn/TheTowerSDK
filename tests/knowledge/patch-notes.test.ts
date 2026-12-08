@@ -37,14 +37,14 @@ describe('the patch-note archive', () => {
     /*
      * `\bv?(\d+\.\d+…)` is case-sensitive, so "V26.1.2" did not match at the capital V, and with
      * no word boundary between `V` and `2` the match began mid-number and returned `1.2`. Real
-     * versions here are 0.x through 29.x.
+     * versions here are 0.x through 30.x.
      */
     const impossible = PATCH_NOTES
       .filter(note => note.version)
-      .filter(note => !/^(0|[1-9]|1[0-9]|2[0-9])\./.test(note.version!))
+      .filter(note => !/^(0|[1-9]|[12][0-9]|30)(\.|$)/.test(note.version!))
     expect(
       impossible.map(note => `${note.version} — ${note.title}`),
-      'a version outside 0.x–29.x means the number was cut out of the middle of something',
+      'a version outside 0.x–30.x means the number was cut out of the middle of something',
     ).toEqual([])
   })
 
@@ -101,6 +101,24 @@ describe('the patch-note archive', () => {
       ['1574821572844200137', '2026-11-24'],
     ])
     expect(PATCH_NOTES_SOURCE.latest >= '2026-11-24T16:18:41.736000+00:00').toBe(true)
+  })
+
+  it('reaches the v30 preview: three messages, the first one carrying the version', () => {
+    expect(patchNotesForVersion('30').map(note => [note.id, note.postedAt.slice(0, 10)])).toEqual([
+      ['1578514616563007539', '2026-12-04'],
+    ])
+    const continuations = PATCH_NOTES.filter(note => [
+      '1578514617842278462',
+      '1578514619566391398',
+    ].includes(note.id))
+    expect(continuations.map(note => note.version)).toEqual([null, null])
+    expect(whenIntroduced('The Dome')?.id).toBe('1578514616563007539')
+    expect(PATCH_NOTES_SOURCE.latest >= '2026-12-04T20:53:32.688000+00:00').toBe(true)
+  })
+
+  it('reads a major release that states no minor version', () => {
+    // "v30 Patch Notes", "v29 Patch Notes", "v28 Update", "V27 Update": the heading opens with it.
+    expect(patchNoteVersions()).toEqual(expect.arrayContaining(['27', '28', '29', '30']))
   })
 
   it('answers when something was introduced, from the developers own words', () => {
