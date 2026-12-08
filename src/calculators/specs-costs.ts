@@ -182,15 +182,15 @@ export const COST_CALCULATORS: readonly CalculatorSpec[] = [
     symbol: 'sumUltimateWeaponUnlockStones',
     because:
       'An unlock is priced by how many weapons are already owned, not by which weapon it is, so the '
-      + 'cost of the next three depends only on the count. All nine come to 9,705 stones.',
+      + 'cost of the next three depends only on the count. All ten come to 13,355 stones.',
     params: [
-      { name: 'ownedFrom', kind: 'number', describes: 'weapons owned now, 0 to 9' },
-      { name: 'ownedTo', kind: 'number', describes: 'weapons owned afterwards, 0 to 9' },
+      { name: 'ownedFrom', kind: 'number', describes: 'weapons owned now, 0 to 10' },
+      { name: 'ownedTo', kind: 'number', describes: 'weapons owned afterwards, 0 to 10' },
     ],
     returns: { kind: 'number', unit: 'stones', nullable: true, describes: 'total stones for those purchases' },
     invariants: [
       'returns 0 when the two counts are equal',
-      'returns null for a count that is not a whole number from 0 to 9, or ownedTo below ownedFrom',
+      'returns null for a count that is not a whole number from 0 to 10, or ownedTo below ownedFrom',
     ],
     reads: ['uw.ownedCount', 'uw.nextUnlockStoneCost'],
     produces: ['uw.unlockStonesBetween'],
@@ -204,16 +204,16 @@ export const COST_CALCULATORS: readonly CalculatorSpec[] = [
     symbol: 'sumUltimateWeaponPlusUnlockStones',
     because:
       'Pluses can be bought in any order and each one raises the price of the next, so the total '
-      + 'depends on the count alone. All nine come to 14,650 stones.',
+      + 'depends on the count alone. All ten come to 19,450 stones.',
     params: [
-      { name: 'ownedFrom', kind: 'number', describes: 'pluses owned now, 0 to 9' },
-      { name: 'ownedTo', kind: 'number', describes: 'pluses owned afterwards, 0 to 9' },
+      { name: 'ownedFrom', kind: 'number', describes: 'pluses owned now, 0 to 10' },
+      { name: 'ownedTo', kind: 'number', describes: 'pluses owned afterwards, 0 to 10' },
     ],
     returns: { kind: 'number', unit: 'stones', nullable: true, describes: 'total stones for those purchases' },
     invariants: [
       'returns 0 when the two counts are equal',
-      'returns null for a count that is not a whole number from 0 to 9, or ownedTo below ownedFrom',
-      'prices the purchases only — it does not check that all nine weapons are owned, which the game requires first',
+      'returns null for a count that is not a whole number from 0 to 10, or ownedTo below ownedFrom',
+      'prices the purchases only — it does not check that every weapon is owned, which the game requires first',
     ],
     reads: ['uw.plusOwnedCount', 'uw.nextPlusUnlockStoneCost'],
     produces: ['uw.plusUnlockStonesBetween'],

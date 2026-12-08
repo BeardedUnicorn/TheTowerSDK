@@ -22,8 +22,8 @@ import { harmonyTreeNodes, powerTreeNodes } from '../../src/data/vault/tree'
  */
 describe('the v29 vault reference tables', () => {
   it('records its source and cross-check', () => {
-    expect(VAULT_V29_PROVENANCE).toContain('v29.2.1')
-    expect(VAULT_V29_PROVENANCE).toContain('facts/v29.2.1/vault-upgrades.json')
+    expect(VAULT_V29_PROVENANCE).toContain('v30.0.0')
+    expect(VAULT_V29_PROVENANCE).toContain('facts/v30.0.0/vault-upgrades.json')
     expect(VAULT_V29_PROVENANCE).toMatch(/mytower/i)
     // Every row is pinned to game data by vault-v29-facts.test.ts; the flag gates nothing.
     expect(VAULT_V29_VERIFIED).toBe(true)
@@ -42,9 +42,10 @@ describe('the v29 vault reference tables', () => {
   })
 
   it('has the expected node counts for the v29 release', () => {
-    // Harmony has 34 released upgrades over 7 groups and Power has 47 over 4. Cards gained Elite
-    // Balance Toggle (1320) in v29.1.4. The two excluded Bastion nodes are checked separately below.
-    expect(VAULT_V29_HARMONY.upgrades.length).toBe(34)
+    // Harmony has 35 released upgrades over 7 groups and Power has 47 over 4. Cards gained Elite
+    // Balance Toggle (1320) in v29.1.4 and Gameplay gained Perk Presets (2400) in v30. The two
+    // excluded Bastion nodes are checked separately below.
+    expect(VAULT_V29_HARMONY.upgrades.length).toBe(35)
     expect(VAULT_V29_POWER.upgrades.length).toBe(47)
     const cards = VAULT_V29_HARMONY.upgrades.filter(u => u.category === 'Cards')
     expect(cards.length).toBe(11)

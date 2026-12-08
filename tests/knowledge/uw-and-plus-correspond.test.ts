@@ -50,9 +50,11 @@ describe('the two ultimate-weapon compartments correspond', () => {
 })
 
 describe('ultimate weapon stone claims hold together', () => {
-  it('the unlock ladder has one rung per weapon', () => {
-    expect(ULTIMATE_WEAPON_STONE_COST).toHaveLength(Object.keys(ULTIMATE_WEAPON_STATS).length)
-    expect(UW_PLUS_UNLOCK_STONE_COST).toHaveLength(Object.keys(UW_PLUS_ABILITIES).length)
+  it('the unlock ladder has one rung per weapon, The Dome included', () => {
+    // Game v30 added The Dome and a tenth rung to each ladder. Its stats and its plus are not in
+    // these tables yet, because their level costs were not read.
+    expect(ULTIMATE_WEAPON_STONE_COST).toHaveLength(Object.keys(ULTIMATE_WEAPON_STATS).length + 1)
+    expect(UW_PLUS_UNLOCK_STONE_COST).toHaveLength(Object.keys(UW_PLUS_ABILITIES).length + 1)
   })
 
   it('the stated unlock totals are the sums of their own ladders', () => {

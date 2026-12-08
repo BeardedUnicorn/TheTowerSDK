@@ -40,8 +40,11 @@ const CATALOG_UW = {
  */
 export { ULTIMATE_WEAPON_UNLOCK_STONE_COSTS_BY_OWNED as ULTIMATE_WEAPON_STONE_COST } from '../../data/ultimate-weapons/unlocks'
 
-/** All nine weapons cost this many stones to unlock in total. */
-export const ULTIMATE_WEAPON_TOTAL_STONE_COST = 9705
+/** Stones to unlock every weapon: 9,705 for the nine before game v30, 3,650 for The Dome. */
+export const ULTIMATE_WEAPON_TOTAL_STONE_COST = 13_355
+
+/** The v30 patch notes and what was read from the build 1320 game files and export. */
+const GAME_V30_UW = { origin: 'game', ref: 'game v30.0.0 (build 1320), facts/v30.0.0/ultimate-weapons.json; patch note 1578514616563007539', sourceVersion: 'v30.0.0', verifiedAt: '2026-12-07' } as const
 
 /**
  * The three upgradable stats each weapon actually has, in order.
@@ -260,25 +263,28 @@ export const ULTIMATE_WEAPON_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     label: 'Ultimate weapon',
     kind: 'system',
     summary:
-      'One of nine abilities bought with stones, each with exactly three upgradable stats. They '
-      + 'fire automatically when their cooldown reaches zero. Not all of them deal damage.',
+      'One of ten abilities bought with stones, each with exactly three upgradable stats. They '
+      + 'fire automatically when their cooldown reaches zero. Not all of them deal damage. Game v30 '
+      + 'added the tenth, The Dome; this SDK has the full stone ladder of the other nine.',
     traps: [
-      'There are exactly nine. A tenth entry means a perk-granted weapon or a mis-parse.',
+      'There are ten since game v30 (build 1320), which added The Dome in save slot 9. Before v30 '
+      + 'there were nine, and a tenth entry in an older save means a perk-granted weapon or a mis-parse.',
+      'THE DOME HAS NO STONE LADDER HERE YET. `uwStoneChartData` and every total derived from it '
+      + 'cover the nine older weapons. Read from the v30 game files: The Dome\'s maximum levels '
+      + '(Block % 35, Amplification 19, Cooldown 25, Preservation 10) and its Block % at every '
+      + 'level. Not read: the stone cost of any level, so it cannot be priced.',
       'Buying offers three random choices and the price depends on how many you already own — the '
       + 'cost is positional, not per-weapon.',
       'Toggling off and on resets the cooldown, and a run allows only 40 toggles.',
-      `Maxing every stat on all nine weapons costs ${ULTIMATE_WEAPON_STONES_TO_MAX_ALL.toLocaleString()} stones, on top of `
-      + `the ${ULTIMATE_WEAPON_TOTAL_STONE_COST.toLocaleString()} to unlock them. Quoting the unlock cost as "the cost of `
+      `Maxing every stat on the nine weapons before The Dome costs ${ULTIMATE_WEAPON_STONES_TO_MAX_ALL.toLocaleString()} stones, on top of `
+      + `the ${ULTIMATE_WEAPON_TOTAL_STONE_COST.toLocaleString()} to unlock all ten. Quoting the unlock cost as "the cost of `
       + 'ultimate weapons" understates it by an order of magnitude.',
     ],
     implementedBy: ['uwStoneChartData', 'ULTIMATE_WEAPON_CATALOG_ASSERTIONS', 'ULTIMATE_WEAPON_UNLOCK_STONE_COSTS_BY_OWNED', 'getNextUltimateWeaponStoneCost'],
     assertions: [
       { subject: 'ultimateWeapon', predicate: 'weaponCount', value: Object.keys(uwStoneChartData).length, provenance: CATALOG_UW },
-      { subject: 'ultimateWeapon', predicate: 'totalUnlockStoneCost', value: ULTIMATE_WEAPON_TOTAL_STONE_COST, provenance: {
-  origin: 'wiki',
-  ref: 'Ultimate Weapons',
-  verifiedAt: '2026-08-16',
-} },
+      { subject: 'ultimateWeapon', predicate: 'totalUnlockStoneCost', value: ULTIMATE_WEAPON_TOTAL_STONE_COST, provenance: GAME_V30_UW },
+      { subject: 'ultimateWeapon', predicate: 'weaponCountSinceV30', value: 10, provenance: GAME_V30_UW },
       { subject: 'ultimateWeapon', predicate: 'stonesToMaxEveryStat', value: ULTIMATE_WEAPON_STONES_TO_MAX_ALL, provenance: CATALOG_UW },
       { subject: 'ultimateWeapon', predicate: 'toggleLimitPerRun', value: ULTIMATE_WEAPON_TOGGLE_LIMIT, provenance: {
   origin: 'wiki',
@@ -290,7 +296,7 @@ export const ULTIMATE_WEAPON_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       // checkable of their own, so asking the oracle about one weapon returned
       // prose while the numbers sat on the parent.
     ],
-    sources: [WIKI_UW, CATALOG_UW],
+    sources: [WIKI_UW, CATALOG_UW, GAME_V30_UW],
   },
   {
     id: 'ultimateWeapon.stat',

@@ -1,0 +1,58 @@
+{
+  "gameVersion": "v30.0.0",
+  "build": 1320,
+  "dataVersion": 37,
+  "checkedAt": "2026-12-07",
+  "note": "Changes the v30 patch notes announce that were not read from the game files or an export. Each is the developers' statement (message ids 1578514616563007539 and 1578514617842278462), recorded so it is not mistaken for a checked value.",
+  "labs": [
+    {
+      "lab": "Presets",
+      "slug": "card_presets",
+      "change": "A sixth level, Perk Presets, unlocking two perk presets.",
+      "stated": {
+        "cost": "350T coins"
+      },
+      "notRead": [
+        "research time"
+      ]
+    },
+    {
+      "lab": "First Perk Choice",
+      "slug": "first_perk_choice",
+      "change": "Two new levels, three in all: one guaranteed perk for each of the first three perk choices.",
+      "notRead": [
+        "cost and research time of levels 2 and 3"
+      ]
+    },
+    {
+      "lab": "Ban Perks",
+      "slug": "ban_perks",
+      "change": "One more level, nine bans in all.",
+      "notRead": [
+        "cost and research time of level 9"
+      ]
+    }
+  ],
+  "enemies": [
+    {
+      "enemy": "Fleet",
+      "change": "Mass stops growing at 10x the starting mass."
+    },
+    {
+      "enemy": "Overcharge",
+      "change": "Enemy Attack Speed slow applies from spawn until its first shot; after that it clears all attack speed reduction and is immune to slows. Each new Overcharge is slowed as normal."
+    }
+  ],
+  "heat": {
+    "change": "Heat calculates its level after Intro Sprint or Wave Skip is applied; each Heat step comes one wave earlier during Intro Sprint. Applies in tournaments too."
+  },
+  "ultimateWeaponChoice": {
+    "change": "Golden Tower Guarantee: until Golden Tower has been offered, it appears as an option for the third weapon (fewer than three owned) or in the next set of options (three or more owned). Passing on it ends the guarantee."
+  },
+  "tournaments": {
+    "change": "A tournament can be entered while one Tier or Dissonant run is paused, with the same preset or, with Global Presets, the assigned Tournament preset."
+  },
+  "dailyMissions": {
+    "change": "'Buy 1 workshop upgrade' counts ultimate weapon upgrades."
+  }
+}

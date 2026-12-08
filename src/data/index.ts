@@ -79,7 +79,7 @@ export {
  * that need them and are deliberately not part of this entry point. Widening the barrel to reach
  * one dataset would publish a dozen others by accident.
  *
- * Every row matches game data v29.2.1, pinned to facts/v29.2.1/vault-upgrades.json, so
+ * Every row matches game data v30.0.0, pinned to facts/v30.0.0/vault-upgrades.json, so
  * `VAULT_V29_VERIFIED` is true.
  */
 export {

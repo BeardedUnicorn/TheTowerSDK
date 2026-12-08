@@ -50,18 +50,33 @@ describe('the next ultimate weapon and plus, from the save\'s unlock flags', () 
     })
   })
 
-  it('has no next weapon once all nine are owned, and prices the plus by pluses owned', () => {
+  it('has no next weapon once all ten are owned, and prices the plus by pluses owned', () => {
     const weapons = readUltimateWeaponsFromSaveRoot({
-      ultimateWeaponUnlocked: flags(9, 9),
-      ultimateWeaponPlusUnlocked: flags(9, 3),
+      ultimateWeaponUnlocked: flags(10, 10),
+      ultimateWeaponPlusUnlocked: flags(10, 3),
     })!
     expect(weapons).toMatchObject({
-      ownedCount: 9,
+      ownedCount: 10,
       nextUnlockStoneCost: null,
       allWeaponsOwned: true,
       plusOwnedCount: 3,
       nextPlusUnlockStoneCost: 975,
     })
+  })
+
+  it('prices The Dome as the tenth weapon for an account that owns the nine before it', () => {
+    const weapons = readUltimateWeaponsFromSaveRoot({
+      ultimateWeaponUnlocked: flags(10, 9),
+      ultimateWeaponPlusUnlocked: flags(10, 9),
+    })!
+    expect(weapons).toMatchObject({
+      ownedCount: 9,
+      nextUnlockStoneCost: 3650,
+      allWeaponsOwned: false,
+      plusOwnedCount: 9,
+      nextPlusUnlockStoneCost: 4800,
+    })
+    expect(weapons.warnings).toEqual([])
   })
 
   it('does not price from a list it could not read, rather than counting the rest', () => {

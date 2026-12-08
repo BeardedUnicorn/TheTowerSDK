@@ -32,14 +32,20 @@
 
 /**
  * Power stones to unlock the next ultimate weapon, indexed by how many are already owned: the
- * first costs 5, the ninth 3000. Read off the wiki's "Ultimate Weapons" page on 2026-08-16.
+ * first costs 5, the ninth 3000, the tenth 3650. The first nine were read off the wiki's
+ * "Ultimate Weapons" page on 2026-08-16; all ten are in game data v30.0.0 (build 1320).
+ *
+ * Game v30 added a tenth weapon, The Dome, and a tenth entry to this ladder and the plus ladder
+ * below: 3650 and 4800. Both were read from game data v30.0.0, where the first nine entries are
+ * unchanged from build 1301, and the v30 patch notes state the same two numbers
+ * (facts/v30.0.0/ultimate-weapons.json).
  */
-export const ULTIMATE_WEAPON_UNLOCK_STONE_COSTS_BY_OWNED = [5, 50, 150, 300, 800, 1250, 1750, 2400, 3000] as const
+export const ULTIMATE_WEAPON_UNLOCK_STONE_COSTS_BY_OWNED = [5, 50, 150, 300, 800, 1250, 1750, 2400, 3000, 3650] as const
 
 /**
  * Stones for the next ultimate weapon when `owned` are already unlocked.
  *
- * `null` once all nine are owned, and for a count that is not a whole number from 0 to 9 — a
+ * `null` once all ten are owned, and for a count that is not a whole number from 0 to 10 — a
  * negative or fractional count is a caller's mistake, and answering it with the nearest price
  * would hide that.
  */
@@ -50,18 +56,20 @@ export function getNextUltimateWeaponStoneCost(owned: number): number | null {
 
 /**
  * Power stones to unlock the next ultimate weapon plus, indexed by how many pluses are already
- * owned: the first costs 500, the ninth 3800, 14,650 for all nine. Read off the wiki's
- * "Ultimate Weapons/Ultimate Weapon Plus" page (Unlocking) on 2026-11-24.
+ * owned: the first costs 500, the ninth 3800, the tenth 4800, 19,450 for all ten. The first nine
+ * were read off the wiki's "Ultimate Weapons/Ultimate Weapon Plus" page (Unlocking) on
+ * 2026-11-24; all ten are in game data v30.0.0 (build 1320).
  *
- * The page also says pluses can be bought only once all nine weapons are owned. This array does
- * not encode that gate; it prices the purchase once it is open.
+ * The page also says pluses can be bought only once all nine weapons are owned. It was written
+ * before The Dome, and whether v30 asks for all ten has not been read. This array does not
+ * encode that gate; it prices the purchase once it is open.
  */
-export const UW_PLUS_UNLOCK_STONE_COSTS_BY_OWNED = [500, 625, 750, 975, 1250, 1650, 2200, 2900, 3800] as const
+export const UW_PLUS_UNLOCK_STONE_COSTS_BY_OWNED = [500, 625, 750, 975, 1250, 1650, 2200, 2900, 3800, 4800] as const
 
 /**
  * Stones for the next ultimate weapon plus when `ownedPlusCount` pluses are already unlocked.
  *
- * `null` once all nine are owned, and for a count that is not a whole number from 0 to 9, for
+ * `null` once all ten are owned, and for a count that is not a whole number from 0 to 10, for
  * the same reason as {@link getNextUltimateWeaponStoneCost}.
  */
 export function getNextUltimateWeaponPlusStoneCost(ownedPlusCount: number): number | null {
@@ -90,8 +98,9 @@ function sumUnlockLadder(
  * Stones to go from owning `ownedFrom` ultimate weapons to owning `ownedTo`.
  *
  * Each purchase is priced by how many are already owned, so this is the sum of the ladder's
- * entries `ownedFrom` up to, not including, `ownedTo`: `(0, 9)` is all nine, 9,705 stones.
- * `0` when the two are equal; `null` for a count that is not a whole number from 0 to 9, or
+ * entries `ownedFrom` up to, not including, `ownedTo`: `(0, 9)` is the first nine, 9,705 stones,
+ * and `(0, 10)` all ten, 13,355. `0` when the two are equal; `null` for a count that is not a
+ * whole number from 0 to 10, or
  * `ownedTo` below `ownedFrom`.
  */
 export function sumUltimateWeaponUnlockStones(ownedFrom: number, ownedTo: number): number | null {
@@ -100,10 +109,10 @@ export function sumUltimateWeaponUnlockStones(ownedFrom: number, ownedTo: number
 
 /**
  * Stones to go from owning `ownedFrom` ultimate weapon pluses to owning `ownedTo`: `(0, 9)` is
- * all nine, 14,650 stones.
+ * the first nine, 14,650 stones, and `(0, 10)` all ten, 19,450.
  *
- * Prices the purchases only. The game offers pluses once all nine weapons are owned, and this
- * does not check that.
+ * Prices the purchases only. The game offers pluses once every weapon is owned (nine before v30;
+ * whether v30 asks for the tenth has not been read), and this does not check that.
  */
 export function sumUltimateWeaponPlusUnlockStones(ownedFrom: number, ownedTo: number): number | null {
   return sumUnlockLadder(getNextUltimateWeaponPlusStoneCost, ownedFrom, ownedTo)

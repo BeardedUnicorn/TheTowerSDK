@@ -113,8 +113,9 @@ describe('guardian chip stat costs', () => {
 
 describe('ultimate weapon unlock ladders', () => {
   it('sums the published ladder', () => {
-    expect([...ULTIMATE_WEAPON_UNLOCK_STONE_COSTS_BY_OWNED]).toEqual([5, 50, 150, 300, 800, 1250, 1750, 2400, 3000])
+    expect([...ULTIMATE_WEAPON_UNLOCK_STONE_COSTS_BY_OWNED]).toEqual([5, 50, 150, 300, 800, 1250, 1750, 2400, 3000, 3650])
     expect(sumUltimateWeaponUnlockStones(0, 9)).toBe(9705)
+    expect(sumUltimateWeaponUnlockStones(0, 10)).toBe(13355)
     expect(sumUltimateWeaponUnlockStones(0, 1)).toBe(5)
     // With six owned the workshop showed "New Ultimate Weapon 1750".
     expect(sumUltimateWeaponUnlockStones(6, 7)).toBe(1750)
@@ -123,7 +124,8 @@ describe('ultimate weapon unlock ladders', () => {
 
   it('sums the plus ladder to the total the chart prints', () => {
     expect(sumUltimateWeaponPlusUnlockStones(0, 9)).toBe(14650)
-    expect(uwPlusUnlockTotal).toBe('14650')
+    expect(sumUltimateWeaponPlusUnlockStones(0, 10)).toBe(19450)
+    expect(uwPlusUnlockTotal).toBe('19450')
     expect(sumUltimateWeaponPlusUnlockStones(0, 1)).toBe(500)
     expect(sumUltimateWeaponPlusUnlockStones(8, 9)).toBe(3800)
   })
@@ -135,7 +137,7 @@ describe('ultimate weapon unlock ladders', () => {
   })
 
   it('refuses a count the game cannot have', () => {
-    expect(sumUltimateWeaponUnlockStones(0, 10)).toBeNull()
+    expect(sumUltimateWeaponUnlockStones(0, 11)).toBeNull()
     expect(sumUltimateWeaponUnlockStones(-1, 2)).toBeNull()
     expect(sumUltimateWeaponUnlockStones(4, 2)).toBeNull()
     expect(sumUltimateWeaponPlusUnlockStones(0, 9.5)).toBeNull()

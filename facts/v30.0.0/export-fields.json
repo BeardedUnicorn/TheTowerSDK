@@ -1,0 +1,108 @@
+{
+  "gameVersion": "v30.0.0",
+  "build": 1320,
+  "dataVersion": 37,
+  "checkedAt": "2026-12-07",
+  "note": "What a build 1320 tool export holds that a build 1301 export does not, by structure only. Compared: an export written by build 1320 on 2026-12-07 against one written by build 1301 the same day, same account. No field was removed or renamed, and no nested key other than those listed appeared.",
+  "exportVersion": 1,
+  "topLevelFieldCount": {
+    "build1301": 456,
+    "build1320": 460
+  },
+  "newTopLevelFields": [
+    {
+      "name": "FirstPerkIndices",
+      "type": "int[3]",
+      "note": "One perk index per First Perk Choice level, -1 for an empty slot. FirstPerkIndex is still written and equals the first entry."
+    },
+    {
+      "name": "PerkPresets",
+      "type": "list[5]",
+      "elementKeys": [
+        "PresetName",
+        "FirstPerkIndices",
+        "FirstPerkIndex",
+        "BannedPerkIndices",
+        "AutoPickOrder"
+      ],
+      "note": "Five presets, named Preset 1 to Preset 5 by default: two from the lab and three from the vault."
+    },
+    {
+      "name": "CurrentPerkPreset",
+      "type": "int"
+    },
+    {
+      "name": "TotalDamageBySmiteThisRound",
+      "type": "double"
+    }
+  ],
+  "grownLists": [
+    {
+      "name": "UltimateWeaponUnlocked",
+      "from": 9,
+      "to": 10
+    },
+    {
+      "name": "UltimateWeaponOn",
+      "from": 9,
+      "to": 10
+    },
+    {
+      "name": "UltimateWeaponPlusUnlocked",
+      "from": 9,
+      "to": 10
+    },
+    {
+      "name": "UltimateWeaponPlusOn",
+      "from": 9,
+      "to": 10
+    },
+    {
+      "name": "UltimateWeaponPlusLevel",
+      "from": 9,
+      "to": 10
+    },
+    {
+      "name": "UltimateWeaponLevel",
+      "from": 27,
+      "to": 30
+    },
+    {
+      "name": "UltimateWeaponSelectedLevel",
+      "from": 27,
+      "to": 30
+    },
+    {
+      "name": "BannedPerksIndex",
+      "from": 8,
+      "to": 9
+    },
+    {
+      "name": "AutoPickOrder",
+      "from": 34,
+      "to": 35,
+      "added": [
+        29
+      ]
+    }
+  ],
+  "newNestedKeys": [
+    {
+      "path": "GlobalPresets[].PerksIndex",
+      "type": "int"
+    },
+    {
+      "path": "BattleHistory[].SmiteDamage",
+      "type": "double"
+    },
+    {
+      "path": "BattleHistory[].TheDomeBlocked",
+      "type": "double"
+    }
+  ],
+  "unchanged": [
+    "Vault (UnlockedGroups, UpgradesLevel keyed by vault id)",
+    "PerkLevel (50 entries)",
+    "HarmonyNodesUnlocked"
+  ]
+}

@@ -74,7 +74,7 @@ export const GAME_VERSION_TIMELINE: readonly GameVersionWindow[] = [
   {
     version: 'v29.2.0',
     from: '2026-11-16',
-    until: null,
+    until: '2026-12-06',
     basis:
       'v29.2 rolled out 2026-11-16 (patch note 1571908549376872459); build 1286 confirmed in an '
       + 'official export written 2026-11-18. Covers hotfix 29.2.1 (1572999340027420755, build 1294, '
@@ -83,6 +83,16 @@ export const GAME_VERSION_TIMELINE: readonly GameVersionWindow[] = [
       + 'validation only; build 1296 confirmed in an official export written 2026-11-23, and hotfix '
       + '29.2.3 (1574821572844200137, build 1301, 2026-11-24), announced as a fix to new players being '
       + 'shown the login screen only; build 1301 confirmed in an official export written 2026-11-25.',
+  },
+  {
+    version: 'v30.0.0',
+    from: '2026-12-07',
+    until: null,
+    basis:
+      'The v30 preview was posted 2026-12-04 for release the following week (patch note '
+      + '1578514616563007539). Build 1320 (30.0.0) was installed on 2026-12-07, and an official '
+      + 'export written that day carries build 1320 at data version 37; a build 1301 export was '
+      + 'written by the same account earlier the same day. facts/v30.0.0 was read from this build.',
   },
 ]
 

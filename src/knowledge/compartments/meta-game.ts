@@ -119,7 +119,9 @@ export const META_GAME_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     traps: [
       'One ticket, one run, and only the HIGHEST WAVE of that run is submitted. Total damage, '
       + 'coins and time are irrelevant to placement.',
-      'A tournament cannot be joined during an active run.',
+      'Since game v30 a tournament can be entered while one Tier or Dissonant run is paused, with '
+      + 'the same preset or, with Global Presets, the assigned Tournament preset (patch note '
+      + '1578514616563007539). Before v30 a tournament could not be joined during an active run.',
       'Tickets: one free per tournament, then 10 gems for the next and +10 gems for each after — '
       + 'the cost escalates rather than staying flat.',
       'Tied players all receive the reward of the LOWEST rank among them, not the highest.',

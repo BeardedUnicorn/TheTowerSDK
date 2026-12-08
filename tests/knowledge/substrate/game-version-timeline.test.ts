@@ -28,13 +28,16 @@ describe('game version timeline', () => {
     expect(gameVersionOn('2026-08-27')).toBe('v29.0.0')
     expect(gameVersionOn('2026-10-15')).toBe('v29.1.0')
     expect(gameVersionOn('2026-11-16')).toBe('v29.2.0')
+    expect(gameVersionOn('2026-12-06')).toBe('v29.2.0')
+    expect(gameVersionOn('2026-12-07')).toBe('v30.0.0')
     expect(gameVersionOn('2026-06-29')).toBeNull()
     expect(gameVersionOn(undefined)).toBeNull()
   })
 
   it('flags a claim read before the current build', () => {
-    expect(CURRENT_GAME_VERSION).toBe('v29.2.0')
+    expect(CURRENT_GAME_VERSION).toBe('v30.0.0')
     expect(readAgainstOlderBuild('2026-08-16')).toBe(true)
-    expect(readAgainstOlderBuild('2026-11-18')).toBe(false)
+    expect(readAgainstOlderBuild('2026-11-18')).toBe(true)
+    expect(readAgainstOlderBuild('2026-12-07')).toBe(false)
   })
 })

@@ -767,6 +767,10 @@ disambiguation:
       'They do NOT take normal-enemy slots: each fleet type has its own cap of 10, and their escorts '
       + 'a pool of 30, since v28.3 (patch note 1521195318136275124; wiki "Enemies", read 2026-11-18). '
       + 'A model that lets fleets crowd out ordinary spawns undercounts normal kills on fleet tiers.',
+      'Since game v30 a fleet enemy\'s mass stops growing at 10x its starting mass, and Overcharge '
+      + 'is slowed by Enemy Attack Speed only from spawn until its first shot: after that it clears '
+      + 'all attack speed reduction and is immune to slows (patch note 1578514617842278462, as '
+      + 'announced; not measured).',
     ],
     implementedBy: ['FLEET_ENEMY_FACTS', 'FLEET_ENEMY_TYPE_FACTS', 'FLEET_SPAWN_ROWS', 'FLEET_REWARD_ROWS'],
     assertions: [

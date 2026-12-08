@@ -752,6 +752,27 @@ export const ULTIMATE_WEAPON_IMPORT_CATALOG = [
       'plusOn': 'ultimateWeaponPlusOn',
     },
   },
+  {
+    // Added by hand for game v30 (build 1320), where every per-weapon save array grew from 9 to
+    // 10 entries. The names are the game's own text (4112 "The Dome", 4113 "Preservation").
+    // `upgradeNames` and the two max levels are null: this catalog's own source was not read
+    // again, and the other rows' `upgradeNames` are mis-sliced anyway (see
+    // IDS_UW_CATALOG_UPGRADE_NAMES_ARE_MIS_SLICED).
+    'index': 9,
+    'name': 'The Dome',
+    'plusName': 'Preservation',
+    'upgradeNames': null,
+    'maxLevel': null,
+    'plusMaxLevel': null,
+    'saveFields': {
+      'level': 'ultimateWeaponLevel',
+      'unlocked': 'ultimateWeaponUnlocked',
+      'active': 'ultimateWeaponOn',
+      'plusLevel': 'ultimateWeaponPlusLevel',
+      'plusUnlocked': 'ultimateWeaponPlusUnlocked',
+      'plusOn': 'ultimateWeaponPlusOn',
+    },
+  },
 ] as const
 
 /** Save botsUnlocked[i] / botsActive[i] / botsLevel flat index → bot identity. */

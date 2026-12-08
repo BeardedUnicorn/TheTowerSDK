@@ -46,12 +46,20 @@ const DECODER_RENAMED_KEYS: ReadonlySet<string> = new Set(['inventory'])
  * returns as it did for build 1296. The game's English text table is unchanged, all 4,515 entries.
  * Of the game tables, the vault upgrades, card values, daily mission goals and bot formulas were
  * read again from build 1301 and match; the others were not read again, and no screen was.
+ *
+ * v30.0.0 (build 1320, patch notes 1578514616563007539 onward) raised the data version from 35 to
+ * 37. A build 1320 export written 2026-12-07 has 460 fields, four of them new: `firstPerkIndices`,
+ * `perkPresets`, `currentPerkPreset` and `totalDamageBySmiteThisRound`. Every per-weapon ultimate
+ * weapon array has a tenth entry for The Dome (`ultimateWeaponLevel` 27 -> 30), `bannedPerksIndex`
+ * has a ninth slot, `autoPickOrder` a 35th entry (perk 29), each Global Preset a `PerksIndex`, and
+ * each battle-history row `SmiteDamage` and `TheDomeBlocked`. No field was removed or renamed.
+ * What was and was not read again from the build 1320 game files is in facts/v30.0.0/.
  */
 export const NEWEST_CHECKED_EXPORT = {
   exportVersion: 1,
-  versionNumber: 1301,
-  dataVersion: 35,
-  gameVersion: 'v29.2.3',
+  versionNumber: 1320,
+  dataVersion: 37,
+  gameVersion: 'v30.0.0',
 } as const
 
 const EXPORT_INFO_KEYS = ['exportVersion', 'exportedAt', 'versionNumber', 'dataVersion'] as const

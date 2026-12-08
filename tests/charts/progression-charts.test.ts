@@ -119,15 +119,17 @@ describe('the ultimate weapon unlock ladder chart', () => {
 
   it('prints the published prices by count owned', () => {
     expect(dataset?.rows.map(row => row[column(dataset, 'Next Weapon')]))
-      .toEqual([5, 50, 150, 300, 800, 1250, 1750, 2400, 3000])
+      .toEqual([5, 50, 150, 300, 800, 1250, 1750, 2400, 3000, 3650])
     expect(dataset?.rows.map(row => row[column(dataset, 'Next Plus')]))
-      .toEqual([500, 625, 750, 975, 1250, 1650, 2200, 2900, 3800])
+      .toEqual([500, 625, 750, 975, 1250, 1650, 2200, 2900, 3800, 4800])
   })
 
-  it('ends its running totals at the cost of all nine', () => {
+  it('ends its running totals at the cost of all ten, The Dome included', () => {
     const last = dataset?.rows.at(-1)
-    expect(last?.[column(dataset, 'Total')]).toBe(9705)
-    expect(last?.[column(dataset, 'Plus Total')]).toBe(14650)
+    expect(last?.[column(dataset, 'Total')]).toBe(13355)
+    expect(last?.[column(dataset, 'Plus Total')]).toBe(19450)
+    expect(dataset?.rows[8]?.[column(dataset, 'Total')]).toBe(9705)
+    expect(dataset?.rows[8]?.[column(dataset, 'Plus Total')]).toBe(14650)
     expect(dataset?.rows[3]?.[column(dataset, 'Total')]).toBe(sumUltimateWeaponUnlockStones(0, 4))
     expect(dataset?.rows[3]?.[column(dataset, 'Plus Total')]).toBe(sumUltimateWeaponPlusUnlockStones(0, 4))
   })

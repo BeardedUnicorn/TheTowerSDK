@@ -12,7 +12,8 @@ import {
 import { VAULT_V29_GROUP_UNLOCK_KEYS, vaultV29RowKey } from '../../src/save/vault/v29-progress'
 
 /*
- * Every v29 vault row against game data v29.2.1 (facts/v29.2.1/vault-upgrades.json).
+ * Every v29 vault row against game data v30.0.0 (facts/v30.0.0/vault-upgrades.json), which is
+ * v29.2.1's 119 upgrades unchanged plus Perk Presets (2400).
  *
  * The facts hold what the game defines: key cost and total value per level, the value's unit,
  * the game's English label, the upgrade a row builds on, and what must be owned first. The game
@@ -42,7 +43,7 @@ interface FactGroup {
   upgradeIds: number[]
 }
 const facts: { gameVersion: string, groups: FactGroup[], upgrades: FactUpgrade[], idsWithoutData: { vaultId: number }[] }
-  = JSON.parse(readFileSync(new URL('../../facts/v29.2.1/vault-upgrades.json', import.meta.url), 'utf8'))
+  = JSON.parse(readFileSync(new URL('../../facts/v30.0.0/vault-upgrades.json', import.meta.url), 'utf8'))
 const byId = new Map(facts.upgrades.map(u => [u.vaultId, u]))
 
 const CATEGORY: Record<string, string> = {
@@ -75,10 +76,10 @@ function actualRequirements(list: readonly VaultV29Requirement[] | undefined) {
   return (list ?? []).map(r => ({ kind: r.kind, value: r.value }))
 }
 
-describe('the v29 vault, as game data v29.2.1 has it', () => {
+describe('the v29 vault, as game data v30.0.0 has it', () => {
   it('reads facts for the right build', () => {
-    expect(facts.gameVersion).toBe('v29.2.1')
-    expect(facts.upgrades).toHaveLength(119)
+    expect(facts.gameVersion).toBe('v30.0.0')
+    expect(facts.upgrades).toHaveLength(120)
     expect(facts.groups).toHaveLength(15)
   })
 

@@ -196,8 +196,8 @@ describe('the cost ladders that are not a field of a level table', () => {
 
   it('prices an unlock by how many are already owned', () => {
     expect(getChartSeries('unlock-ladder:ultimate-weapon:stones')?.data.map(point => point.y))
-      .toEqual([5, 50, 150, 300, 800, 1250, 1750, 2400, 3000])
-    expect(getChartSeries('unlock-ladder:ultimate-weapon-plus:stones')?.data.at(-1)).toEqual({ x: 8, y: 3800 })
+      .toEqual([5, 50, 150, 300, 800, 1250, 1750, 2400, 3000, 3650])
+    expect(getChartSeries('unlock-ladder:ultimate-weapon-plus:stones')?.data.at(-1)).toEqual({ x: 9, y: 4800 })
     expect(getChartSeries('unlock-ladder:ultimate-weapon:stones')?.xLabel).toBe('Already Owned')
   })
 })

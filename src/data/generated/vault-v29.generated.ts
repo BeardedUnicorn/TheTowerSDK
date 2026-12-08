@@ -2,8 +2,9 @@
  * The v29 Vault: every buyable Harmony, Power and Enemy upgrade, with its key cost and value
  * per level, its unit, its game label and what it requires.
  *
- * Every row matches game data v29.2.1 (build 1294), pinned row by row to
- * facts/v29.2.1/vault-upgrades.json by tests/data/vault-v29-facts.test.ts. Bastion Automation
+ * Every row matches game data v30.0.0 (build 1320), pinned row by row to
+ * facts/v30.0.0/vault-upgrades.json by tests/data/vault-v29-facts.test.ts. Build 1320 holds every
+ * v29.2.1 upgrade unchanged and adds one, Perk Presets (2400). Bastion Automation
  * (1300) and Smart Bastion Automation (1310) are in the game data too, but they need the Bastion
  * card, which is not released, so they are not listed here.
  *
@@ -99,11 +100,11 @@ export interface VaultV29Tree {
   readonly upgrades: readonly VaultV29Upgrade[]
 }
 
-/** Every row below matches game data v29.2.1. */
+/** Every row below matches game data v30.0.0. */
 export const VAULT_V29_VERIFIED = true
 
 export const VAULT_V29_PROVENANCE =
-  'Matches game data v29.2.1 (build 1294): every key cost, level value, unit, dependency and requirement is pinned to facts/v29.2.1/vault-upgrades.json. The key costs were first cross-confirmed 80/80 against mytower.app (credit: https://mytower.app).'
+  'Matches game data v30.0.0 (build 1320), which holds every v29.2.1 (build 1294) upgrade unchanged and adds Perk Presets: every key cost, level value, unit, dependency and requirement is pinned to facts/v30.0.0/vault-upgrades.json. The key costs were first cross-confirmed 80/80 against mytower.app (credit: https://mytower.app).'
 
 
 export const VAULT_V29_HARMONY: VaultV29Tree = {
@@ -183,6 +184,16 @@ export const VAULT_V29_HARMONY: VaultV29Tree = {
       "levelValues": [3],
       "unit": "plain",
       "gameName": "Global Presets",
+      "status": null
+    },
+    {
+      "category": "Gameplay",
+      "name": "Perk Presets",
+      "vaultId": 2400,
+      "levelCosts": [20],
+      "levelValues": [3],
+      "unit": "plain",
+      "gameName": "Perk Presets",
       "status": null
     },
     {

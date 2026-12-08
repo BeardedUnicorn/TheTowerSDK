@@ -1,0 +1,199 @@
+{
+  "gameVersion": "v30.0.0",
+  "build": 1320,
+  "dataVersion": 37,
+  "checkedAt": "2026-12-07",
+  "note": "What game v30 (build 1320) and its patch notes give for the tenth ultimate weapon, The Dome, and where each value comes from. source: gameData = read from game data v30.0.0 (build 1320) and compared with build 1301; text = the game's English text; export = a build 1320 tool export; patchNotes = the v30 preview (message 1578514616563007539). Nothing here was read from a screen.",
+  "unlockStoneCostsByOwned": {
+    "source": "gameData",
+    "values": [
+      5,
+      50,
+      150,
+      300,
+      800,
+      1250,
+      1750,
+      2400,
+      3000,
+      3650
+    ],
+    "build1301": [
+      5,
+      50,
+      150,
+      300,
+      800,
+      1250,
+      1750,
+      2400,
+      3000
+    ],
+    "alsoStatedBy": "patchNotes (UW10 costs 3650)"
+  },
+  "plusUnlockStoneCostsByOwned": {
+    "source": "gameData",
+    "values": [
+      500,
+      625,
+      750,
+      975,
+      1250,
+      1650,
+      2200,
+      2900,
+      3800,
+      4800
+    ],
+    "build1301": [
+      500,
+      625,
+      750,
+      975,
+      1250,
+      1650,
+      2200,
+      2900,
+      3800
+    ],
+    "alsoStatedBy": "patchNotes (UW10+ costs 4800)"
+  },
+  "statMaxLevels": {
+    "source": "gameData",
+    "note": "The game's table of three maximum stat levels per weapon. Build 1301's ends with Spotlight's 30, 60, 3; build 1320's has one more triple. The six weapons checked against the SDK's ladders match (Chrono Field 35, 11, 12; Inner Land Mines 35, 3, 15; Golden Tower 20, 38, 20; Poison Swamp 35, 14, 15; Black Hole 20, 23, 15; Spotlight 30, 60, 3).",
+    "theDome": {
+      "Block %": 35,
+      "Amplification": 19,
+      "Cooldown": 25
+    }
+  },
+  "plusMaxLevel": {
+    "source": "gameData",
+    "note": "The game's list of ultimate weapon plus maximum levels gained one entry in build 1320.",
+    "theDome": {
+      "Preservation": 10
+    }
+  },
+  "theDome": {
+    "slot": {
+      "source": "export",
+      "index": 9,
+      "note": "Every per-weapon save array has a tenth entry; ultimateWeaponLevel grew from 27 to 30 values. The account read does not own The Dome, so all of its entries are false or 0, and the order of its three stat levels in ultimateWeaponLevel[27..29] has not been seen in a save."
+    },
+    "names": {
+      "source": "text",
+      "weapon": {
+        "id": 4112,
+        "text": "The Dome"
+      },
+      "plus": {
+        "id": 4113,
+        "text": "Preservation"
+      },
+      "description": {
+        "id": 4114,
+        "text": "Blocks {0}% of all incoming enemy damage. Every {1}, the Dome gets stronger, but a hit resets it to its base."
+      },
+      "plusDescription": {
+        "id": 4115,
+        "text": "When hit, keep up to {0} activations."
+      },
+      "stats": [
+        {
+          "id": 4116,
+          "text": "Block %"
+        },
+        {
+          "id": 4117,
+          "text": "Amplification"
+        },
+        {
+          "text": "Cooldown",
+          "note": "the game's own name for the third stat"
+        }
+      ]
+    },
+    "blockPercentByLevel": {
+      "source": "gameData",
+      "note": "A table of 36 values in game data v30.0.0. It is the only table there that starts at 0.25, ends at 0.80 and has 36 entries, which is level 0 to the maximum level 35 and the 25% to 80% the patch notes give. Matched by length and end values; the table carries no name.",
+      "values": [
+        0.25,
+        0.28,
+        0.31,
+        0.34,
+        0.37,
+        0.4,
+        0.42,
+        0.44,
+        0.46,
+        0.48,
+        0.5,
+        0.52,
+        0.54,
+        0.56,
+        0.58,
+        0.6,
+        0.61,
+        0.62,
+        0.63,
+        0.64,
+        0.65,
+        0.66,
+        0.67,
+        0.68,
+        0.69,
+        0.7,
+        0.71,
+        0.72,
+        0.73,
+        0.74,
+        0.75,
+        0.76,
+        0.77,
+        0.78,
+        0.79,
+        0.8
+      ]
+    },
+    "ranges": {
+      "source": "patchNotes",
+      "Block %": {
+        "from": "25%",
+        "to": "80%"
+      },
+      "Amplification": {
+        "from": "1%",
+        "to": "20%"
+      },
+      "Cooldown": {
+        "from": "300s",
+        "to": "50s"
+      },
+      "Preservation": {
+        "from": 1,
+        "to": 11
+      }
+    },
+    "blockCap": {
+      "source": "patchNotes",
+      "value": "99.99%"
+    },
+    "capsSubstat": {
+      "source": "text",
+      "id": 3010,
+      "text": "Capped Substats: Shockwave Frequency, Wall Rebuild. Chrono Field Speed Reduction, Inner Land Mine Cooldown, The Dome Block %"
+    },
+    "perk": {
+      "source": "export",
+      "index": 29,
+      "note": "autoPickOrder holds 35 perks in build 1320 and 34 in build 1301; the new one is index 29, the slot after the nine ultimate weapon perks 20-28. Its text was not read, so it is not in the perk catalog."
+    }
+  },
+  "notRead": [
+    "The stone cost of any level of Block %, Amplification, Cooldown or Preservation.",
+    "The value of Amplification, Cooldown and Preservation at each level between the end values the patch notes give.",
+    "The text and maximum level of perk 29.",
+    "The Dome's module substats.",
+    "Which stat each of ultimateWeaponLevel[27], [28] and [29] holds."
+  ]
+}

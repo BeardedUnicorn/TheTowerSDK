@@ -26,6 +26,7 @@ function readPreset(raw: unknown, index: number): GlobalPresetSaveRow | null {
     bots: coerceSaveNumber(row.botsIndex),
     modules: coerceSaveNumber(row.modulesIndex),
     guardians: coerceSaveNumber(row.guardiansIndex),
+    perks: coerceSaveNumber(row.perksIndex),
   }
 }
 

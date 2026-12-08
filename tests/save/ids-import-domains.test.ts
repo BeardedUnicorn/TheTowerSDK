@@ -29,9 +29,11 @@ describe('the catalog field the adapter refuses to trust', () => {
    */
   it('still carries one name per weapon where three are needed', () => {
     const rows = listUltimateWeaponCatalogRows() as Array<Record<string, unknown>>
-    expect(rows.length, 'the catalog is empty — this proves nothing').toBe(9)
+    expect(rows.length, 'the catalog is empty — this proves nothing').toBe(10)
 
-    for (const row of rows) {
+    // The Dome (slot 9) was added by hand for game v30 and carries no upgradeNames at all.
+    expect(rows[9]).toMatchObject({ index: 9, name: 'The Dome', upgradeNames: null })
+    for (const row of rows.slice(0, 9)) {
       const names = row.upgradeNames
       // A single string cannot carry a weapon's three upgrades. The day this
       // becomes an array of three, the field is fixed: delete the constant,

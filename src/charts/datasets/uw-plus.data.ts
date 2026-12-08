@@ -17,7 +17,7 @@ import type { UwPlusUpgradeRow, UwPlusUpgradeSection, UwPlusUpgradeTier } from '
  *
  * Built from `UW_PLUS_UNLOCK_STONE_COSTS_BY_OWNED` in the data entry point, not typed out again —
  * this is a derived form of that ladder. The one thing the chart adds is the `-/-` it prints once
- * all nine are owned and there is nothing left to buy.
+ * every plus is owned and there is nothing left to buy.
  */
 export const uwPlusUnlockCostsByOwnedCount: Record<number, string> = {
   ...Object.fromEntries(UW_PLUS_UNLOCK_STONE_COSTS_BY_OWNED.map((stones, owned) => [owned, String(stones)])),
@@ -25,7 +25,7 @@ export const uwPlusUnlockCostsByOwnedCount: Record<number, string> = {
 }
 
 /**
- * Stones for all nine pluses, as the string the chart prints. Summed from the ladder rather than
+ * Stones for every plus (ten since game v30), as the string the chart prints. Summed from the ladder rather than
  * typed beside it, so the total cannot disagree with the rows above it.
  */
 export const uwPlusUnlockTotal = String(

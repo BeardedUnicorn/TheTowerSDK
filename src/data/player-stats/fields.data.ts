@@ -2035,6 +2035,11 @@ export const PLAYER_DATA_FIELDS_BY_DOMAIN = {
       'type': 'double',
     },
     {
+      // v30 (build 1320): Chain Lightning+'s Smite, counted apart from Chain Lightning.
+      'name': 'totalDamageBySmiteThisRound',
+      'type': 'double',
+    },
+    {
       'name': 'totalEnemiesTaggedByDeathwaveThisRound',
       'type': 'double',
     },
@@ -2317,6 +2322,11 @@ export const PLAYER_DATA_FIELDS_BY_DOMAIN = {
     {
       'name': 'firstPerkIndex',
       'type': 'int',
+    },
+    {
+      // v30 (build 1320): one guaranteed perk per First Perk Choice level, -1 for an empty slot.
+      'name': 'firstPerkIndices',
+      'type': 'int[]',
     },
     {
       'name': 'firstTradeOffPerkIndex',
@@ -3289,6 +3299,15 @@ export const PLAYER_DATA_FIELDS_BY_DOMAIN = {
     },
     {
       'name': 'currentGlobalPreset',
+      'type': 'int',
+    },
+    {
+      // v30 (build 1320): Perk Presets, each with its own first perks, bans and auto-pick order.
+      'name': 'perkPresets',
+      'type': 'list',
+    },
+    {
+      'name': 'currentPerkPreset',
       'type': 'int',
     },
     {

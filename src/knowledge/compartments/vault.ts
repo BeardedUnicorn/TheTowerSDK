@@ -50,12 +50,16 @@ const CATALOG_VAULT_V29 = {
   ref: '@beardedunicorn/thetowersdk/data VAULT_V29_HARMONY, VAULT_V29_POWER, VAULT_V29_ENEMY',
   verifiedAt: '2026-11-18',
 } as const
-/** The game's own vault upgrades and groups, as facts/v29.2.1/vault-upgrades.json holds them. */
+/**
+ * The game's own vault upgrades and groups, as facts/v30.0.0/vault-upgrades.json holds them: the
+ * 119 upgrades of v29.2.1 (build 1294), unchanged in build 1320, and Perk Presets (2400), which
+ * v30 added to Harmony's Gameplay group.
+ */
 const GAME_VAULT_V29_2_1 = {
   origin: 'game',
-  ref: 'game data v29.2.1 (build 1294), facts/v29.2.1/vault-upgrades.json',
-  sourceVersion: 'v29.2.1',
-  verifiedAt: '2026-11-19',
+  ref: 'game data v30.0.0 (build 1320), facts/v30.0.0/vault-upgrades.json',
+  sourceVersion: 'v30.0.0',
+  verifiedAt: '2026-12-07',
 } as const
 
 /** Keys to open every category of a v29 tab, from the shipped v29 reference. */

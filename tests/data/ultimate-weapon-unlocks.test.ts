@@ -18,11 +18,16 @@ import {
 import { UW_PLUS_UNLOCK_STONE_COSTS_BY_OWNED as MECHANICS_UW_PLUS_UNLOCK_STONE_COSTS_BY_OWNED, uwPlusUnlockStoneCost } from '../../src/mechanics'
 
 describe('the ultimate weapon unlock ladder', () => {
-  it('has one rung per weapon in the catalog', () => {
-    expect(ULTIMATE_WEAPON_UNLOCK_STONE_COSTS_BY_OWNED).toHaveLength(Object.keys(uwStoneChartData).length)
+  it('has one rung per weapon: the nine with a stone ladder here, and The Dome', () => {
+    // Game v30 added a tenth weapon and a tenth rung, 3650 (facts/v30.0.0/ultimate-weapons.json).
+    // The Dome's level costs were not read, so it has no entry in uwStoneChartData yet.
+    expect(Object.keys(uwStoneChartData)).toHaveLength(9)
+    expect(ULTIMATE_WEAPON_UNLOCK_STONE_COSTS_BY_OWNED).toHaveLength(10)
+    expect(ULTIMATE_WEAPON_UNLOCK_STONE_COSTS_BY_OWNED.at(-1)).toBe(3650)
+    expect(ULTIMATE_WEAPON_UNLOCK_STONE_COSTS_BY_OWNED.slice(0, 9).reduce((sum, n) => sum + n, 0)).toBe(9705)
   })
 
-  it('sums to the total the wiki states', () => {
+  it('sums to the stated total', () => {
     expect(ULTIMATE_WEAPON_UNLOCK_STONE_COSTS_BY_OWNED.reduce((sum, n) => sum + n, 0)).toBe(ULTIMATE_WEAPON_TOTAL_STONE_COST)
   })
 
@@ -38,8 +43,9 @@ describe('getNextUltimateWeaponStoneCost', () => {
     expect(getNextUltimateWeaponStoneCost(8)).toBe(3000)
   })
 
-  it('has nothing to sell once all nine are owned', () => {
-    expect(getNextUltimateWeaponStoneCost(9)).toBeNull()
+  it('sells the tenth for 3650, and has nothing to sell once all ten are owned', () => {
+    expect(getNextUltimateWeaponStoneCost(9)).toBe(3650)
+    expect(getNextUltimateWeaponStoneCost(10)).toBeNull()
   })
 
   it('refuses a count that cannot be one', () => {
@@ -50,9 +56,10 @@ describe('getNextUltimateWeaponStoneCost', () => {
 })
 
 describe('the ultimate weapon plus unlock ladder', () => {
-  it('is the wiki\'s Unlocking table, one rung per plus', () => {
-    expect(UW_PLUS_UNLOCK_STONE_COSTS_BY_OWNED).toEqual([500, 625, 750, 975, 1250, 1650, 2200, 2900, 3800])
-    expect(UW_PLUS_UNLOCK_STONE_COSTS_BY_OWNED).toHaveLength(Object.keys(UW_PLUS_ABILITIES).length)
+  it('is the wiki\'s Unlocking table for the first nine, and v30\'s 4800 for the tenth', () => {
+    expect(UW_PLUS_UNLOCK_STONE_COSTS_BY_OWNED).toEqual([500, 625, 750, 975, 1250, 1650, 2200, 2900, 3800, 4800])
+    // The Dome's plus, Preservation, has no ability entry yet: its costs were not read.
+    expect(Object.keys(UW_PLUS_ABILITIES)).toHaveLength(9)
   })
 
   it('sums to the total knowledge states and the chart prints', () => {
@@ -74,13 +81,13 @@ describe('the ultimate weapon plus unlock ladder', () => {
     expect(MECHANICS_UW_PLUS_UNLOCK_STONE_COSTS_BY_OWNED).toBe(UW_PLUS_UNLOCK_STONE_COSTS_BY_OWNED)
   })
 
-  it('is what the chart prints, rung for rung, with -/- once all nine are owned', () => {
+  it('is what the chart prints, rung for rung, with -/- once all ten are owned', () => {
     expect(uwPlusUnlockCostsByOwnedCount).toEqual({
       ...Object.fromEntries(UW_PLUS_UNLOCK_STONE_COSTS_BY_OWNED.map((stones, owned) => [String(owned), String(stones)])),
-      9: '-/-',
+      10: '-/-',
     })
     expect(uwPlusUnlockCostsByOwnedCount).toEqual({
-      0: '500', 1: '625', 2: '750', 3: '975', 4: '1250', 5: '1650', 6: '2200', 7: '2900', 8: '3800', 9: '-/-',
+      0: '500', 1: '625', 2: '750', 3: '975', 4: '1250', 5: '1650', 6: '2200', 7: '2900', 8: '3800', 9: '4800', 10: '-/-',
     })
   })
 })
@@ -92,8 +99,9 @@ describe('getNextUltimateWeaponPlusStoneCost', () => {
     expect(getNextUltimateWeaponPlusStoneCost(8)).toBe(3800)
   })
 
-  it('has nothing to sell once all nine are owned', () => {
-    expect(getNextUltimateWeaponPlusStoneCost(9)).toBeNull()
+  it('sells the tenth for 4800, and has nothing to sell once all ten are owned', () => {
+    expect(getNextUltimateWeaponPlusStoneCost(9)).toBe(4800)
+    expect(getNextUltimateWeaponPlusStoneCost(10)).toBeNull()
   })
 
   it('refuses a count that cannot be one', () => {

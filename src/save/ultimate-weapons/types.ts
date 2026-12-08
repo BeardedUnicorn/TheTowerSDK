@@ -50,16 +50,20 @@ export interface UltimateWeaponsSaveExtract {
   ownedCount: number | null
   /**
    * Stones for the next weapon, which the game prices by how many are owned rather than by which
-   * one is bought. Null once all nine are owned, or when `ownedCount` is.
+   * one is bought. Null once all ten are owned, or when `ownedCount` is.
    */
   nextUnlockStoneCost: number | null
-  /** Whether all nine weapons are owned; pluses can be bought only once they are (wiki, UW+). */
+  /**
+   * Whether every weapon is owned: ten since game v30 added The Dome, nine before. The wiki's UW+
+   * page, written before v30, says pluses can be bought only once all nine are; whether v30 asks
+   * for the tenth has not been read.
+   */
   allWeaponsOwned: boolean | null
   /** Pluses unlocked, counted from `ultimateWeaponPlusUnlocked`; null when the save has no such list. */
   plusOwnedCount: number | null
   /**
    * Stones for the next plus, priced by how many are owned. The price only: it does not check
-   * the all-nine gate, which `allWeaponsOwned` reports. Null once all nine are owned.
+   * the all-weapons gate, which `allWeaponsOwned` reports. Null once all ten are owned.
    */
   nextPlusUnlockStoneCost: number | null
   meta: UltimateWeaponsSaveMeta

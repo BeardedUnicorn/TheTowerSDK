@@ -116,8 +116,14 @@ export const UW_PLUS_SHORTHAND: Readonly<Record<string, string>> = {
  */
 export { UW_PLUS_UNLOCK_STONE_COST }
 
-/** Unlocking all nine. */
-export const UW_PLUS_UNLOCK_TOTAL_STONES = 14_650
+/**
+ * Unlocking all ten: 14,650 for the nine before game v30 and 4,800 for the tenth, The Dome's
+ * Preservation (facts/v30.0.0/ultimate-weapons.json).
+ */
+export const UW_PLUS_UNLOCK_TOTAL_STONES = 19_450
+
+/** Every ultimate weapon unlock, summed from the same ladder the data entry point ships. */
+const ULTIMATE_WEAPON_UNLOCK_TOTAL_STONES = 13_355
 
 /** Each enhancement then upgrades across 15 tiers above its unlock tier. */
 export const UW_PLUS_MAX_TIER = 15
@@ -218,8 +224,9 @@ export const UW_PLUS_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     verification: 'verified_here',
     summary:
       'A second named ability attached to each ultimate weapon, unlocked and upgraded with '
-      + 'stones separately from the weapon itself. Nine exist, one per weapon, each with 15 '
-      + 'upgrade tiers above its unlock.',
+      + 'stones separately from the weapon itself. One per weapon: ten since game v30 added The '
+      + 'Dome\'s Preservation. The nine older ones each have 15 upgrade tiers above their unlock; '
+      + 'Preservation has 10 levels, and its costs and its place in these tables are not read yet.',
     disambiguation:
       'NOT a stronger version of the weapon. Each is a distinct mechanic with its own name — '
       + 'Golden Combo, Smite, Kill Wall, Consume — and several do something the base weapon does '
@@ -228,8 +235,8 @@ export const UW_PLUS_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       + 'ladder.',
     units: 'stones to unlock and upgrade; tier 0-15',
     validRange:
-      'Nine enhancements, one per weapon. Unlock cost is positional (500 → 3,800 by how many are '
-      + 'already owned, 14,650 for all nine). Tiers 0-15 per enhancement.',
+      'Ten enhancements, one per weapon. Unlock cost is positional (500 → 4,800 by how many are '
+      + 'already owned, 19,450 for all ten; 14,650 for nine). Tiers 0-15 for the nine before v30.',
     implementedBy: ['UW_PLUS_ABILITIES', 'UW_PLUS_SHORTHAND', 'UW_PLUS_UNLOCK_STONE_COSTS_BY_OWNED', 'getNextUltimateWeaponPlusStoneCost'],
     traps: [
       'The community shorthand is `GT+`, `BH+`, `DW+`. Anyone saying "GT+" means Golden Combo, '
@@ -237,7 +244,7 @@ export const UW_PLUS_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'Unlock cost is POSITIONAL — it depends on how many enhancements are already owned, not on '
       + 'which weapon. Same shape as ultimate weapon purchases.',
       'These compete for the SAME stone pool as ultimate weapons, assist rarity and assist '
-      + 'efficiency. 14,650 stones for the unlocks alone, before a single upgrade tier.',
+      + 'efficiency. 19,450 stones for the ten unlocks alone, before a single upgrade tier.',
       'They are separate from the weapon\'s own three stats. A weapon can be fully upgraded with '
       + 'its enhancement unbought, and vice versa.',
     ],
@@ -266,7 +273,7 @@ export const UW_PLUS_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       {
         subject: 'ultimateWeaponPlus',
         predicate: 'unlockCostRelativeToWeapons',
-        value: Number((UW_PLUS_UNLOCK_TOTAL_STONES / 9705).toFixed(2)),
+        value: Number((UW_PLUS_UNLOCK_TOTAL_STONES / ULTIMATE_WEAPON_UNLOCK_TOTAL_STONES).toFixed(2)),
         provenance: UW_PLUS_TABLES,
       },
     ],
@@ -427,7 +434,7 @@ export const UW_PLUS_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] =[
     kind: 'separatePurchaseFrom',
     to: 'assistModule.efficiency',
     note:
-      'Both draw on the same stone pool. 14,650 stones for UW+ unlocks alone competes directly '
+      'Both draw on the same stone pool. 19,450 stones for UW+ unlocks alone competes directly '
       + 'with assist efficiency ladders and weapon purchases.',
     sources: [UW_PLUS_TABLES],
   }

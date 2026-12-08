@@ -1,0 +1,81 @@
+{
+  "gameVersion": "v30.0.0",
+  "build": 1320,
+  "dataVersion": 37,
+  "checkedAt": "2026-12-07",
+  "note": "The game's English text table, build 1320 against build 1296 (which build 1301 matched entry for entry). 4,515 entries became 4,529. added: ids new in build 1320. filled: ids that were empty and now hold text. changed: ids whose text was reworded. removed: ids that were empty and are gone.",
+  "added": {
+    "4054": "TOURNAMENT RUN",
+    "4055": "Would you like to start a tournament run? Progress will be saved for your current Tier run.",
+    "4056": "Current run: Tier {0} Wave {1}",
+    "4057": "Your current run can't be resumed after the tournament, so it will end now.",
+    "4058": "Couldn't save your current run. Please try again.",
+    "4059": "ERROR",
+    "4109": "Battle Condition",
+    "4110": "You finished at rank:",
+    "4111": "Max Wave:",
+    "4112": "The Dome",
+    "4113": "Preservation",
+    "4114": "Blocks {0}% of all incoming enemy damage. Every {1}, the Dome gets stronger, but a hit resets it to its base.",
+    "4115": "When hit, keep up to {0} activations.",
+    "4116": "Block %",
+    "4117": "Amplification",
+    "4119": "Please try restarting your device. If the issue persists please send a screenshot of these logs to support@techtreegames.com "
+  },
+  "filled": {
+    "4127": "Guild Season Ends in 7 Days!",
+    "4128": "The current guild season wraps up in one week. Don’t forget to spend your Tokens! Unspent Tokens will be converted to Gems at the end of the season (at a 5:1 ratio).",
+    "4129": "Perk Presets Locked",
+    "4130": "Perk presets are locked while a battle is active.",
+    "4131": "Currency Spend Log",
+    "4132": "Date",
+    "4133": "Action",
+    "4134": "Amount",
+    "4135": "Balance",
+    "4136": "No spends in the last 90 days.",
+    "4137": "{0} older entries could not be kept",
+    "4138": "Card Mastery",
+    "4139": "Refund",
+    "4140": "Perk Presets",
+    "4141": "{0} extra Perk Presets, allowing quick swapping between Perk loadouts",
+    "4142": "PERK PRESET",
+    "4143": "Choose a name for your perk preset",
+    "4144": "Kept",
+    "4145": "NEW!",
+    "4146": "1st Perk Choice",
+    "4147": "2nd Perk Choice",
+    "4148": "3rd Perk Choice",
+    "4149": "First Perks",
+    "4150": "Select perks to always be an option for the first Perk choices of your run.",
+    "4151": "Select one perk that will always be available at the first perk unlock. Additional levels cover second and third perk choices.",
+    "4152": "Penguin",
+    "4153": "Ice Skating",
+    "4154": "Classic Tower Banner",
+    "4155": "5th Anniversary Tower Banner",
+    "4156": "Google Play Reward",
+    "4157": "Claim {0} for this Tower account?\\nPlayer ID: {1}\\nSwitch accounts first if this isn't the right account.",
+    "4158": "Wooden Sled",
+    "4159": "Snowmobile",
+    "4160": "Gliding Steps",
+    "4161": "Snow Sports",
+    "4164": "Show Ultimate Weapon Previews"
+  },
+  "changed": {
+    "72": {
+      "was": "Maximum Projectile bounce distance between enemies.",
+      "now": "Maximum Projectile bounce target between enemies."
+    },
+    "2526": {
+      "was": "Increases Wall Health & Health Regen by {0}. Wall Thorns deal +1% Damage per consecutive hit.",
+      "now": "Increases Wall Health & Wall Regen by {0}. Wall Thorns deal +1% Damage per consecutive hit."
+    },
+    "3010": {
+      "was": "Capped Substats: Shockwave Frequency, Wall Rebuild. Chrono Field Speed Reduction, Inner Land Mine Cooldown",
+      "now": "Capped Substats: Shockwave Frequency, Wall Rebuild. Chrono Field Speed Reduction, Inner Land Mine Cooldown, The Dome Block %"
+    }
+  },
+  "removed": [
+    "4162",
+    "4163"
+  ]
+}

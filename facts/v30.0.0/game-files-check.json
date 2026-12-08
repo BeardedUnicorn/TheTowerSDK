@@ -1,0 +1,190 @@
+{
+  "gameVersion": "v30.0.0",
+  "build": 1320,
+  "dataVersion": 37,
+  "checkedAt": "2026-12-07",
+  "note": "Every committed facts table looked for again in game data v30.0.0 (build 1320). computed: the number sequences of each table found, in order, among the numbers the game builds its tables from; the same check against build 1301 gives the same result for every table and every sequence, so nothing this check can see changed. stored: sequences found verbatim in the game's stored data. A sequence not found is one the game holds in a form these checks do not read; it is not evidence of a change. Tables with no number sequences (names, screen readings) are not listed.",
+  "computed": {
+    "sameAsBuild1301": true,
+    "tables": {
+      "v29.0.0/bot-formulas.json": {
+        "sequences": 4,
+        "found": 4
+      },
+      "v29.0.0/bots.json": {
+        "sequences": 31,
+        "found": 22
+      },
+      "v29.0.0/card-benefits.json": {
+        "sequences": 31,
+        "found": 31
+      },
+      "v29.0.0/daily-mission-goals.json": {
+        "sequences": 28,
+        "found": 28
+      },
+      "v29.0.0/lab-categories.json": {
+        "sequences": 11,
+        "found": 5
+      },
+      "v29.0.0/milestone-rewards.json": {
+        "sequences": 46,
+        "found": 27
+      },
+      "v29.2.0/milestone-rewards.json": {
+        "sequences": 46,
+        "found": 28
+      },
+      "v29.2.0/relics.json": {
+        "sequences": 2,
+        "found": 0
+      },
+      "v29.2.0/tournament-prizes.json": {
+        "sequences": 37,
+        "found": 17
+      },
+      "v29.2.1/lab-ladders.json": {
+        "sequences": 467,
+        "found": 31
+      },
+      "v29.2.1/labs.json": {
+        "sequences": 58,
+        "found": 8
+      },
+      "v29.2.1/tier-battle-conditions.json": {
+        "sequences": 11,
+        "found": 0
+      },
+      "v29.2.1/vault-upgrades.json": {
+        "sequences": 195,
+        "found": 179
+      },
+      "v29.2.2/live-ui-check.json": {
+        "sequences": 20,
+        "found": 8
+      },
+      "v29.2.2/milestone-screen.json": {
+        "sequences": 1,
+        "found": 0
+      },
+      "v29.2.3/workshop-buy-multiplier.json": {
+        "sequences": 30,
+        "found": 30
+      },
+      "v29.2.3/workshop-dissonant-preset.json": {
+        "sequences": 1,
+        "found": 0
+      }
+    }
+  },
+  "stored": {
+    "tables": {
+      "v29.0.0/bot-formulas.json": {
+        "sequences": 4,
+        "found": 0
+      },
+      "v29.0.0/bots.json": {
+        "sequences": 31,
+        "found": 6
+      },
+      "v29.0.0/card-benefits.json": {
+        "sequences": 31,
+        "found": 11
+      },
+      "v29.0.0/daily-mission-goals.json": {
+        "sequences": 28,
+        "found": 28
+      },
+      "v29.0.0/lab-categories.json": {
+        "sequences": 11,
+        "found": 5
+      },
+      "v29.0.0/milestone-rewards.json": {
+        "sequences": 46,
+        "found": 0
+      },
+      "v29.2.0/milestone-rewards.json": {
+        "sequences": 46,
+        "found": 0
+      },
+      "v29.2.0/relics.json": {
+        "sequences": 2,
+        "found": 0
+      },
+      "v29.2.0/tournament-prizes.json": {
+        "sequences": 37,
+        "found": 0
+      },
+      "v29.2.1/lab-ladders.json": {
+        "sequences": 467,
+        "found": 29
+      },
+      "v29.2.1/labs.json": {
+        "sequences": 58,
+        "found": 18
+      },
+      "v29.2.1/tier-battle-conditions.json": {
+        "sequences": 11,
+        "found": 0
+      },
+      "v29.2.1/vault-upgrades.json": {
+        "sequences": 195,
+        "found": 184
+      },
+      "v29.2.2/live-ui-check.json": {
+        "sequences": 20,
+        "found": 3
+      },
+      "v29.2.2/milestone-screen.json": {
+        "sequences": 1,
+        "found": 1
+      },
+      "v29.2.3/workshop-buy-multiplier.json": {
+        "sequences": 30,
+        "found": 2
+      },
+      "v29.2.3/workshop-dissonant-preset.json": {
+        "sequences": 1,
+        "found": 0
+      }
+    }
+  },
+  "vault": {
+    "note": "Read whole: 120 upgrades, 15 groups.",
+    "unchangedUpgrades": 119,
+    "newUpgrades": [
+      2400
+    ],
+    "groupsChanged": [
+      100
+    ]
+  },
+  "textTable": {
+    "build1296": 4515,
+    "build1320": 4529,
+    "see": "text-changes.json"
+  },
+  "confirmedUnchanged": [
+    "vault upgrades and groups (all 119 of v29.2.1)",
+    "card values",
+    "daily mission goals",
+    "bot formulas",
+    "workshop buy multiplier"
+  ],
+  "notReadAgain": [
+    "lab cost and time ladders",
+    "tournament prizes",
+    "relic values",
+    "milestone rewards",
+    "tier battle conditions",
+    "bot level tables",
+    "ultimate weapon stat ladders other than the maximum levels",
+    "theme slots: the text gained ten names that read as themes (4152 Penguin, 4153 Ice Skating, 4154 Classic Tower Banner, 4155 5th Anniversary Tower Banner, 4158 Wooden Sled, 4159 Snowmobile, 4160 Gliding Steps, 4161 Snow Sports), and which tower, background, banner, guardian skin or song slot each names was not read; the save's theme lists did not grow"
+  ],
+  "newScreens": [
+    "The Dome",
+    "Currency Spend Log",
+    "Perk choices and auto-pick ordering",
+    "Card drop-rate details"
+  ]
+}

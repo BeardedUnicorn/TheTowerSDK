@@ -33,89 +33,220 @@
     "5": "Golden Tower",
     "6": "Poison Swamp",
     "7": "Black Hole",
-    "8": "Spotlight"
+    "8": "Spotlight",
+    "9": "The Dome"
   },
   "weapons": {
     "Chain Lightning": {
       "weaponIndex": 0,
       "upgrades": {
-        "0": { "name": "Damage", "levelIndex": 0 },
-        "1": { "name": "Quantity", "levelIndex": 1 },
-        "2": { "name": "Chance", "levelIndex": 2 }
+        "0": {
+          "name": "Damage",
+          "levelIndex": 0
+        },
+        "1": {
+          "name": "Quantity",
+          "levelIndex": 1
+        },
+        "2": {
+          "name": "Chance",
+          "levelIndex": 2
+        }
       },
-      "plusUpgrade": { "name": "Smite", "plusLevelIndex": 0 }
+      "plusUpgrade": {
+        "name": "Smite",
+        "plusLevelIndex": 0
+      }
     },
     "Smart Missiles": {
       "weaponIndex": 1,
       "upgrades": {
-        "0": { "name": "Damage", "levelIndex": 3 },
-        "1": { "name": "Quantity", "levelIndex": 4 },
-        "2": { "name": "Cooldown", "levelIndex": 5 }
+        "0": {
+          "name": "Damage",
+          "levelIndex": 3
+        },
+        "1": {
+          "name": "Quantity",
+          "levelIndex": 4
+        },
+        "2": {
+          "name": "Cooldown",
+          "levelIndex": 5
+        }
       },
-      "plusUpgrade": { "name": "Cover Fire", "plusLevelIndex": 1 }
+      "plusUpgrade": {
+        "name": "Cover Fire",
+        "plusLevelIndex": 1
+      }
     },
     "Death Wave": {
       "weaponIndex": 2,
       "upgrades": {
-        "0": { "name": "Damage", "levelIndex": 6 },
-        "1": { "name": "Quantity", "levelIndex": 7 },
-        "2": { "name": "Cooldown", "levelIndex": 8 }
+        "0": {
+          "name": "Damage",
+          "levelIndex": 6
+        },
+        "1": {
+          "name": "Quantity",
+          "levelIndex": 7
+        },
+        "2": {
+          "name": "Cooldown",
+          "levelIndex": 8
+        }
       },
-      "plusUpgrade": { "name": "Kill Wall", "plusLevelIndex": 2 }
+      "plusUpgrade": {
+        "name": "Kill Wall",
+        "plusLevelIndex": 2
+      }
     },
     "Chrono Field": {
       "weaponIndex": 3,
       "upgrades": {
-        "0": { "name": "Duration", "levelIndex": 9 },
-        "1": { "name": "Speed Reduction", "levelIndex": 10 },
-        "2": { "name": "Cooldown", "levelIndex": 11 }
+        "0": {
+          "name": "Duration",
+          "levelIndex": 9
+        },
+        "1": {
+          "name": "Speed Reduction",
+          "levelIndex": 10
+        },
+        "2": {
+          "name": "Cooldown",
+          "levelIndex": 11
+        }
       },
-      "plusUpgrade": { "name": "Chrono Loop", "plusLevelIndex": 3 }
+      "plusUpgrade": {
+        "name": "Chrono Loop",
+        "plusLevelIndex": 3
+      }
     },
     "Inner Land Mines": {
       "weaponIndex": 4,
       "upgrades": {
-        "0": { "name": "Damage", "levelIndex": 12 },
-        "1": { "name": "Quantity", "levelIndex": 13 },
-        "2": { "name": "Cooldown", "levelIndex": 14 }
+        "0": {
+          "name": "Damage",
+          "levelIndex": 12
+        },
+        "1": {
+          "name": "Quantity",
+          "levelIndex": 13
+        },
+        "2": {
+          "name": "Cooldown",
+          "levelIndex": 14
+        }
       },
-      "plusUpgrade": { "name": "Charged Mines", "plusLevelIndex": 4 }
+      "plusUpgrade": {
+        "name": "Charged Mines",
+        "plusLevelIndex": 4
+      }
     },
     "Golden Tower": {
       "weaponIndex": 5,
       "upgrades": {
-        "0": { "name": "Multiplier", "levelIndex": 15 },
-        "1": { "name": "Duration", "levelIndex": 16 },
-        "2": { "name": "Cooldown", "levelIndex": 17 }
+        "0": {
+          "name": "Multiplier",
+          "levelIndex": 15
+        },
+        "1": {
+          "name": "Duration",
+          "levelIndex": 16
+        },
+        "2": {
+          "name": "Cooldown",
+          "levelIndex": 17
+        }
       },
-      "plusUpgrade": { "name": "Golden Combo", "plusLevelIndex": 5 }
+      "plusUpgrade": {
+        "name": "Golden Combo",
+        "plusLevelIndex": 5
+      }
     },
     "Poison Swamp": {
       "weaponIndex": 6,
       "upgrades": {
-        "0": { "name": "Damage", "levelIndex": 18 },
-        "1": { "name": "Duration", "levelIndex": 19 },
-        "2": { "name": "Cooldown", "levelIndex": 20 }
+        "0": {
+          "name": "Damage",
+          "levelIndex": 18
+        },
+        "1": {
+          "name": "Duration",
+          "levelIndex": 19
+        },
+        "2": {
+          "name": "Cooldown",
+          "levelIndex": 20
+        }
       },
-      "plusUpgrade": { "name": "Death Creep", "plusLevelIndex": 6 }
+      "plusUpgrade": {
+        "name": "Death Creep",
+        "plusLevelIndex": 6
+      }
     },
     "Black Hole": {
       "weaponIndex": 7,
       "upgrades": {
-        "0": { "name": "Size", "levelIndex": 21 },
-        "1": { "name": "Duration", "levelIndex": 22 },
-        "2": { "name": "Cooldown", "levelIndex": 23 }
+        "0": {
+          "name": "Size",
+          "levelIndex": 21
+        },
+        "1": {
+          "name": "Duration",
+          "levelIndex": 22
+        },
+        "2": {
+          "name": "Cooldown",
+          "levelIndex": 23
+        }
       },
-      "plusUpgrade": { "name": "Consume", "plusLevelIndex": 7 }
+      "plusUpgrade": {
+        "name": "Consume",
+        "plusLevelIndex": 7
+      }
     },
     "Spotlight": {
       "weaponIndex": 8,
       "upgrades": {
-        "0": { "name": "Multiplier", "levelIndex": 24 },
-        "1": { "name": "Angle", "levelIndex": 25 },
-        "2": { "name": "Quantity", "levelIndex": 26 }
+        "0": {
+          "name": "Multiplier",
+          "levelIndex": 24
+        },
+        "1": {
+          "name": "Angle",
+          "levelIndex": 25
+        },
+        "2": {
+          "name": "Quantity",
+          "levelIndex": 26
+        }
       },
-      "plusUpgrade": { "name": "Light Range", "plusLevelIndex": 8 }
+      "plusUpgrade": {
+        "name": "Light Range",
+        "plusLevelIndex": 8
+      }
+    },
+    "The Dome": {
+      "weaponIndex": 9,
+      "upgrades": {
+        "0": {
+          "name": "Block %",
+          "levelIndex": 27
+        },
+        "1": {
+          "name": "Amplification",
+          "levelIndex": 28
+        },
+        "2": {
+          "name": "Cooldown",
+          "levelIndex": 29
+        }
+      },
+      "plusUpgrade": {
+        "name": "Preservation",
+        "plusLevelIndex": 9
+      },
+      "note": "Added for game v30 (build 1320). The slot is the tenth entry of every per-weapon array in a build 1320 export. The upgrade order is the order the v30 patch notes and the game's own identifiers list the stats; no save with Dome levels above 0 has been read to confirm it."
     }
   }
 }

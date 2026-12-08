@@ -235,8 +235,21 @@ disambiguation:
       + 'every between-run calculation.',
       'A roll can come up entirely trade-off perks even when standard perks are available, so '
       + '"the player will take the best perk" is not a safe planning assumption.',
+      'Game v30 (patch note 1578514616563007539) added Perk Presets: two from a new level of the '
+      + 'Presets lab (350T coins) and three from the vault\'s Perk Presets upgrade (20 keys). A preset '
+      + 'switches First Perk Choice, Auto Pick Ranking and Ban Perks; Auto Pick Perk, Standard Perk '
+      + 'Bonus, Improved Trade-off Perks, Perk Option Quantity and Waves Required apply the same in '
+      + 'every preset. A save holds five presets whether or not they are unlocked '
+      + '(`readPerkPresetsFromSaveRoot`).',
+      'Since v30 First Perk Choice has three levels, one guaranteed perk for each of the first '
+      + 'three perk choices (`firstPerkIndices`), and Ban Perks nine. The cost and research time of '
+      + 'the new lab levels were not read, so the lab catalog still ends at First Perk Choice 1 and '
+      + 'Ban Perks 8 (facts/v30.0.0/announced-not-read.json).',
+      'A v30 save lists perk 29 in its auto-pick order. It sits after the nine ultimate weapon '
+      + 'perks 20-28 and arrived with The Dome, but its text was not read, so it is not in '
+      + '`PERK_IMPORT_CATALOG` and the ultimate-weapon perk count here is still nine.',
     ],
-    implementedBy: ['PERK_IMPORT_CATALOG', 'PERK_STANDARD_INDICES'],
+    implementedBy: ['PERK_IMPORT_CATALOG', 'PERK_STANDARD_INDICES', 'readPerkPresetsFromSaveRoot'],
     assertions: [
       { subject: 'perk', predicate: 'standardPerkCount', value: PERK_STANDARD_INDICES.length, provenance: CATALOG_PERKS, verification: 'verified_here' as const },
       { subject: 'perk', predicate: 'ultimateWeaponPerkCount', value: PERK_UW_INDICES.length, provenance: CATALOG_PERKS, verification: 'verified_here' as const },

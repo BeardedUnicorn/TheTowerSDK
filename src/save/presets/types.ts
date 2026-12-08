@@ -17,6 +17,8 @@ export interface GlobalPresetSaveRow {
   bots: number | null
   modules: number | null
   guardians: number | null
+  /** The Perk Preset it switches to. `null` in a save from before v30, which has no perk presets. */
+  perks: number | null
 }
 
 export interface GlobalPresetsSaveExtract {

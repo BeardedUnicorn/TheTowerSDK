@@ -29,7 +29,7 @@ describe('the Perks panel names a weapon for perk 11', () => {
 
   it('resolves every weapon in the catalog the same way', () => {
     const weapons = listUltimateWeaponCatalogRows()
-    expect(weapons).toHaveLength(9)
+    expect(weapons).toHaveLength(10)
     for (const weapon of weapons) {
       const line = `${weapon.name} unlocked`
       expect(findPerkIndexByName(line), line).toBe(11)
@@ -53,7 +53,7 @@ describe('the Perks panel names a weapon for perk 11', () => {
   it('lists each line once, with the weapon it names', () => {
     const lines = listPerkUnlockTexts()
     expect(lines.map(line => line.text)).toContain('Chrono Field unlocked')
-    expect(new Set(lines.map(line => line.ultimateWeaponIndex)).size).toBe(9)
+    expect(new Set(lines.map(line => line.ultimateWeaponIndex)).size).toBe(10)
     for (const line of lines) {
       expect(line.perkIndex).toBe(11)
       expect(findPerkUnlockedUltimateWeapon(line.text)?.index, line.text).toBe(line.ultimateWeaponIndex)
