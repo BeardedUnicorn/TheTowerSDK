@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.3.0 (2026-12-08)
+
+
+### Features
+
+* **patch-notes:** bring the archive up to the v30 preview ([692385b](https://github.com/BeardedUnicorn/TheTowerSDK/commit/692385ba0f2b77bd6456466c9de9162878ae74f2))
+* read game v30 (build 1320, data version 37) ([07d6261](https://github.com/BeardedUnicorn/TheTowerSDK/commit/07d6261fec7d2ba275fce3f04269dfa4f58bc471))
+
 ## 4.2.0 (2026-12-07)
 
 
