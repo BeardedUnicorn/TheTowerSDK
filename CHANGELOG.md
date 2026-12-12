@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.4.0 (2026-12-12)
+
+
+### Features
+
+* **calculators:** answer the player guides' calculator questions ([2ca8ba0](https://github.com/BeardedUnicorn/TheTowerSDK/commit/2ca8ba0d9a98a472e5fd3985d0ea369f212aa365))
+* **calculators:** rank farming tiers and measure Golden Bot sync ([49e8a8f](https://github.com/BeardedUnicorn/TheTowerSDK/commit/49e8a8f3ec1a5162ba7aa630e6e4602129f5d120))
+
 ## 4.3.0 (2026-12-08)
 
 
