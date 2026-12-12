@@ -179,6 +179,39 @@ export const ACRONYM_EXPANSIONS: Readonly<Record<string, readonly AcronymExpansi
   mvn: [{ meaning: 'Multiverse Nexus', entityId: 'module.unique.MultiverseNexus' }],
   cpm: [{ meaning: 'Coins per Minute', entityId: 'jargon.coinsPerMinute' }],
   pb: [{ meaning: 'Personal Best', entityId: 'jargon.personalBest' }],
+
+  /*
+   * Build names from the community's player guides. None is a game term: each names a way of
+   * playing, and the game shows none of them. Kept here because a model asked to expand one
+   * produces a plausible wrong reading — "devo" as a stat, "SWS" as a weapon.
+   */
+  sws: [{
+    meaning: 'Shockwave Size',
+    entityId: 'shockwave',
+    whenToUse: 'The workshop stat, the number hoard builds tune most. Not a weapon or a module.',
+  }],
+  krash: [{
+    meaning: 'Kill Reduction and Sync Hoarding',
+    whenToUse: 'A farming build: kill stats held low so enemies hoard and die together inside the Golden Tower, Black Hole and Death Wave windows. The guide that names it calls devo its legacy name.',
+  }],
+  devo: [{
+    meaning: 'Devo, the legacy name of the Krash build',
+    whenToUse: 'A deliberately under-developed ("devolved") tower: kill stats held low so enemies hoard and die inside the coin windows. Variants carry a prefix — Orb Devo, SMAX Devo, Wall Devo. Not an upgrade or a stat.',
+  }],
+  goat: [{
+    meaning: 'gOAt, an Orbital Augment orb devo',
+    entityId: 'module.unique.OrbitalAugment',
+    whenToUse: 'An eHP hoard build on the Orbital Augment armor module ("OA Orb Devo"). Spelled gOAt for the OA inside it.',
+  }],
+  windmill: [{
+    meaning: 'Windmill, the successor of gOAt',
+    entityId: 'module.unique.OrbitalAugment',
+    whenToUse: 'Also "Mines of More OA": a hybrid blender on minimum-range Orbital Augment and land-mine stuns.',
+  }],
+  jfms: [{
+    meaning: 'Max every stat',
+    whenToUse: 'The gOAt guide\'s label for its unattended variant that maxes every stat rather than holding kill stats low; the guide spells the letters out crudely.',
+  }],
 }
 
 export const NAMING_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [

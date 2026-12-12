@@ -9,7 +9,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/assets`](assets/MAP.md) | 1 | Naming rules for artwork you supply yourself. |
 | [`src/bot`](bot/MAP.md) | 4 | Every calculator as a chat command, transport-agnostic. |
 | [`src/builders`](builders/MAP.md) | 17 | The calculators, each declaring its own inputs. |
-| [`src/calculators`](calculators/MAP.md) | 23 | Calculator specs and the registry over them. |
+| [`src/calculators`](calculators/MAP.md) | 25 | Calculator specs and the registry over them. |
 | [`src/charts`](charts/MAP.md) | 1 | Curated chart datasets and their resolution. |
 | [`src/charts/datasets`](charts/datasets/MAP.md) | 10 | The charts that compute their own rows rather than reading a catalog. |
 | [`src/charts/registry`](charts/registry/MAP.md) | 6 | Which charts exist, and what calculator or mechanic each belongs to. |
@@ -67,14 +67,15 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/mechanics/ep-controls`](mechanics/ep-controls/MAP.md) | 7 | Which Effective Paths controls exist, and how much of the surface is wired. |
 | [`src/mechanics/ep-graph`](mechanics/ep-graph/MAP.md) | 8 | The Effective Paths workbook as a graph of cells and their dependencies. |
 | [`src/mechanics/guardians`](mechanics/guardians/MAP.md) | 4 | Guardian damage and the chips that shape it. |
-| [`src/mechanics/labs`](mechanics/labs/MAP.md) | 6 | Lab research: what a level costs and what it unlocks. |
+| [`src/mechanics/labs`](mechanics/labs/MAP.md) | 7 | Lab research: what a level costs and what it unlocks. |
 | [`src/mechanics/modules`](mechanics/modules/MAP.md) | 11 | Module effects, cluster grouping and upgrade paths. |
-| [`src/mechanics/perks`](mechanics/perks/MAP.md) | 3 | What a perk is worth. |
+| [`src/mechanics/perks`](mechanics/perks/MAP.md) | 4 | What a perk is worth. |
 | [`src/mechanics/planning`](mechanics/planning/MAP.md) | 10 | Deciding what to buy next, rather than what something does. |
 | [`src/mechanics/primitives`](mechanics/primitives/MAP.md) | 6 | The arithmetic and fixed values every other mechanic is built on. |
 | [`src/mechanics/resource-drops`](mechanics/resource-drops/MAP.md) | 20 | Coin and cell income: where it comes from and how it is simulated. |
 | [`src/mechanics/survival`](mechanics/survival/MAP.md) | 12 | How many waves the tower survives, and which upgrade adds more of them. |
-| [`src/mechanics/uptime`](mechanics/uptime/MAP.md) | 4 | How long a thing is active, and how often it comes back. |
+| [`src/mechanics/uptime`](mechanics/uptime/MAP.md) | 5 | How long a thing is active, and how often it comes back. |
+| [`src/mechanics/uw-stones`](mechanics/uw-stones/MAP.md) | 4 | Where an ultimate weapon's stones go next: to a permanent weapon, or Golden Tower's duration against its combo. |
 | [`src/mechanics/vault`](mechanics/vault/MAP.md) | 5 | Source-qualified v29 Power Vault effect fractions, distinct from legacy identities and costs. |
 | [`src/mechanics/waves`](mechanics/waves/MAP.md) | 23 | Wave scaling and pacing — enemy counts, spawn rates and skips. |
 | [`src/mechanics/waves/reference`](mechanics/waves/reference/MAP.md) | 5 | Earlier public wave formulas, kept as the reference the current ones are checked against. |

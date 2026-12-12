@@ -1376,6 +1376,9 @@ import {
   perkMaxLevel,
 } from '../mechanics/perks/benefit'
 import {
+  perkWaveInterval,
+} from '../mechanics/perks/wave-schedule'
+import {
   planCellBudget,
 } from '../mechanics/planning/cell-budget'
 import {
@@ -1579,6 +1582,9 @@ import {
   dwQtyBonus,
   waveAcceleratorCooldownReductionFraction,
 } from '../mechanics/uptime/compute'
+import {
+  multiverseNexusOffsetSeconds,
+} from '../mechanics/uptime/nexus'
 import {
   computeV29VaultDamageBonus,
   computeV29VaultFreeUpgradeBonus,
@@ -15348,6 +15354,26 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     dependsOn: [],
   },
   {
+    id: 'mechanics.perkWaveInterval',
+    title: 'perkWaveInterval',
+    entry: 'mechanics',
+    module: 'src/mechanics/perks/wave-schedule.ts',
+    symbol: 'perkWaveInterval',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'baseWaves', kind: 'number', describes: 'number' },
+      { name: 'wavesRequiredLabLevel', kind: 'number', describes: 'number' },
+      { name: 'perkWaveRequirementPicks', kind: 'number', describes: 'number' },
+      { name: 'standardPerksBonusLabLevel', kind: 'number', optional: true, describes: 'number' },
+    ],
+    returns: { kind: 'number', nullable: true, describes: 'number | null' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.perkWaveInterval'],
+    dependsOn: [],
+  },
+  {
     id: 'mechanics.planCellBudget',
     title: 'planCellBudget',
     entry: 'mechanics',
@@ -17652,6 +17678,23 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     invariants: ['not yet checked — this entry is generated, not curated'],
     reads: [],
     produces: ['mechanics.computeDurations'],
+    dependsOn: [],
+  },
+  {
+    id: 'mechanics.multiverseNexusOffsetSeconds',
+    title: 'multiverseNexusOffsetSeconds',
+    entry: 'mechanics',
+    module: 'src/mechanics/uptime/nexus.ts',
+    symbol: 'multiverseNexusOffsetSeconds',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'rarity', kind: 'string', describes: 'string' },
+    ],
+    returns: { kind: 'number', nullable: true, describes: 'number | null' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.multiverseNexusOffsetSeconds'],
     dependsOn: [],
   },
   {
@@ -30992,6 +31035,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'mechanics.computePerkBenefitDown': a => computePerkBenefitDown(a.index as never),
   'mechanics.perkCarriesIdentityTerm': a => perkCarriesIdentityTerm(a.index as never),
   'mechanics.computePerkBenefits': a => computePerkBenefits(a.quantities as never, a.labs as never),
+  'mechanics.perkWaveInterval': a => perkWaveInterval(a.baseWaves as never, a.wavesRequiredLabLevel as never, a.perkWaveRequirementPicks as never, a.standardPerksBonusLabLevel as never),
   'mechanics.planCellBudget': a => planCellBudget(a.input as never),
   'mechanics.fitKillCoinCalibration': a => fitKillCoinCalibration(a.runs as never),
   'mechanics.killCoinScaleAtWave': a => killCoinScaleAtWave(a.calibration as never, a.wave as never),
@@ -31122,6 +31166,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'mechanics.dwQtyBonus': a => dwQtyBonus(a.uptime as never),
   'mechanics.computeEffectiveCooldowns': a => computeEffectiveCooldowns(a.uptime as never),
   'mechanics.computeDurations': a => computeDurations(a.uptime as never),
+  'mechanics.multiverseNexusOffsetSeconds': a => multiverseNexusOffsetSeconds(a.rarity as never),
   'mechanics.computeV29VaultDamageBonus': a => computeV29VaultDamageBonus(a.node as never, a.level as never, a.policy as never),
   'mechanics.computeV29VaultFreeUpgradeBonus': a => computeV29VaultFreeUpgradeBonus(a.node as never, a.level as never, a.policy as never),
   'mechanics.vaultV29KeyRows': a => vaultV29KeyRows(),

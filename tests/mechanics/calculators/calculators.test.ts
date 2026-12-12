@@ -17,6 +17,7 @@ import { BOT_UPGRADES_DATA, normalizeBotStats } from '../../../src/data/bots/dat
 import { SCREEN_CALCULATOR_SAMPLES } from '../../helpers/screen-calculator-samples'
 import { PLANNING_CALCULATOR_SAMPLES } from '../../helpers/planning-calculator-samples'
 import { SURVIVAL_CALCULATOR_SAMPLES } from '../../helpers/survival-calculator-samples'
+import { GUIDE_CALCULATOR_SAMPLES } from '../../helpers/guide-calculator-samples'
 
 /*
  * Every spec names its module relative to the package root (`src/...`), so these checks read the
@@ -368,6 +369,7 @@ SAMPLES['bot.statMaxLevel'] = {
 Object.assign(SAMPLES, SCREEN_CALCULATOR_SAMPLES)
 Object.assign(SAMPLES, SURVIVAL_CALCULATOR_SAMPLES)
 Object.assign(SAMPLES, PLANNING_CALCULATOR_SAMPLES)
+Object.assign(SAMPLES, GUIDE_CALCULATOR_SAMPLES)
 
 /**
  * Calculators that take nothing.

@@ -149,6 +149,13 @@ export const CALCULATOR_ORACLE_LINKS: Readonly<Record<string, readonly string[]>
   'workshop.enhancementCoinCostBetween': ['workshopEnhancement'],
   'lab.coinCostBetween': ['lab', 'currency'],
   'lab.durationDaysBetween': ['lab', 'lab.speed'],
+
+  // --- the player guides' questions (specs-guides) --------------------------
+  'perks.wavesDue': ['perk.wavesRequired', 'perk.waveRequirement'],
+  'uw.permaStonePath': ['buildTarget.perma', 'ultimateWeapon.duration', 'ultimateWeapon'],
+  'uw.multiverseNexusSync': ['module.unique.MultiverseNexus', 'cooldownSync', 'ultimateWeapon.duration'],
+  'uw.goldenComboVsDuration': ['ultimateWeaponPlus.goldenCombo', 'ultimateWeapon.goldenTower', 'ultimateWeapon.duration'],
+  'lab.sustainCoinsPerDay': ['lab', 'lab.slot', 'currency'],
   'bot.statCostBetween': ['bot', 'bot.upgradeLadder'],
   'bot.statValue': ['bot', 'bot.upgradeLadder'],
   'module.coinCostBetween': ['module.upgradeCost', 'module.level'],

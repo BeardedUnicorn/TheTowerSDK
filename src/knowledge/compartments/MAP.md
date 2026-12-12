@@ -32,7 +32,7 @@ One file per subject area; each owns its nodes and edges.
 | `sheets.ts` | Reading and writing Google Sheets, generalised. | SHEETS_KNOWLEDGE_NODES, SHEETS_KNOWLEDGE_EDGES |
 | `survival.ts` | Death prevention, recovery and crowd control — as the game defines them. | DEATH_PREVENTION_PRIORITY, DEATH_DEFY_WORKSHOP_MAX, RECOVERY_PACKAGE_CHANCE_MAX, RECOVERY_MAX_HEALTH_MULTIPLE (+2 more) |
 | `themes.ts` | Themes, as an economy input rather than a cosmetic one. | THEME_GROUP_SIZE, THEME_CATALOG_TOTAL, THEME_FORMULA_CATEGORIES, THEME_GROUPS_WITHOUT_FORMULA_TERM (+8 more) |
-| `tower.ts` | Tower stats and defensive abilities, as the game defines them. | EHP_FORMULA, EHP_FORMULA_WITH_CHRONO_FIELD, ATTACK_SPEED_FORMULA, TOWER_HARD_CAPS (+14 more) |
+| `tower.ts` | Tower stats and defensive abilities, as the game defines them. | WORKSHOP_RANGE_MAX_METRES, EHP_FORMULA, EHP_FORMULA_WITH_CHRONO_FIELD, ATTACK_SPEED_FORMULA (+15 more) |
 | `types.ts` | The types `knowledge/compartments/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | BotPlusAbility, GuardianTrack, AcronymExpansion |
 | `ultimate-weapons.ts` | Ultimate weapons, as the game defines them. | ULTIMATE_WEAPON_TOTAL_STONE_COST, ULTIMATE_WEAPON_STATS, ULTIMATE_WEAPONS_WITHOUT_COOLDOWN, ULTIMATE_WEAPON_STAT_NAME_MAP (+9 more) |
 | `uw-plus.ts` | Ultimate Weapon Enhancements (UW+). | UW_PLUS_ABILITIES, UW_PLUS_SHORTHAND, UW_PLUS_UNLOCK_TOTAL_STONES, UW_PLUS_MAX_TIER (+3 more) |

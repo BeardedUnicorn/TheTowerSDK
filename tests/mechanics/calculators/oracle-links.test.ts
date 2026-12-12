@@ -140,7 +140,11 @@ describe('what the link is for', () => {
     // Now 108 of 157: the cash price of a run of in-run levels, linked to the workshop and its table.
     //
     // Now 109 of 158: an in-run upgrade card's value, linked to the workshop and its table.
-    expect(curated).toHaveLength(158)
-    expect(linked).toBe(109)
+    //
+    // Now 114 of 163: five for the questions the player guides answer with sheets of their own —
+    // perks by wave, the cheapest perma stones, Multiverse Nexus, Golden Tower's next stones and
+    // lab sustain — all linked.
+    expect(curated).toHaveLength(163)
+    expect(linked).toBe(114)
   })
 })

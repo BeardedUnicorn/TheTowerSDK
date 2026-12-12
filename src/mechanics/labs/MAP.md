@@ -11,6 +11,7 @@ Lab research: what a level costs and what it unlocks.
 | `constants.ts` | Fixed values behind the lab formulas. | DISSONANT_ECHO_BENEFIT_STEP, DISSONANT_ECHO_LAB_SLUGS, IMPROVE_TRADE_OFF_LAB_SLUG, MAX_IMPROVE_TRADE_OFF_LAB_LEVEL (+8 more) |
 | `index.ts` | How labs behave: | — |
 | `research.ts` | — | UW_LAB_INDICES, getLabResearchMult, scaleSwampDuration |
-| `types.ts` | The types `mechanics/labs/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | LabResearchTable, LabMultInput |
+| `sustain.ts` | Coins a day it takes to keep a set of labs researching back to back, one slot each — the question a player running mastery labs permanently asks before committing slots to them. | labSustainCoinsPerDay |
+| `types.ts` | The types `mechanics/labs/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | LabResearchTable, LabMultInput, LabSustainTarget, LabSustainRow (+1 more) |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)

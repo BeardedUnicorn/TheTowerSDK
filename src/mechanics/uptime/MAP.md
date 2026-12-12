@@ -8,7 +8,8 @@ How long a thing is active, and how often it comes back.
 |---|---|---|
 | `compute.ts` | Uptime: | computeUptimeUwInputNumericValue, computeUptimeRatio, UPTIME_WAVE_COMBAT_DURATION_SECONDS, UPTIME_TOURNAMENT_WAVE_COMBAT_DURATION_SECONDS (+11 more) |
 | `index.ts` | How long a thing is active, and how often it comes back. | — |
-| `types.ts` | The types `mechanics/uptime/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | Compressor, RarityPick, MVNMode, UptimeCoreState (+2 more) |
+| `nexus.ts` | Multiverse Nexus: | MULTIVERSE_NEXUS_TEMPLATE_ID, multiverseNexusOffsetSeconds, multiverseNexusSync |
+| `types.ts` | The types `mechanics/uptime/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | Compressor, RarityPick, MVNMode, UptimeCoreState (+6 more) |
 | `uw-field-map.ts` | — | UPTIME_UW_FIELD_ROWS |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)
