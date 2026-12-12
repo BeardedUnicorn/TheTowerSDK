@@ -156,6 +156,8 @@ export const CALCULATOR_ORACLE_LINKS: Readonly<Record<string, readonly string[]>
   'uw.multiverseNexusSync': ['module.unique.MultiverseNexus', 'cooldownSync', 'ultimateWeapon.duration'],
   'uw.goldenComboVsDuration': ['ultimateWeaponPlus.goldenCombo', 'ultimateWeapon.goldenTower', 'ultimateWeapon.duration'],
   'lab.sustainCoinsPerDay': ['lab', 'lab.slot', 'currency'],
+  'uw.goldenBotWindowOverlap': ['bot.GoldenBot', 'cooldownSync', 'ultimateWeapon.goldenTower'],
+  'planning.farmingTiers': ['tier', 'coinPlanning', 'jargon.coinsPerHour'],
   'bot.statCostBetween': ['bot', 'bot.upgradeLadder'],
   'bot.statValue': ['bot', 'bot.upgradeLadder'],
   'module.coinCostBetween': ['module.upgradeCost', 'module.level'],

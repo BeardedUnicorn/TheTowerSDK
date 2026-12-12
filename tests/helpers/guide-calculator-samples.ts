@@ -19,6 +19,10 @@ export const GUIDE_CALCULATOR_SAMPLES: Record<string, { args: Record<string, unk
     args: { durationSeconds: 60, durationLevel: 20, goldenComboLevel: 9, killsPerSecond: 8 },
     moved: { durationSeconds: 60, durationLevel: 20, goldenComboLevel: 9, killsPerSecond: 12 },
   },
+  'uw.goldenBotWindowOverlap': {
+    args: { weaponCooldownSeconds: 100, weaponDurationSeconds: 40, botCooldownSeconds: 50, botDurationSeconds: 20, botFirstActivationSeconds: 0 },
+    moved: { weaponCooldownSeconds: 100, weaponDurationSeconds: 40, botCooldownSeconds: 50, botDurationSeconds: 20, botFirstActivationSeconds: 80 },
+  },
   'lab.sustainCoinsPerDay': {
     args: { labs: [{ lab: 'coins_mastery', fromLevel: 0 }] },
     moved: { labs: [{ lab: 'coins_mastery', fromLevel: 0 }], modifiers: { coinDiscountLabLevel: 50 } },

@@ -47,6 +47,10 @@ export const PLANNING_CALCULATOR_SAMPLES: Record<string, { args: Record<string, 
     args: { root: PLANNING_SAVE, options: { snapshots, floor: 5000 } },
     moved: { root: PLANNING_SAVE, options: { snapshots, floor: 5000, maxMultiplier: 1.5 } },
   },
+  'planning.farmingTiers': {
+    args: { root: PLANNING_SAVE, options: { snapshots, tiers: [7, 8], deathWaves: { 8: 1800 } } },
+    moved: { root: PLANNING_SAVE, options: { snapshots, tiers: [7, 8], deathWaves: { 8: 1500 } } },
+  },
   'planning.dissonancePayback': {
     args: { root: PLANNING_SAVE, options: { snapshots, waves: [2000], passThrough: 1 } },
     moved: { root: PLANNING_SAVE, options: { snapshots, waves: [2200], passThrough: 1 } },

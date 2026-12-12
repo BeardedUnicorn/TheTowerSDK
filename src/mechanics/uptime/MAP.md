@@ -6,10 +6,11 @@ How long a thing is active, and how often it comes back.
 
 | File | Purpose | Exports |
 |---|---|---|
+| `bot-sync.ts` | How much of an ultimate weapon's window the Golden Bot's window covers, and what Galaxy Compressor does to that — the question behind "Galaxy Compressor & Golden Bot sync". | GALAXY_COMPRESSOR_TEMPLATE_ID, galaxyCompressorSecondsPerPackage, goldenBotWindowOverlap |
 | `compute.ts` | Uptime: | computeUptimeUwInputNumericValue, computeUptimeRatio, UPTIME_WAVE_COMBAT_DURATION_SECONDS, UPTIME_TOURNAMENT_WAVE_COMBAT_DURATION_SECONDS (+11 more) |
 | `index.ts` | How long a thing is active, and how often it comes back. | — |
 | `nexus.ts` | Multiverse Nexus: | MULTIVERSE_NEXUS_TEMPLATE_ID, multiverseNexusOffsetSeconds, multiverseNexusSync |
-| `types.ts` | The types `mechanics/uptime/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | Compressor, RarityPick, MVNMode, UptimeCoreState (+6 more) |
+| `types.ts` | The types `mechanics/uptime/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | Compressor, RarityPick, MVNMode, UptimeCoreState (+10 more) |
 | `uw-field-map.ts` | — | UPTIME_UW_FIELD_ROWS |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)

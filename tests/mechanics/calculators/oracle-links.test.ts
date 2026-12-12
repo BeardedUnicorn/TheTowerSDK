@@ -144,7 +144,10 @@ describe('what the link is for', () => {
     // Now 114 of 163: five for the questions the player guides answer with sheets of their own —
     // perks by wave, the cheapest perma stones, Multiverse Nexus, Golden Tower's next stones and
     // lab sustain — all linked.
-    expect(curated).toHaveLength(163)
-    expect(linked).toBe(114)
+    //
+    // Now 116 of 165: which tier to farm, and how much of a weapon's window the Golden Bot covers
+    // with Galaxy Compressor drifting it — both linked.
+    expect(curated).toHaveLength(165)
+    expect(linked).toBe(116)
   })
 })

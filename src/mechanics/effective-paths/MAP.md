@@ -40,7 +40,7 @@ Effective Paths: the cheapest route to a damage, economy or survivability target
 | `ehp-plan.ts` | Effective Paths — planning an eHP path. | HEALTH_PATH_VARIANTS, EFFECTIVE_HEALTH_UPGRADES, planEffectiveHealthPath |
 | `enhancement-costs.ts` | Effective Paths — what a workshop enhancement costs. | workshopEnhancementLevelFromMap, WORKSHOP_ENHANCEMENT_CATEGORIES, enhancementCoinCost, enhancementMaxLevel (+11 more) |
 | `formula.ts` | Effective Paths — reading the spreadsheet's own functions. | EffectivePathsFormulaError, parseSheetFunction |
-| `generics.ts` | Effective Paths — the `EPG_*` helpers. | assistSubstatCap, moduleBonus, standardPerksBonusScale, isPastLevelStop (+2 more) |
+| `generics.ts` | Effective Paths — the `EPG_*` helpers. | assistSubstatCap, moduleBonus, standardPerksBonusScale, isPastLevelStop (+3 more) |
 | `hp.ts` | Effective Paths — the eHP and eRegen stat layer. | DEFAULT_PERK_QUANTITY, effectiveHealth, effectiveRegen, effectiveDefenseAbsolute (+11 more) |
 | `index.ts` | Effective Paths: | — |
 | `input-ranges.ts` | The ranges each Effective Paths input may take: | EP_PATH_ROW_CAP, NOT_LABS, isDamageLabUpgrade, SHOW_LEVELS_OPTIONS (+6 more) |

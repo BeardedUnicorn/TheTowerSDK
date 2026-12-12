@@ -121,6 +121,46 @@ export const GUIDE_CALCULATORS: readonly CalculatorSpec[] = [
     dependsOn: ['mechanics.maxValueNukeCooldown', 'mechanics.computeUptimeRatio'],
   },
   {
+    id: 'uw.goldenBotWindowOverlap',
+    title: 'How much of an ultimate weapon\'s window the Golden Bot covers, with and without Galaxy Compressor',
+    entry: 'mechanics',
+    module: `${MECH}/uptime/bot-sync.ts`,
+    symbol: 'goldenBotWindowOverlap',
+    because:
+      'Coin multipliers multiply on the same enemy, so a Golden Bot window inside a Golden Tower window pays more. Cooldowns '
+      + 'that are multiples line up for good, but Galaxy Compressor takes seconds off ultimate weapon cooldowns per recovery '
+      + 'package and off no bot, so the two drift. This lays both cycles out over a run and measures the overlap, across every '
+      + 'phase the bot could start at, since when it first fires is not documented.',
+    params: [
+      { name: 'weaponCooldownSeconds', kind: 'number', unit: 'seconds', describes: 'the weapon\'s cooldown after substats; the shared one under Multiverse Nexus' },
+      { name: 'weaponDurationSeconds', kind: 'number', unit: 'seconds', describes: 'the weapon\'s duration, labs and substats included' },
+      { name: 'botCooldownSeconds', kind: 'number', unit: 'seconds', describes: 'the Golden Bot\'s cooldown, medals and lab included' },
+      { name: 'botDurationSeconds', kind: 'number', unit: 'seconds', describes: 'the Golden Bot\'s duration, medals and lab included' },
+      { name: 'galaxyCompressorRarity', kind: 'string', optional: true, describes: 'Epic, Legendary, Mythic or Ancestral; leave out without the module' },
+      { name: 'packageChance', kind: 'number', optional: true, unit: 'fraction', describes: 'recovery package chance per wave, e.g. 0.82' },
+      { name: 'packageAfterBoss', kind: 'boolean', optional: true, describes: 'Package After Boss is researched' },
+      { name: 'bossWaveInterval', kind: 'number', optional: true, unit: 'waves', describes: 'waves between bosses on the tier (enemy.bossWaveInterval)' },
+      { name: 'waveAcceleratorLevel', kind: 'number', optional: true, unit: 'levels', describes: 'Wave Accelerator card level; 0 when left out' },
+      { name: 'waveSeconds', kind: 'number', optional: true, unit: 'seconds', describes: 'game seconds a wave takes, in place of the modelled timing' },
+      { name: 'botFirstActivationSeconds', kind: 'number', optional: true, unit: 'seconds', describes: 'when the bot first fires in the run, to read that one phase' },
+      { name: 'horizonSeconds', kind: 'number', optional: true, unit: 'seconds', describes: 'game seconds to measure over; one game day by default' },
+    ],
+    returns: {
+      kind: 'object',
+      nullable: true,
+      describes: '{ botUptime, packagesPerWave, waveSeconds, secondsPerPackage, withCompressor, withoutCompressor: { weaponCycleSeconds, weaponUptime, atPhase, acrossPhases: { min, mean, max } } | null }, or null for a cooldown that is not positive or an unknown rarity',
+    },
+    invariants: [
+      'every share is the part of the weapon\'s active time the bot is also active, between 0 and 1',
+      'the mean across phases is close to botUptime: over every starting phase, the bot covers its own uptime of any instant',
+      'Galaxy Compressor shortens only the weapon\'s cycle, to cooldown / (1 + seconds per package x packages per wave / wave seconds)',
+      'withCompressor is null without a Galaxy Compressor rarity',
+    ],
+    reads: ['uw.cooldown', 'uw.duration', 'bot.cooldown', 'bot.duration', 'module.rarity', 'recoveryPackage.chance'],
+    produces: ['uw.goldenBotOverlap'],
+    dependsOn: ['mechanics.computeUptimeRatio', 'mechanics.recoveryPackagesPerWave'],
+  },
+  {
     id: 'uw.goldenComboVsDuration',
     title: 'Golden Tower\'s next stones: Duration or Golden Combo (GT+)',
     entry: 'mechanics',

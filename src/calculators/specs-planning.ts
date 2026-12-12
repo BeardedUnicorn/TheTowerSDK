@@ -199,6 +199,34 @@ export const PLANNING_CALCULATORS: readonly CalculatorSpec[] = [
     dependsOn: ['planning.forecastIncome'],
   },
   {
+    id: 'planning.farmingTiers',
+    title: 'Coins per real hour on each tier the account could farm, best first',
+    entry: 'save',
+    module: `${SAVE}/farming-tier/rank.ts`,
+    symbol: 'rankFarmingTiersFromSave',
+    because:
+      'A higher tier multiplies every coin and is reached to a lower wave, so which tier earns most an hour depends on both, '
+      + 'for this account. This prices a run to each tier\'s wave with the coin model the planning tools check against the '
+      + 'account\'s records, at its measured seconds per wave, and sets the farm tier equal to its measured coins per hour.',
+    params: [ROOT, options('the tiers and their waves', [
+      SNAPSHOTS, FORECAST,
+      { name: 'tiers', kind: 'object', describes: 'the tiers to rank; every tier with a farm run or a given wave by default' },
+      { name: 'deathWaves', kind: 'object', describes: '{ [tier]: wave } a farm run reaches there, in place of what the runs show' },
+      { name: 'simulateMissing', kind: 'boolean', describes: 'run the survival model on a tier with no farm run and no given wave; seconds a tier' },
+      { name: 'survivalCalibration', kind: 'object', describes: 'a fitted calibration from survival.calibrateFromHistory, for simulateMissing' },
+    ])],
+    returns: { kind: 'object', nullable: true, describes: '{ farmTier, best, rows: [{ tier, wave, waveSource, farmRunsOnTier, coinsPerRun, hoursPerRun, coinsPerHour, relativeToFarmTier }], notRanked: [{ tier, reason }], secondsPerWave, measuredCoinsPerHour, anchor, warnings }, or null without a farm run' },
+    invariants: [
+      'the farm tier\'s coinsPerHour equals the account\'s measured coins per hour when its wave comes from its runs',
+      'rows are best first, and relativeToFarmTier is a row\'s coinsPerHour over the farm tier\'s',
+      'a tier with no farm run, no given wave and no simulation is in notRanked with the reason, never given a wave',
+      'one anchor factor, measured over modelled coins per hour on the farm tier, scales every tier alike',
+    ],
+    reads: ['planning.incomeForecast', 'save.battleHistory', 'save.totalCoinBonus', 'survival.calibration'],
+    produces: ['planning.farmingTiers'],
+    dependsOn: ['planning.forecastIncome', 'planning.checkCoinModel', 'survival.simulateRun'],
+  },
+  {
     id: 'planning.planSpending',
     title: 'The whole plan at once: forecast, coin check, both queues, lab schedule, boosts, Dissonance',
     entry: 'save',

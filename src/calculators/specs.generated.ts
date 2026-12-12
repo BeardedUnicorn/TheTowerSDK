@@ -888,6 +888,7 @@ import {
   isPastLevelStop,
   moduleBonus,
   recoveryPackageTimeBoost,
+  recoveryPackagesPerWave,
   standardPerksBonusScale,
 } from '../mechanics/effective-paths/generics'
 import {
@@ -1568,6 +1569,9 @@ import {
   survivalIsBossWave,
   survivalSpawnCountsForWave,
 } from '../mechanics/survival/spawns'
+import {
+  galaxyCompressorSecondsPerPackage,
+} from '../mechanics/uptime/bot-sync'
 import {
   computeDurations,
   computeEffectiveCooldowns,
@@ -8940,6 +8944,23 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     invariants: ['not yet checked — this entry is generated, not curated'],
     reads: [],
     produces: ['mechanics.isPastLevelStop'],
+    dependsOn: [],
+  },
+  {
+    id: 'mechanics.recoveryPackagesPerWave',
+    title: 'recoveryPackagesPerWave',
+    entry: 'mechanics',
+    module: 'src/mechanics/effective-paths/generics.ts',
+    symbol: 'recoveryPackagesPerWave',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'input', kind: 'object', describes: '{ chance: number afterBoss: boolean bossWaveInterval: number }' },
+    ],
+    returns: { kind: 'number', describes: 'number' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.recoveryPackagesPerWave'],
     dependsOn: [],
   },
   {
@@ -17471,6 +17492,23 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     invariants: ['not yet checked — this entry is generated, not curated'],
     reads: [],
     produces: ['mechanics.survivalSpawnCountsForWave'],
+    dependsOn: [],
+  },
+  {
+    id: 'mechanics.galaxyCompressorSecondsPerPackage',
+    title: 'galaxyCompressorSecondsPerPackage',
+    entry: 'mechanics',
+    module: 'src/mechanics/uptime/bot-sync.ts',
+    symbol: 'galaxyCompressorSecondsPerPackage',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'rarity', kind: 'string', describes: 'string' },
+    ],
+    returns: { kind: 'number', nullable: true, describes: 'number | null' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.galaxyCompressorSecondsPerPackage'],
     dependsOn: [],
   },
   {
@@ -30669,6 +30707,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'mechanics.moduleBonus': a => moduleBonus(a.input as never),
   'mechanics.standardPerksBonusScale': a => standardPerksBonusScale(a.labLevel as never),
   'mechanics.isPastLevelStop': a => isPastLevelStop(a.currentLevel as never, a.targetLevel as never, a.maxLevel as never),
+  'mechanics.recoveryPackagesPerWave': a => recoveryPackagesPerWave(a.input as never),
   'mechanics.recoveryPackageTimeBoost': a => recoveryPackageTimeBoost(a.input as never),
   'mechanics.effectiveHealth': a => effectiveHealth(a.input as never),
   'mechanics.effectiveRegen': a => effectiveRegen(a.input as never),
@@ -31154,6 +31193,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'mechanics.survivalEnemyBaseAtLevel': a => survivalEnemyBaseAtLevel(a.tier as never, a.level as never),
   'mechanics.survivalIsBossWave': a => survivalIsBossWave(a.tier as never, a.wave as never),
   'mechanics.survivalSpawnCountsForWave': a => survivalSpawnCountsForWave(a.state as never, a.wave as never),
+  'mechanics.galaxyCompressorSecondsPerPackage': a => galaxyCompressorSecondsPerPackage(a.rarity as never),
   'mechanics.computeUptimeUwInputNumericValue': a => computeUptimeUwInputNumericValue(a.levelKey as never, a.stored as never),
   'mechanics.computeUptimeRatio': a => computeUptimeRatio(a.duration as never, a.cooldown as never),
   'mechanics.waveAcceleratorCooldownReductionFraction': a => waveAcceleratorCooldownReductionFraction(a.waLevel as never),
