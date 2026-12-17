@@ -116,6 +116,20 @@ describe('the patch-note archive', () => {
     expect(PATCH_NOTES_SOURCE.latest >= '2026-12-04T20:53:32.688000+00:00').toBe(true)
   })
 
+  it('reaches v30.0.2: the hotfix that fixed, and the hotfix that restored, Super Tower Mastery on Chain Lightning', () => {
+    expect(patchNotesForVersion('30.0.1').map(note => [note.id, note.postedAt.slice(0, 10)])).toEqual([
+      ['1582058240991035502', '2026-12-14'],
+    ])
+    expect(patchNotesForVersion('30.0.2').map(note => [note.id, note.postedAt.slice(0, 10)])).toEqual([
+      ['1583145641465479279', '2026-12-17'],
+    ])
+    // Read either note alone and the Chain Lightning answer is wrong: 30.0.2 reverts 30.0.1.
+    expect(patchNotesForVersion('30.0.1')[0].body).toContain('Super Tower Mastery bonus twice')
+    expect(patchNotesForVersion('30.0.2')[0].body).toContain('Reverted a change')
+    expect(patchNotesForVersion('30.0.1')[0].body).toContain('it applies before Defense Absolute, not after')
+    expect(PATCH_NOTES_SOURCE.latest >= '2026-12-17T15:35:34.349000+00:00').toBe(true)
+  })
+
   it('reads a major release that states no minor version', () => {
     // "v30 Patch Notes", "v29 Patch Notes", "v28 Update", "V27 Update": the heading opens with it.
     expect(patchNoteVersions()).toEqual(expect.arrayContaining(['27', '28', '29', '30']))

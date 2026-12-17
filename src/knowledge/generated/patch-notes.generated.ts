@@ -27,7 +27,7 @@ export interface PatchNote {
   readonly forwarded: boolean
 }
 
-/** 264 notes, 2021-07-15 .. 2026-12-04, oldest first. */
+/** 266 notes, 2021-07-15 .. 2026-12-17, oldest first. */
 export const PATCH_NOTES: readonly PatchNote[] = [
   {
     id: "1437891479186964540",
@@ -2405,6 +2405,24 @@ export const PATCH_NOTES: readonly PatchNote[] = [
     body: "## **__*This patch is 3 messages, please check that you've read them all!*__**\n## Visual and UI\n- Adjusted \"New!\" text pop-up for new labs in the Lab menu.\n- Improved the Events progress bar to line up correctly with the reward thresholds for relics.\n- 'Hide Completed' toggle no longer hides all labs while searching during a battle.\n- Removed the '+ level up' button from Module details during a battle.\n- Removed the ability for a player to Respec bots when they don't have any bots unlocked.\n- The Perk UI no longer shows 'New Perk' after all available Perks are granted.\n- Owning too many Reroll Shards no longer makes the count go negative.\n- Workshop stats during a battle now correctly reflect all Battle Conditions.\n- Removed an incorrect warning that would appear when starting a Battle after leveling up a Guardian Chip.\n- You can now change your background during a battle without also changing your Tower skin.\n- Shard totals in the Module Assist menu now update correctly.\n- Android 'back' button and back-swipe navigation open the Exit Game confirmation window.\n- Auto restart now works when your device goes to sleep (e.g., phone face down).\n- Fixed an issue where the Orb Adjuster would still be visible during a Defense Dissonant Run.\n- Various translation and text alignment improvements throughout the app.",
     forwarded: true,
   },
+  {
+    id: "1582058240991035502",
+    postedAt: "2026-12-14T15:34:37.873000+00:00",
+    version: "30.0.1",
+    kind: "update",
+    title: "v30.0.1 Patch Notes - December 14, 2026",
+    body: "# v30.0.1 Patch Notes - December 14, 2026\n<@&1492782348205428766> \nHi Tower Defenders! We have a small update rolling out shortly. This includes a few fixes from our v30 update that we wanted to get fixed prior to the holiday season. Our plan is to tournament lock to this version in time for our upcoming tournament.\n\n## Changelog\n* Your Game Speed is now saved in different gameplay instances (Tier and Tournament) and should appropriately apply and save any Perk bonuses.\n* Fixed an issue where unavailable Module substats (on slot levels you haven't reached yet) would sometimes prevent you from rolling that specific effect when determining your active substats.\n* Fixed an issue where Chain Lightning applied the Super Tower Mastery bonus twice during Super Tower.\n* Corrected the Chrono Field Damage Reduction description: it applies before Defense Absolute, not after.\n* Fixed two soft-locks in the new player tutorial involving the Tournament tutorial and the Login Calendar.\n* Fixed an issue where the Cards and Labs buttons could open Battle History if it was open when your previous run ended.\n* Various UI and translation improvements, including The Dome's name now displaying in all supported languages.\n\n*As a heads up: we’re aware of a Summon chip syncing issue when utilizing the Dual Run feature. To avoid this, we encourage you to end your current run and start a new tournament sequence instead of pausing your current run. We’re working on a fix that we’re looking to roll out near the beginning of 2027!*\n\n Thanks for your patience, and happy holidays from all of us on The Tower team!",
+    forwarded: false,
+  },
+  {
+    id: "1583145641465479279",
+    postedAt: "2026-12-17T15:35:34.349000+00:00",
+    version: "30.0.2",
+    kind: "update",
+    title: "v30.0.2 Patch Notes - December 17, 2026",
+    body: "# v30.0.2 Patch Notes - December 17, 2026\n<@&1492782348205428766> \nHi Tower Defenders! We have one more update heading your way before our team heads out for the holidays. We appreciate your feedback and patience with this one. We’ll be rolling out the update shortly, and plan to have the next tournament locked to this version.\n\n## Changelog\n* Reverted a change made to an interaction between Chain Lightning and Super Tower Mastery.\n  * The previous update had resolved an issue where Super Tower Mastery was applying twice to Chain Lightning. \n    * If we adjust this in the future, we’ll pair it with balance changes to keep the expectation of Chain Lightning’s performance.\n* Summon Chip no longer desyncs when switching between Tournament and normal Tier runs while utilizing the Dual Run feature.\n* Resolved a soft-lock instance when a new user exits a battle-end pop-up using their device’s back button.\n* Resolved a soft-lock instance when a new player navigates to the Card menu during a Battle.\n* Fixed an issue where Legendary and Epic relics were not appearing as expected in your Relic inventory.\n\nThanks for your patience everyone, we will see you Monday for the last Tea of the year, and we hope you have a wonderful holiday season!",
+    forwarded: false,
+  },
 ]
 
 /** Where this came from, so a claim can be traced back to the post. */
@@ -2412,8 +2430,8 @@ export const PATCH_NOTES_SOURCE = {
   channel: "patch-notes",
   channelId: "1437789871396880585",
   guildId: "850137217828388904",
-  notes: 264,
-  withVersion: 198,
+  notes: 266,
+  withVersion: 200,
   earliest: "2021-07-15T13:33:33.422000+00:00",
-  latest: "2026-12-04T20:53:32.688000+00:00",
+  latest: "2026-12-17T15:35:34.349000+00:00",
 } as const

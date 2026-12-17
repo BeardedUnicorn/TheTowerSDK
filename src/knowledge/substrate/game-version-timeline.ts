@@ -92,7 +92,14 @@ export const GAME_VERSION_TIMELINE: readonly GameVersionWindow[] = [
       'The v30 preview was posted 2026-12-04 for release the following week (patch note '
       + '1578514616563007539). Build 1320 (30.0.0) was installed on 2026-12-07, and an official '
       + 'export written that day carries build 1320 at data version 37; a build 1301 export was '
-      + 'written by the same account earlier the same day. facts/v30.0.0 was read from this build.',
+      + 'written by the same account earlier the same day. facts/v30.0.0 was read from this build. '
+      + 'Covers hotfix 30.0.1 (1582058240991035502, build 1326, 2026-12-14), which saved game speed '
+      + 'per instance, fixed module substat rolls, stopped Chain Lightning taking Super Tower Mastery '
+      + 'twice during Super Tower and corrected the Chrono Field Damage Reduction description (before '
+      + 'defense absolute, not after), and hotfix 30.0.2 (1583145641465479279, build 1330, '
+      + '2026-12-17), which reverted that Chain Lightning change, fixed the Summon chip desync in dual '
+      + 'runs and the Legendary and Epic relics missing from the relic inventory; build 1330 was '
+      + 'installed on 2026-12-17.',
   },
 ]
 

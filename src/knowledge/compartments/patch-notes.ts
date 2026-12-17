@@ -24,7 +24,7 @@ import type { KnowledgeEdge, KnowledgeNode } from '../substrate/types'
 const ARCHIVE = {
   origin: 'code',
   ref: '@beardedunicorn/thetowersdk/knowledge PATCH_NOTES, ingested from the official announcement channel',
-  verifiedAt: '2026-12-07',
+  verifiedAt: '2026-12-17',
 } as const
 
 const COVERAGE = `${PATCH_NOTES_SOURCE.notes} notes, ${PATCH_NOTES_SOURCE.earliest.slice(0, 10)} to ${PATCH_NOTES_SOURCE.latest.slice(0, 10)}`
@@ -49,8 +49,14 @@ const LATEST_ARCHIVED_VERSION = [...PATCH_NOTES].reverse().find(note => note.ver
  * three-message v30 preview forwarded on 2026-12-04 was added: 1578514616563007539 (The Dome, Perk
  * Presets, dual game instances), 1578514617842278462 (changelog, gameplay bugfixes) and
  * 1578514619566391398 (visual and UI fixes). No separate release-day post existed yet.
+ *
+ * On 2026-12-17 the two v30 hotfixes were added: 30.0.1 (1582058240991035502, 2026-12-14) and
+ * 30.0.2 (1583145641465479279, 2026-12-17). The bot token could not read the channel that day
+ * (403), so both were reconstructed from the channel page read in a browser, as 29.2.3 and the v30
+ * preview were; each carries `reconstructedFrom` in the raw archive. Read them together: 30.0.2
+ * reverts 30.0.1's Chain Lightning / Super Tower Mastery fix.
  */
-const NEWEST_KNOWN_NOTE_POSTED = '2026-12-04'
+const NEWEST_KNOWN_NOTE_POSTED = '2026-12-17'
 const ARCHIVE_IS_BEHIND = PATCH_NOTES_SOURCE.latest.slice(0, 10) < NEWEST_KNOWN_NOTE_POSTED
 
 export const PATCH_NOTE_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
