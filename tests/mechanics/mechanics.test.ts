@@ -895,6 +895,17 @@ describe('mechanics/damage-reduction', () => {
     })
     expect(dmg).toBe(50)
   })
+
+  it('applies Chrono Field damage reduction before defense absolute (v30.0.1)', () => {
+    // Patch note 1582058240991035502 corrected the in-game description: "it applies before Defense
+    // Absolute, not after". Before: 100 × 0.5 − 30 = 20. After would be (100 − 30) × 0.5 = 35.
+    const dmg = computeDamageReductionResult({
+      rawDamage: 100,
+      chronoDamageReductionMult: 0.5,
+      defenseAbsolute: 30,
+    })
+    expect(dmg).toBe(20)
+  })
 })
 
 describe('mechanics/workshop-utility-stats', () => {

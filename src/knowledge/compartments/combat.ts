@@ -12,9 +12,10 @@
  *     *un-max* it. Modelling it as a multiplier is right in shape and wrong in
  *     every value.
  *  2. **Not all damage reduction is Defense %.** Chrono Field, Primordial
- *     Collapse and Flame Bot bypass the 98% cap entirely and apply *after*
- *     defense absolute. Summing them into Defense % both over-caps them and
- *     applies them in the wrong order.
+ *     Collapse and Flame Bot bypass the 98% cap entirely. Chrono Field applies
+ *     *before* defense absolute: the developers corrected its description to
+ *     say so in v30.0.1 (patch note 1582058240991035502), and the wiki still
+ *     says after. Summing them into Defense % over-caps them.
  */
 /* ── file map ─────────────────────────────────────────────────────────────────
  * exports    DAMAGE_FORMULA, DEFENSE_PERCENT_HARD_CAP, SUPER_TOWER_UW_BONUS_FACTOR, DAMAGE_REDUCTION_OUTSIDE_DEFENSE_PERCENT, BERSERKER_MAX_BONUS_MULTIPLE, CRITICAL_FACTOR_BASE, CRITICAL_FACTOR_MAX, ENEMY_HEAT_UP_PER_HIT (+5 more)
@@ -39,6 +40,25 @@ const WIKI_DAMAGE = { origin: 'wiki', ref: 'Damage', verifiedAt: '2026-08-16' } 
  * this: comparing a catalog value to a rounded constant with `===` fails on a
  * number that is correct.
  */
+
+/**
+ * v30.0.1 corrected Chrono Field Damage Reduction's description: "it applies before Defense
+ * Absolute, not after". `computeDamageReductionResult` already applied it before.
+ */
+const PATCH_NOTE_CHRONO_BEFORE_DEFENSE_ABSOLUTE = {
+  origin: 'game',
+  ref: 'patch note 1582058240991035502 (v30.0.1): Chrono Field Damage Reduction applies before Defense Absolute',
+  sourceVersion: 'v30.0.0',
+  verifiedAt: '2026-12-17',
+} as const
+
+/** v30.0.1 stopped Super Tower Mastery applying twice to Chain Lightning; v30.0.2 reverted it. */
+const PATCH_NOTES_CL_SUPER_TOWER_MASTERY = {
+  origin: 'game',
+  ref: 'patch notes 1582058240991035502 (v30.0.1) and 1583145641465479279 (v30.0.2): Super Tower Mastery on Chain Lightning, fixed then reverted',
+  sourceVersion: 'v30.0.0',
+  verifiedAt: '2026-12-17',
+} as const
 
 const GAME_DEFENSE_CAP = { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' } as const
 
@@ -115,7 +135,14 @@ export const DEFENSE_PERCENT_HARD_CAP = 0.98
  */
 export const SUPER_TOWER_UW_BONUS_FACTOR = 0.35
 
-/** Damage reduction that does NOT count toward the 98% cap and applies after defense absolute. */
+/**
+ * Damage reduction that does NOT count toward the 98% cap.
+ *
+ * Chrono Field applies BEFORE defense absolute (v30.0.1, patch note 1582058240991035502, which
+ * corrected the in-game description, which had said after). No primary source read so far states where
+ * Primordial Collapse and Flame Bot sit relative to defense absolute; `computeDamageReductionResult`
+ * applies all three multipliers before it.
+ */
 export const DAMAGE_REDUCTION_OUTSIDE_DEFENSE_PERCENT = [
   'Chrono Field Damage Reduction',
   'Primordial Collapse',
@@ -311,15 +338,19 @@ summary: 'Share of incoming damage removed, applied BEFORE defense absolute. Sou
       + 'the stat is hard-capped at 98%.',
 claimType: 'objective',
 verification: 'unverified',
-sources: [{ origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, { origin: 'wiki', ref: 'Defense Percent', verifiedAt: '2026-08-16' }],
+sources: [{ origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, { origin: 'wiki', ref: 'Defense Percent', verifiedAt: '2026-08-16' }, PATCH_NOTE_CHRONO_BEFORE_DEFENSE_ABSOLUTE],
 traps: ['Hard cap 98%, not 100%. A build cannot become immune this way.', 'Sources deliberately over-sum to 125%. Reaching the cap on paper does not mean the excess '
       + 'is wasted in every configuration — but it is capped, so ranking upgrades by raw addition '
       + 'past 98% recommends buying nothing.', 'Chrono Field, Primordial Collapse and Flame Bot reduction are NOT defense percent. They sit '
-      + 'outside the 98% cap and apply AFTER defense absolute.'],
+      + 'outside the 98% cap.', 'Chrono Field damage reduction applies BEFORE defense absolute, not after. '
+      + 'The developers corrected the in-game description in v30.0.1 (patch note 1582058240991035502); '
+      + 'the wiki page Lab/Chrono Field Damage Reduction still says after.'],
 implementedBy: ['DEFENSE_PERCENT_HARD_CAP', 'DAMAGE_REDUCTION_OUTSIDE_DEFENSE_PERCENT'],
 assertions: [{ subject: 'defensePercent', predicate: 'hardCap', value: DEFENSE_PERCENT_HARD_CAP, provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const },
 { subject: 'defensePercent', predicate: 'reductionSourcesOutsideTheCap', value: DAMAGE_REDUCTION_OUTSIDE_DEFENSE_PERCENT.length, provenance: { origin: 'wiki', ref: 'Defense Percent', verifiedAt: '2026-08-16' }, verification: 'unverified' as const },
-{ subject: 'defensePercent', predicate: 'outsideSourcesApplyAfterDefenseAbsolute', value: true, provenance: { origin: 'wiki', ref: 'Defense Percent', verifiedAt: '2026-08-16' }, verification: 'unverified' as const }]
+{ subject: 'defensePercent', predicate: 'chronoFieldReductionAppliesBeforeDefenseAbsolute', value: true, provenance: PATCH_NOTE_CHRONO_BEFORE_DEFENSE_ABSOLUTE },
+// The wiki's claim, kept on the same predicate so the detector reports the disagreement.
+{ subject: 'defensePercent', predicate: 'chronoFieldReductionAppliesBeforeDefenseAbsolute', value: false, provenance: { origin: 'wiki', ref: 'Lab/Chrono Field Damage Reduction', verifiedAt: '2026-12-17' }, verification: 'unverified' as const }]
 ,
 units: 'percent'},
 
@@ -368,6 +399,11 @@ units: 'percent'},
       + 'projectiles. The Damage and Berserker cards DO boost ultimate weapons. Treating all three '
       + 'damage cards alike is wrong for exactly one of them.',
       'It is a locked card: it cannot be removed mid-round.',
+      'With the mastery, Chain Lightning takes the Super Tower Mastery bonus TWICE during Super Tower, '
+      + 'and that is the game\'s intended behaviour for now. v30.0.1 (patch note 1582058240991035502) '
+      + 'removed the second application as a bug fix; v30.0.2 (patch note 1583145641465479279) reverted '
+      + 'that fix and said any future change will come with balance changes. Reading the 30.0.1 note '
+      + 'alone and "fixing" the squared mastery term in ultimateWeaponTotalDamage is wrong.',
     ],
     assertions: [
       // The documented exclusion, and the reason it is worth a node: Super
@@ -382,7 +418,7 @@ units: 'percent'},
       // mastery is owned overstates the UW gain by roughly 3x.
       { subject: 'damage.superTower', predicate: 'ultimateWeaponBonusFactorPerCardValue', value: SUPER_TOWER_UW_BONUS_FACTOR, provenance: GAME_SUPER_TOWER_UW, verification: 'unverified' as const },
     ],
-    sources: [{ ...WIKI_DAMAGE, section: 'Super Tower' }, GAME_SUPER_TOWER_UW],
+    sources: [{ ...WIKI_DAMAGE, section: 'Super Tower' }, GAME_SUPER_TOWER_UW, PATCH_NOTES_CL_SUPER_TOWER_MASTERY],
   },
   {
     id: 'criticalChance',

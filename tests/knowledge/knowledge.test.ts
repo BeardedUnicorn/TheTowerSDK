@@ -225,14 +225,16 @@ describe('the facts that were got wrong', () => {
   })
 
   it('knows some damage reduction is not Defense %', () => {
-    // These three bypass the 98% cap AND apply after defense absolute. Summing
-    // them into defense percent gets both the cap and the order wrong.
+    // These three bypass the 98% cap. Chrono Field applies BEFORE defense absolute:
+    // the wiki says after, and v30.0.1 (patch note 1582058240991035502) corrected the
+    // game's own description to before.
     expect(DEFENSE_PERCENT_HARD_CAP).toBe(0.98)
     expect(DAMAGE_REDUCTION_OUTSIDE_DEFENSE_PERCENT).toContain('Flame Bot')
     expect(DAMAGE_REDUCTION_OUTSIDE_DEFENSE_PERCENT).toContain('Chrono Field Damage Reduction')
 
     const trap = trapsFor('defensePercent').join(' ')
-    expect(trap).toMatch(/after defense absolute/i)
+    expect(trap).toMatch(/Chrono Field damage reduction applies BEFORE defense absolute/i)
+    expect(trap).not.toMatch(/apply AFTER defense absolute/i)
   })
 
   it('knows Super Tower does not feed ultimate weapons', () => {

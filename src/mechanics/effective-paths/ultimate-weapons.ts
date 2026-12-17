@@ -267,6 +267,10 @@ export function ultimateWeaponHeatUp(
  * a weapon does not light itself. And `superTowerUltimateMastery` genuinely
  * appears **twice** — once inside the bracket and once outside — so it is
  * squared for every weapon except Spotlight, which takes it once.
+ *
+ * For Chain Lightning the developers have confirmed the double application: v30.0.1 (patch note
+ * 1582058240991035502) removed it as a bug, and v30.0.2 (1583145641465479279) put it back, saying
+ * a future change would come with balance changes. Keep it squared.
  */
 export function ultimateWeaponTotalDamage(input: UltimateWeaponDamageInput): number {
   const lit = input.deathWave

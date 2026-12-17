@@ -32,6 +32,17 @@
       "reviewedAt": "2026-11-18",
       "needsInGameConfirmation": true,
       "note": "Patch note 1437902559258873937 (0.19.10, 2023-05-24) raised the Protector aura from 50% to 60% damage reduction, which supports the wiki's 60 if the aura governs thorns. Kept at 30 until a thorns hit on a protected enemy is measured in game."
+    },
+    {
+      "subject": "defensePercent",
+      "predicate": "chronoFieldReductionAppliesBeforeDefenseAbsolute",
+      "resolvedTo": true,
+      "origin": "game",
+      "ref": "patch note 1582058240991035502 (v30.0.1): the developers corrected Chrono Field Damage Reduction's description to 'it applies before Defense Absolute, not after'",
+      "supersedes": "wiki Lab/Chrono Field Damage Reduction: 'The reduction is taken on the enemy damage after defense absolute is calculated'",
+      "reviewedAt": "2026-12-17",
+      "supportedBy": "computeDamageReductionResult (src/mechanics/combat/damage-reduction.ts) multiplies the chrono factor before subtracting defense absolute",
+      "needsInGameConfirmation": false
     }
   ]
 }
