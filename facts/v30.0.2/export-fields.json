@@ -1,0 +1,32 @@
+{
+ "gameVersion": "v30.0.2",
+ "build": 1330,
+ "dataVersion": 37,
+ "checkedAt": "2026-12-17",
+ "note": "A build 1330 tool export written 2026-12-17 against a build 1320 export written 2026-12-14 and a build 1326 export written the same day, same account, by structure only. No top-level field was added, removed or renamed. Lists whose length is player progress (CompletedLabs, ModuleInventory, TournamentRecords, PerksPicked) are left out.",
+ "exportVersion": 1,
+ "topLevelFieldCount": {
+  "build1320": 460,
+  "build1326": 460,
+  "build1330": 460
+ },
+ "newTopLevelFields": [],
+ "grownLists": [
+  {
+   "name": "RelicsUnlocked",
+   "from": 350,
+   "to": 364,
+   "inBuild": 1326,
+   "note": "Slots 350-363, named in relic-names.json."
+  },
+  {
+   "name": "GuardianSkinUnlocked",
+   "from": 25,
+   "to": 27,
+   "inBuild": 1326,
+   "note": "Two guardian skins the catalog does not name. Which names belong to slots 25 and 26 was not established, so they are left unnamed."
+  }
+ ],
+ "unchangedFrom1326To1330": true,
+ "readers": "Every read*FromSaveRoot reader exported by @beardedunicorn/thetowersdk/save ran on the build 1330 export without throwing. Before catalog rows 350-363 existed, the relic and total coin bonus readers warned that slots 350-363 had no name."
+}

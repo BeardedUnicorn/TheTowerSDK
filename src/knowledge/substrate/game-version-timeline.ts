@@ -99,7 +99,8 @@ export const GAME_VERSION_TIMELINE: readonly GameVersionWindow[] = [
       + 'defense absolute, not after), and hotfix 30.0.2 (1583145641465479279, build 1330, '
       + '2026-12-17), which reverted that Chain Lightning change, fixed the Summon chip desync in dual '
       + 'runs and the Legendary and Epic relics missing from the relic inventory; build 1330 was '
-      + 'installed on 2026-12-17.',
+      + 'installed on 2026-12-17 and confirmed in an official export written that day at data version '
+      + '37 (facts/v30.0.2).',
   },
 ]
 

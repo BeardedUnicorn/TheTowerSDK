@@ -1,0 +1,93 @@
+{
+ "gameVersion": "v30.0.2",
+ "build": 1330,
+ "dataVersion": 37,
+ "checkedAt": "2026-12-17",
+ "note": "The fourteen relic slots builds 1326 and 1330 define past the 350 of facts/v29.2.0/relics.json, read from the build 1330 game files. internalName: the game's own name for the relic. The game lists its relic names in save order: 345 of the 350 known names appear there in that order (the other five, Neuron, Wave, Cobweb, Enemies and ClockTower, are stored once elsewhere), and the list ends with exactly these fourteen. A build 1330 export has 364 relic slots. label: the game's English text entry with that text id, which is the internal name with spaces. Not read: rarity, benefit, stat, unlock type and cost, release date.",
+ "relics": [
+  {
+   "index": 350,
+   "internalName": "WoodenSled",
+   "label": "Wooden Sled",
+   "textId": 4158
+  },
+  {
+   "index": 351,
+   "internalName": "Snowmobile",
+   "label": "Snowmobile",
+   "textId": 4159
+  },
+  {
+   "index": 352,
+   "internalName": "GlidingSteps",
+   "label": "Gliding Steps",
+   "textId": 4160
+  },
+  {
+   "index": 353,
+   "internalName": "SnowSports",
+   "label": "Snow Sports",
+   "textId": 4161
+  },
+  {
+   "index": 354,
+   "internalName": "MarineLife",
+   "label": "Marine Life",
+   "textId": 4165
+  },
+  {
+   "index": 355,
+   "internalName": "Shipwrecked",
+   "label": "Shipwrecked",
+   "textId": 4167
+  },
+  {
+   "index": 356,
+   "internalName": "DeepSeaCreatures",
+   "label": "Deep Sea Creatures",
+   "textId": 4166
+  },
+  {
+   "index": 357,
+   "internalName": "LostTreasure",
+   "label": "Lost Treasure",
+   "textId": 4168
+  },
+  {
+   "index": 358,
+   "internalName": "ShipNavigator",
+   "label": "Ship Navigator",
+   "textId": 4169
+  },
+  {
+   "index": 359,
+   "internalName": "HyperSpeed",
+   "label": "Hyper Speed",
+   "textId": 4171
+  },
+  {
+   "index": 360,
+   "internalName": "TimeDilation",
+   "label": "Time Dilation",
+   "textId": 4170
+  },
+  {
+   "index": 361,
+   "internalName": "WarpBubble",
+   "label": "Warp Bubble",
+   "textId": 4172
+  },
+  {
+   "index": 362,
+   "internalName": "GoodMusic",
+   "label": "Good Music",
+   "textId": 4177
+  },
+  {
+   "index": 363,
+   "internalName": "ColorfulJukebox",
+   "label": "Colorful Jukebox",
+   "textId": 4178
+  }
+ ]
+}

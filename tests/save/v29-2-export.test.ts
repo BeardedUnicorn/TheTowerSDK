@@ -108,15 +108,16 @@ const root = readToolExportJson(new TextEncoder().encode(JSON.stringify(EXPORT))
 describe('a v29.2 official export', () => {
   it('names its build and is one this SDK was checked against', () => {
     expect(readExportInfoFromSaveRoot(root)).toMatchObject({ versionNumber: 1286, dataVersion: 35, checked: true, warnings: [] })
-    // v29.2.1 (build 1294), v29.2.2 (build 1296), v29.2.3 (build 1301) and v30.0.0 (build 1320,
-    // data version 37) are checked too; a build or data version past them is flagged.
+    // v29.2.1 (build 1294), v29.2.2 (build 1296), v29.2.3 (build 1301), v30.0.0 (build 1320, data
+    // version 37), v30.0.1 (1326) and v30.0.2 (1330) are checked too; anything past them is flagged.
     expect(readExportInfoFromSaveRoot({ ...root, versionNumber: 1294 })!.checked).toBe(true)
     expect(readExportInfoFromSaveRoot({ ...root, versionNumber: 1296 })!.checked).toBe(true)
     expect(readExportInfoFromSaveRoot({ ...root, versionNumber: 1301 })!.checked).toBe(true)
     expect(readExportInfoFromSaveRoot({ ...root, versionNumber: 1320, dataVersion: 37 })!.checked).toBe(true)
-    const newerBuild = readExportInfoFromSaveRoot({ ...root, versionNumber: 1321 })!
+    expect(readExportInfoFromSaveRoot({ ...root, versionNumber: 1330, dataVersion: 37 })!.checked).toBe(true)
+    const newerBuild = readExportInfoFromSaveRoot({ ...root, versionNumber: 1331 })!
     expect(newerBuild.checked).toBe(false)
-    expect(newerBuild.warnings.join(' ')).toMatch(/1321 is newer than 1320 \(v30\.0\.0\)/)
+    expect(newerBuild.warnings.join(' ')).toMatch(/1331 is newer than 1330 \(v30\.0\.2\)/)
     const newer = readExportInfoFromSaveRoot({ ...root, dataVersion: 38 })!
     expect(newer.checked).toBe(false)
     expect(newer.warnings.join(' ')).toMatch(/renamed fields/)

@@ -35,8 +35,8 @@ const CATALOG_WITH_TEMPLATES = CATALOG.filter(row => templateFor(row))
 describe('the catalog against the game enum', () => {
   it('has one template per catalog row, matched by name', () => {
     // RELIC_TEMPLATES holds the relics that were out when it was last read: indices 0-335 and
-    // 338-341. The catalog also names the 10 the game defines that were not out yet
-    // (RELIC_INDICES_NOT_OUT_AT_LAST_READ), so a 350-slot save reads fully named.
+    // 338-341. The catalog also names the 24 the game defines that were not out yet
+    // (RELIC_INDICES_NOT_OUT_AT_LAST_READ), so a 364-slot save reads fully named.
     expect(RELIC_TEMPLATES).toHaveLength(340)
     expect(CATALOG).toHaveLength(RELIC_TEMPLATES.length + RELIC_INDICES_NOT_OUT_AT_LAST_READ.length)
     expect(CATALOG.length).toBeGreaterThanOrEqual(RELIC_TEMPLATES.length)

@@ -69,8 +69,9 @@ const EXPORT = {
 const root = readToolExportJson(new TextEncoder().encode(JSON.stringify(EXPORT)))!
 
 describe('a game v30 official export', () => {
-  it('is the newest build this SDK was checked against, with no field it does not know', () => {
-    expect(NEWEST_CHECKED_EXPORT).toMatchObject({ versionNumber: facts.build, dataVersion: facts.dataVersion, gameVersion: 'v30.0.0' })
+  it('is a build this SDK was checked against, with no field it does not know', () => {
+    // v30.0.1 (1326) and v30.0.2 (1330) kept data version 37 and these fields; 1330 is now the newest.
+    expect(NEWEST_CHECKED_EXPORT).toMatchObject({ versionNumber: 1330, dataVersion: facts.dataVersion, gameVersion: 'v30.0.2' })
     expect(readExportInfoFromSaveRoot(root)).toMatchObject({
       versionNumber: 1320, dataVersion: 37, checked: true, unknownKeys: [], warnings: [],
     })

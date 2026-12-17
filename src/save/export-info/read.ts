@@ -54,12 +54,19 @@ const DECODER_RENAMED_KEYS: ReadonlySet<string> = new Set(['inventory'])
  * has a ninth slot, `autoPickOrder` a 35th entry (perk 29), each Global Preset a `PerksIndex`, and
  * each battle-history row `SmiteDamage` and `TheDomeBlocked`. No field was removed or renamed.
  * What was and was not read again from the build 1320 game files is in facts/v30.0.0/.
+ *
+ * v30.0.1 (build 1326, patch note 1582058240991035502) and v30.0.2 (build 1330, patch note
+ * 1583145641465479279) keep data version 37 and the same 460 fields, none the catalog does not
+ * name. Build 1326 grew `relicsUnlocked` from 350 to 364 and `guardianSkinUnlocked` from 25 to 27;
+ * build 1330 changed no list length. A build 1330 export written 2026-12-17 runs every reader: the
+ * fourteen new relics are named from the game files (catalog rows 350-363), and the two new guardian
+ * skins are not named yet. Recorded in facts/v30.0.2/export-fields.json.
  */
 export const NEWEST_CHECKED_EXPORT = {
   exportVersion: 1,
-  versionNumber: 1320,
+  versionNumber: 1330,
   dataVersion: 37,
-  gameVersion: 'v30.0.0',
+  gameVersion: 'v30.0.2',
 } as const
 
 const EXPORT_INFO_KEYS = ['exportVersion', 'exportedAt', 'versionNumber', 'dataVersion'] as const

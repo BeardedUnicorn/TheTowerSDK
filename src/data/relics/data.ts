@@ -495,12 +495,16 @@ export const RELIC_TOTALS_READ_FROM_WIKI_ON = '2026-12-17'
  * when the Howling Wolf event awarded it in game. Turkey (325, Black Friday 2026) and the Tower's
  * Workshop set (338-341, released 2026-12-08) left it on 2026-12-17.
  *
+ * 350-363 are the fourteen slots build 1326 (v30.0.1) added, Wooden Sled to Colorful Jukebox. The
+ * catalog names them from the game files; nothing else about them has been read, and none is out.
+ *
  * They are in `RELIC_GAME_TABLE` and the save catalog, so a save names them, and they are kept out
  * of `RELIC_TEMPLATES` so a sum over the templates stays "what an account can hold today". Move an
  * index out of this list and into the templates when its relic ships.
  */
 export const RELIC_INDICES_NOT_OUT_AT_LAST_READ: readonly number[] = [
   336, 337, 342, 343, 344, 345, 346, 347, 348, 349,
+  350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363,
 ]
 
 export const RELIC_MISC_TOTALS = [

@@ -64,7 +64,9 @@ describe('every relic slot the game defines', () => {
   relicsUnlocked[327] = 1
 
   it('has a catalog row and a game row for each of the 350', () => {
-    expect(listRelicCatalogRows().map(row => row.index)).toEqual(facts.relics.map(relic => relic.index))
+    // The catalog also names slots 350-363, which builds 1326 and 1330 added; the game table stops
+    // at 349 because their stats were not read (facts/v30.0.2/relic-names.json).
+    expect(listRelicCatalogRows().slice(0, 350).map(row => row.index)).toEqual(facts.relics.map(relic => relic.index))
     expect(RELIC_GAME_TABLE).toHaveLength(350)
     for (const relic of facts.relics) {
       expect(RELIC_GAME_TABLE[relic.index]).toEqual({
@@ -76,7 +78,9 @@ describe('every relic slot the game defines', () => {
 
   it('names every slot of a 350-slot save and says what each relic grants', () => {
     const extract = readRelicsFromSaveRoot({ relicsUnlocked })!
-    expect(extract.relics).toHaveLength(350)
+    // The catalog's 364 rows: slots 350-363 are absent from this save, and none of them is out.
+    expect(extract.relics).toHaveLength(364)
+    expect(extract.warnings.join(' ')).not.toMatch(/absent from this save/)
     expect(extract.relics.filter(relic => relic.name === null)).toEqual([])
     expect(extract.relics[325]).toMatchObject({ label: 'Turkey', unlockType: 'Purchase', stat: 'FreeAttackUpgrade', benefit: 0.02 })
     expect(extract.relics[333]).toMatchObject({ label: 'Lycan Essence', rarity: 'Epic', unlockType: 'Medals', unlockCost: 1100, event: 'Howling Wolf' })
@@ -98,8 +102,34 @@ describe('every relic slot the game defines', () => {
   })
 
   it('warns when a save has more slots than the catalog', () => {
-    const warnings = readRelicsFromSaveRoot({ relicsUnlocked: Array.from({ length: 354 }, () => 0) })!.warnings
-    expect(warnings.join(' ')).toMatch(/relicsUnlocked has 354 entries; catalog has 350\. Relics 350-353 are newer/)
+    const warnings = readRelicsFromSaveRoot({ relicsUnlocked: Array.from({ length: 368 }, () => 0) })!.warnings
+    expect(warnings.join(' ')).toMatch(/relicsUnlocked has 368 entries; catalog has 364\. Relics 364-367 are newer/)
+  })
+})
+
+/*
+ * Builds 1326 (v30.0.1) and 1330 (v30.0.2) carry 364 relic slots. Slots 350-363 are named from the
+ * game files (facts/v30.0.2/relic-names.json); nothing else about them was read.
+ */
+describe('the fourteen relic slots of build 1326 onward', () => {
+  const names = JSON.parse(readFileSync(new URL('../../facts/v30.0.2/relic-names.json', import.meta.url), 'utf8')) as {
+    relics: { index: number, internalName: string, label: string }[]
+  }
+
+  it('names every slot of a 364-slot save, without a warning about the catalog', () => {
+    const extract = readRelicsFromSaveRoot({ relicsUnlocked: Array.from({ length: 364 }, () => 0) })!
+    expect(extract.relics).toHaveLength(364)
+    expect(extract.relics.filter(relic => relic.name === null)).toEqual([])
+    expect(extract.warnings.join(' ')).not.toMatch(/newer than this catalog/)
+    expect(extract.relics.slice(350).map(relic => relic.label)).toEqual(names.relics.map(relic => relic.label))
+    expect(extract.relics[363]).toMatchObject({ name: 'Colorful Jukebox', description: null, benefit: null, rarity: null })
+  })
+
+  it('gives each the internal name with spaces, and no template, because none is out', () => {
+    for (const relic of names.relics) {
+      expect(relic.label.replace(/ /g, '')).toBe(relic.internalName)
+      expect(findRelicTemplateIdForSaveIndex(relic.index)).toBeNull()
+    }
   })
 })
 

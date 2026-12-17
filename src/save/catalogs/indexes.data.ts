@@ -6169,6 +6169,177 @@ export const RELIC_IMPORT_CATALOG = [
       'unlocked': 'relicsUnlocked',
     },
   },
+  // Slots 350-363 first appear in build 1326 (v30.0.1) saves. Names only, read from the build 1330
+  // game files: the game lists them after Cosmic Singularity, and these are its English names for
+  // them. What each grants, its rarity and how it unlocks were not read (facts/v30.0.2/relic-names.json).
+  {
+    'index': 350,
+    'name': 'Wooden Sled',
+    'label': 'Wooden Sled',
+    'description': null,
+    'unlockDescription': null,
+    'slug': 'wooden-sled',
+    'saveFields': {
+      'profile': 'profileRelics',
+      'unlocked': 'relicsUnlocked',
+    },
+  },
+  {
+    'index': 351,
+    'name': 'Snowmobile',
+    'label': 'Snowmobile',
+    'description': null,
+    'unlockDescription': null,
+    'slug': 'snowmobile',
+    'saveFields': {
+      'profile': 'profileRelics',
+      'unlocked': 'relicsUnlocked',
+    },
+  },
+  {
+    'index': 352,
+    'name': 'Gliding Steps',
+    'label': 'Gliding Steps',
+    'description': null,
+    'unlockDescription': null,
+    'slug': 'gliding-steps',
+    'saveFields': {
+      'profile': 'profileRelics',
+      'unlocked': 'relicsUnlocked',
+    },
+  },
+  {
+    'index': 353,
+    'name': 'Snow Sports',
+    'label': 'Snow Sports',
+    'description': null,
+    'unlockDescription': null,
+    'slug': 'snow-sports',
+    'saveFields': {
+      'profile': 'profileRelics',
+      'unlocked': 'relicsUnlocked',
+    },
+  },
+  {
+    'index': 354,
+    'name': 'Marine Life',
+    'label': 'Marine Life',
+    'description': null,
+    'unlockDescription': null,
+    'slug': 'marine-life',
+    'saveFields': {
+      'profile': 'profileRelics',
+      'unlocked': 'relicsUnlocked',
+    },
+  },
+  {
+    'index': 355,
+    'name': 'Shipwrecked',
+    'label': 'Shipwrecked',
+    'description': null,
+    'unlockDescription': null,
+    'slug': 'shipwrecked',
+    'saveFields': {
+      'profile': 'profileRelics',
+      'unlocked': 'relicsUnlocked',
+    },
+  },
+  {
+    'index': 356,
+    'name': 'Deep Sea Creatures',
+    'label': 'Deep Sea Creatures',
+    'description': null,
+    'unlockDescription': null,
+    'slug': 'deep-sea-creatures',
+    'saveFields': {
+      'profile': 'profileRelics',
+      'unlocked': 'relicsUnlocked',
+    },
+  },
+  {
+    'index': 357,
+    'name': 'Lost Treasure',
+    'label': 'Lost Treasure',
+    'description': null,
+    'unlockDescription': null,
+    'slug': 'lost-treasure',
+    'saveFields': {
+      'profile': 'profileRelics',
+      'unlocked': 'relicsUnlocked',
+    },
+  },
+  {
+    'index': 358,
+    'name': 'Ship Navigator',
+    'label': 'Ship Navigator',
+    'description': null,
+    'unlockDescription': null,
+    'slug': 'ship-navigator',
+    'saveFields': {
+      'profile': 'profileRelics',
+      'unlocked': 'relicsUnlocked',
+    },
+  },
+  {
+    'index': 359,
+    'name': 'Hyper Speed',
+    'label': 'Hyper Speed',
+    'description': null,
+    'unlockDescription': null,
+    'slug': 'hyper-speed',
+    'saveFields': {
+      'profile': 'profileRelics',
+      'unlocked': 'relicsUnlocked',
+    },
+  },
+  {
+    'index': 360,
+    'name': 'Time Dilation',
+    'label': 'Time Dilation',
+    'description': null,
+    'unlockDescription': null,
+    'slug': 'time-dilation',
+    'saveFields': {
+      'profile': 'profileRelics',
+      'unlocked': 'relicsUnlocked',
+    },
+  },
+  {
+    'index': 361,
+    'name': 'Warp Bubble',
+    'label': 'Warp Bubble',
+    'description': null,
+    'unlockDescription': null,
+    'slug': 'warp-bubble',
+    'saveFields': {
+      'profile': 'profileRelics',
+      'unlocked': 'relicsUnlocked',
+    },
+  },
+  {
+    'index': 362,
+    'name': 'Good Music',
+    'label': 'Good Music',
+    'description': null,
+    'unlockDescription': null,
+    'slug': 'good-music',
+    'saveFields': {
+      'profile': 'profileRelics',
+      'unlocked': 'relicsUnlocked',
+    },
+  },
+  {
+    'index': 363,
+    'name': 'Colorful Jukebox',
+    'label': 'Colorful Jukebox',
+    'description': null,
+    'unlockDescription': null,
+    'slug': 'colorful-jukebox',
+    'saveFields': {
+      'profile': 'profileRelics',
+      'unlocked': 'relicsUnlocked',
+    },
+  },
 ] as const
 
 /** ThemeManager name arrays for tower/background/menu/profile/guardian themes. */
