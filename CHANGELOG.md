@@ -1,5 +1,19 @@
 # Changelog
 
+## 4.5.0 (2026-12-17)
+
+
+### Bug Fixes
+
+* **data:** name the Turkey and Tower's Workshop relics, and every relic by its display name ([3448cc3](https://github.com/BeardedUnicorn/TheTowerSDK/commit/3448cc35385de2d5ff6bf44c1669a281b0db7ee2))
+* **knowledge:** Chrono Field reduction applies before defense absolute ([d97831e](https://github.com/BeardedUnicorn/TheTowerSDK/commit/d97831e8f9afb4885b9558f47d919737099528d4))
+* **save:** read game v30.0.2 (build 1330) exports as checked, and name relic slots 350-363 ([e82d241](https://github.com/BeardedUnicorn/TheTowerSDK/commit/e82d2414cf9ea5649e8caea24c7899112aa344bb))
+
+
+### Features
+
+* **patch-notes:** bring the archive up to v30.0.2 ([6fc64d6](https://github.com/BeardedUnicorn/TheTowerSDK/commit/6fc64d6a6e69d4d929799529e42dffb9464fe74b))
+
 ## 4.4.0 (2026-12-12)
 
 
