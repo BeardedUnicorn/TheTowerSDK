@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { RELIC_GAME_TABLE } from '../../src/data/generated/relic-game-table.generated'
 import { readEventsFromSaveRoot } from '../../src/save/events/read'
 import { EVENT_RELIC_SETS, findEventRelicSet } from '../../src/save/events/relic-sets'
-import { listRelicCatalogRows } from '../../src/save/catalogs/relics'
+import { findRelicCatalogRow, listRelicCatalogRows } from '../../src/save/catalogs/relics'
 import { findRelicTemplateIdForSaveIndex, listUnlockedRelics, readRelicsFromSaveRoot } from '../../src/save/relics/read'
 
 /*
@@ -23,8 +23,31 @@ describe('relics added in v29.1-v29.2', () => {
     expect(findRelicTemplateIdForSaveIndex(321)).toBe('1-Rare-v29-321')
     expect(findRelicTemplateIdForSaveIndex(323)).toBe('1-Rare-v29-323')
     expect(findRelicTemplateIdForSaveIndex(335)).toBe('2-Epic-v29-335')
-    // 325 exists in the game but is not out yet, so it has a catalog row and no template.
-    expect(findRelicTemplateIdForSaveIndex(325)).toBeNull()
+    // 336 exists in the game but is not out yet, so it has a catalog row and no template.
+    expect(findRelicTemplateIdForSaveIndex(336)).toBeNull()
+  })
+
+  it('joins Turkey and the Tower\'s Workshop set, which shipped after the v29.2 read', () => {
+    expect(findRelicTemplateIdForSaveIndex(325)).toBe('2-Epic-v30-325')
+    expect([338, 339, 340, 341].map(findRelicTemplateIdForSaveIndex)).toEqual([
+      '1-Rare-v30-338', '2-Epic-v30-339', '1-Rare-v30-340', '2-Epic-v30-341',
+    ])
+    const rows = [338, 339, 340, 341].map(index => findRelicCatalogRow(index))
+    expect(rows.map(row => row?.name)).toEqual(['Hot Chocolate', 'Polar Village', 'Knitted Socks', 'Warm Light'])
+    for (const row of rows) expect(row?.unlockDescription).toMatch(/during the Tower's Workshop event$/)
+    expect(findEventRelicSet("Tower's Workshop")?.relics.map(relic => [relic.label, relic.medals, relic.needsEventPass]))
+      .toEqual([
+        ['Hot Chocolate', 350, false],
+        ['Polar Village', 700, false],
+        ['Knitted Socks', 550, true],
+        ['Warm Light', 1100, true],
+      ])
+  })
+
+  it('names every relic by its display name, never the game\'s internal one', () => {
+    // From index 305 the catalog's `name` used to be the unspaced internal name ("MythicTop4",
+    // "HotChocolate"), so a save read returned code-style names for the newest relics.
+    for (const row of listRelicCatalogRows()) expect(row.name, `relic ${row.index}`).toBe(row.label)
   })
 })
 

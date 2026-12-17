@@ -310,6 +310,13 @@ const RELIC_TEMPLATES: RelicTemplate[] = [
   { id: '2-Epic-v29-333', name: 'Lycan Essence', bonusType: 'Crit Chance', value: '2%', rarity: 'Epic', event: 'Howling Wolf', type: 'Premium', requirement: 'Earn 1100 medals during the Howling Wolf event' },
   { id: '1-Rare-v29-334', name: 'Cave Map', bonusType: 'Health Regen', value: '2%', rarity: 'Rare', event: 'Season 12 Guild Store', type: 'Standard', requirement: 'Purchased from the Season 12 Guild Store' },
   { id: '2-Epic-v29-335', name: 'Treasure Guardian', bonusType: 'Crit Chance', value: '2%', rarity: 'Epic', event: 'Season 12 Guild Store', type: 'Standard', requirement: 'Purchased from the Season 12 Guild Store' },
+  // Turkey (325): the Black Friday 2026 relic; value and rarity from facts/v29.2.0/relics.json, unlock text from the game's relic catalog, wiki "Relics" read 2026-12-17.
+  { id: '2-Epic-v30-325', name: 'Turkey', bonusType: 'Free Attack Upgrade', value: '2%', rarity: 'Epic', event: 'Black Friday 2026', type: 'Standard', requirement: 'Earned during Black Friday 2026' },
+  // Tower's Workshop (released 2026-12-08): values, rarity, medals and save index from facts/v29.2.0/relics.json (rows 338-341); event name from wiki "Relics", read 2026-12-17.
+  { id: '1-Rare-v30-338', name: 'Hot Chocolate', bonusType: 'Defense %', value: '1%', rarity: 'Rare', event: "Tower's Workshop", type: 'Standard', requirement: "Earn 350 medals during the Tower's Workshop event" },
+  { id: '2-Epic-v30-339', name: 'Polar Village', bonusType: 'Lab Speed', value: '4%', rarity: 'Epic', event: "Tower's Workshop", type: 'Standard', requirement: "Earn 700 medals during the Tower's Workshop event" },
+  { id: '1-Rare-v30-340', name: 'Knitted Socks', bonusType: 'Bot Range', value: '1m', rarity: 'Rare', event: "Tower's Workshop", type: 'Premium', requirement: "Earn 550 medals during the Tower's Workshop event" },
+  { id: '2-Epic-v30-341', name: 'Warm Light', bonusType: 'Coins', value: '5%', rarity: 'Epic', event: "Tower's Workshop", type: 'Premium', requirement: "Earn 1100 medals during the Tower's Workshop event" },
   // Import-catalog templates (auto-added by scripts/generate-missing-relic-templates.mjs)
   { id: '1-Rare-139', name: 'Cassette', bonusType: 'Coins', value: '2%', rarity: 'Rare', event: 'Retrowave', type: 'Standard', requirement: 'Earn 350 medals during the Retrowave event' },
   { id: '1-Rare-140', name: 'Neon Sunglasses', bonusType: 'Damage / Meter', value: '5%', rarity: 'Epic', event: 'Retrowave', type: 'Standard', requirement: 'Earn 700 medals during the Retrowave event' },
@@ -472,25 +479,33 @@ export const RELIC_UNLOCK_METHODS = [
  * 2026-11-24: the Howling Wolf set (330-333) shipped and is added from the same table: Crit Chance
  * +2, Defense Absolute +2, Free Defense Upgrade +1, Free Utility Upgrade +2. The wiki did not list
  * those four yet, so on these stats the totals are ahead of its page.
+ *
+ * 2026-12-17: Turkey (325) and the Tower's Workshop set (338-341) shipped and are added from the
+ * same table: Free Attack Upgrade +2, Defense +1, Lab Speed +4, Bot Range +1m, Coins +5. The wiki,
+ * re-read the same day, now lists all of them and the Howling Wolf set: every total agrees except
+ * Damage/Meter (98 vs 93) and Coins (104 vs 102), where its table still leaves out Neon Sunglasses
+ * and Cassette.
  */
-export const RELIC_TOTALS_READ_FROM_WIKI_ON = '2026-11-18'
+export const RELIC_TOTALS_READ_FROM_WIKI_ON = '2026-12-17'
 
 /**
  * Save indices the game defines whose relics no player could own when the templates were last
- * read: Turkey (325) and the fourteen dated 2026-12-08 and later (336-349). The Wolf Paw set
- * (330-333) left this list on 2026-11-24, when the Howling Wolf event awarded it in game.
+ * read: the holiday gifts Candy Canes and Hot Cocoa (336-337, dated 2026-12-21) and the eight dated
+ * 2026-12-22 and 2027-01-05 (342-349). The Wolf Paw set (330-333) left this list on 2026-11-24,
+ * when the Howling Wolf event awarded it in game. Turkey (325, Black Friday 2026) and the Tower's
+ * Workshop set (338-341, released 2026-12-08) left it on 2026-12-17.
  *
  * They are in `RELIC_GAME_TABLE` and the save catalog, so a save names them, and they are kept out
  * of `RELIC_TEMPLATES` so a sum over the templates stays "what an account can hold today". Move an
  * index out of this list and into the templates when its relic ships.
  */
 export const RELIC_INDICES_NOT_OUT_AT_LAST_READ: readonly number[] = [
-  325, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349,
+  336, 337, 342, 343, 344, 345, 346, 347, 348, 349,
 ]
 
 export const RELIC_MISC_TOTALS = [
-  { stat: 'Lab Speed', total: '79%' },
-  { stat: 'Bot Range', total: '12m' },
+  { stat: 'Lab Speed', total: '83%' },
+  { stat: 'Bot Range', total: '13m' },
 ] as const satisfies readonly RelicBonusTotalRow[]
 
 export const RELIC_DAMAGE_TOTALS = [
@@ -508,7 +523,7 @@ export const RELIC_DAMAGE_TOTALS = [
 export const RELIC_DEFENSE_TOTALS = [
   { stat: 'Health', total: '136%' },
   { stat: 'Health Regen', total: '41%' },
-  { stat: 'Defense', total: '6%' },
+  { stat: 'Defense', total: '7%' },
   { stat: 'Defense Absolute', total: '78%' },
   { stat: 'Thorns', total: '16%' },
   { stat: 'Knockback Force', total: '35%' },
@@ -518,8 +533,8 @@ export const RELIC_DEFENSE_TOTALS = [
 
 export const RELIC_UTILITY_TOTALS = [
   { stat: 'Cash', total: '41%' },
-  { stat: 'Coins', total: '99%' },
-  { stat: 'Free Attack Upgrade', total: '17%' },
+  { stat: 'Coins', total: '104%' },
+  { stat: 'Free Attack Upgrade', total: '19%' },
   { stat: 'Free Defense Upgrade', total: '13%' },
   { stat: 'Free Utility Upgrade', total: '12%' },
   { stat: 'Recovery Amount', total: '22%' },

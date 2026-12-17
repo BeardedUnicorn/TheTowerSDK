@@ -5541,7 +5541,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 305,
-    'name': 'MythicBadge',
+    'name': 'Mythic Badge',
     'label': 'Mythic Badge',
     'description': 'Increase tower health by 10%',
     'benefit': 0.1,
@@ -5555,7 +5555,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 306,
-    'name': 'MythicTop4',
+    'name': 'Mythic Tower',
     'label': 'Mythic Tower',
     'description': 'Increase tower damage by 10%',
     'benefit': 0.1,
@@ -5569,7 +5569,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 307,
-    'name': 'MagicElixir',
+    'name': 'Magic Elixir',
     'label': 'Magic Elixir',
     'description': 'Increase recovery amount by 2%',
     'benefit': 0.02,
@@ -5583,7 +5583,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 308,
-    'name': 'ElderStaff',
+    'name': 'Elder Staff',
     'label': 'Elder Staff',
     'description': 'Increase cash bonus by 5%',
     'benefit': 0.05,
@@ -5597,7 +5597,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 309,
-    'name': 'AutomatedPen',
+    'name': 'Automated Pen',
     'label': 'Automated Pen',
     'description': 'Increase free defense upgrade by 1%',
     'benefit': 0.01,
@@ -5611,7 +5611,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 310,
-    'name': 'GearHeart',
+    'name': 'Gear Heart',
     'label': 'Gear Heart',
     'description': 'Increase damage / meter by 5%',
     'benefit': 0.05,
@@ -5625,7 +5625,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 311,
-    'name': 'GadgetGlasses',
+    'name': 'Gadget Glasses',
     'label': 'Gadget Glasses',
     'description': 'Increase tower health by 2%',
     'benefit': 0.02,
@@ -5639,7 +5639,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 312,
-    'name': 'FantasyZeppelin',
+    'name': 'Fantasy Zeppelin',
     'label': 'Fantasy Zeppelin',
     'description': 'Increase critical factor by 5%',
     'benefit': 0.05,
@@ -5653,7 +5653,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 313,
-    'name': 'ScaryForest',
+    'name': 'Scary Forest',
     'label': 'Scary Forest',
     'description': 'Increase recovery amount by 2%',
     'benefit': 0.02,
@@ -5667,7 +5667,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 314,
-    'name': 'SpiralGhosts',
+    'name': 'Spiral Ghosts',
     'label': 'Spiral Ghosts',
     'description': 'Increase free attack upgrade by 2%',
     'benefit': 0.02,
@@ -5681,7 +5681,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 315,
-    'name': 'SpectralLines',
+    'name': 'Spectral Lines',
     'label': 'Spectral Lines',
     'description': 'Increase thorns by 1%',
     'benefit': 0.01,
@@ -5695,7 +5695,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 316,
-    'name': 'RitualLines',
+    'name': 'Ritual Lines',
     'label': 'Ritual Lines',
     'description': 'Increase tower damage by 5%',
     'benefit': 0.05,
@@ -5709,7 +5709,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 317,
-    'name': 'AlienTools',
+    'name': 'Alien Tools',
     'label': 'Alien Tools',
     'description': 'Increase health regen by 2%',
     'benefit': 0.02,
@@ -5723,7 +5723,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 318,
-    'name': 'MassiveAbduction',
+    'name': 'Massive Abduction',
     'label': 'Massive Abduction',
     'description': 'Increase cash bonus by 5%',
     'benefit': 0.05,
@@ -5737,7 +5737,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 319,
-    'name': 'GeneticModification',
+    'name': 'Genetic Modification',
     'label': 'Genetic Modification',
     'description': 'Increase defense percent by 1%',
     'benefit': 0.01,
@@ -5751,7 +5751,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 320,
-    'name': 'AlienEncounter',
+    'name': 'Alien Encounter',
     'label': 'Alien Encounter',
     'description': 'Increase bot range by 2m',
     'benefit': 2,
@@ -5765,7 +5765,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 321,
-    'name': 'HexFlower',
+    'name': 'Hex Flower',
     'label': 'Hex Flower',
     'description': 'Increase cash bonus by 2%',
     'benefit': 0.02,
@@ -5779,7 +5779,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 322,
-    'name': 'ChainedHex',
+    'name': 'Chained Hex',
     'label': 'Chained Hex',
     'description': 'Increase damage / meter by 5%',
     'benefit': 0.05,
@@ -5793,7 +5793,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 323,
-    'name': 'EliteFractal',
+    'name': 'Elite Fractal',
     'label': 'Elite Fractal',
     'description': 'Increase ultimate damage by 2%',
     'benefit': 0.02,
@@ -5807,7 +5807,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 324,
-    'name': 'FractalCore',
+    'name': 'Fractal Core',
     'label': 'Fractal Core',
     'description': 'Increase orb speed by 5%',
     'benefit': 0.05,
@@ -5835,7 +5835,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 326,
-    'name': 'RainGauge',
+    'name': 'Rain Gauge',
     'label': 'Rain Gauge',
     'description': 'Increase free attack upgrade by 1%',
     'benefit': 0.01,
@@ -5849,7 +5849,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 327,
-    'name': 'ThunderStrike',
+    'name': 'Thunder Strike',
     'label': 'Thunder Strike',
     'description': 'Increase thorns by 2%',
     'benefit': 0.02,
@@ -5863,7 +5863,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 328,
-    'name': 'ChangingWinds',
+    'name': 'Changing Winds',
     'label': 'Changing Winds',
     'description': 'Increase knockback force by 2%',
     'benefit': 0.02,
@@ -5877,7 +5877,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 329,
-    'name': 'WeatherTalisman',
+    'name': 'Weather Talisman',
     'label': 'Weather Talisman',
     'description': 'Increase attack speed by 2%',
     'benefit': 0.02,
@@ -5891,7 +5891,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 330,
-    'name': 'WolfPaw',
+    'name': 'Wolf Paw',
     'label': 'Wolf Paw',
     'description': 'Increase defense absolute by 2%',
     'benefit': 0.02,
@@ -5905,7 +5905,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 331,
-    'name': 'MidnightForest',
+    'name': 'Midnight Forest',
     'label': 'Midnight Forest',
     'description': 'Increase free utility upgrade by 2%',
     'benefit': 0.02,
@@ -5919,7 +5919,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 332,
-    'name': 'FangAmulet',
+    'name': 'Fang Amulet',
     'label': 'Fang Amulet',
     'description': 'Increase free defense upgrade by 1%',
     'benefit': 0.01,
@@ -5933,7 +5933,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 333,
-    'name': 'LycanEssence',
+    'name': 'Lycan Essence',
     'label': 'Lycan Essence',
     'description': 'Increase critical chance by 2%',
     'benefit': 0.02,
@@ -5947,7 +5947,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 334,
-    'name': 'CaveMap',
+    'name': 'Cave Map',
     'label': 'Cave Map',
     'description': 'Increase health regen by 2%',
     'benefit': 0.02,
@@ -5961,7 +5961,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 335,
-    'name': 'TreasureGuardian',
+    'name': 'Treasure Guardian',
     'label': 'Treasure Guardian',
     'description': 'Increase critical chance by 2%',
     'benefit': 0.02,
@@ -5975,7 +5975,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 336,
-    'name': 'CandyCanes',
+    'name': 'Candy Canes',
     'label': 'Candy Canes',
     'description': 'Increase thorns by 1%',
     'benefit': 0.01,
@@ -5989,7 +5989,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 337,
-    'name': 'HotCocoa',
+    'name': 'Hot Cocoa',
     'label': 'Hot Cocoa',
     'description': 'Increase ultimate damage by 5%',
     'benefit': 0.05,
@@ -6003,12 +6003,12 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 338,
-    'name': 'HotChocolate',
+    'name': 'Hot Chocolate',
     'label': 'Hot Chocolate',
     'description': 'Increase defense percent by 1%',
     'benefit': 0.01,
     'benefitType': 10,
-    'unlockDescription': 'Earn 350 medals during an event',
+    'unlockDescription': "Earn 350 medals during the Tower's Workshop event",
     'slug': 'hot-chocolate',
     'saveFields': {
       'profile': 'profileRelics',
@@ -6017,12 +6017,12 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 339,
-    'name': 'PolarVillage',
+    'name': 'Polar Village',
     'label': 'Polar Village',
     'description': 'Increase lab speed by 4%',
     'benefit': 0.04,
     'benefitType': 25,
-    'unlockDescription': 'Earn 700 medals during an event',
+    'unlockDescription': "Earn 700 medals during the Tower's Workshop event",
     'slug': 'polar-village',
     'saveFields': {
       'profile': 'profileRelics',
@@ -6031,12 +6031,12 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 340,
-    'name': 'KnittedSocks',
+    'name': 'Knitted Socks',
     'label': 'Knitted Socks',
     'description': 'Increase bot range by 1m',
     'benefit': 1.0,
     'benefitType': 26,
-    'unlockDescription': 'Earn 550 medals during an event',
+    'unlockDescription': "Earn 550 medals during the Tower's Workshop event",
     'slug': 'knitted-socks',
     'saveFields': {
       'profile': 'profileRelics',
@@ -6045,12 +6045,12 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 341,
-    'name': 'WarmLight',
+    'name': 'Warm Light',
     'label': 'Warm Light',
     'description': 'Increase coins earned by 5%',
     'benefit': 0.05,
     'benefitType': 17,
-    'unlockDescription': 'Earn 1100 medals during an event',
+    'unlockDescription': "Earn 1100 medals during the Tower's Workshop event",
     'slug': 'warm-light',
     'saveFields': {
       'profile': 'profileRelics',
@@ -6059,7 +6059,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 342,
-    'name': 'RichSapling',
+    'name': 'Rich Sapling',
     'label': 'Rich Sapling',
     'description': 'Increase health regen by 2%',
     'benefit': 0.02,
@@ -6073,7 +6073,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 343,
-    'name': 'BestWishes',
+    'name': 'Best Wishes',
     'label': 'Best Wishes',
     'description': 'Increase tower health by 2%',
     'benefit': 0.02,
@@ -6087,7 +6087,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 344,
-    'name': 'NewPlans',
+    'name': 'New Plans',
     'label': 'New Plans',
     'description': 'Increase orb speed by 5%',
     'benefit': 0.05,
@@ -6101,7 +6101,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 345,
-    'name': 'GoldenFortune',
+    'name': 'Golden Fortune',
     'label': 'Golden Fortune',
     'description': 'Increase free utility upgrade by 2%',
     'benefit': 0.02,
@@ -6115,7 +6115,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 346,
-    'name': 'NeutronStar',
+    'name': 'Neutron Star',
     'label': 'Neutron Star',
     'description': 'Increase recovery amount by 2%',
     'benefit': 0.02,
@@ -6129,7 +6129,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 347,
-    'name': 'OrbitalCollapse',
+    'name': 'Orbital Collapse',
     'label': 'Orbital Collapse',
     'description': 'Increase ultimate damage by 5%',
     'benefit': 0.05,
@@ -6143,7 +6143,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 348,
-    'name': 'TidalControl',
+    'name': 'Tidal Control',
     'label': 'Tidal Control',
     'description': 'Increase thorns by 1%',
     'benefit': 0.01,
@@ -6157,7 +6157,7 @@ export const RELIC_IMPORT_CATALOG = [
   },
   {
     'index': 349,
-    'name': 'CosmicSingularity',
+    'name': 'Cosmic Singularity',
     'label': 'Cosmic Singularity',
     'description': 'Increase tower damage by 5%',
     'benefit': 0.05,

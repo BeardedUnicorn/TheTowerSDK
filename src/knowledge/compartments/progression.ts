@@ -437,7 +437,7 @@ export const RELIC_GAME_UNLOCK_TYPES: readonly string[] = [
  * such as "which relics are gifts" is answered from it and not from this list.
  */
 export const RELIC_UNLOCK_METHOD_MISSING_FROM_OURS = ['Gift'] as const
-export const RELIC_GIFT_UNLOCK_RELICS = ['Big Party', 'Celebration', 'CandyCanes', 'HotCocoa'] as const
+export const RELIC_GIFT_UNLOCK_RELICS = ['Big Party', 'Celebration', 'Candy Canes', 'Hot Cocoa'] as const
 
 /**
  * Stats where the WIKI total exceeds the sum of our catalog.
