@@ -39,6 +39,19 @@ function normalizeValue(raw: string): string {
   return `${Number.parseFloat(match[1])}${suffix}`
 }
 
+/**
+ * The sheet writes Bounty's multiplier as the bonus over 1 (0.01x); the game, and so our table, prints the
+ * multiplier itself (x1.01, game data v30.0.2). Same value, one notation apart.
+ */
+const REFERENCE_OFFSET: Record<string, number> = { 'bounty.multiplier': 1 }
+
+function referenceValue(key: string, field: string, display: string): string {
+  const offset = REFERENCE_OFFSET[`${key}.${field}`]
+  if (offset === undefined) return normalizeValue(display)
+  const match = normalizeValue(display).match(/^(-?[\d.]+)x$/)
+  return match ? `${Number((Number(match[1]) + offset).toFixed(6))}x` : normalizeValue(display)
+}
+
 /** Our records list their fields per group; read them in order instead. */
 const fieldsOf = (record: object): string[] => Object.keys(record).filter(key => key !== 'level')
 
@@ -68,7 +81,7 @@ describe('guardian upgrades against the Effective Paths reference', () => {
           if (theirs.display && valueField) {
             compared += 1
             const ourValue = normalizeValue(String(record[valueField] ?? ''))
-            if (ourValue !== normalizeValue(theirs.display)) {
+            if (ourValue !== referenceValue(key, valueField, theirs.display)) {
               mismatches.push(`${group.group} L${entry.level} ${valueField}: ours=${record[valueField]} reference=${theirs.display}`)
             }
           }

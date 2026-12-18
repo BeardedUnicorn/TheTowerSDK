@@ -36,10 +36,10 @@ export const GUARDIAN_CHIP_STATS_PER_SLOT = 3
 export const GUARDIAN_CHIP_SAVE_SLOT_COUNT = listGuardianChipSlotCatalogRows().length
 
 /**
- * Game `ChipType` enum length including unreleased Repair (index 9).
- * Saves pad `guardianChipUnlocked` to this; the import catalog stops at Scout.
+ * Game `ChipType` enum length, Repair (index 9) included. The slot catalog now carries Repair, so this is
+ * the catalog length; saves that stop at Scout (9 entries) are still accepted below.
  */
-export const GUARDIAN_CHIP_NATIVE_ENUM_SLOT_COUNT = GUARDIAN_CHIP_SAVE_SLOT_COUNT + 1
+export const GUARDIAN_CHIP_NATIVE_ENUM_SLOT_COUNT = GUARDIAN_CHIP_SAVE_SLOT_COUNT
 
 function readEquippedChipSlotIndices(raw: unknown): number[] {
   if (!Array.isArray(raw)) return []
@@ -153,12 +153,12 @@ export function readGuardiansFromSaveRoot(root: Record<string, unknown> | null):
     warnings.push('No guardian unlock data found in save.')
   }
 
-  // Catalog is Scout-inclusive (9). Live saves often pad to the full ChipType
-  // enum (10) for unreleased Repair — that is expected, not a decode fault.
+  // Catalog is the full ChipType enum (10, Repair included). Older saves stop
+  // at Scout (9) — that is expected, not a decode fault.
   if (
     chipUnlocked.length > 0
     && chipUnlocked.length !== GUARDIAN_CHIP_SAVE_SLOT_COUNT
-    && chipUnlocked.length !== GUARDIAN_CHIP_NATIVE_ENUM_SLOT_COUNT
+    && chipUnlocked.length !== GUARDIAN_CHIP_SAVE_SLOT_COUNT - 1
   ) {
     warnings.push(
       `guardianChipUnlocked has ${chipUnlocked.length} entries; catalog expects ${GUARDIAN_CHIP_SAVE_SLOT_COUNT}.`,

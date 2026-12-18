@@ -976,7 +976,7 @@ export const GUARDIAN_CHIP_CATALOG = [
   },
 ] as const
 
-/** All 9 guardian chip slots (includes unreleased Catch/Scare/Rush). */
+/** All 10 guardian chip slots, one per ChipType (includes unreleased Catch/Scare/Rush/Repair). */
 export const GUARDIAN_CHIP_SLOT_CATALOG = [
   {
     'slotIndex': 0,
@@ -1031,6 +1031,12 @@ export const GUARDIAN_CHIP_SLOT_CATALOG = [
     'label': 'Scout',
     'description': 'Scouts on-screen enemies. Scouted Enemies count as further from Tower for Damage calculations.',
     'released': true,
+  },
+  {
+    'slotIndex': 9,
+    'label': 'Repair',
+    'description': "Heals a percentage of the Wall's health on activation. Allows for Wall Overheal.",
+    'released': false,
   },
 ] as const
 

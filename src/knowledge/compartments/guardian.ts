@@ -163,9 +163,10 @@ export const GUARDIAN_FIRST_LEVEL_IS_FREE = true
  *     5 Ally    6 Fetch   7 Summon   8 Scout   9 Repair
  *
  * `GUARDIAN_CHIP_TYPE_ENUM` covers 0-8 since 2026-08-18; Scout was added, having
- * been wrongly absent while present in `guardianUpgrades`. `Repair` (9) is in
- * NEITHER — not the save enum, not the upgrade tables, not the wiki chip list —
- * and is left out deliberately because it is unreleased.
+ * been wrongly absent while present in `guardianUpgrades`. `Repair` (9) is not in
+ * that enum, `guardianUpgrades` or the wiki chip list, because it is unreleased.
+ * Its game data v30.0.2 ladders are in `unreleasedGuardianUpgrades.repair`, and
+ * the save slot catalog names slot 9 Repair with `released: false`.
  *
  * It is recorded as uncovered vocabulary rather than as a tenth chip, because
  * an enum value is evidence that the game knows the name and not proof that a
@@ -184,10 +185,11 @@ export const CHIP_BENEFIT_SLOT_COUNT = 30
 /**
  * Which chips a player can actually have, per the community workbook.
  *
- * `Repair` is in the game's enum, has runtime behaviour, and is in neither the
- * workbook nor our tables. It is unreleased, and unreleased content changes
- * before it ships — the relic work established that the same way. So its slots
- * are recorded and its numbers are not trusted forward.
+ * `Repair` is in the game's enum, has runtime behaviour and real prices, and is
+ * not in the workbook. It is unreleased, and unreleased content changes before
+ * it ships — the relic work established that the same way. Its numbers are kept
+ * as game data v30.0.2 has them (`unreleasedGuardianUpgrades.repair`) and must be
+ * re-read when it ships.
  */
 export const GUARDIAN_RELEASED_CHIPS: readonly string[] = [
   'Attack', 'Ally', 'Bounty', 'Fetch', 'Summon', 'Scout',
