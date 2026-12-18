@@ -13,8 +13,13 @@ export const WAVE_INFO_MASS_GROWTH_PER_WAVE_ABOVE_4000 = 0.0010000000474974513 a
 export const WAVE_INFO_SPEED_GROWTH_PER_WAVE_ABOVE_100 = 0.0003000000142492354 as const
 export const WAVE_INFO_TIER_SPAWN_CHANCE_SCALE = 2.8499999046325684 as const
 export const WAVE_INFO_FAST_SPEED_TYPE_MULT = 2.0999999046325684 as const
+/** @deprecated Fitted to one Tier 20 reading; no calculation uses it. Fast's steps are `WAVE_INFO_FAST_SPEED_STEPS`. */
 export const WAVE_INFO_FAST_SPEED_POST_MULT = 1.100000023841858 as const
 export const WAVE_INFO_TANK_SPEED_SPAWN_MULT = 0.6000000238418579 as const
+/**
+ * @deprecated Fitted to one Tier 20 reading that game data v30.0.2 does not give; no calculation uses it. The
+ * ratios on every tier are `WAVE_INFO_MEASURED_SPEED_RATIO_BY_TYPE`.
+ */
 export const WAVE_INFO_SPEED_RATIO_BY_TYPE = {
   'Basic': 1.0,
   'Fast': 2.0999999046325684,

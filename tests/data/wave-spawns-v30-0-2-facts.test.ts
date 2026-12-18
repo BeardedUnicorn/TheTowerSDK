@@ -6,9 +6,10 @@ import {
   WAVE_INFO_SPAWN_STATE_ROWS,
   WAVE_INFO_TIER_MASS_GROWTH_BY_TIER,
   waveAcceleratorEffectiveWave,
+  waveInfoFastSpeedStepMult,
   waveInfoSpawnStateAt,
 } from '../../src/mechanics/waves/info-panel-measured'
-import { enemyMassWaveMult, enemySpawnRateCap, enemySpeedWaveMult, waveInfoSpawnChances } from '../../src/mechanics/waves/info-panel-stats'
+import { enemyMassWaveMult, enemySpawnRateCap, enemySpeedWaveMult, waveInfoEnemySpeed, waveInfoSpawnChances } from '../../src/mechanics/waves/info-panel-stats'
 import { newWaveEnemyDoubleSpawnThresholdV29 } from '../../src/mechanics/waves/update-spawn-gate-pass'
 
 /*
@@ -95,5 +96,23 @@ describe('wave spawns, as game data v30.0.2 has them', () => {
     expect(waveAcceleratorEffectiveWave(4786, 4)).toBe(7179)
     expect(waveAcceleratorEffectiveWave(4786, null)).toBe(4786)
     expect(enemySpawnRateCap(4786, 20, { waveAcceleratorMastery: 4 })).toBe(56)
+  })
+
+  it('stands every enemy type to Basic as the game does, on every tier', () => {
+    const types = (JSON.parse(readFileSync(new URL('../../facts/v30.0.2/enemy-scaling.json', import.meta.url), 'utf8')) as
+      { enemyTypes: Record<string, { speed: number }> }).enemyTypes
+    const problems: string[] = []
+    for (const [name, { speed: ratio }] of Object.entries(types)) {
+      if (name === 'ScatterChild') continue // no row of its own on the panel
+      const enemyType = (name === 'ScatterMain' ? 'Scatter' : name) as Parameters<typeof waveInfoEnemySpeed>[0]['enemyType']
+      for (let tier = 1; tier <= 24; tier += 1) {
+        for (const wave of [1, 99, 100, 750, 4786, 9000]) {
+          const want = enemySpeedWaveMult(wave, tier) * ratio * (name === 'Fast' ? waveInfoFastSpeedStepMult(wave) : 1)
+          const got = waveInfoEnemySpeed({ tier, wave, enemyType })
+          if (Math.abs(got / want - 1) > 1e-6) problems.push(`${name} tier ${tier} wave ${wave}: ${got} vs ${want}`)
+        }
+      }
+    }
+    expect(problems.slice(0, 5)).toEqual([])
   })
 })

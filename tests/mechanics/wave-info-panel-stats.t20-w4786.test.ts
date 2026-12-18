@@ -57,7 +57,7 @@ describe('wave-info-panel-stats T20/W4786 golden', () => {
     expect(waveInfoSpawnChances(TIER, WAVE)).toEqual({ Basic: 23, Fast: 21, Tank: 20, Ranged: 19, Protector: 17 })
   })
 
-  it('matches in-game panel speeds and mass within tolerance', () => {
+  it('matches in-game panel chances and mass within tolerance', () => {
     for (const [enemyType, golden] of Object.entries(GOLDEN) as [EnemyWaveEnemyType, NonNullable<(typeof GOLDEN)[EnemyWaveEnemyType]>][]) {
       const extras = computeWaveInfoPanelEnemyExtras({
         tier: TIER,
@@ -83,8 +83,20 @@ describe('wave-info-panel-stats T20/W4786 golden', () => {
           expect(extras.spawnColumn.pct).toBeCloseTo(extras.spawnChancePct, 0)
         }
       }
-      expect(extras.speed).toBeCloseTo(golden.speed, 0)
       expect(extras.mass).toBeCloseTo(golden.mass, -2)
+    }
+  })
+
+  it('gives the speeds game data v30.0.2 does, which this reading\'s other rows do not show', () => {
+    // Only Basic's 12 (the cap) agrees. The reading has Ranged at 0.56 of Basic and Saboteur at 0.1, where every
+    // reading on Tiers 1 to 14 (build 1301) has 1.2 and 2.1, and the panel's code multiplies by those same numbers
+    // on any tier. No lab, perk or battle condition changes one type's speed there but Fast's, so no account gives
+    // this reading in v30.0.2. It was taken before October 2026, with no build noted.
+    const speed = (enemyType: EnemyWaveEnemyType) => computeWaveInfoPanelEnemyExtras({ tier: TIER, wave: WAVE, enemyType }).speed
+    expect(speed('Basic')).toBe(GOLDEN.Basic!.speed)
+    for (const [enemyType, ratio] of [['Tank', 0.6], ['Ranged', 1.2], ['Protector', 0.4], ['Ray', 0.4], ['Saboteur', 2.1], ['Commander', 0.2]] as const) {
+      expect(speed(enemyType), enemyType).toBeCloseTo(12 * ratio, 5)
+      expect(Math.abs(speed(enemyType) - GOLDEN[enemyType]!.speed), enemyType).toBeGreaterThan(1)
     }
   })
 

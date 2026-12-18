@@ -150,7 +150,8 @@ export function waveInfoMeasuredSpeedTierWeight(tier: number): number {
 }
 
 /**
- * Speed of each enemy type against Basic. The wiki's Enemies page lists the same figures.
+ * Speed of each enemy type against Basic, on every tier (game data v30.0.2). The wiki's Enemies page lists the
+ * same figures.
  *
  * Fast is the exception: it starts here and gains the steps in `WAVE_INFO_FAST_SPEED_STEPS`. Boss
  * is its value without the trade-off perk that adds 50%.
