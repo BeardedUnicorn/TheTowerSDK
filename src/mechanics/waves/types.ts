@@ -72,6 +72,8 @@ export type WaveInfoPanelStatsInput = {
   bossMiniBossChance?: number
   /** Enemy Balance mastery 0–9 — double-elite spawn chance only. */
   enemyBalanceMastery?: number | null
+  /** Wave Accelerator card mastery 0–9: the type chances are those of a later wave (`waveAcceleratorEffectiveWave`). */
+  waveAcceleratorMastery?: number | null
   tournament?: boolean
   league?: TournamentLeague | null
 }
@@ -149,7 +151,7 @@ export type ResolveWaveSpawnYieldInput = {
   waveLengthSeconds?: number | null
   /** Double-spawn threshold on a 0-100 scale; omit under quantum for the new-wave base of 5. */
   enemyDoubleSpawnThreshold?: number | null
-  /** Theme-bucket base for the double-spawn threshold; default 5 when useSpawnGates and threshold omitted. */
+  /** Base for the double-spawn threshold; default the wave's (`doubleSpawnBase`) when useSpawnGates and threshold omitted. */
   doubleSpawnThemeBucketBase?: number | null
   /** Override the spawn chance used as the master gate; defaults to the WA chart. */
   spawnTickCap?: number | null
@@ -217,7 +219,9 @@ export type WaveSpawnYieldInput = {
  *
  * `fast`, `tank` and `ranged` are spawn chances in percent, `spawnRate` is the panel's spawn rate,
  * and `speedStep` multiplies Basic speed. `tank` is the chance before Tier 1 adds the Protector
- * share to it.
+ * share to it. `spawnChance` is the spawn chance the game holds, which the panel rounds to
+ * `spawnRate` (12.5 shows as 13), and `doubleSpawnBase` the double-spawn chance before the tier's
+ * share (tier / 2.85) is added, both in percent.
  */
 export type WaveInfoSpawnStateRow = {
   readonly fromWave: number
@@ -225,5 +229,7 @@ export type WaveInfoSpawnStateRow = {
   readonly tank: number
   readonly ranged: number
   readonly spawnRate: number
+  readonly spawnChance: number
+  readonly doubleSpawnBase: number
   readonly speedStep: number
 }

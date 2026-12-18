@@ -75,11 +75,11 @@ const BATTLES = [
 
 type Reading = (typeof tier13.readings)[number]
 
-it('Tiers 13 and 14 are measured tiers', () => {
-  expect(WAVE_INFO_MEASURED_MAX_TIER).toBe(14)
+it('Tiers 13 and 14 are measured tiers, and game data v30.0.2 carries the tables to Tier 24', () => {
+  expect(WAVE_INFO_MEASURED_MAX_TIER).toBe(24)
   expect(isWaveInfoMeasuredTier(13)).toBe(true)
   expect(isWaveInfoMeasuredTier(14)).toBe(true)
-  expect(isWaveInfoMeasuredTier(15)).toBe(false)
+  expect(isWaveInfoMeasuredTier(15)).toBe(true)
 })
 
 for (const { name, fixture, readings, missing } of BATTLES) {

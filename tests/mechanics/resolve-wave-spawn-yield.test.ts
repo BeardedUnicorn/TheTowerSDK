@@ -103,12 +103,13 @@ describe('resolve-wave-spawn-yield', () => {
   })
 
 
-  it('useSpawnGates derives double threshold from tier when omitted', () => {
+  it('useSpawnGates derives double threshold from the wave and tier when omitted', () => {
     const resolved = resolveWaveSpawnYieldFromAccount({
       tier: 21,
       wave: 100,
       useSpawnGates: true,
     })
-    expect(resolved?.enemyDoubleSpawnThreshold).toBeCloseTo(5 + 21/2.85, 5)
+    // Game data v30.0.2: the wave-100 state's base is 2.
+    expect(resolved?.enemyDoubleSpawnThreshold).toBeCloseTo(2 + 21/2.85, 5)
   })
 })

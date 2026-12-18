@@ -58,7 +58,7 @@ export function resolveWaveSpawnYieldFromAccount(
   const tier = Math.max(1, Math.floor(Number(input.tier) || 1))
   const sites = Math.max(0, Math.floor(Number(input.randomBasicCallSites ?? WAVE_SPAWN_RANDOM_BASIC_CALL_SITE_COUNT_V29) || 0))
   const gatePass = input.randomBasicGatePassRate != null ? Math.max(0, Math.min(1, Number(input.randomBasicGatePassRate) || 0)) : 1
-  // Elite chart keeps additive-probe backward compat; quantum uses enemyDoubleSpawnThreshold (base 5).
+  // Elite chart keeps additive-probe backward compat; quantum uses enemyDoubleSpawnThreshold (the wave's base).
   const doubleChance = input.enemyDoubleSpawnChance != null ? Math.max(0, Math.min(1, Number(input.enemyDoubleSpawnChance) || 0)) : waveSpawnDoubleChanceFromEliteChart({ tier, wave, enemyBalanceMastery: input.enemyBalanceMastery })
   return {
     randomBasicCallSites: sites,
@@ -73,6 +73,7 @@ export function resolveWaveSpawnYieldFromAccount(
         : input.useSpawnGates
           ? newWaveEnemyDoubleSpawnThresholdV29({
               tier,
+              wave,
               themeBucketBase: input.doubleSpawnThemeBucketBase,
             })
           : undefined,

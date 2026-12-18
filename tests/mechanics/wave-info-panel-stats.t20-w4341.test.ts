@@ -11,8 +11,9 @@ const TIER = 20
 const WAVE = 4341
 
 describe('wave-info-panel-stats T20/W4341 in-game goldens', () => {
-  it('mass wave mult matches panel (~1.223 plateau below W4786)', () => {
-    expect(enemyMassWaveMult(WAVE)).toBeCloseTo(1.223, 2)
+  it('mass wave mult is the tier factor times the shared growth (game data v30.0.2)', () => {
+    // (1 + 0.004 x 4341) x (1 + 0.001 x 341): Basic 1.05 x 24.626 = 25.86 on the panel.
+    expect(enemyMassWaveMult(WAVE, TIER)).toBeCloseTo(18.364 * 1.341, 3)
   })
 
   it('Basic mass matches in-game 25.86', () => {

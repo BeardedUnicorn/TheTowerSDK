@@ -1626,6 +1626,7 @@ import {
 } from '../mechanics/waves/info-enemy-stats'
 import {
   isWaveInfoMeasuredTier,
+  waveAcceleratorEffectiveWave,
   waveInfoFastSpeedStepMult,
   waveInfoMeasuredSpeedTierWeight,
   waveInfoSpawnStateAt,
@@ -18166,6 +18167,24 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     dependsOn: [],
   },
   {
+    id: 'mechanics.waveAcceleratorEffectiveWave',
+    title: 'waveAcceleratorEffectiveWave',
+    entry: 'mechanics',
+    module: 'src/mechanics/waves/info-panel-measured.ts',
+    symbol: 'waveAcceleratorEffectiveWave',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'wave', kind: 'number', describes: 'number' },
+      { name: 'waveAcceleratorMastery', kind: 'number', optional: true, describes: 'number | null' },
+    ],
+    returns: { kind: 'number', describes: 'number' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.waveAcceleratorEffectiveWave'],
+    dependsOn: [],
+  },
+  {
     id: 'mechanics.waveInfoSpawnStateAt',
     title: 'waveInfoSpawnStateAt',
     entry: 'mechanics',
@@ -18243,6 +18262,7 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
     params: [
       { name: 'wave', kind: 'number', describes: 'number' },
+      { name: 'tier', kind: 'number', optional: true, describes: 'number' },
     ],
     returns: { kind: 'number', describes: 'number' },
     invariants: ['not yet checked — this entry is generated, not curated'],
@@ -18260,6 +18280,7 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
     params: [
       { name: 'wave', kind: 'number', describes: 'number' },
+      { name: 'tier', kind: 'number', optional: true, describes: 'number' },
     ],
     returns: { kind: 'number', describes: 'number' },
     invariants: ['not yet checked — this entry is generated, not curated'],
@@ -18330,7 +18351,7 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     params: [
       { name: 'tier', kind: 'number', describes: 'number' },
       { name: 'wave', kind: 'number', describes: 'number' },
-      { name: 'options', kind: 'object', optional: true, describes: '{ tournament?: boolean | null, league?: TournamentLeague | null }' },
+      { name: 'options', kind: 'object', optional: true, describes: '{ tournament?: boolean | null, league?: TournamentLeague | null, waveAcceleratorMastery?: number | null }' },
     ],
     returns: { kind: 'object', describes: 'WaveInfoSpawnChances' },
     invariants: ['not yet checked — this entry is generated, not curated'],
@@ -19122,7 +19143,7 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     tier: 'generated',
     because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
     params: [
-      { name: 'input', kind: 'object', describes: '{ tier: number themeBucketBase?: number | null }' },
+      { name: 'input', kind: 'object', describes: '{ tier: number themeBucketBase?: number | null wave?: number | null waveAcceleratorMastery?: number | null }' },
     ],
     returns: { kind: 'number', describes: 'number' },
     invariants: ['not yet checked — this entry is generated, not curated'],
@@ -31250,12 +31271,13 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'mechanics.getWaveInfoEnemyStatsUnfloored': a => getWaveInfoEnemyStatsUnfloored(a.input as never),
   'mechanics.getWaveInfoEnemyStats': a => getWaveInfoEnemyStats(a.input as never),
   'mechanics.isWaveInfoMeasuredTier': a => isWaveInfoMeasuredTier(a.tier as never),
+  'mechanics.waveAcceleratorEffectiveWave': a => waveAcceleratorEffectiveWave(a.wave as never, a.waveAcceleratorMastery as never),
   'mechanics.waveInfoSpawnStateAt': a => waveInfoSpawnStateAt(a.wave as never),
   'mechanics.waveInfoMeasuredSpeedTierWeight': a => waveInfoMeasuredSpeedTierWeight(a.tier as never),
   'mechanics.waveInfoFastSpeedStepMult': a => waveInfoFastSpeedStepMult(a.wave as never),
   'mechanics.protectorRadiusGrowthFactor': a => protectorRadiusGrowthFactor(a.wave as never),
-  'mechanics.enemyMassWaveMult': a => enemyMassWaveMult(a.wave as never),
-  'mechanics.waveInfoMeasuredMassWaveMult': a => waveInfoMeasuredMassWaveMult(a.wave as never),
+  'mechanics.enemyMassWaveMult': a => enemyMassWaveMult(a.wave as never, a.tier as never),
+  'mechanics.waveInfoMeasuredMassWaveMult': a => waveInfoMeasuredMassWaveMult(a.wave as never, a.tier as never),
   'mechanics.enemySpeedWaveMult': a => enemySpeedWaveMult(a.wave as never, a.tier as never),
   'mechanics.waveInfoEnemySpeed': a => waveInfoEnemySpeed(a.input as never),
   'mechanics.waveInfoEnemyMass': a => waveInfoEnemyMass(a.input as never),

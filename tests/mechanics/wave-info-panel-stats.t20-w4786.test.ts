@@ -29,7 +29,8 @@ const GOLDEN: Partial<Record<EnemyWaveEnemyType, { chance: number, speed: number
 
 describe('wave-info-panel-stats T20/W4786 golden', () => {
   it('matches in-game mass wave mult', () => {
-    expect(enemyMassWaveMult(WAVE)).toBeCloseTo(1.786, 3)
+    // (1 + 0.004 x 4786) x (1 + 0.001 x 786), game data v30.0.2: Basic 1.05 x 35.977 = 37.78.
+    expect(enemyMassWaveMult(WAVE, TIER)).toBeCloseTo(20.144 * 1.786, 3)
   })
 
   it('caps enemy speed wave mult at 12', () => {
@@ -46,11 +47,14 @@ describe('wave-info-panel-stats T20/W4786 golden', () => {
   })
 
   it('spawn chances sum to 100 for standard enemies', () => {
-    const chances = waveInfoSpawnChances(TIER, WAVE)
+    // The panel was read with mastery level 4: wave 4786 x 1.5 takes the wave-6500 state.
+    const chances = waveInfoSpawnChances(TIER, WAVE, { waveAcceleratorMastery: 4 })
     expect(chances.Fast + chances.Tank + chances.Ranged + chances.Protector + chances.Basic).toBe(100)
     expect(chances.Fast).toBe(24)
     expect(chances.Tank).toBe(22)
     expect(chances.Ranged).toBe(21)
+    // Without mastery the wave is in the wave-4500 state.
+    expect(waveInfoSpawnChances(TIER, WAVE)).toEqual({ Basic: 23, Fast: 21, Tank: 20, Ranged: 19, Protector: 17 })
   })
 
   it('matches in-game panel speeds and mass within tolerance', () => {
@@ -59,6 +63,7 @@ describe('wave-info-panel-stats T20/W4786 golden', () => {
         tier: TIER,
         wave: WAVE,
         enemyType,
+        waveAcceleratorMastery: 4,
       })
       if (['Saboteur', 'Commander', 'Overcharge'].includes(enemyType)) {
         expect(extras.spawnColumn.kind).toBe('wavesUntil')

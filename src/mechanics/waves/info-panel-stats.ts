@@ -17,23 +17,21 @@ import {
   WAVE_INFO_ENEMY_SPEED_WAVE_MULT_CAP,
   WAVE_INFO_FAST_SPEED_POST_MULT,
   WAVE_INFO_FAST_SPEED_TYPE_MULT,
-  WAVE_INFO_MASS_BASE_RATIO_BY_TYPE,
-  WAVE_INFO_MASS_BASIC_AT_UNIT_MULT,
+  WAVE_INFO_SPEED_RATIO_BY_TYPE,
   WAVE_INFO_MASS_GROWTH_PER_WAVE_ABOVE_4000,
   WAVE_INFO_PROTECTO_DAMAGE_REDUCTION_DISPLAY_SCALE,
   WAVE_INFO_PROTECTO_RADIUS_DISPLAY_SCALE,
   WAVE_INFO_PROTECTO_RADIUS_TIER_GROWTH_PER_LEVEL,
   WAVE_INFO_SPEED_GROWTH_PER_WAVE_ABOVE_100,
-  WAVE_INFO_SPEED_RATIO_BY_TYPE,
-  WAVE_INFO_TIER_SPAWN_WEIGHT_TABLE,
 } from './info-panel-constants'
-import { enemySpawnRateCapFromWaveAcceleratorChart, findWaveAcceleratorMasteryForSpawnCap } from './accelerator-spawn-rate-cap'
+import { findWaveAcceleratorMasteryForSpawnCap } from './accelerator-spawn-rate-cap'
 import {
   WAVE_INFO_MEASURED_MASS_BY_TYPE,
   WAVE_INFO_MEASURED_MASS_GROWTH_FROM_WAVE,
   WAVE_INFO_MEASURED_SPEED_RATIO_BY_TYPE,
-  isWaveInfoMeasuredTier,
   waveInfoFastSpeedStepMult,
+  WAVE_INFO_TIER_MASS_GROWTH_BY_TIER,
+  waveAcceleratorEffectiveWave,
   waveInfoMeasuredSpeedTierWeight,
   waveInfoSpawnStateAt,
 } from './info-panel-measured'
@@ -92,65 +90,46 @@ function protectorRadiusTierMult(tier: number): number {
 }
 
 /**
- * Enemy mass wave multiplier above Tier 12 — plateau between waves 4000 and W4786, then linear
- * growth above. Fitted to two Tier 20 panel readings; Tiers 1 to 12 use `waveInfoMeasuredMassWaveMult`.
+ * Enemy mass wave multiplier on a tier (Tier 1 when omitted): `waveInfoMeasuredMassWaveMult`, which
+ * game data v30.0.2 gives for every tier. It replaces a fit to two Tier 20 panel readings that held
+ * the tier's factor in a different mass per type; both readings follow it.
  */
-export function enemyMassWaveMult(wave: number): number {
-  const w = Math.max(1, Math.floor(wave))
-  if (w < 4000) return 1
-  if (w < WAVE_INFO_PANEL_GROWTH_PLATEAU_WAVE) return WAVE_INFO_PANEL_GROWTH_PLATEAU
-  return F32(1 + F32((w - 4000) * WAVE_INFO_MASS_GROWTH_PER_WAVE_ABOVE_4000))
+export function enemyMassWaveMult(wave: number, tier = 1): number {
+  return waveInfoMeasuredMassWaveMult(wave, tier)
 }
 
 /**
- * Mass growth on Tiers 1 to 12, as the panel shows it: flat to wave 4000, then a thousandth of the
- * wave-4000 mass more each wave. Read on Tier 1 at every wave from 4000 to 8031.
+ * Mass growth on a tier (Tier 1 when omitted), as the panel shows it: flat to wave 4000, then a
+ * thousandth of the wave-4000 mass more each wave. Read on Tier 1 at every wave from 4000 to 8031.
+ * From Tier 13 it is multiplied by the tier's own factor (`WAVE_INFO_TIER_MASS_GROWTH_BY_TIER`).
  */
-export function waveInfoMeasuredMassWaveMult(wave: number): number {
+export function waveInfoMeasuredMassWaveMult(wave: number, tier = 1): number {
   const w = Math.max(1, Math.floor(wave))
-  if (w <= WAVE_INFO_MEASURED_MASS_GROWTH_FROM_WAVE) return 1
   // Single precision in this order, as the game computes it. Of the forms tried, this alone gives
   // every mass the panel showed from wave 4001 to 8031, including those that land on a half
   // hundredth (Protector 2.1 x 4.25 is shown as 8.92; Basic 1.05 x 4.7 as 4.94).
-  return F32(1 + F32((w - WAVE_INFO_MEASURED_MASS_GROWTH_FROM_WAVE) * WAVE_INFO_MASS_GROWTH_PER_WAVE_ABOVE_4000))
-}
-
-/** Tier weight above Tier 12. Below Tier 9 its 4% per tier is not what the panel shows; see `info-panel-measured`. */
-function tierSpawnWeight(tier: number): number {
-  const t = clampCampaignTier(tier)
-  if (t < 9) return F32(1 + F32((t - 1) * 0.04))
-  const idx = Math.min(WAVE_INFO_TIER_SPAWN_WEIGHT_TABLE.length - 1, t - 9)
-  return WAVE_INFO_TIER_SPAWN_WEIGHT_TABLE[idx] ?? 1
+  const shared = w <= WAVE_INFO_MEASURED_MASS_GROWTH_FROM_WAVE
+    ? 1
+    : F32(1 + F32((w - WAVE_INFO_MEASURED_MASS_GROWTH_FROM_WAVE) * WAVE_INFO_MASS_GROWTH_PER_WAVE_ABOVE_4000))
+  const own = WAVE_INFO_TIER_MASS_GROWTH_BY_TIER[clampCampaignTier(tier)]
+  if (own == null) return shared
+  return F32(F32(1 + F32(Math.max(0, w - own.fromWave) * F32(own.perWave))) * shared)
 }
 
 /**
  * Enemy speed wave multiplier — Basic speed at a tier and wave, capped at 12×.
  *
- * Tiers 1 to 12 follow the panel: the tier weight, the step of the wave's state and 0.03% a wave
- * past wave 100. Above Tier 12 the older fitted steps apply.
+ * The step of the wave's state, 0.03% a wave past wave 100 and the tier weight, as the panel shows it
+ * on Tiers 1 to 14 and game data v30.0.2 gives it on every tier.
  */
 export function enemySpeedWaveMult(wave: number, tier: number): number {
   const w = Math.max(1, Math.floor(wave))
   const t = clampCampaignTier(tier)
-  if (isWaveInfoMeasuredTier(t)) {
-    // Single-precision throughout, as the game computes it: Tank at wave 100 is 0.6 x 1.075, which
-    // the panel shows as 0.65 and double precision would round to 0.64.
-    const growth = F32(1 + F32(Math.max(0, w - 100) * WAVE_INFO_SPEED_GROWTH_PER_WAVE_ABOVE_100))
-    const step = F32(F32(waveInfoMeasuredSpeedTierWeight(t)) * F32(waveInfoSpawnStateAt(w).speedStep))
-    return Math.min(WAVE_INFO_ENEMY_SPEED_WAVE_MULT_CAP, F32(step * growth))
-  }
-  let mult = F32(1 + F32(Math.max(0, w - 100) * WAVE_INFO_SPEED_GROWTH_PER_WAVE_ABOVE_100))
-  mult = F32(mult * tierSpawnWeight(t))
-  if (w >= 141) mult = F32(mult * 1.129)
-  if (w >= 678) mult = F32(mult * 1.324)
-  if (w >= 3500) mult = F32(mult * 1.15)
-  return Math.min(WAVE_INFO_ENEMY_SPEED_WAVE_MULT_CAP, mult)
-}
-
-function speedRatioForType(enemyType: EnemyWaveEnemyType): number {
-  if (enemyType === 'Fast') return WAVE_INFO_FAST_SPEED_TYPE_MULT
-  const ratio = WAVE_INFO_SPEED_RATIO_BY_TYPE[enemyType as keyof typeof WAVE_INFO_SPEED_RATIO_BY_TYPE]
-  return ratio ?? 1
+  // Single-precision throughout, in the game's order: step x growth, then the tier weight. Tank at
+  // wave 100 is 0.6 x 1.075, which the panel shows as 0.65 and double precision would round to 0.64.
+  const growth = F32(1 + F32(Math.max(0, w - 100) * WAVE_INFO_SPEED_GROWTH_PER_WAVE_ABOVE_100))
+  const stepped = F32(F32(waveInfoSpawnStateAt(w).speedStep) * growth)
+  return Math.min(WAVE_INFO_ENEMY_SPEED_WAVE_MULT_CAP, F32(stepped * F32(waveInfoMeasuredSpeedTierWeight(t))))
 }
 
 /**
@@ -164,69 +143,56 @@ function tournamentSpeedWaveMult(wave: number): number {
   return Math.min(WAVE_INFO_ENEMY_SPEED_WAVE_MULT_CAP, F32(F32(step * growth) * waveInfoTournamentSpeedGrowth(w)))
 }
 
+/** The highest tier whose Wave Info panel speeds per type were read at every wave. */
+const PANEL_TYPE_SPEED_READ_MAX_TIER = 14
+
+function fittedSpeedRatioForType(enemyType: EnemyWaveEnemyType): number {
+  if (enemyType === 'Fast') return WAVE_INFO_FAST_SPEED_TYPE_MULT
+  const ratio = WAVE_INFO_SPEED_RATIO_BY_TYPE[enemyType as keyof typeof WAVE_INFO_SPEED_RATIO_BY_TYPE]
+  return ratio ?? 1
+}
+
 /**
  * Wave Info enemy speed for a row. In a tournament (`tournament` and `league`) whose panel was read,
  * Basic's is the tournament's (`info-panel-tournament`), and each type stands to it as on the tier.
+ *
+ * Above Tier 14 each type stands to Basic as the older fit to the Tier 20 panel reading has it (Fast
+ * 2.3, Tank 0.336 times Basic at the 12x cap). Game data v30.0.2 gives each type the same base speed
+ * on every tier (Tank 0.6 times Basic), so that reading holds something the game data does not: the
+ * tier's battle conditions or the account's labs, which were not recorded with it.
  */
 export function waveInfoEnemySpeed(input: WaveInfoPanelStatsInput): number {
   const tournament = isWaveInfoTournamentMeasured(input)
   const base = tournament ? tournamentSpeedWaveMult(input.wave) : enemySpeedWaveMult(input.wave, input.tier)
-  if (tournament || isWaveInfoMeasuredTier(input.tier)) {
-    let speed = F32(base * F32(WAVE_INFO_MEASURED_SPEED_RATIO_BY_TYPE[input.enemyType]))
+  if (!tournament && clampCampaignTier(input.tier) > PANEL_TYPE_SPEED_READ_MAX_TIER) {
+    let fitted = F32(base * fittedSpeedRatioForType(input.enemyType))
     if (input.enemyType === 'Fast') {
-      speed = F32(speed * F32(waveInfoFastSpeedStepMult(input.wave)))
+      fitted = F32(fitted * WAVE_INFO_FAST_SPEED_POST_MULT)
       if (input.fastEnemySpeedLabLevel && input.fastEnemySpeedLabLevel > 0) {
-        speed = F32(speed * F32(1 - input.fastEnemySpeedLabLevel * 0.01))
+        fitted = F32(fitted * F32(1 - input.fastEnemySpeedLabLevel * 0.01))
       }
     }
-    return speed
+    return fitted
   }
-  const ratio = speedRatioForType(input.enemyType)
-  let speed = F32(base * ratio)
-
+  let speed = F32(base * F32(WAVE_INFO_MEASURED_SPEED_RATIO_BY_TYPE[input.enemyType]))
   if (input.enemyType === 'Fast') {
-    speed = F32(speed * WAVE_INFO_FAST_SPEED_POST_MULT)
+    speed = F32(speed * F32(waveInfoFastSpeedStepMult(input.wave)))
     if (input.fastEnemySpeedLabLevel && input.fastEnemySpeedLabLevel > 0) {
       speed = F32(speed * F32(1 - input.fastEnemySpeedLabLevel * 0.01))
     }
   }
-
   return speed
 }
 
 /**
- * Wave Info enemy mass for a row. In a tournament whose panel was read it grows from wave 1
- * (`waveInfoTournamentMassWaveMult`).
+ * Wave Info enemy mass for a row: the type's mass times the tier's mass growth. In a tournament whose
+ * panel was read it grows from wave 1 (`waveInfoTournamentMassWaveMult`).
  */
 export function waveInfoEnemyMass(input: WaveInfoPanelStatsInput): number {
   if (isWaveInfoTournamentMeasured(input)) {
     return F32(F32(WAVE_INFO_MEASURED_MASS_BY_TYPE[input.enemyType]) * waveInfoTournamentMassWaveMult(input.wave))
   }
-  if (isWaveInfoMeasuredTier(input.tier)) {
-    return F32(F32(WAVE_INFO_MEASURED_MASS_BY_TYPE[input.enemyType]) * waveInfoMeasuredMassWaveMult(input.wave))
-  }
-  const ratio = WAVE_INFO_MASS_BASE_RATIO_BY_TYPE[input.enemyType as keyof typeof WAVE_INFO_MASS_BASE_RATIO_BY_TYPE] ?? 1
-  return F32(WAVE_INFO_MASS_BASIC_AT_UNIT_MULT * ratio * enemyMassWaveMult(input.wave))
-}
-
-function protectorSpawnSlot(wave: number): number {
-  const w = Math.max(1, Math.floor(wave))
-  if (w > 319) return 3
-  if (w >= 160) return 2
-  if (w >= 80) return 1
-  return 0
-}
-
-function protectorSpawnChance(tier: number, wave: number): number {
-  const t = clampCampaignTier(tier)
-  if (t < 2) return 0
-  const slot = protectorSpawnSlot(wave)
-  if (slot <= 0) return 0
-
-  const tierBase = F32(Math.pow(1 + F32((t - 1) * 0.04), 1.72))
-  let chance = Math.round(slot * tierBase)
-  if (t >= 12) chance = Math.max(0, t + chance - 11)
-  return Math.min(64, Math.max(0, chance))
+  return F32(F32(WAVE_INFO_MEASURED_MASS_BY_TYPE[input.enemyType]) * waveInfoMeasuredMassWaveMult(input.wave, input.tier))
 }
 
 /** Tier 1 spawns no Ranged enemies up to this wave (v29.2, patch note 1571908549376872459). */
@@ -236,10 +202,13 @@ const TIER_1_NO_RANGED_THROUGH_WAVE = 20
  * Spawn chances of the ordinary enemies, in percent — Basic fills what Fast, Tank, Ranged and
  * Protector leave of 100.
  *
- * Tiers 1 to 12 follow the panel: Fast, Tank and Ranged step with the wave's state and do not
- * depend on the tier, and Protector is the wave-initialization chance. Tier 1 has no Protector row:
- * its Tank takes that share instead, and its Ranged starts after wave 20. Above Tier 12 the older
- * tier-only fit applies.
+ * Fast, Tank and Ranged step with the wave's state and do not depend on the tier, and Protector is
+ * the wave-initialization chance. Tier 1 has no Protector row: its Tank takes that share instead, and
+ * its Ranged starts after wave 20. Read on the panel to Tier 14; game data v30.0.2 gives the same on
+ * every tier.
+ *
+ * With Wave Accelerator mastery (`waveAcceleratorMastery`) the state and the Protector share are those
+ * of `waveAcceleratorEffectiveWave`; Tier 1's Ranged still starts after wave 20 of the run itself.
  *
  * The Protector figure is the chance when a Protector may spawn, which is at most once a wave with
  * a cooldown of several waves between, so it is not a share of the enemies that spawn.
@@ -250,24 +219,15 @@ const TIER_1_NO_RANGED_THROUGH_WAVE = 20
 export function waveInfoSpawnChances(
   tier: number,
   wave: number,
-  options: { tournament?: boolean | null, league?: TournamentLeague | null } = {},
+  options: { tournament?: boolean | null, league?: TournamentLeague | null, waveAcceleratorMastery?: number | null } = {},
 ): WaveInfoSpawnChances {
-  if (isWaveInfoMeasuredTier(tier)) {
-    const state = waveInfoSpawnStateAt(wave)
-    const tierOne = clampCampaignTier(tier) === 1
-    const fast = state.fast
-    const tank = tierOne ? state.tank + newWaveProtectorSpawnSlotV29(wave) : state.tank
-    const ranged = tierOne && Math.floor(wave) <= TIER_1_NO_RANGED_THROUGH_WAVE ? 0 : state.ranged
-    const protector = newWaveProtectorChanceV29(tier, wave) + (isWaveInfoTournamentMeasured(options) ? WAVE_INFO_TOURNAMENT_PROTECTOR_POINTS : 0)
-    const basic = Math.max(0, 100 - fast - tank - ranged - protector)
-    return { Basic: basic, Fast: fast, Tank: tank, Ranged: ranged, Protector: protector }
-  }
-  const weight = tierSpawnWeight(tier)
-  const fast = Math.min(64, Math.round(3.294 * weight))
-  const tank = Math.min(64, Math.round(3.019 * weight))
-  const noRanged = clampCampaignTier(tier) === 1 && Math.floor(wave) <= TIER_1_NO_RANGED_THROUGH_WAVE
-  const ranged = noRanged ? 0 : Math.min(64, Math.round(2.881 * weight))
-  const protector = protectorSpawnChance(tier, wave)
+  const effective = waveAcceleratorEffectiveWave(wave, options.waveAcceleratorMastery)
+  const state = waveInfoSpawnStateAt(effective)
+  const tierOne = clampCampaignTier(tier) === 1
+  const fast = state.fast
+  const tank = tierOne ? state.tank + newWaveProtectorSpawnSlotV29(effective) : state.tank
+  const ranged = tierOne && Math.floor(wave) <= TIER_1_NO_RANGED_THROUGH_WAVE ? 0 : state.ranged
+  const protector = newWaveProtectorChanceV29(tier, effective) + (isWaveInfoTournamentMeasured(options) ? WAVE_INFO_TOURNAMENT_PROTECTOR_POINTS : 0)
   const basic = Math.max(0, 100 - fast - tank - ranged - protector)
   return { Basic: basic, Fast: fast, Tank: tank, Ranged: ranged, Protector: protector }
 }
@@ -301,11 +261,10 @@ export function waveInfoSpawnChancePct(input: WaveInfoPanelStatsInput): number {
 }
 
 /**
- * The panel's spawn rate.
- *
- * Without Wave Accelerator mastery on Tiers 1 to 12 it is the spawn rate of the wave's state, as the
- * panel shows it from wave 1. With mastery, or above Tier 12, it is the Wave Accelerator chart
- * lookup: how mastery moves the states below wave 1000 has not been read. In a tournament whose
+ * The panel's spawn rate: the spawn rate of the wave's state, as the panel shows it from wave 1 (the
+ * game holds 12.5, 14.5 and 18.5 below wave 80, which the panel rounds up; `spawnChance` of the
+ * state). With Wave Accelerator mastery it is the state of `waveAcceleratorEffectiveWave`, which game
+ * data v30.0.2 computes and the Wave Accelerator chart tabulates from wave 1000. In a tournament whose
  * panel was read (`tournament` and `league`, without mastery) it is the tournament's state's.
  */
 export function enemySpawnRateCap(
@@ -316,13 +275,7 @@ export function enemySpawnRateCap(
   if (isWaveInfoTournamentMeasured(options) && findWaveAcceleratorMasteryForSpawnCap(options.waveAcceleratorMastery) == null) {
     return waveInfoTournamentStateAt(wave).spawnRate
   }
-  if (isWaveInfoMeasuredTier(tier) && findWaveAcceleratorMasteryForSpawnCap(options.waveAcceleratorMastery) == null) {
-    return waveInfoSpawnStateAt(wave).spawnRate
-  }
-  return enemySpawnRateCapFromWaveAcceleratorChart({
-    wave,
-    waveAcceleratorMastery: options.waveAcceleratorMastery,
-  })
+  return waveInfoSpawnStateAt(waveAcceleratorEffectiveWave(wave, findWaveAcceleratorMasteryForSpawnCap(options.waveAcceleratorMastery))).spawnRate
 }
 
 export function computeWaveInfoPanelEnemyExtras(input: WaveInfoPanelStatsInput): WaveInfoPanelEnemyExtras {
