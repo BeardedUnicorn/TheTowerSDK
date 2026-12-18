@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.6.1 (2026-12-18)
+
+
+### Bug Fixes
+
+* **planning:** price the next Coin Bonus enhancement from the level owned ([a12fee1](https://github.com/BeardedUnicorn/TheTowerSDK/commit/a12fee10909ac4f1b708c4fd7ebe34fb9a3a3738))
+
 ## 4.6.0 (2026-12-18)
 
 
