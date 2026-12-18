@@ -3,7 +3,7 @@
   "build": 1330,
   "dataVersion": 37,
   "checkedAt": "2026-12-18",
-  "note": "Enemy scaling of game data v30.0.2 (build 1330), outside tournaments. tiers maps a tier to its difficulty multiplier (what every wave base is multiplied by) and coin multiplier, and to the wave base health and attack at each wave in waves: the base a wave's enemies scale from, before any enemy type's own factor, level skip, battle condition, lab or perk. They are for a player whose best wave on tier 1 is 40 or more; below that the game uses a gentler health curve, given for tier 1 as newPlayerHealthTier1 (waves 1 to 40). Values are the game's own doubles; null where the double overflows (the game's value is infinite).",
+  "note": "Enemy scaling of game data v30.0.2 (build 1330), outside tournaments. tiers maps a tier to its difficulty multiplier (what every wave base is multiplied by) and coin multiplier, and to the wave base health and attack at each wave in waves: the base a wave's enemies scale from, before any enemy type's own factor, level skip, battle condition, lab or perk. They are for a player whose best wave on tier 1 is 40 or more; below that the game uses a gentler health curve, given for tier 1 as newPlayerHealthTier1 (waves 1 to 40). Values are the game's own doubles; null where the double overflows (the game's value is infinite). enemyTypes gives each enemy type's own factor on the wave base health and attack, and its base speed and mass, with no lab, perk, vault upgrade or battle condition; they are the same on every tier. Overcharge's attack is not a factor: it is the tier's wave 1 base attack at every wave (attack is null, attackIsWave1Base true). A ScatterChild's health comes from the Scatter that splits (health is null). Mass is at the wave mass factor 1.",
   "waves": [
     1,
     2,
@@ -31601,5 +31601,86 @@
     198.14659767649954,
     207.64942380948918,
     230.51504940677245
-  ]
+  ],
+  "enemyTypes": {
+    "Basic": {
+      "health": 1,
+      "attack": 1,
+      "speed": 1,
+      "mass": 1.05
+    },
+    "Fast": {
+      "health": 1,
+      "attack": 1,
+      "speed": 2.1,
+      "mass": 1.05
+    },
+    "Tank": {
+      "health": 5,
+      "attack": 1,
+      "speed": 0.6,
+      "mass": 5.1
+    },
+    "Boss": {
+      "health": 20,
+      "attack": 1,
+      "speed": 0.4,
+      "mass": 13
+    },
+    "Ranged": {
+      "health": 1,
+      "attack": 1,
+      "speed": 1.2,
+      "mass": 1.05
+    },
+    "Protector": {
+      "health": 0.6,
+      "attack": 1,
+      "speed": 0.4,
+      "mass": 2.1
+    },
+    "Vampire": {
+      "health": 2,
+      "attack": 1,
+      "speed": 0.4,
+      "mass": 200
+    },
+    "ScatterMain": {
+      "health": 2,
+      "attack": 0.5,
+      "speed": 0.6,
+      "mass": 200
+    },
+    "ScatterChild": {
+      "health": null,
+      "attack": 0.5,
+      "speed": 0.6,
+      "mass": 100
+    },
+    "Ray": {
+      "health": 1,
+      "attack": 1,
+      "speed": 0.4,
+      "mass": 500
+    },
+    "Saboteur": {
+      "health": 20,
+      "attack": 0,
+      "speed": 2.1,
+      "mass": 1000
+    },
+    "Commander": {
+      "health": 20,
+      "attack": 0,
+      "speed": 0.2,
+      "mass": 1000
+    },
+    "Overcharge": {
+      "health": 20,
+      "attack": null,
+      "attackIsWave1Base": true,
+      "speed": 0.2,
+      "mass": 1000
+    }
+  }
 }

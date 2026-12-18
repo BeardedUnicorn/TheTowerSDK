@@ -251,8 +251,8 @@ export const HAND_TESTED_TYPE_BASELINES = {
   Boss: { hp: 200, damage: 10 },
   Protector: { hp: 6, damage: 10 },
   Vampire: { hp: 20, damage: 10 },
-  Scatter: { hp: 20, damage: 10 },
-  Ray: { hp: 10, damage: 20 },
+  Scatter: { hp: 20, damage: 5 }, // half the wave base attack (game data v30.0.2)
+  Ray: { hp: 10, damage: 10 }, // the game gives Ray the plain wave base attack (game data v30.0.2)
   Saboteur: { hp: 200, damage: 0 },
   Commander: { hp: 200, damage: 0 },
   Overcharge: { hp: 200, damage: 10 },
