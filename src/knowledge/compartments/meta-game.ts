@@ -28,7 +28,6 @@ import {
   computeElsReductionHeatLevel,
   getHeatRampPercent,
   GUARANTEED_ELS_REDUCTION_MAX,
-  tournamentConditionLevelAt,
   TOURNAMENT_HEAT_WAVE_TABLE,
 } from '../../mechanics/battle-conditions/tournament-heat-bc'
 import type { KnowledgeEdge, KnowledgeNode } from '../substrate/types'
@@ -178,11 +177,8 @@ export const META_GAME_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       + 'Enemy Level Skip Reduction (heatLevel[22]) of ZERO in v29 — a value, not an absence. '
       + '`TOURNAMENT_ENEMY_LEVEL_SKIP` must keep every league key so a lookup never returns '
       + '`undefined` for a real league name.',
-      'A SMALL BRACKET PAYS LESS, from Platinum up. A bracket of 1 to 8 players pays each prize times '
-      + '0.1, 0.7, 0.8, 0.8, 0.9, 0.9, 0.95 or 0.95 by its size, rounded down (game data v30.0.2, '
-      + 'facts/v30.0.2/tournament-prizes.json); 9 or more players, and every bracket below Platinum, pay in '
-      + 'full. Reading the prize table alone overstates a thin bracket\'s rewards — pass `playerCount` to '
-      + '`getTournamentRewardsForLeague`.',
+      'A SMALL BRACKET PAYS LESS, from Platinum up: 1 to 8 players pay each prize times 0.1 to 0.95, rounded '
+      + 'down (game data v30.0.2). Pass `playerCount` to `getTournamentRewardsForLeague`.',
     ],
     claimType: 'objective',
     verification: 'verified_here',
@@ -225,8 +221,7 @@ export const META_GAME_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'getHeatRampPercent',
       'getHeatEffectivenessPercent',
       'computeElsReductionHeatLevel',
-      'computeRandomHeatBcLevel',
-      'tournamentConditionLevelAt',
+      'computeRandomHeatBcLevel', 'tournamentConditionLevelAt',
     ],
     assertions: [
       {
@@ -282,13 +277,8 @@ export const META_GAME_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'The guaranteed Enemy Level Skip Reduction is a CAP, not the value in effect — and in v29 '
       + 'every tournament league cap is 0, so `computeElsReductionHeatLevel` is always 0. Campaign '
       + 'ELS subtract is a different formula (`computeCampaignElsReductionHeatLevel`).',
-      'THE THORNS RAMP IS NOT EVERY CONDITION\'S RAMP. Each random condition has levels of its own by league '
-      + `(\`TOURNAMENT_CONDITION_LEVELS\`, game data v30.0.2): Boss's Ultimate goes from `
-      + `${tournamentConditionLevelAt('Legend', "Boss's Ultimate", 0)} to `
-      + `${tournamentConditionLevelAt('Legend', "Boss's Ultimate", 1000)} and Death Defy Down from `
-      + `${tournamentConditionLevelAt('Legend', 'Death Defy Down', 0)} to `
-      + `${tournamentConditionLevelAt('Legend', 'Death Defy Down', 1000)}. Ask \`tournamentConditionLevelAt\` for `
-      + 'the one you mean. They all rise with the wave and hold their last level from wave 1000 on.',
+      'THE THORNS RAMP IS NOT EVERY CONDITION\'S RAMP. Each random condition has its own levels by league, '
+      + 'rising with the wave and held from wave 1000 (game data v30.0.2): ask `tournamentConditionLevelAt`.',
     ],
     sources: [{ ...WIKI_TOURNAMENTS, section: 'Battle Conditions' }, CATALOG_TOURNAMENTS],
   },

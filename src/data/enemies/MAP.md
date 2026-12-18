@@ -7,8 +7,8 @@ Enemy types and the multipliers that separate them.
 | File | Purpose | Exports |
 |---|---|---|
 | `data.ts` | Enemies as data: | ENEMIES_OVERVIEW_FACTS, NORMAL_AND_BOSS_ENEMY_FACTS, ELITE_ENEMY_FACTS, FLEET_ENEMY_FACTS (+13 more) |
-| `elite-spawns.data.ts` | Elite enemy spawn chances as the game ships them (game data v30.0.2, facts/v30.0.2/elite-spawns.json); the game can replace them from its server at run time. | EliteSpawnSetup, ELITE_SPAWN_SETUPS_BY_TIER, ELITE_SPAWN_SETUPS_BY_LEAGUE |
+| `elite-spawns.data.ts` | Elite enemy spawn chances as the game ships them (game data v30.0.2, facts/v30.0.2/elite-spawns.json); the game can replace them from its server at run time. | ELITE_SPAWN_SETUPS_BY_TIER, ELITE_SPAWN_SETUPS_BY_LEAGUE |
 | `index.ts` | Enemy types and the multipliers that separate them. | — |
-| `types.ts` | The types `data/enemies/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | FleetRewardRow, FleetSpawnRow, EnemyTypeSummary, BossWaveSpawnRow |
+| `types.ts` | The types `data/enemies/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | FleetRewardRow, FleetSpawnRow, EnemyTypeSummary, BossWaveSpawnRow (+1 more) |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)
