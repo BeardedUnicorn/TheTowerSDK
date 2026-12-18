@@ -15,7 +15,7 @@
  */
 import { findLabUnlock } from '../../data/labs/unlocks'
 import { planEffectiveEconomyPath } from '../../mechanics/effective-paths/eecon-plan'
-import { UTILITY_ENHANCEMENT_SPEND_UNLOCKS } from '../../mechanics/effective-paths/enhancement-costs'
+import { UTILITY_ENHANCEMENT_SPEND_UNLOCKS, workshopEnhancementLevelFromMap } from '../../mechanics/effective-paths/enhancement-costs'
 import { labCoinCostToReachLevel, labDurationDaysToReachLevel } from '../../mechanics/effective-paths/lab-costs'
 import { workshopStatMaxLevel } from '../../mechanics/effective-paths/workshop-values'
 import { killCoinScaleAtWave } from '../../mechanics/planning/coin-drift'
@@ -149,7 +149,7 @@ export function listEconomySpendCandidates(
   const labLevels: Record<string, number> = {}
   for (const [slug, lab] of Object.entries(labs)) labLevels[slug] = lab.level
   const enhancement = readWorkshopFromSaveRoot(root)
-  const level = enhancement?.active.enhancementLevels['Coin Bonus'] ?? 0
+  const level = workshopEnhancementLevelFromMap(enhancement?.active.enhancementLevels, 'Coin Bonus')
   const price = priceEnhancementLevelsForAccount({ stat: 'Coin Bonus', fromLevel: level, toLevel: level + 1, labLevels })
   if (price) {
     const gates: SpendGate[] = []

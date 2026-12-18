@@ -6,6 +6,7 @@ import {
   buildCoinSimulationInputFromSnapshot,
   checkCoinModelFromSave,
   forecastIncomeFromSave,
+  listEconomySpendCandidates,
   measureCoinShares,
   measureOrdinaryCoinWeights,
   measureOrdinaryKills,
@@ -416,6 +417,30 @@ describe('the spend ranking from a stored snapshot', () => {
     expect(ranking.notRanked.find(row => row.candidate === 'Damage → 900')?.reason).toMatch(/not a stat the wave survival model reads/)
     expect(ranking.notRanked.map(row => row.candidate)).toContain('Module slot levels')
     expect(ranking.coinQueue.every(row => row.kind !== 'lab')).toBe(true)
+  })
+})
+
+/*
+ * A decoded save keys enhancements by code (`WSP_COIN_BONUS`), not by the label the price table
+ * uses. Prices by hand from that table: level 1 is 5B, level 5 is 54.5B.
+ */
+describe('the Coin Bonus enhancement from a decoded save', () => {
+  const current = toExportSnapshot(PLANNING_SAVE)!
+  const offer = (cash: number, coin: number, spent: number) => listEconomySpendCandidates(
+    { enhancementUtilityLevel: [cash, coin, 0, 0, 0, 0], totalCoinsSpentUtilityEnhancements: spent }, current, 100e9, 1,
+  ).candidates.find(row => row.candidate.startsWith('Coin Bonus enhancement'))
+
+  it('offers the level after the one the account owns, at that level\'s price and gain', () => {
+    const row = offer(10, 4, 106_677_874_064)!
+    expect(row.candidate).toBe('Coin Bonus enhancement 4 → 5')
+    expect(row.coins).toBe(54_500_000_000)
+    expect(row.gainPerDay.low).toBeCloseTo((1.05 / 1.04 - 1) * 100e9, 0)
+  })
+
+  it('still offers level 1 to an account that has none', () => {
+    const row = offer(10, 0, 55_540_000_000)!
+    expect(row.candidate).toBe('Coin Bonus enhancement 0 → 1')
+    expect(row.coins).toBe(5_000_000_000)
   })
 })
 
