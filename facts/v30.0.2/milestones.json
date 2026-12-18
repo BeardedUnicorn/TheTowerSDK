@@ -1,0 +1,7233 @@
+{
+  "gameVersion": "v30.0.2",
+  "build": 1330,
+  "dataVersion": 37,
+  "checkedAt": "2026-12-17",
+  "note": "The milestones of game data v30.0.2 (build 1330). waves is the 23 wave breakpoints every tier shares. For each tier, standard and premium list one reward per wave: type and value as the game stores them. value is an amount for Coins, Gems and Stones; the tier unlocked for Tier; a lab index for Research; a researchGroups id for ResearchGroup (a group unlocks each of its labs); a card id for CardUnlock; a relic index for Relic; a tower skin id for TowerSkin; a systems id for System. premiumPass is the premium pass a tier belongs to (one pass covers three tiers). Names are the game's English text; a {0} in a group name is filled with its format value. A group's labs are what its milestone shows; what opens a lab is its own gate: labGates lists every lab gated on a tier and wave (the milestone reached on that tier), and finished is false for a lab the game does not offer yet. A lab not in labGates has no tier gate.",
+  "waves": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100,
+    150,
+    200,
+    250,
+    300,
+    400,
+    500,
+    750,
+    1000,
+    1250,
+    1500,
+    2000,
+    2500,
+    4500
+  ],
+  "tiers": [
+    {
+      "tier": 1,
+      "premiumPass": 0,
+      "standard": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 40
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 10
+        },
+        {
+          "wave": 30,
+          "type": "System",
+          "value": 0
+        },
+        {
+          "wave": 40,
+          "type": "Coins",
+          "value": 150
+        },
+        {
+          "wave": 50,
+          "type": "Gems",
+          "value": 15
+        },
+        {
+          "wave": 60,
+          "type": "System",
+          "value": 1
+        },
+        {
+          "wave": 70,
+          "type": "System",
+          "value": 2
+        },
+        {
+          "wave": 80,
+          "type": "Coins",
+          "value": 1500
+        },
+        {
+          "wave": 90,
+          "type": "Gems",
+          "value": 20
+        },
+        {
+          "wave": 100,
+          "type": "Tier",
+          "value": 2
+        },
+        {
+          "wave": 150,
+          "type": "Research",
+          "value": 36
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 20
+        },
+        {
+          "wave": 250,
+          "type": "Research",
+          "value": 38
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 25
+        },
+        {
+          "wave": 400,
+          "type": "Research",
+          "value": 40
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 25
+        },
+        {
+          "wave": 750,
+          "type": "Gems",
+          "value": 30
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 30
+        },
+        {
+          "wave": 1250,
+          "type": "Gems",
+          "value": 30
+        },
+        {
+          "wave": 1500,
+          "type": "Stones",
+          "value": 5
+        },
+        {
+          "wave": 2000,
+          "type": "Gems",
+          "value": 30
+        },
+        {
+          "wave": 2500,
+          "type": "TowerSkin",
+          "value": 9
+        },
+        {
+          "wave": 4500,
+          "type": "Relic",
+          "value": 8
+        }
+      ],
+      "premium": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 50
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 10
+        },
+        {
+          "wave": 30,
+          "type": "Gems",
+          "value": 10
+        },
+        {
+          "wave": 40,
+          "type": "Coins",
+          "value": 300
+        },
+        {
+          "wave": 50,
+          "type": "Gems",
+          "value": 15
+        },
+        {
+          "wave": 60,
+          "type": "Gems",
+          "value": 20
+        },
+        {
+          "wave": 70,
+          "type": "Coins",
+          "value": 600
+        },
+        {
+          "wave": 80,
+          "type": "Coins",
+          "value": 8000
+        },
+        {
+          "wave": 90,
+          "type": "Gems",
+          "value": 20
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 50
+        },
+        {
+          "wave": 150,
+          "type": "Coins",
+          "value": 2500
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 25
+        },
+        {
+          "wave": 250,
+          "type": "Coins",
+          "value": 30000
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 25
+        },
+        {
+          "wave": 400,
+          "type": "Coins",
+          "value": 100000
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 30
+        },
+        {
+          "wave": 750,
+          "type": "Gems",
+          "value": 35
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 40
+        },
+        {
+          "wave": 1250,
+          "type": "Gems",
+          "value": 40
+        },
+        {
+          "wave": 1500,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 2000,
+          "type": "Gems",
+          "value": 40
+        },
+        {
+          "wave": 2500,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 4500,
+          "type": "Stones",
+          "value": 15
+        }
+      ]
+    },
+    {
+      "tier": 2,
+      "premiumPass": 0,
+      "standard": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 250
+        },
+        {
+          "wave": 20,
+          "type": "Research",
+          "value": 37
+        },
+        {
+          "wave": 30,
+          "type": "Research",
+          "value": 3
+        },
+        {
+          "wave": 40,
+          "type": "Research",
+          "value": 32
+        },
+        {
+          "wave": 50,
+          "type": "Research",
+          "value": 33
+        },
+        {
+          "wave": 60,
+          "type": "Research",
+          "value": 34
+        },
+        {
+          "wave": 70,
+          "type": "Gems",
+          "value": 20
+        },
+        {
+          "wave": 80,
+          "type": "ResearchGroup",
+          "value": 0
+        },
+        {
+          "wave": 90,
+          "type": "System",
+          "value": 3
+        },
+        {
+          "wave": 100,
+          "type": "Tier",
+          "value": 3
+        },
+        {
+          "wave": 150,
+          "type": "Research",
+          "value": 80
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 25
+        },
+        {
+          "wave": 250,
+          "type": "Research",
+          "value": 85
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 30
+        },
+        {
+          "wave": 400,
+          "type": "Research",
+          "value": 88
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 30
+        },
+        {
+          "wave": 750,
+          "type": "CardUnlock",
+          "value": 23
+        },
+        {
+          "wave": 1000,
+          "type": "Research",
+          "value": 193
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 5
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 35
+        },
+        {
+          "wave": 2000,
+          "type": "Gems",
+          "value": 40
+        },
+        {
+          "wave": 2500,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 4500,
+          "type": "Relic",
+          "value": 9
+        }
+      ],
+      "premium": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 350
+        },
+        {
+          "wave": 20,
+          "type": "Coins",
+          "value": 500
+        },
+        {
+          "wave": 30,
+          "type": "Gems",
+          "value": 25
+        },
+        {
+          "wave": 40,
+          "type": "Coins",
+          "value": 1000
+        },
+        {
+          "wave": 50,
+          "type": "Gems",
+          "value": 30
+        },
+        {
+          "wave": 60,
+          "type": "Coins",
+          "value": 1000
+        },
+        {
+          "wave": 70,
+          "type": "Gems",
+          "value": 30
+        },
+        {
+          "wave": 80,
+          "type": "Coins",
+          "value": 5000
+        },
+        {
+          "wave": 90,
+          "type": "Coins",
+          "value": 25000
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 50
+        },
+        {
+          "wave": 150,
+          "type": "Coins",
+          "value": 100000
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 30
+        },
+        {
+          "wave": 250,
+          "type": "Coins",
+          "value": 200000
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 35
+        },
+        {
+          "wave": 400,
+          "type": "Coins",
+          "value": 3000000
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 40
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 5
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 45
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 45
+        },
+        {
+          "wave": 2000,
+          "type": "Gems",
+          "value": 50
+        },
+        {
+          "wave": 2500,
+          "type": "TowerSkin",
+          "value": 10
+        },
+        {
+          "wave": 4500,
+          "type": "Stones",
+          "value": 20
+        }
+      ]
+    },
+    {
+      "tier": 3,
+      "premiumPass": 0,
+      "standard": [
+        {
+          "wave": 10,
+          "type": "System",
+          "value": 5
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 10
+        },
+        {
+          "wave": 30,
+          "type": "Research",
+          "value": 4
+        },
+        {
+          "wave": 40,
+          "type": "Coins",
+          "value": 10000
+        },
+        {
+          "wave": 50,
+          "type": "Research",
+          "value": 17
+        },
+        {
+          "wave": 60,
+          "type": "Coins",
+          "value": 25000
+        },
+        {
+          "wave": 70,
+          "type": "Gems",
+          "value": 25
+        },
+        {
+          "wave": 80,
+          "type": "Research",
+          "value": 14
+        },
+        {
+          "wave": 90,
+          "type": "Gems",
+          "value": 30
+        },
+        {
+          "wave": 100,
+          "type": "Tier",
+          "value": 4
+        },
+        {
+          "wave": 150,
+          "type": "Research",
+          "value": 70
+        },
+        {
+          "wave": 200,
+          "type": "Research",
+          "value": 26
+        },
+        {
+          "wave": 250,
+          "type": "ResearchGroup",
+          "value": 6
+        },
+        {
+          "wave": 300,
+          "type": "Research",
+          "value": 71
+        },
+        {
+          "wave": 400,
+          "type": "Research",
+          "value": 98
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 30
+        },
+        {
+          "wave": 750,
+          "type": "Gems",
+          "value": 35
+        },
+        {
+          "wave": 1000,
+          "type": "Stones",
+          "value": 5
+        },
+        {
+          "wave": 1250,
+          "type": "Gems",
+          "value": 35
+        },
+        {
+          "wave": 1500,
+          "type": "Stones",
+          "value": 5
+        },
+        {
+          "wave": 2000,
+          "type": "Gems",
+          "value": 40
+        },
+        {
+          "wave": 2500,
+          "type": "TowerSkin",
+          "value": 11
+        },
+        {
+          "wave": 4500,
+          "type": "Relic",
+          "value": 10
+        }
+      ],
+      "premium": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 5000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 15
+        },
+        {
+          "wave": 30,
+          "type": "Coins",
+          "value": 7500
+        },
+        {
+          "wave": 40,
+          "type": "Coins",
+          "value": 10000
+        },
+        {
+          "wave": 50,
+          "type": "Gems",
+          "value": 30
+        },
+        {
+          "wave": 60,
+          "type": "Coins",
+          "value": 25000
+        },
+        {
+          "wave": 70,
+          "type": "Gems",
+          "value": 35
+        },
+        {
+          "wave": 80,
+          "type": "Coins",
+          "value": 50000
+        },
+        {
+          "wave": 90,
+          "type": "Gems",
+          "value": 40
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 70
+        },
+        {
+          "wave": 150,
+          "type": "Coins",
+          "value": 300000
+        },
+        {
+          "wave": 200,
+          "type": "Coins",
+          "value": 500000
+        },
+        {
+          "wave": 250,
+          "type": "Coins",
+          "value": 1000000
+        },
+        {
+          "wave": 300,
+          "type": "Coins",
+          "value": 2500000
+        },
+        {
+          "wave": 400,
+          "type": "Coins",
+          "value": 5000000
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 40
+        },
+        {
+          "wave": 750,
+          "type": "Gems",
+          "value": 45
+        },
+        {
+          "wave": 1000,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 1250,
+          "type": "Gems",
+          "value": 50
+        },
+        {
+          "wave": 1500,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 2000,
+          "type": "Gems",
+          "value": 60
+        },
+        {
+          "wave": 2500,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 4500,
+          "type": "Stones",
+          "value": 20
+        }
+      ]
+    },
+    {
+      "tier": 4,
+      "premiumPass": 1,
+      "standard": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 50000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 20
+        },
+        {
+          "wave": 30,
+          "type": "ResearchGroup",
+          "value": 23
+        },
+        {
+          "wave": 40,
+          "type": "CardUnlock",
+          "value": 37
+        },
+        {
+          "wave": 50,
+          "type": "Research",
+          "value": 82
+        },
+        {
+          "wave": 60,
+          "type": "Gems",
+          "value": 30
+        },
+        {
+          "wave": 70,
+          "type": "ResearchGroup",
+          "value": 20
+        },
+        {
+          "wave": 80,
+          "type": "Research",
+          "value": 84
+        },
+        {
+          "wave": 90,
+          "type": "System",
+          "value": 7
+        },
+        {
+          "wave": 100,
+          "type": "Tier",
+          "value": 5
+        },
+        {
+          "wave": 150,
+          "type": "Research",
+          "value": 39
+        },
+        {
+          "wave": 200,
+          "type": "ResearchGroup",
+          "value": 5
+        },
+        {
+          "wave": 250,
+          "type": "Gems",
+          "value": 35
+        },
+        {
+          "wave": 300,
+          "type": "Research",
+          "value": 74
+        },
+        {
+          "wave": 400,
+          "type": "Gems",
+          "value": 40
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 40
+        },
+        {
+          "wave": 750,
+          "type": "Gems",
+          "value": 45
+        },
+        {
+          "wave": 1000,
+          "type": "Stones",
+          "value": 5
+        },
+        {
+          "wave": 1250,
+          "type": "Gems",
+          "value": 50
+        },
+        {
+          "wave": 1500,
+          "type": "Stones",
+          "value": 5
+        },
+        {
+          "wave": 2000,
+          "type": "Gems",
+          "value": 60
+        },
+        {
+          "wave": 2500,
+          "type": "TowerSkin",
+          "value": 12
+        },
+        {
+          "wave": 4500,
+          "type": "Relic",
+          "value": 11
+        }
+      ],
+      "premium": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 100000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 25
+        },
+        {
+          "wave": 30,
+          "type": "Coins",
+          "value": 150000
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 30
+        },
+        {
+          "wave": 50,
+          "type": "Coins",
+          "value": 200000
+        },
+        {
+          "wave": 60,
+          "type": "Gems",
+          "value": 40
+        },
+        {
+          "wave": 70,
+          "type": "Coins",
+          "value": 250000
+        },
+        {
+          "wave": 80,
+          "type": "Coins",
+          "value": 300000
+        },
+        {
+          "wave": 90,
+          "type": "Gems",
+          "value": 45
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 70
+        },
+        {
+          "wave": 150,
+          "type": "Coins",
+          "value": 1000000
+        },
+        {
+          "wave": 200,
+          "type": "Coins",
+          "value": 1500000
+        },
+        {
+          "wave": 250,
+          "type": "Gems",
+          "value": 45
+        },
+        {
+          "wave": 300,
+          "type": "Coins",
+          "value": 8000000
+        },
+        {
+          "wave": 400,
+          "type": "Gems",
+          "value": 50
+        },
+        {
+          "wave": 500,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 750,
+          "type": "Gems",
+          "value": 60
+        },
+        {
+          "wave": 1000,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 1250,
+          "type": "Gems",
+          "value": 70
+        },
+        {
+          "wave": 1500,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 2000,
+          "type": "Gems",
+          "value": 80
+        },
+        {
+          "wave": 2500,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 4500,
+          "type": "Stones",
+          "value": 25
+        }
+      ]
+    },
+    {
+      "tier": 5,
+      "premiumPass": 1,
+      "standard": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 150000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 20
+        },
+        {
+          "wave": 30,
+          "type": "Research",
+          "value": 13
+        },
+        {
+          "wave": 40,
+          "type": "Research",
+          "value": 87
+        },
+        {
+          "wave": 50,
+          "type": "Coins",
+          "value": 500000
+        },
+        {
+          "wave": 60,
+          "type": "Research",
+          "value": 102
+        },
+        {
+          "wave": 70,
+          "type": "Research",
+          "value": 103
+        },
+        {
+          "wave": 80,
+          "type": "Research",
+          "value": 104
+        },
+        {
+          "wave": 90,
+          "type": "Research",
+          "value": 105
+        },
+        {
+          "wave": 100,
+          "type": "Tier",
+          "value": 6
+        },
+        {
+          "wave": 150,
+          "type": "ResearchGroup",
+          "value": 8
+        },
+        {
+          "wave": 200,
+          "type": "ResearchGroup",
+          "value": 10
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 5
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 35
+        },
+        {
+          "wave": 400,
+          "type": "Gems",
+          "value": 45
+        },
+        {
+          "wave": 500,
+          "type": "Research",
+          "value": 95
+        },
+        {
+          "wave": 750,
+          "type": "Gems",
+          "value": 50
+        },
+        {
+          "wave": 1000,
+          "type": "Stones",
+          "value": 5
+        },
+        {
+          "wave": 1250,
+          "type": "Gems",
+          "value": 55
+        },
+        {
+          "wave": 1500,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 2000,
+          "type": "Gems",
+          "value": 70
+        },
+        {
+          "wave": 2500,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 4500,
+          "type": "Relic",
+          "value": 12
+        }
+      ],
+      "premium": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 300000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 25
+        },
+        {
+          "wave": 30,
+          "type": "Coins",
+          "value": 500000
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 30
+        },
+        {
+          "wave": 50,
+          "type": "Coins",
+          "value": 750000
+        },
+        {
+          "wave": 60,
+          "type": "Gems",
+          "value": 40
+        },
+        {
+          "wave": 70,
+          "type": "Coins",
+          "value": 1000000
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 45
+        },
+        {
+          "wave": 90,
+          "type": "Coins",
+          "value": 2500000
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 80
+        },
+        {
+          "wave": 150,
+          "type": "Coins",
+          "value": 3000000
+        },
+        {
+          "wave": 200,
+          "type": "Coins",
+          "value": 5000000
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 50
+        },
+        {
+          "wave": 400,
+          "type": "Gems",
+          "value": 60
+        },
+        {
+          "wave": 500,
+          "type": "Coins",
+          "value": 14000000
+        },
+        {
+          "wave": 750,
+          "type": "Gems",
+          "value": 70
+        },
+        {
+          "wave": 1000,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 1250,
+          "type": "Gems",
+          "value": 75
+        },
+        {
+          "wave": 1500,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 2000,
+          "type": "Gems",
+          "value": 90
+        },
+        {
+          "wave": 2500,
+          "type": "TowerSkin",
+          "value": 13
+        },
+        {
+          "wave": 4500,
+          "type": "Stones",
+          "value": 25
+        }
+      ]
+    },
+    {
+      "tier": 6,
+      "premiumPass": 1,
+      "standard": [
+        {
+          "wave": 10,
+          "type": "Research",
+          "value": 153
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 20
+        },
+        {
+          "wave": 30,
+          "type": "ResearchGroup",
+          "value": 1
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 25
+        },
+        {
+          "wave": 50,
+          "type": "Research",
+          "value": 72
+        },
+        {
+          "wave": 60,
+          "type": "Research",
+          "value": 228
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 5
+        },
+        {
+          "wave": 80,
+          "type": "Research",
+          "value": 73
+        },
+        {
+          "wave": 90,
+          "type": "Gems",
+          "value": 35
+        },
+        {
+          "wave": 100,
+          "type": "Tier",
+          "value": 7
+        },
+        {
+          "wave": 150,
+          "type": "ResearchGroup",
+          "value": 9
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 40
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 5
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 40
+        },
+        {
+          "wave": 400,
+          "type": "Gems",
+          "value": 45
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 50
+        },
+        {
+          "wave": 750,
+          "type": "Research",
+          "value": 18
+        },
+        {
+          "wave": 1000,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 1250,
+          "type": "Gems",
+          "value": 60
+        },
+        {
+          "wave": 1500,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 2000,
+          "type": "Gems",
+          "value": 75
+        },
+        {
+          "wave": 2500,
+          "type": "TowerSkin",
+          "value": 14
+        },
+        {
+          "wave": 4500,
+          "type": "Relic",
+          "value": 13
+        }
+      ],
+      "premium": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 600000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 25
+        },
+        {
+          "wave": 30,
+          "type": "Coins",
+          "value": 900000
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 30
+        },
+        {
+          "wave": 50,
+          "type": "Coins",
+          "value": 1300000
+        },
+        {
+          "wave": 60,
+          "type": "Coins",
+          "value": 2500000
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 80,
+          "type": "Coins",
+          "value": 4000000
+        },
+        {
+          "wave": 90,
+          "type": "Gems",
+          "value": 60
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 85
+        },
+        {
+          "wave": 150,
+          "type": "Coins",
+          "value": 7000000
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 50
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 60
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 70
+        },
+        {
+          "wave": 750,
+          "type": "Coins",
+          "value": 20000000
+        },
+        {
+          "wave": 1000,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 1250,
+          "type": "Gems",
+          "value": 80
+        },
+        {
+          "wave": 1500,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 2000,
+          "type": "Gems",
+          "value": 100
+        },
+        {
+          "wave": 2500,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 4500,
+          "type": "Stones",
+          "value": 25
+        }
+      ]
+    },
+    {
+      "tier": 7,
+      "premiumPass": 2,
+      "standard": [
+        {
+          "wave": 10,
+          "type": "Research",
+          "value": 132
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 25
+        },
+        {
+          "wave": 30,
+          "type": "ResearchGroup",
+          "value": 2
+        },
+        {
+          "wave": 40,
+          "type": "ResearchGroup",
+          "value": 7
+        },
+        {
+          "wave": 50,
+          "type": "ResearchGroup",
+          "value": 4
+        },
+        {
+          "wave": 60,
+          "type": "Research",
+          "value": 62
+        },
+        {
+          "wave": 70,
+          "type": "Coins",
+          "value": 5000000
+        },
+        {
+          "wave": 80,
+          "type": "Research",
+          "value": 97
+        },
+        {
+          "wave": 90,
+          "type": "ResearchGroup",
+          "value": 3
+        },
+        {
+          "wave": 100,
+          "type": "Tier",
+          "value": 8
+        },
+        {
+          "wave": 150,
+          "type": "Gems",
+          "value": 40
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 45
+        },
+        {
+          "wave": 250,
+          "type": "CardUnlock",
+          "value": 22
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 50
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 5
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 50
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 60
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 70
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 2500,
+          "type": "TowerSkin",
+          "value": 15
+        },
+        {
+          "wave": 4500,
+          "type": "Relic",
+          "value": 14
+        }
+      ],
+      "premium": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 3000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 30
+        },
+        {
+          "wave": 30,
+          "type": "Coins",
+          "value": 5000000
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 30
+        },
+        {
+          "wave": 50,
+          "type": "Coins",
+          "value": 7000000
+        },
+        {
+          "wave": 60,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 70,
+          "type": "Coins",
+          "value": 10000000
+        },
+        {
+          "wave": 80,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 90,
+          "type": "Coins",
+          "value": 15000000
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 100
+        },
+        {
+          "wave": 150,
+          "type": "Gems",
+          "value": 50
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 60
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 70
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 75
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 85
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 100
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 2500,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 4500,
+          "type": "Stones",
+          "value": 25
+        }
+      ]
+    },
+    {
+      "tier": 8,
+      "premiumPass": 2,
+      "standard": [
+        {
+          "wave": 10,
+          "type": "ResearchGroup",
+          "value": 18
+        },
+        {
+          "wave": 20,
+          "type": "Research",
+          "value": 151
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 5
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 30
+        },
+        {
+          "wave": 50,
+          "type": "Research",
+          "value": 91
+        },
+        {
+          "wave": 60,
+          "type": "Gems",
+          "value": 35
+        },
+        {
+          "wave": 70,
+          "type": "Coins",
+          "value": 10000000
+        },
+        {
+          "wave": 80,
+          "type": "Stones",
+          "value": 5
+        },
+        {
+          "wave": 90,
+          "type": "Gems",
+          "value": 40
+        },
+        {
+          "wave": 100,
+          "type": "Tier",
+          "value": 9
+        },
+        {
+          "wave": 150,
+          "type": "Gems",
+          "value": 45
+        },
+        {
+          "wave": 200,
+          "type": "Stones",
+          "value": 5
+        },
+        {
+          "wave": 250,
+          "type": "Gems",
+          "value": 50
+        },
+        {
+          "wave": 300,
+          "type": "Research",
+          "value": 75
+        },
+        {
+          "wave": 400,
+          "type": "Gems",
+          "value": 60
+        },
+        {
+          "wave": 500,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 750,
+          "type": "Gems",
+          "value": 70
+        },
+        {
+          "wave": 1000,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 1250,
+          "type": "Gems",
+          "value": 75
+        },
+        {
+          "wave": 1500,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 2000,
+          "type": "Gems",
+          "value": 85
+        },
+        {
+          "wave": 2500,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 4500,
+          "type": "Relic",
+          "value": 15
+        }
+      ],
+      "premium": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 6000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 30
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 5
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 40
+        },
+        {
+          "wave": 50,
+          "type": "Coins",
+          "value": 12000000
+        },
+        {
+          "wave": 60,
+          "type": "Gems",
+          "value": 50
+        },
+        {
+          "wave": 70,
+          "type": "Coins",
+          "value": 20000000
+        },
+        {
+          "wave": 80,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 90,
+          "type": "Gems",
+          "value": 60
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 110
+        },
+        {
+          "wave": 150,
+          "type": "Gems",
+          "value": 50
+        },
+        {
+          "wave": 200,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 250,
+          "type": "Gems",
+          "value": 60
+        },
+        {
+          "wave": 300,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 400,
+          "type": "Gems",
+          "value": 75
+        },
+        {
+          "wave": 500,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 750,
+          "type": "Gems",
+          "value": 85
+        },
+        {
+          "wave": 1000,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 1250,
+          "type": "Gems",
+          "value": 100
+        },
+        {
+          "wave": 1500,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 2000,
+          "type": "Gems",
+          "value": 110
+        },
+        {
+          "wave": 2500,
+          "type": "TowerSkin",
+          "value": 16
+        },
+        {
+          "wave": 4500,
+          "type": "Stones",
+          "value": 30
+        }
+      ]
+    },
+    {
+      "tier": 9,
+      "premiumPass": 2,
+      "standard": [
+        {
+          "wave": 10,
+          "type": "ResearchGroup",
+          "value": 11
+        },
+        {
+          "wave": 20,
+          "type": "ResearchGroup",
+          "value": 12
+        },
+        {
+          "wave": 30,
+          "type": "ResearchGroup",
+          "value": 13
+        },
+        {
+          "wave": 40,
+          "type": "ResearchGroup",
+          "value": 14
+        },
+        {
+          "wave": 50,
+          "type": "ResearchGroup",
+          "value": 15
+        },
+        {
+          "wave": 60,
+          "type": "ResearchGroup",
+          "value": 16
+        },
+        {
+          "wave": 70,
+          "type": "Gems",
+          "value": 40
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 70
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 5
+        },
+        {
+          "wave": 100,
+          "type": "Tier",
+          "value": 10
+        },
+        {
+          "wave": 150,
+          "type": "Gems",
+          "value": 50
+        },
+        {
+          "wave": 200,
+          "type": "Stones",
+          "value": 5
+        },
+        {
+          "wave": 250,
+          "type": "Gems",
+          "value": 55
+        },
+        {
+          "wave": 300,
+          "type": "Research",
+          "value": 114
+        },
+        {
+          "wave": 400,
+          "type": "Research",
+          "value": 123
+        },
+        {
+          "wave": 500,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 750,
+          "type": "Gems",
+          "value": 75
+        },
+        {
+          "wave": 1000,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 1250,
+          "type": "Gems",
+          "value": 75
+        },
+        {
+          "wave": 1500,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 2000,
+          "type": "Gems",
+          "value": 85
+        },
+        {
+          "wave": 2500,
+          "type": "TowerSkin",
+          "value": 17
+        },
+        {
+          "wave": 4500,
+          "type": "Relic",
+          "value": 16
+        }
+      ],
+      "premium": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 15000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 35
+        },
+        {
+          "wave": 30,
+          "type": "Gems",
+          "value": 45
+        },
+        {
+          "wave": 40,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 50,
+          "type": "Gems",
+          "value": 50
+        },
+        {
+          "wave": 60,
+          "type": "Coins",
+          "value": 3500000
+        },
+        {
+          "wave": 70,
+          "type": "Gems",
+          "value": 50
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 80
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 130
+        },
+        {
+          "wave": 150,
+          "type": "Gems",
+          "value": 50
+        },
+        {
+          "wave": 200,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 250,
+          "type": "Gems",
+          "value": 60
+        },
+        {
+          "wave": 300,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 400,
+          "type": "Gems",
+          "value": 80
+        },
+        {
+          "wave": 500,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 750,
+          "type": "Gems",
+          "value": 90
+        },
+        {
+          "wave": 1000,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 1250,
+          "type": "Gems",
+          "value": 100
+        },
+        {
+          "wave": 1500,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 2000,
+          "type": "Gems",
+          "value": 120
+        },
+        {
+          "wave": 2500,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 4500,
+          "type": "Stones",
+          "value": 30
+        }
+      ]
+    },
+    {
+      "tier": 10,
+      "premiumPass": 3,
+      "standard": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 20000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 40
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 5
+        },
+        {
+          "wave": 40,
+          "type": "ResearchGroup",
+          "value": 21
+        },
+        {
+          "wave": 50,
+          "type": "ResearchGroup",
+          "value": 24
+        },
+        {
+          "wave": 60,
+          "type": "Stones",
+          "value": 5
+        },
+        {
+          "wave": 70,
+          "type": "ResearchGroup",
+          "value": 19
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 60
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 5
+        },
+        {
+          "wave": 100,
+          "type": "Tier",
+          "value": 11
+        },
+        {
+          "wave": 150,
+          "type": "Gems",
+          "value": 60
+        },
+        {
+          "wave": 200,
+          "type": "Stones",
+          "value": 5
+        },
+        {
+          "wave": 250,
+          "type": "Gems",
+          "value": 60
+        },
+        {
+          "wave": 300,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 400,
+          "type": "Gems",
+          "value": 65
+        },
+        {
+          "wave": 500,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 750,
+          "type": "Gems",
+          "value": 80
+        },
+        {
+          "wave": 1000,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 1250,
+          "type": "Gems",
+          "value": 80
+        },
+        {
+          "wave": 1500,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 2000,
+          "type": "Gems",
+          "value": 90
+        },
+        {
+          "wave": 2500,
+          "type": "TowerSkin",
+          "value": 18
+        },
+        {
+          "wave": 4500,
+          "type": "Relic",
+          "value": 17
+        }
+      ],
+      "premium": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 40000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 40
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 50
+        },
+        {
+          "wave": 50,
+          "type": "Gems",
+          "value": 60
+        },
+        {
+          "wave": 60,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 70,
+          "type": "Coins",
+          "value": 65000000
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 70
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 140
+        },
+        {
+          "wave": 150,
+          "type": "Gems",
+          "value": 60
+        },
+        {
+          "wave": 200,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 250,
+          "type": "Gems",
+          "value": 70
+        },
+        {
+          "wave": 300,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 400,
+          "type": "Gems",
+          "value": 85
+        },
+        {
+          "wave": 500,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 750,
+          "type": "Gems",
+          "value": 100
+        },
+        {
+          "wave": 1000,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 1250,
+          "type": "Gems",
+          "value": 115
+        },
+        {
+          "wave": 1500,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 2000,
+          "type": "Gems",
+          "value": 130
+        },
+        {
+          "wave": 2500,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 4500,
+          "type": "Stones",
+          "value": 30
+        }
+      ]
+    },
+    {
+      "tier": 11,
+      "premiumPass": 3,
+      "standard": [
+        {
+          "wave": 10,
+          "type": "CardUnlock",
+          "value": 34
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 45
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 5
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 50
+        },
+        {
+          "wave": 50,
+          "type": "Stones",
+          "value": 5
+        },
+        {
+          "wave": 60,
+          "type": "Research",
+          "value": 252
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 5
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 60
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 5
+        },
+        {
+          "wave": 100,
+          "type": "Tier",
+          "value": 12
+        },
+        {
+          "wave": 150,
+          "type": "Gems",
+          "value": 60
+        },
+        {
+          "wave": 200,
+          "type": "ResearchGroup",
+          "value": 17
+        },
+        {
+          "wave": 250,
+          "type": "Gems",
+          "value": 70
+        },
+        {
+          "wave": 300,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 400,
+          "type": "Gems",
+          "value": 75
+        },
+        {
+          "wave": 500,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 750,
+          "type": "Gems",
+          "value": 80
+        },
+        {
+          "wave": 1000,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 1250,
+          "type": "Gems",
+          "value": 80
+        },
+        {
+          "wave": 1500,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 2000,
+          "type": "Gems",
+          "value": 90
+        },
+        {
+          "wave": 2500,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 4500,
+          "type": "Relic",
+          "value": 18
+        }
+      ],
+      "premium": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 100000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 45
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 60
+        },
+        {
+          "wave": 50,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 60,
+          "type": "Coins",
+          "value": 150000000
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 80
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 150,
+          "type": "Gems",
+          "value": 70
+        },
+        {
+          "wave": 200,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 250,
+          "type": "Gems",
+          "value": 80
+        },
+        {
+          "wave": 300,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 400,
+          "type": "Gems",
+          "value": 90
+        },
+        {
+          "wave": 500,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 750,
+          "type": "Gems",
+          "value": 100
+        },
+        {
+          "wave": 1000,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 1250,
+          "type": "Gems",
+          "value": 120
+        },
+        {
+          "wave": 1500,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 2000,
+          "type": "Gems",
+          "value": 140
+        },
+        {
+          "wave": 2500,
+          "type": "TowerSkin",
+          "value": 20
+        },
+        {
+          "wave": 4500,
+          "type": "Stones",
+          "value": 35
+        }
+      ]
+    },
+    {
+      "tier": 12,
+      "premiumPass": 3,
+      "standard": [
+        {
+          "wave": 10,
+          "type": "Research",
+          "value": 130
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 45
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 50
+        },
+        {
+          "wave": 50,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 60,
+          "type": "Research",
+          "value": 150
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 90
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 10
+        },
+        {
+          "wave": 100,
+          "type": "Tier",
+          "value": 13
+        },
+        {
+          "wave": 150,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 70
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 90
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 100
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 100
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 100
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 2500,
+          "type": "TowerSkin",
+          "value": 21
+        },
+        {
+          "wave": 4500,
+          "type": "Relic",
+          "value": 19
+        }
+      ],
+      "premium": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 150000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 45
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 60
+        },
+        {
+          "wave": 50,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 60,
+          "type": "Coins",
+          "value": 300000000
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 90
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 160
+        },
+        {
+          "wave": 150,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 80
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 105
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 125
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 145
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 160
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 2500,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 4500,
+          "type": "Stones",
+          "value": 40
+        }
+      ]
+    },
+    {
+      "tier": 13,
+      "premiumPass": 4,
+      "standard": [
+        {
+          "wave": 10,
+          "type": "Research",
+          "value": 131
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 50
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 60
+        },
+        {
+          "wave": 50,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 60,
+          "type": "Coins",
+          "value": 300000000
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 80,
+          "type": "Research",
+          "value": 226
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 15
+        },
+        {
+          "wave": 100,
+          "type": "Tier",
+          "value": 14
+        },
+        {
+          "wave": 150,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 100
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 100
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 115
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 130
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 2500,
+          "type": "TowerSkin",
+          "value": 19
+        },
+        {
+          "wave": 4500,
+          "type": "Relic",
+          "value": 20
+        }
+      ],
+      "premium": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 300000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 50
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 60
+        },
+        {
+          "wave": 50,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 60,
+          "type": "Coins",
+          "value": 600000000
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 100
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 180
+        },
+        {
+          "wave": 150,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 100
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 130
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 180
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 2500,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 4500,
+          "type": "Stones",
+          "value": 45
+        }
+      ]
+    },
+    {
+      "tier": 14,
+      "premiumPass": 4,
+      "standard": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 1500000000
+        },
+        {
+          "wave": 20,
+          "type": "Research",
+          "value": 133
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 40,
+          "type": "Research",
+          "value": 144
+        },
+        {
+          "wave": 50,
+          "type": "CardUnlock",
+          "value": 33
+        },
+        {
+          "wave": 60,
+          "type": "ResearchGroup",
+          "value": 22
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 100,
+          "type": "Tier",
+          "value": 15
+        },
+        {
+          "wave": 150,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 2500,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 4500,
+          "type": "Relic",
+          "value": 21
+        }
+      ],
+      "premium": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 3000000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 75
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 90
+        },
+        {
+          "wave": 50,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 60,
+          "type": "Coins",
+          "value": 6000000000
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 150,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 300
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 250
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 300
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 2500,
+          "type": "TowerSkin",
+          "value": 25
+        },
+        {
+          "wave": 4500,
+          "type": "Stones",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "tier": 15,
+      "premiumPass": 4,
+      "standard": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 15000000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 100
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 120
+        },
+        {
+          "wave": 50,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 60,
+          "type": "Coins",
+          "value": 30000000000
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 300
+        },
+        {
+          "wave": 150,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 300,
+          "type": "Tier",
+          "value": 16
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 250
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 250
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 2500,
+          "type": "TowerSkin",
+          "value": 26
+        },
+        {
+          "wave": 4500,
+          "type": "Relic",
+          "value": 22
+        }
+      ],
+      "premium": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 30000000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 100
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 120
+        },
+        {
+          "wave": 50,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 60,
+          "type": "Coins",
+          "value": 60000000000
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 250
+        },
+        {
+          "wave": 150,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 400
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 250
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 300
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 350
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 70
+        },
+        {
+          "wave": 2500,
+          "type": "Stones",
+          "value": 75
+        },
+        {
+          "wave": 4500,
+          "type": "Stones",
+          "value": 100
+        }
+      ]
+    },
+    {
+      "tier": 16,
+      "premiumPass": 5,
+      "standard": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 30000000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 60
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 40,
+          "type": "Research",
+          "value": 152
+        },
+        {
+          "wave": 50,
+          "type": "ResearchGroup",
+          "value": 25
+        },
+        {
+          "wave": 60,
+          "type": "ResearchGroup",
+          "value": 26
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 120
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 100,
+          "type": "System",
+          "value": 4
+        },
+        {
+          "wave": 150,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 120
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 300,
+          "type": "Tier",
+          "value": 17
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 2500,
+          "type": "TowerSkin",
+          "value": 44
+        },
+        {
+          "wave": 4500,
+          "type": "Relic",
+          "value": 85
+        }
+      ],
+      "premium": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 60000000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 60
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 90
+        },
+        {
+          "wave": 50,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 60,
+          "type": "Coins",
+          "value": 120000000000
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 120
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 150,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 120
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 160
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 180
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 180
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 2500,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 4500,
+          "type": "Stones",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "tier": 17,
+      "premiumPass": 5,
+      "standard": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 60000000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 80
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 100
+        },
+        {
+          "wave": 50,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 60,
+          "type": "ResearchGroup",
+          "value": 34
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 180
+        },
+        {
+          "wave": 150,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 160
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 300,
+          "type": "Tier",
+          "value": 18
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 220
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 220
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 2500,
+          "type": "Stones",
+          "value": 80
+        },
+        {
+          "wave": 4500,
+          "type": "Relic",
+          "value": 86
+        }
+      ],
+      "premium": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 150000000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 80
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 100
+        },
+        {
+          "wave": 50,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 60,
+          "type": "Coins",
+          "value": 300000000000
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 180
+        },
+        {
+          "wave": 150,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 180
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 250
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 45
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 220
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 45
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 280
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 45
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 300
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 2500,
+          "type": "TowerSkin",
+          "value": 45
+        },
+        {
+          "wave": 4500,
+          "type": "Stones",
+          "value": 100
+        }
+      ]
+    },
+    {
+      "tier": 18,
+      "premiumPass": 5,
+      "standard": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 100000000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 110
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 125
+        },
+        {
+          "wave": 50,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 60,
+          "type": "Coins",
+          "value": 200000000000
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 220
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 250
+        },
+        {
+          "wave": 150,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 45
+        },
+        {
+          "wave": 300,
+          "type": "Tier",
+          "value": 19
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 1000,
+          "type": "Research",
+          "value": 199
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 250
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 2500,
+          "type": "TowerSkin",
+          "value": 46
+        },
+        {
+          "wave": 4500,
+          "type": "Relic",
+          "value": 87
+        }
+      ],
+      "premium": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 300000000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 110
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 125
+        },
+        {
+          "wave": 50,
+          "type": "Stones",
+          "value": 45
+        },
+        {
+          "wave": 60,
+          "type": "Coins",
+          "value": 500000000000
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 45
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 250
+        },
+        {
+          "wave": 150,
+          "type": "Stones",
+          "value": 55
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 400
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 55
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 260
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 300
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 350
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 70
+        },
+        {
+          "wave": 2500,
+          "type": "Stones",
+          "value": 110
+        },
+        {
+          "wave": 4500,
+          "type": "Stones",
+          "value": 130
+        }
+      ]
+    },
+    {
+      "tier": 19,
+      "premiumPass": 6,
+      "standard": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 300000000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 70
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 40,
+          "type": "System",
+          "value": 6
+        },
+        {
+          "wave": 50,
+          "type": "ResearchGroup",
+          "value": 27
+        },
+        {
+          "wave": 60,
+          "type": "ResearchGroup",
+          "value": 28
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 100,
+          "type": "ResearchGroup",
+          "value": 30
+        },
+        {
+          "wave": 150,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 300,
+          "type": "Tier",
+          "value": 20
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 500,
+          "type": "ResearchGroup",
+          "value": 32
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 180
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 2500,
+          "type": "TowerSkin",
+          "value": 60
+        },
+        {
+          "wave": 4500,
+          "type": "Relic",
+          "value": 187
+        }
+      ],
+      "premium": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 600000000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 70
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 90
+        },
+        {
+          "wave": 50,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 60,
+          "type": "Coins",
+          "value": 1500000000000
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 120
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 150,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 160
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 220
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 250
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 2500,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 4500,
+          "type": "Stones",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "tier": 20,
+      "premiumPass": 6,
+      "standard": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 600000000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 90
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 120
+        },
+        {
+          "wave": 50,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 60,
+          "type": "ResearchGroup",
+          "value": 31
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 80,
+          "type": "CardUnlock",
+          "value": 35
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 180
+        },
+        {
+          "wave": 150,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 180
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 300,
+          "type": "Tier",
+          "value": 21
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 220
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 220
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 250
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 2500,
+          "type": "Stones",
+          "value": 80
+        },
+        {
+          "wave": 4500,
+          "type": "Relic",
+          "value": 188
+        }
+      ],
+      "premium": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 1500000000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 90
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 120
+        },
+        {
+          "wave": 50,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 60,
+          "type": "Coins",
+          "value": 3000000000000
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 140
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 160
+        },
+        {
+          "wave": 150,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 180
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 240
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 45
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 260
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 45
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 280
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 45
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 350
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 2500,
+          "type": "TowerSkin",
+          "value": 61
+        },
+        {
+          "wave": 4500,
+          "type": "Stones",
+          "value": 100
+        }
+      ]
+    },
+    {
+      "tier": 21,
+      "premiumPass": 6,
+      "standard": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 1000000000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 120
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 140
+        },
+        {
+          "wave": 50,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 60,
+          "type": "ResearchGroup",
+          "value": 29
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 120
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 250
+        },
+        {
+          "wave": 150,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 220
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 45
+        },
+        {
+          "wave": 300,
+          "type": "Tier",
+          "value": 22
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 300
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 1000,
+          "type": "ResearchGroup",
+          "value": 33
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 320
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 2500,
+          "type": "TowerSkin",
+          "value": 62
+        },
+        {
+          "wave": 4500,
+          "type": "Relic",
+          "value": 189
+        }
+      ],
+      "premium": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 3000000000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 120
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 140
+        },
+        {
+          "wave": 50,
+          "type": "Stones",
+          "value": 45
+        },
+        {
+          "wave": 60,
+          "type": "Coins",
+          "value": 5000000000000
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 45
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 120
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 250
+        },
+        {
+          "wave": 150,
+          "type": "Stones",
+          "value": 55
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 250
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 400
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 55
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 300
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 350
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 400
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 70
+        },
+        {
+          "wave": 2500,
+          "type": "Stones",
+          "value": 110
+        },
+        {
+          "wave": 4500,
+          "type": "Stones",
+          "value": 130
+        }
+      ]
+    },
+    {
+      "tier": 22,
+      "premiumPass": 7,
+      "standard": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 10000000000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 70
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 70
+        },
+        {
+          "wave": 50,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 60,
+          "type": "Gems",
+          "value": 90
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 90
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 20
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 120
+        },
+        {
+          "wave": 150,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 120
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 300,
+          "type": "Tier",
+          "value": 23
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 120
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 25
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 120
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 2500,
+          "type": "TowerSkin",
+          "value": 78
+        },
+        {
+          "wave": 4500,
+          "type": "Relic",
+          "value": 300
+        }
+      ],
+      "premium": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 15000000000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 100
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 100
+        },
+        {
+          "wave": 50,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 60,
+          "type": "Coins",
+          "value": 25000000000000
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 150,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 175
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 250
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 2500,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 4500,
+          "type": "Stones",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "tier": 23,
+      "premiumPass": 7,
+      "standard": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 25000000000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 70
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 40,
+          "type": "ResearchGroup",
+          "value": 36
+        },
+        {
+          "wave": 50,
+          "type": "ResearchGroup",
+          "value": 37
+        },
+        {
+          "wave": 60,
+          "type": "ResearchGroup",
+          "value": 35
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 150,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 30
+        },
+        {
+          "wave": 300,
+          "type": "Tier",
+          "value": 24
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 500,
+          "type": "ResearchGroup",
+          "value": 38
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 250
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 350
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 2500,
+          "type": "Stones",
+          "value": 65
+        },
+        {
+          "wave": 4500,
+          "type": "Relic",
+          "value": 301
+        }
+      ],
+      "premium": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 50000000000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 100
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 100
+        },
+        {
+          "wave": 50,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 60,
+          "type": "Coins",
+          "value": 100000000000000
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 150,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 45
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 45
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 300
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 45
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 300
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 400
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 2500,
+          "type": "TowerSkin",
+          "value": 79
+        },
+        {
+          "wave": 4500,
+          "type": "Stones",
+          "value": 100
+        }
+      ]
+    },
+    {
+      "tier": 24,
+      "premiumPass": 7,
+      "standard": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 250000000000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 125
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 125
+        },
+        {
+          "wave": 50,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 60,
+          "type": "Gems",
+          "value": 125
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 125
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 150,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 35
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 175
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 250
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 400
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 60
+        },
+        {
+          "wave": 2500,
+          "type": "TowerSkin",
+          "value": 80
+        },
+        {
+          "wave": 4500,
+          "type": "Relic",
+          "value": 302
+        }
+      ],
+      "premium": [
+        {
+          "wave": 10,
+          "type": "Coins",
+          "value": 350000000000000
+        },
+        {
+          "wave": 20,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 30,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 40,
+          "type": "Gems",
+          "value": 150
+        },
+        {
+          "wave": 50,
+          "type": "Stones",
+          "value": 40
+        },
+        {
+          "wave": 60,
+          "type": "Coins",
+          "value": 500000000000000
+        },
+        {
+          "wave": 70,
+          "type": "Stones",
+          "value": 45
+        },
+        {
+          "wave": 80,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 90,
+          "type": "Stones",
+          "value": 45
+        },
+        {
+          "wave": 100,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 150,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 200,
+          "type": "Gems",
+          "value": 200
+        },
+        {
+          "wave": 250,
+          "type": "Stones",
+          "value": 50
+        },
+        {
+          "wave": 300,
+          "type": "Gems",
+          "value": 300
+        },
+        {
+          "wave": 400,
+          "type": "Stones",
+          "value": 55
+        },
+        {
+          "wave": 500,
+          "type": "Gems",
+          "value": 350
+        },
+        {
+          "wave": 750,
+          "type": "Stones",
+          "value": 55
+        },
+        {
+          "wave": 1000,
+          "type": "Gems",
+          "value": 400
+        },
+        {
+          "wave": 1250,
+          "type": "Stones",
+          "value": 60
+        },
+        {
+          "wave": 1500,
+          "type": "Gems",
+          "value": 500
+        },
+        {
+          "wave": 2000,
+          "type": "Stones",
+          "value": 70
+        },
+        {
+          "wave": 2500,
+          "type": "Stones",
+          "value": 110
+        },
+        {
+          "wave": 4500,
+          "type": "Stones",
+          "value": 130
+        }
+      ]
+    }
+  ],
+  "systems": {
+    "0": "Lab",
+    "1": "Tournament",
+    "2": "Event",
+    "3": "Modules",
+    "4": "Card Mastery",
+    "5": "Guilds",
+    "6": "Module Assist",
+    "7": "Dissonance"
+  },
+  "researchGroups": [
+    {
+      "id": 0,
+      "name": "Interest researches",
+      "format": [],
+      "labs": [
+        24,
+        25
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Land Mines researches",
+      "format": [],
+      "labs": [
+        15,
+        16
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Missiles researches",
+      "format": [],
+      "labs": [
+        50,
+        51,
+        90
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Chrono Field researches",
+      "format": [],
+      "labs": [
+        53,
+        54,
+        69
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Swamp researches",
+      "format": [],
+      "labs": [
+        56,
+        57
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Golden Tower researches",
+      "format": [],
+      "labs": [
+        60,
+        61
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Death Wave researches",
+      "format": [],
+      "labs": [
+        65,
+        66,
+        190,
+        191,
+        192
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Inner Mine researches",
+      "format": [],
+      "labs": [
+        67,
+        68,
+        93
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Black Hole researches",
+      "format": [],
+      "labs": [
+        94,
+        96
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Recovery Package researches",
+      "format": [],
+      "labs": [
+        19,
+        100,
+        101
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Super Critical researches",
+      "format": [],
+      "labs": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Basic Enemy researches",
+      "format": [],
+      "labs": [
+        110,
+        111
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Fast Enemy researches",
+      "format": [],
+      "labs": [
+        112,
+        113
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Tank Enemy researches",
+      "format": [],
+      "labs": [
+        115,
+        116
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Ranged Enemy researches",
+      "format": [],
+      "labs": [
+        117,
+        118
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Boss Enemy researches",
+      "format": [],
+      "labs": [
+        119,
+        120
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Protector Enemy researches",
+      "format": [],
+      "labs": [
+        121,
+        122
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Enemy Level Skip researches",
+      "format": [],
+      "labs": [
+        124,
+        125
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Wall Defense researches",
+      "format": [],
+      "labs": [
+        126,
+        127
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Wall Improvement researches",
+      "format": [],
+      "labs": [
+        128,
+        129
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Module researches",
+      "format": [],
+      "labs": [
+        134,
+        139,
+        140
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Module researches",
+      "format": [],
+      "labs": [
+        141,
+        142,
+        143,
+        194,
+        195,
+        196,
+        197
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Recharge researches",
+      "format": [],
+      "labs": [
+        145,
+        146,
+        147,
+        149,
+        250
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Make Good Choices researches",
+      "format": [],
+      "labs": [
+        41,
+        148
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Bot researches",
+      "format": [],
+      "labs": [
+        106,
+        107,
+        108,
+        109,
+        229
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Swamp Rend researches",
+      "format": [],
+      "labs": [
+        156,
+        157
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Chain Lightning researches",
+      "format": [],
+      "labs": [
+        158,
+        159
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Assist Module researches",
+      "format": [],
+      "labs": [
+        230,
+        231,
+        232,
+        234,
+        235,
+        236,
+        237
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Elite enemies researches",
+      "format": [],
+      "labs": [
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226
+      ]
+    },
+    {
+      "id": 29,
+      "name": "Enhancements - Coin Discount researches",
+      "format": [],
+      "labs": [
+        154,
+        155,
+        227
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Battle Conditions researches {0}",
+      "format": [
+        1
+      ],
+      "labs": [
+        201,
+        202,
+        203,
+        204,
+        205
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Battle Conditions researches {0}",
+      "format": [
+        2
+      ],
+      "labs": [
+        216,
+        217,
+        218,
+        219
+      ]
+    },
+    {
+      "id": 32,
+      "name": "Battle Conditions researches {0}",
+      "format": [
+        3
+      ],
+      "labs": [
+        210,
+        211,
+        212,
+        213,
+        214,
+        215
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Battle Conditions researches {0}",
+      "format": [
+        4
+      ],
+      "labs": [
+        206,
+        207,
+        208,
+        209
+      ]
+    },
+    {
+      "id": 34,
+      "name": "Dissonant Echo Labs",
+      "format": [],
+      "labs": [
+        238,
+        239,
+        240,
+        241
+      ]
+    },
+    {
+      "id": 35,
+      "name": "Overcharge Labs",
+      "format": [],
+      "labs": [
+        242,
+        243,
+        246
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Saboteur Labs",
+      "format": [],
+      "labs": [
+        245,
+        248
+      ]
+    },
+    {
+      "id": 37,
+      "name": "Commander Labs",
+      "format": [],
+      "labs": [
+        244,
+        247
+      ]
+    },
+    {
+      "id": 38,
+      "name": "New Primary Module Research",
+      "format": [],
+      "labs": [
+        253,
+        254,
+        255,
+        256
+      ]
+    }
+  ],
+  "labGates": [
+    {
+      "lab": 3,
+      "tier": 2,
+      "wave": 30,
+      "finished": true
+    },
+    {
+      "lab": 4,
+      "tier": 3,
+      "wave": 30,
+      "finished": true
+    },
+    {
+      "lab": 5,
+      "tier": 5,
+      "wave": 200,
+      "finished": true
+    },
+    {
+      "lab": 6,
+      "tier": 5,
+      "wave": 200,
+      "finished": true
+    },
+    {
+      "lab": 13,
+      "tier": 5,
+      "wave": 30,
+      "finished": true
+    },
+    {
+      "lab": 14,
+      "tier": 3,
+      "wave": 80,
+      "finished": true
+    },
+    {
+      "lab": 15,
+      "tier": 6,
+      "wave": 30,
+      "finished": true
+    },
+    {
+      "lab": 16,
+      "tier": 6,
+      "wave": 30,
+      "finished": true
+    },
+    {
+      "lab": 17,
+      "tier": 3,
+      "wave": 50,
+      "finished": true
+    },
+    {
+      "lab": 18,
+      "tier": 6,
+      "wave": 750,
+      "finished": true
+    },
+    {
+      "lab": 19,
+      "tier": 6,
+      "wave": 150,
+      "finished": true
+    },
+    {
+      "lab": 24,
+      "tier": 2,
+      "wave": 80,
+      "finished": true
+    },
+    {
+      "lab": 25,
+      "tier": 2,
+      "wave": 80,
+      "finished": true
+    },
+    {
+      "lab": 26,
+      "tier": 3,
+      "wave": 200,
+      "finished": true
+    },
+    {
+      "lab": 32,
+      "tier": 2,
+      "wave": 40,
+      "finished": true
+    },
+    {
+      "lab": 33,
+      "tier": 2,
+      "wave": 50,
+      "finished": true
+    },
+    {
+      "lab": 34,
+      "tier": 2,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 36,
+      "tier": 1,
+      "wave": 150,
+      "finished": true
+    },
+    {
+      "lab": 37,
+      "tier": 2,
+      "wave": 20,
+      "finished": true
+    },
+    {
+      "lab": 38,
+      "tier": 1,
+      "wave": 250,
+      "finished": true
+    },
+    {
+      "lab": 39,
+      "tier": 4,
+      "wave": 150,
+      "finished": true
+    },
+    {
+      "lab": 40,
+      "tier": 1,
+      "wave": 400,
+      "finished": true
+    },
+    {
+      "lab": 41,
+      "tier": 4,
+      "wave": 30,
+      "finished": true
+    },
+    {
+      "lab": 50,
+      "tier": 7,
+      "wave": 30,
+      "finished": true
+    },
+    {
+      "lab": 51,
+      "tier": 7,
+      "wave": 30,
+      "finished": true
+    },
+    {
+      "lab": 53,
+      "tier": 7,
+      "wave": 90,
+      "finished": true
+    },
+    {
+      "lab": 54,
+      "tier": 7,
+      "wave": 90,
+      "finished": true
+    },
+    {
+      "lab": 56,
+      "tier": 7,
+      "wave": 50,
+      "finished": true
+    },
+    {
+      "lab": 57,
+      "tier": 7,
+      "wave": 50,
+      "finished": true
+    },
+    {
+      "lab": 60,
+      "tier": 4,
+      "wave": 200,
+      "finished": true
+    },
+    {
+      "lab": 61,
+      "tier": 4,
+      "wave": 200,
+      "finished": true
+    },
+    {
+      "lab": 62,
+      "tier": 7,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 65,
+      "tier": 3,
+      "wave": 250,
+      "finished": true
+    },
+    {
+      "lab": 66,
+      "tier": 3,
+      "wave": 250,
+      "finished": true
+    },
+    {
+      "lab": 67,
+      "tier": 7,
+      "wave": 40,
+      "finished": true
+    },
+    {
+      "lab": 68,
+      "tier": 7,
+      "wave": 40,
+      "finished": true
+    },
+    {
+      "lab": 69,
+      "tier": 7,
+      "wave": 90,
+      "finished": true
+    },
+    {
+      "lab": 70,
+      "tier": 3,
+      "wave": 150,
+      "finished": true
+    },
+    {
+      "lab": 71,
+      "tier": 3,
+      "wave": 300,
+      "finished": true
+    },
+    {
+      "lab": 72,
+      "tier": 6,
+      "wave": 50,
+      "finished": true
+    },
+    {
+      "lab": 73,
+      "tier": 6,
+      "wave": 80,
+      "finished": true
+    },
+    {
+      "lab": 74,
+      "tier": 4,
+      "wave": 300,
+      "finished": true
+    },
+    {
+      "lab": 75,
+      "tier": 8,
+      "wave": 300,
+      "finished": true
+    },
+    {
+      "lab": 80,
+      "tier": 2,
+      "wave": 150,
+      "finished": true
+    },
+    {
+      "lab": 82,
+      "tier": 4,
+      "wave": 50,
+      "finished": true
+    },
+    {
+      "lab": 84,
+      "tier": 4,
+      "wave": 80,
+      "finished": true
+    },
+    {
+      "lab": 85,
+      "tier": 2,
+      "wave": 250,
+      "finished": true
+    },
+    {
+      "lab": 86,
+      "tier": 2,
+      "wave": 300,
+      "finished": false
+    },
+    {
+      "lab": 87,
+      "tier": 5,
+      "wave": 40,
+      "finished": true
+    },
+    {
+      "lab": 88,
+      "tier": 2,
+      "wave": 400,
+      "finished": true
+    },
+    {
+      "lab": 90,
+      "tier": 7,
+      "wave": 30,
+      "finished": true
+    },
+    {
+      "lab": 91,
+      "tier": 8,
+      "wave": 50,
+      "finished": true
+    },
+    {
+      "lab": 93,
+      "tier": 7,
+      "wave": 40,
+      "finished": true
+    },
+    {
+      "lab": 94,
+      "tier": 5,
+      "wave": 150,
+      "finished": true
+    },
+    {
+      "lab": 95,
+      "tier": 5,
+      "wave": 500,
+      "finished": true
+    },
+    {
+      "lab": 96,
+      "tier": 5,
+      "wave": 150,
+      "finished": true
+    },
+    {
+      "lab": 97,
+      "tier": 7,
+      "wave": 80,
+      "finished": true
+    },
+    {
+      "lab": 98,
+      "tier": 3,
+      "wave": 400,
+      "finished": true
+    },
+    {
+      "lab": 100,
+      "tier": 6,
+      "wave": 150,
+      "finished": true
+    },
+    {
+      "lab": 101,
+      "tier": 6,
+      "wave": 150,
+      "finished": true
+    },
+    {
+      "lab": 102,
+      "tier": 5,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 103,
+      "tier": 5,
+      "wave": 70,
+      "finished": true
+    },
+    {
+      "lab": 104,
+      "tier": 5,
+      "wave": 80,
+      "finished": true
+    },
+    {
+      "lab": 105,
+      "tier": 5,
+      "wave": 90,
+      "finished": true
+    },
+    {
+      "lab": 106,
+      "tier": 10,
+      "wave": 50,
+      "finished": true
+    },
+    {
+      "lab": 107,
+      "tier": 10,
+      "wave": 50,
+      "finished": true
+    },
+    {
+      "lab": 108,
+      "tier": 10,
+      "wave": 50,
+      "finished": true
+    },
+    {
+      "lab": 109,
+      "tier": 10,
+      "wave": 50,
+      "finished": true
+    },
+    {
+      "lab": 110,
+      "tier": 9,
+      "wave": 10,
+      "finished": true
+    },
+    {
+      "lab": 111,
+      "tier": 9,
+      "wave": 10,
+      "finished": true
+    },
+    {
+      "lab": 112,
+      "tier": 9,
+      "wave": 20,
+      "finished": true
+    },
+    {
+      "lab": 113,
+      "tier": 9,
+      "wave": 20,
+      "finished": true
+    },
+    {
+      "lab": 114,
+      "tier": 9,
+      "wave": 300,
+      "finished": true
+    },
+    {
+      "lab": 115,
+      "tier": 9,
+      "wave": 30,
+      "finished": true
+    },
+    {
+      "lab": 116,
+      "tier": 9,
+      "wave": 30,
+      "finished": true
+    },
+    {
+      "lab": 117,
+      "tier": 9,
+      "wave": 40,
+      "finished": true
+    },
+    {
+      "lab": 118,
+      "tier": 9,
+      "wave": 40,
+      "finished": true
+    },
+    {
+      "lab": 119,
+      "tier": 9,
+      "wave": 50,
+      "finished": true
+    },
+    {
+      "lab": 120,
+      "tier": 9,
+      "wave": 50,
+      "finished": true
+    },
+    {
+      "lab": 121,
+      "tier": 9,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 122,
+      "tier": 9,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 123,
+      "tier": 9,
+      "wave": 400,
+      "finished": true
+    },
+    {
+      "lab": 124,
+      "tier": 11,
+      "wave": 200,
+      "finished": true
+    },
+    {
+      "lab": 125,
+      "tier": 11,
+      "wave": 200,
+      "finished": true
+    },
+    {
+      "lab": 126,
+      "tier": 8,
+      "wave": 10,
+      "finished": true
+    },
+    {
+      "lab": 127,
+      "tier": 8,
+      "wave": 10,
+      "finished": true
+    },
+    {
+      "lab": 128,
+      "tier": 10,
+      "wave": 70,
+      "finished": true
+    },
+    {
+      "lab": 129,
+      "tier": 10,
+      "wave": 70,
+      "finished": true
+    },
+    {
+      "lab": 130,
+      "tier": 12,
+      "wave": 10,
+      "finished": true
+    },
+    {
+      "lab": 131,
+      "tier": 13,
+      "wave": 10,
+      "finished": true
+    },
+    {
+      "lab": 132,
+      "tier": 7,
+      "wave": 10,
+      "finished": true
+    },
+    {
+      "lab": 133,
+      "tier": 14,
+      "wave": 20,
+      "finished": true
+    },
+    {
+      "lab": 134,
+      "tier": 4,
+      "wave": 70,
+      "finished": true
+    },
+    {
+      "lab": 139,
+      "tier": 4,
+      "wave": 70,
+      "finished": true
+    },
+    {
+      "lab": 140,
+      "tier": 4,
+      "wave": 70,
+      "finished": true
+    },
+    {
+      "lab": 141,
+      "tier": 10,
+      "wave": 40,
+      "finished": true
+    },
+    {
+      "lab": 142,
+      "tier": 10,
+      "wave": 40,
+      "finished": true
+    },
+    {
+      "lab": 143,
+      "tier": 10,
+      "wave": 40,
+      "finished": true
+    },
+    {
+      "lab": 144,
+      "tier": 14,
+      "wave": 40,
+      "finished": true
+    },
+    {
+      "lab": 145,
+      "tier": 14,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 146,
+      "tier": 14,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 147,
+      "tier": 14,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 148,
+      "tier": 4,
+      "wave": 30,
+      "finished": true
+    },
+    {
+      "lab": 149,
+      "tier": 14,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 150,
+      "tier": 12,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 151,
+      "tier": 8,
+      "wave": 20,
+      "finished": true
+    },
+    {
+      "lab": 152,
+      "tier": 16,
+      "wave": 40,
+      "finished": true
+    },
+    {
+      "lab": 153,
+      "tier": 6,
+      "wave": 10,
+      "finished": true
+    },
+    {
+      "lab": 154,
+      "tier": 21,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 155,
+      "tier": 21,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 156,
+      "tier": 16,
+      "wave": 50,
+      "finished": true
+    },
+    {
+      "lab": 157,
+      "tier": 16,
+      "wave": 50,
+      "finished": true
+    },
+    {
+      "lab": 158,
+      "tier": 16,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 159,
+      "tier": 16,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 190,
+      "tier": 3,
+      "wave": 250,
+      "finished": true
+    },
+    {
+      "lab": 191,
+      "tier": 3,
+      "wave": 250,
+      "finished": true
+    },
+    {
+      "lab": 192,
+      "tier": 3,
+      "wave": 250,
+      "finished": true
+    },
+    {
+      "lab": 193,
+      "tier": 2,
+      "wave": 1000,
+      "finished": true
+    },
+    {
+      "lab": 194,
+      "tier": 10,
+      "wave": 40,
+      "finished": true
+    },
+    {
+      "lab": 195,
+      "tier": 10,
+      "wave": 40,
+      "finished": true
+    },
+    {
+      "lab": 196,
+      "tier": 10,
+      "wave": 40,
+      "finished": true
+    },
+    {
+      "lab": 197,
+      "tier": 10,
+      "wave": 40,
+      "finished": true
+    },
+    {
+      "lab": 198,
+      "tier": 7,
+      "wave": 40,
+      "finished": true
+    },
+    {
+      "lab": 199,
+      "tier": 18,
+      "wave": 1000,
+      "finished": true
+    },
+    {
+      "lab": 201,
+      "tier": 19,
+      "wave": 100,
+      "finished": true
+    },
+    {
+      "lab": 202,
+      "tier": 19,
+      "wave": 100,
+      "finished": true
+    },
+    {
+      "lab": 203,
+      "tier": 19,
+      "wave": 100,
+      "finished": true
+    },
+    {
+      "lab": 204,
+      "tier": 19,
+      "wave": 100,
+      "finished": true
+    },
+    {
+      "lab": 205,
+      "tier": 19,
+      "wave": 100,
+      "finished": true
+    },
+    {
+      "lab": 206,
+      "tier": 21,
+      "wave": 1000,
+      "finished": true
+    },
+    {
+      "lab": 207,
+      "tier": 21,
+      "wave": 1000,
+      "finished": true
+    },
+    {
+      "lab": 208,
+      "tier": 21,
+      "wave": 1000,
+      "finished": true
+    },
+    {
+      "lab": 209,
+      "tier": 21,
+      "wave": 1000,
+      "finished": true
+    },
+    {
+      "lab": 210,
+      "tier": 19,
+      "wave": 500,
+      "finished": true
+    },
+    {
+      "lab": 211,
+      "tier": 19,
+      "wave": 500,
+      "finished": true
+    },
+    {
+      "lab": 212,
+      "tier": 19,
+      "wave": 500,
+      "finished": true
+    },
+    {
+      "lab": 213,
+      "tier": 19,
+      "wave": 500,
+      "finished": true
+    },
+    {
+      "lab": 214,
+      "tier": 19,
+      "wave": 500,
+      "finished": true
+    },
+    {
+      "lab": 215,
+      "tier": 19,
+      "wave": 500,
+      "finished": true
+    },
+    {
+      "lab": 216,
+      "tier": 20,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 217,
+      "tier": 20,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 218,
+      "tier": 20,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 219,
+      "tier": 20,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 220,
+      "tier": 19,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 221,
+      "tier": 19,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 222,
+      "tier": 19,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 223,
+      "tier": 19,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 224,
+      "tier": 19,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 225,
+      "tier": 19,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 226,
+      "tier": 13,
+      "wave": 80,
+      "finished": true
+    },
+    {
+      "lab": 227,
+      "tier": 21,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 228,
+      "tier": 6,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 229,
+      "tier": 10,
+      "wave": 50,
+      "finished": true
+    },
+    {
+      "lab": 230,
+      "tier": 19,
+      "wave": 50,
+      "finished": true
+    },
+    {
+      "lab": 231,
+      "tier": 19,
+      "wave": 50,
+      "finished": true
+    },
+    {
+      "lab": 232,
+      "tier": 19,
+      "wave": 50,
+      "finished": true
+    },
+    {
+      "lab": 233,
+      "tier": 19,
+      "wave": 50,
+      "finished": true
+    },
+    {
+      "lab": 234,
+      "tier": 19,
+      "wave": 50,
+      "finished": true
+    },
+    {
+      "lab": 235,
+      "tier": 19,
+      "wave": 50,
+      "finished": true
+    },
+    {
+      "lab": 236,
+      "tier": 19,
+      "wave": 50,
+      "finished": true
+    },
+    {
+      "lab": 237,
+      "tier": 19,
+      "wave": 50,
+      "finished": true
+    },
+    {
+      "lab": 238,
+      "tier": 17,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 239,
+      "tier": 17,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 240,
+      "tier": 17,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 241,
+      "tier": 17,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 242,
+      "tier": 23,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 243,
+      "tier": 23,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 244,
+      "tier": 23,
+      "wave": 50,
+      "finished": true
+    },
+    {
+      "lab": 245,
+      "tier": 23,
+      "wave": 40,
+      "finished": true
+    },
+    {
+      "lab": 246,
+      "tier": 23,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 247,
+      "tier": 23,
+      "wave": 50,
+      "finished": true
+    },
+    {
+      "lab": 248,
+      "tier": 23,
+      "wave": 40,
+      "finished": true
+    },
+    {
+      "lab": 250,
+      "tier": 14,
+      "wave": 60,
+      "finished": false
+    },
+    {
+      "lab": 252,
+      "tier": 11,
+      "wave": 60,
+      "finished": true
+    },
+    {
+      "lab": 253,
+      "tier": 23,
+      "wave": 500,
+      "finished": true
+    },
+    {
+      "lab": 254,
+      "tier": 23,
+      "wave": 500,
+      "finished": true
+    },
+    {
+      "lab": 255,
+      "tier": 23,
+      "wave": 500,
+      "finished": true
+    },
+    {
+      "lab": 256,
+      "tier": 23,
+      "wave": 500,
+      "finished": true
+    }
+  ]
+}
