@@ -43,17 +43,17 @@ describe('elite-spawn-chance', () => {
     expect(waveInfoEliteTwoOrMoreSpawnChancePct(20, 4786, { enemyBalanceMastery: null })).toBe(100)
     expect(waveInfoEliteTwoOrMoreSpawnChancePct(20, 4786, { enemyBalanceMastery: 4 })).toBe(100)
 
-    // Mid double% row: single=100%, chart double=25%, EB=0% → 25% (T20 ≈ W1542)
+    // Mid double row (game data v30.0.2, T20 from W1486): single=100%, double=16%, EB=0% → 16%
     const midDouble = eliteSpawnChanceAtWave(20, 1600)
     expect(midDouble.singleSpawnPct).toBe(100)
-    expect(midDouble.doubleSpawnPct).toBe(25)
-    expect(waveInfoEliteTwoOrMoreSpawnChancePct(20, 1600, { enemyBalanceMastery: null })).toBe(25)
+    expect(midDouble.doubleSpawnPct).toBe(16)
+    expect(waveInfoEliteTwoOrMoreSpawnChancePct(20, 1600, { enemyBalanceMastery: null })).toBe(16)
 
-    // EB on first chart double% row (1%): 6% EB + 94% × 1% chart double ≈ 7%
+    // EB on the first double row (1%, T20 from W1081): 6% EB + 94% × 1% double ≈ 7%
     const firstDoubleRow = eliteSpawnChanceAtWave(20, 1100)
     expect(firstDoubleRow.singleSpawnPct).toBe(100)
-    expect(firstDoubleRow.doubleSpawnPct).toBe(4)
-    expect(waveInfoEliteTwoOrMoreSpawnChancePct(20, 1100, { enemyBalanceMastery: 0 })).toBe(9.8)
+    expect(firstDoubleRow.doubleSpawnPct).toBe(1)
+    expect(waveInfoEliteTwoOrMoreSpawnChancePct(20, 1100, { enemyBalanceMastery: 0 })).toBe(6.9)
   })
 
   it('fleet cadence matches Spawning Behavior chart at T20', () => {
@@ -84,8 +84,9 @@ describe('elite-spawn-chance', () => {
   it('EB mastery applies to chart double lookup for elite parentheses', () => {
     expect(waveInfoEliteEffectiveDoubleSpawnPct(20, 100, { enemyBalanceMastery: null })).toBe(0)
     expect(waveInfoEliteEffectiveDoubleSpawnPct(20, 100, { enemyBalanceMastery: 9 })).toBe(60)
-    expect(waveInfoEliteEffectiveDoubleSpawnPct(20, 1600, { enemyBalanceMastery: null })).toBe(25)
-    expect(waveInfoEliteEffectiveDoubleSpawnPct(20, 1600, { enemyBalanceMastery: 9 })).toBe(70)
+    // T20 W1600: the game's double chance is 16% (game data v30.0.2); with EB's 60%, 1 - 0.4 × 0.84.
+    expect(waveInfoEliteEffectiveDoubleSpawnPct(20, 1600, { enemyBalanceMastery: null })).toBe(16)
+    expect(waveInfoEliteEffectiveDoubleSpawnPct(20, 1600, { enemyBalanceMastery: 9 })).toBeCloseTo(66.4, 10)
   })
 
   it('elites show a third of chart Single% and 2x effective Double% in spawn column', () => {
@@ -100,7 +101,7 @@ describe('elite-spawn-chance', () => {
     expect(midDouble.spawnColumn).toEqual({
       kind: 'percent',
       pct: 100 / 3,
-      doublePct: 25,
+      doublePct: 16,
       eliteDoublePrefix: '2x',
     })
 

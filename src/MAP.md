@@ -24,7 +24,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/data/charts`](data/charts/MAP.md) | 3 | Tables the game publishes as tables rather than formulas. |
 | [`src/data/currency`](data/currency/MAP.md) | 3 | The game’s currencies, and what each is spent on. |
 | [`src/data/daily-missions`](data/daily-missions/MAP.md) | 3 | Daily missions and their rewards. |
-| [`src/data/enemies`](data/enemies/MAP.md) | 3 | Enemy types and the multipliers that separate them. |
+| [`src/data/enemies`](data/enemies/MAP.md) | 4 | Enemy types and the multipliers that separate them. |
 | [`src/data/events`](data/events/MAP.md) | 3 | Events: what the event shop charges for themes, songs and relics. |
 | [`src/data/generated`](data/generated/MAP.md) | 13 | Emitted catalogs. Do not hand-edit. |
 | [`src/data/glossary`](data/glossary/MAP.md) | 4 | Community shorthand and what each term expands to. |

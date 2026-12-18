@@ -96,14 +96,14 @@ export const ELITE_SPAWN_CHANCE_TIER_BLOCKS = [
 export { eliteSpawnDoublePercentAtRow, eliteSpawnSinglePercentAtRow }
 
 /**
- * Three cells of the table are literally the string `undefined`, and the effect
- * is silent and backwards.
+ * Three cells of the community chart are literally the string `undefined`.
  *
  * Row 1 — the 1% band, the first wave at which elites appear at all — is
- * missing for tiers 22, 23 and 24. `eliteSpawnChanceAtWave` parses each cell
- * with `parseInt`, gets `NaN`, and `continue`s, which does not skip to the next
- * row: it leaves `rowIndex` at 0. So for every wave below the 4% threshold those
- * three tiers report ZERO elite chance.
+ * missing for tiers 22, 23 and 24. `eliteSpawnChanceAtWave` used to read the
+ * chart and reported ZERO elite chance there below the 4% threshold. It now
+ * reads the game's own setups (game data v30.0.2, `ELITE_SPAWN_SETUPS_BY_TIER`),
+ * where tiers 22 to 24 use tier 21's thresholds (24, 61, 122 ...): 1% from wave 24.
+ * The chart itself is left as the community published it.
  *
  * That inverts the only ordering the table has. At wave 30 tier 21 reports one
  * percent and tiers 22 through 24 report none — a higher tier reported as safer
@@ -111,11 +111,8 @@ export { eliteSpawnDoublePercentAtRow, eliteSpawnSinglePercentAtRow }
  * say. Row 2 continues its geometric series cleanly through those same tiers
  * (61, 55, 49, 44), so the data is missing, not zero.
  *
- * The block ratio predicts roughly 22, 19 and 18. Those values are NOT written
- * here and NOT filled into the table: the ratio is a description of a community
- * chart, not a reading of the game, and inventing three cells from it would
- * launder an inference into data. Recorded as a known hole with the exact
- * coordinates so it can be filled from a real source.
+ * The block ratio predicted roughly 22, 19 and 18; the game has 24 for all three,
+ * which is why the cells were never filled from the ratio.
  */
 export const ELITE_SPAWN_CHANCE_MISSING_CELLS = [
   { row: 1, tier: 22 },
@@ -849,14 +846,14 @@ disambiguation:
       + 'anywhere from 0.36 to 0.85 across the seam. Extrapolating a single geometric series over '
       + 'all 24 tiers reproduces fifteen of them and misses the other nine, in some rows by more '
       + 'than a factor of two.',
-      'THREE CELLS ARE MISSING AND THE LOOKUP READS THEM AS ZERO. Row 1 has no value for tiers '
-      + `${ELITE_SPAWN_CHANCE_MISSING_CELLS.map(c => c.tier).join(', ')}, so at low waves those `
-      + 'tiers report no elite chance at all while tier 21 reports one percent — a higher tier '
-      + 'coming out safer than a lower one, which is the tell. `parseInt` on the string '
-      + '"undefined" gives NaN, the row is skipped, and `rowIndex` stays at 0. Nothing warns.',
-      'The missing values are NOT filled in from the ratio here. The ratio describes a community '
-      + 'chart, and deriving three cells from a description of the data would make an inference '
-      + 'indistinguishable from a reading. They are recorded as holes instead.',
+      'THE COMMUNITY CHART IS NOT THE GAME. Its row 1 has no value for tiers '
+      + `${ELITE_SPAWN_CHANCE_MISSING_CELLS.map(c => c.tier).join(', ')}, its tier 16-21 columns `
+      + 'carry a threshold the game does not (309 on tier 16) and miss its last, and its tier 22-24 '
+      + 'columns were scaled from tier 21 where the game reuses tier 21\'s. `eliteSpawnChanceAtWave` '
+      + 'reads the game\'s setups (game data v30.0.2); read the chart only as the chart.',
+      'FROM A TIER\'S LAST THRESHOLD ON, EVERY WAVE HAS TWO ELITES. The game stops rolling there; '
+      + 'the chance columns never reach that point on the chart. The game can also replace the '
+      + 'shipped chances from its server at run time.',
       'Double-spawn chance is a separate column, not a share of the single column. Reading the '
       + 'chart double figure as "of the elites that spawn, this fraction are pairs" double-counts.',
     ],

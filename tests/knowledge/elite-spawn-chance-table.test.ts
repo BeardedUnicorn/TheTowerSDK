@@ -75,19 +75,14 @@ describe('elite spawn chance — the recorded holes', () => {
     expect(found).toEqual([...ELITE_SPAWN_CHANCE_MISSING_CELLS])
   })
 
-  it('shows the hole as a higher tier reporting LESS elite chance than a lower one', () => {
+  it('reports the game\'s chance where the chart has holes: tier 21\'s, from wave 24', () => {
     const wave = 30
     const lower = eliteSpawnChanceAtWave(21, wave).singleSpawnPct
-    expect(lower).toBeGreaterThan(0)
+    expect(lower).toBe(1)
     for (const { tier } of ELITE_SPAWN_CHANCE_MISSING_CELLS) {
-      expect(eliteSpawnChanceAtWave(tier, wave).singleSpawnPct, `tier ${tier}`).toBe(0)
+      expect(eliteSpawnChanceAtWave(tier, wave).singleSpawnPct, `tier ${tier}`).toBe(lower)
+      expect(eliteSpawnChanceAtWave(tier, 23).singleSpawnPct, `tier ${tier}`).toBe(0)
     }
-    // The monotonicity that SHOULD hold, stated so that filling the cells fails
-    // this test and forces the oracle note to be updated with it.
-    const stillBroken = ELITE_SPAWN_CHANCE_MISSING_CELLS
-      .every(({ tier }) => eliteSpawnChanceAtWave(tier, wave).singleSpawnPct < lower)
-    expect(stillBroken, 'holes filled — update ELITE_SPAWN_CHANCE_MISSING_CELLS and the trap')
-      .toBe(true)
   })
 
   it('leaves every tier without a hole monotone at that wave', () => {
