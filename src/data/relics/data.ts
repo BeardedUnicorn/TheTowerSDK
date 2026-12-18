@@ -496,7 +496,8 @@ export const RELIC_TOTALS_READ_FROM_WIKI_ON = '2026-12-17'
  * Workshop set (338-341, released 2026-12-08) left it on 2026-12-17.
  *
  * 350-363 are the fourteen slots build 1326 (v30.0.1) added, Wooden Sled to Colorful Jukebox. The
- * catalog names them from the game files; nothing else about them has been read, and none is out.
+ * catalog names them from the game files, `RELIC_GAME_TABLE` has their stats from game data v30.0.2
+ * (released 2027-01-04 to 2027-02-16), and none is out yet.
  *
  * They are in `RELIC_GAME_TABLE` and the save catalog, so a save names them, and they are kept out
  * of `RELIC_TEMPLATES` so a sum over the templates stays "what an account can hold today". Move an

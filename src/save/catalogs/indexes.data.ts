@@ -6171,7 +6171,8 @@ export const RELIC_IMPORT_CATALOG = [
   },
   // Slots 350-363 first appear in build 1326 (v30.0.1) saves. Names only, read from the build 1330
   // game files: the game lists them after Cosmic Singularity, and these are its English names for
-  // them. What each grants, its rarity and how it unlocks were not read (facts/v30.0.2/relic-names.json).
+  // them (facts/v30.0.2/relic-names.json). What each grants, its rarity, how it unlocks and its release
+  // date are in RELIC_GAME_TABLE, from game data v30.0.2 (facts/v30.0.2/relics.json).
   {
     'index': 350,
     'name': 'Wooden Sled',

@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(here, '..')
-const VERSION = 'v29.2.0'
+const VERSION = 'v30.0.2'
 const factPath = path.join(root, 'facts', VERSION, 'relics.json')
 const outPath = path.join(root, 'src', 'data', 'generated', 'relic-game-table.generated.ts')
 

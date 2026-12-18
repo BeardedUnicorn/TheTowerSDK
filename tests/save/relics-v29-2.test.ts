@@ -64,10 +64,10 @@ describe('every relic slot the game defines', () => {
   relicsUnlocked[327] = 1
 
   it('has a catalog row and a game row for each of the 350', () => {
-    // The catalog also names slots 350-363, which builds 1326 and 1330 added; the game table stops
-    // at 349 because their stats were not read (facts/v30.0.2/relic-names.json).
+    // The catalog also names slots 350-363, which builds 1326 and 1330 added; the game table, read
+    // from game data v30.0.2 (facts/v30.0.2/relics.json), has all 364 and agrees on the first 350.
     expect(listRelicCatalogRows().slice(0, 350).map(row => row.index)).toEqual(facts.relics.map(relic => relic.index))
-    expect(RELIC_GAME_TABLE).toHaveLength(350)
+    expect(RELIC_GAME_TABLE).toHaveLength(364)
     for (const relic of facts.relics) {
       expect(RELIC_GAME_TABLE[relic.index]).toEqual({
         index: relic.index, internalName: relic.internalName, rarity: relic.rarity, benefit: relic.benefit,
@@ -109,7 +109,8 @@ describe('every relic slot the game defines', () => {
 
 /*
  * Builds 1326 (v30.0.1) and 1330 (v30.0.2) carry 364 relic slots. Slots 350-363 are named from the
- * game files (facts/v30.0.2/relic-names.json); nothing else about them was read.
+ * game files (facts/v30.0.2/relic-names.json), and their stats come from game data v30.0.2
+ * (facts/v30.0.2/relics.json) through RELIC_GAME_TABLE. None has a catalog template yet.
  */
 describe('the fourteen relic slots of build 1326 onward', () => {
   const names = JSON.parse(readFileSync(new URL('../../facts/v30.0.2/relic-names.json', import.meta.url), 'utf8')) as {
@@ -122,7 +123,10 @@ describe('the fourteen relic slots of build 1326 onward', () => {
     expect(extract.relics.filter(relic => relic.name === null)).toEqual([])
     expect(extract.warnings.join(' ')).not.toMatch(/newer than this catalog/)
     expect(extract.relics.slice(350).map(relic => relic.label)).toEqual(names.relics.map(relic => relic.label))
-    expect(extract.relics[363]).toMatchObject({ name: 'Colorful Jukebox', description: null, benefit: null, rarity: null })
+    expect(extract.relics[363]).toMatchObject({
+      name: 'Colorful Jukebox', description: null, benefit: 0.02, rarity: 'Epic', stat: 'AttackSpeed',
+      unlockType: 'Guild', unlockCost: 150, releaseDate: '2027-01-04',
+    })
   })
 
   it('gives each the internal name with spaces, and no template, because none is out', () => {
