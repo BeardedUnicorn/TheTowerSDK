@@ -1,5 +1,36 @@
 # Changelog
 
+## 4.6.0 (2026-12-18)
+
+
+### Bug Fixes
+
+* **battle-conditions:** each tournament condition's own heat levels ([e85906e](https://github.com/BeardedUnicorn/TheTowerSDK/commit/e85906e372dc77d5bd057e0ee13b574af9483173))
+* **battle-conditions:** tournament heat by league from game data v30.0.2 ([b951128](https://github.com/BeardedUnicorn/TheTowerSDK/commit/b95112875b51a1a7795bd9aee0e698768d20d574))
+* **bots:** range terms reach the Bot Bot, and the relic Bot Range applies ([2d0a2a6](https://github.com/BeardedUnicorn/TheTowerSDK/commit/2d0a2a6f93f4410ab7d8dc153d2db89b366e02b3))
+* **data:** daily mission goals from game data v30.0.2 ([0636a8a](https://github.com/BeardedUnicorn/TheTowerSDK/commit/0636a8afa3d4e5f717fda96d69caf44e950cb558))
+* **data:** lab categories from game data v30.0.2 ([cabf444](https://github.com/BeardedUnicorn/TheTowerSDK/commit/cabf44404621bcdb31b2cbab715657ddc1d7c2ba))
+* **enemies:** elite spawn chances from game data v30.0.2 ([b5a4947](https://github.com/BeardedUnicorn/TheTowerSDK/commit/b5a4947a3951ef1a460c9a7db547fbdee449b829))
+* **labs:** derive LAB_UNLOCKS from the game's lab gates (v30.0.2) ([2bce19a](https://github.com/BeardedUnicorn/TheTowerSDK/commit/2bce19a3020094ccb3f0df0ddb94d58c5a69c96c))
+* **modules:** substat values from game data v30.0.2 ([b48a315](https://github.com/BeardedUnicorn/TheTowerSDK/commit/b48a315afc1bff07457d4104df65ab3a796c3e57))
+* **themes:** theme slots from game data v30.0.2 ([934dbd0](https://github.com/BeardedUnicorn/TheTowerSDK/commit/934dbd03b1ab3b23dae95d7458481f9874e7d798))
+* **waves:** the game's speed ratio for each enemy type on every tier ([a58fb25](https://github.com/BeardedUnicorn/TheTowerSDK/commit/a58fb25ba7a3e864fa2823ed5188ab7dd229c136))
+* **waves:** tier 22-24 difficulty from game data v30.0.2 ([6a1f02a](https://github.com/BeardedUnicorn/TheTowerSDK/commit/6a1f02ad2ca7317635dcbb770d2107c6a8b26356))
+* **waves:** Wave Accelerator mastery value from game data v30.0.2 ([88261c4](https://github.com/BeardedUnicorn/TheTowerSDK/commit/88261c464461a46d641565d7091fcd67e1112aa6))
+* **workshop:** Knockback Force curve and ladders from game data v30.0.2 ([8c78c82](https://github.com/BeardedUnicorn/TheTowerSDK/commit/8c78c82a5fbc691bd9e9216f56efce9349dbe005))
+
+
+### Features
+
+* **enemies:** elite spawn chances by tournament league ([80d6db1](https://github.com/BeardedUnicorn/TheTowerSDK/commit/80d6db1550884ab877f1f23d87c892fa922affc3))
+* **guardian:** chip tables from game data v30.0.2, Repair chip ([0aa66b8](https://github.com/BeardedUnicorn/TheTowerSDK/commit/0aa66b86a81cc65371299a864d2c35c021248148))
+* **modules:** list Acceleration Augment from game data v30.0.2 ([bd2ebe0](https://github.com/BeardedUnicorn/TheTowerSDK/commit/bd2ebe01c765c19e31953424044f2c1251cc1dad))
+* price The Dome's Preservation from game data v30.0.2 ([e72c2a7](https://github.com/BeardedUnicorn/TheTowerSDK/commit/e72c2a7ef1f7fa4a6daf9ae507c353b275c0424e))
+* read game v30.0.2 (build 1330) labs, perk 29 and The Dome ([60023da](https://github.com/BeardedUnicorn/TheTowerSDK/commit/60023da8fa664e054a20b53e0701c6e8eb34e6ac))
+* relic table from game data v30.0.2 ([9df41b8](https://github.com/BeardedUnicorn/TheTowerSDK/commit/9df41b85795084e4e7930e16207c6c7ba88a4582))
+* **tournaments:** pay a small bracket's share of each prize ([caf30a3](https://github.com/BeardedUnicorn/TheTowerSDK/commit/caf30a39960eb9d671c4b8dcecd86097838de607))
+* **waves:** tournament waves in every league from game data v30.0.2 ([5bd9922](https://github.com/BeardedUnicorn/TheTowerSDK/commit/5bd9922eb46d58bb5b695044bcd4681af52dac7d))
+
 ## 4.5.0 (2026-12-17)
 
 
