@@ -177,13 +177,18 @@ export const META_GAME_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       + 'Enemy Level Skip Reduction (heatLevel[22]) of ZERO in v29 — a value, not an absence. '
       + '`TOURNAMENT_ENEMY_LEVEL_SKIP` must keep every league key so a lookup never returns '
       + '`undefined` for a real league name.',
+      'A SMALL BRACKET PAYS LESS, from Platinum up. A bracket of 1 to 8 players pays each prize times '
+      + '0.1, 0.7, 0.8, 0.8, 0.9, 0.9, 0.95 or 0.95 by its size, rounded down (game data v30.0.2, '
+      + 'facts/v30.0.2/tournament-prizes.json); 9 or more players, and every bracket below Platinum, pay in '
+      + 'full. Reading the prize table alone overstates a thin bracket\'s rewards — pass `playerCount` to '
+      + '`getTournamentRewardsForLeague`.',
     ],
     claimType: 'objective',
     verification: 'verified_here',
     disambiguation:
       'Every league has the same player count. What changes with league is difficulty, battle '
       + 'conditions, level skip and which currencies the rewards include.',
-    implementedBy: ['TOURNAMENT_LEAGUE_NAMES', 'TOURNAMENT_ENEMY_LEVEL_SKIP', 'TOURNAMENT_LEAGUE_TIER_BASES'],
+    implementedBy: ['TOURNAMENT_LEAGUE_NAMES', 'TOURNAMENT_ENEMY_LEVEL_SKIP', 'TOURNAMENT_LEAGUE_TIER_BASES', 'TOURNAMENT_SMALL_BRACKET_PRIZE_MULTIPLIERS', 'tournamentBracketPrizeMultiplier'],
     assertions: [
       { subject: 'tournament.league', predicate: 'leagueCount', value: TOURNAMENT_LEAGUE_ROWS.length, provenance: CATALOG_TOURNAMENTS },
       { subject: 'tournament.league', predicate: 'playersPerTournament', value: TOURNAMENT_PLAYER_COUNT, provenance: CATALOG_TOURNAMENTS },

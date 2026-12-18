@@ -310,6 +310,7 @@ import {
   isTournamentLeague,
   normalizeLegacyTournamentTierAlias,
   normalizeTierSelection,
+  tournamentBracketPrizeMultiplier,
 } from '../data/tournaments/data'
 import {
   buildUwCalculatorChartRows,
@@ -22099,6 +22100,24 @@ const GENERATED_DATA: readonly CalculatorSpec[] = [
     dependsOn: [],
   },
   {
+    id: 'data.tournamentBracketPrizeMultiplier',
+    title: 'tournamentBracketPrizeMultiplier',
+    entry: 'data',
+    module: 'src/data/tournaments/data.ts',
+    symbol: 'tournamentBracketPrizeMultiplier',
+    tier: 'generated',
+    because: 'Exported from data and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'league', kind: 'string', describes: 'TournamentLeague' },
+      { name: 'playerCount', kind: 'number', optional: true, describes: 'number | null | undefined' },
+    ],
+    returns: { kind: 'number', describes: 'number' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['data.tournamentBracketPrizeMultiplier'],
+    dependsOn: [],
+  },
+  {
     id: 'data.getTournamentRewardsForLeague',
     title: 'getTournamentRewardsForLeague',
     entry: 'data',
@@ -22108,6 +22127,7 @@ const GENERATED_DATA: readonly CalculatorSpec[] = [
     because: 'Exported from data and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
     params: [
       { name: 'league', kind: 'string', describes: 'TournamentLeague' },
+      { name: 'options', kind: 'object', optional: true, describes: '{ playerCount?: number | null }' },
     ],
     returns: { kind: 'object', describes: 'readonly TournamentRewardRow[]' },
     invariants: ['not yet checked — this entry is generated, not curated'],
@@ -31497,7 +31517,8 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'data.getTierBattleConditionLevel': a => getTierBattleConditionLevel(a.tier as never, a.name as never),
   'data.explainTierBattleConditionLookup': a => explainTierBattleConditionLookup(a.tier as never, a.name as never),
   'data.getTournamentLeagueDefinition': a => getTournamentLeagueDefinition(a.league as never),
-  'data.getTournamentRewardsForLeague': a => getTournamentRewardsForLeague(a.league as never),
+  'data.tournamentBracketPrizeMultiplier': a => tournamentBracketPrizeMultiplier(a.league as never, a.playerCount as never),
+  'data.getTournamentRewardsForLeague': a => getTournamentRewardsForLeague(a.league as never, a.options as never),
   'data.isTournamentLeague': a => isTournamentLeague(a.value as never),
   'data.getTournamentLeagueTierBase': a => getTournamentLeagueTierBase(a.league as never),
   'data.formatTournamentLeagueTierLabel': a => formatTournamentLeagueTierLabel(a.league as never),
