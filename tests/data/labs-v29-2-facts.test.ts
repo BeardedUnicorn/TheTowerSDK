@@ -38,7 +38,7 @@ describe('lab ladders, as game data v29.2.1 has them', () => {
   it.each(facts.labs.map(lab => [lab.slug, lab] as const))('%s costs and takes what the game asks at every level', (slug, lab) => {
     const row = bySlug.get(slug)
     expect(row, `${slug} is in LAB_CATALOG`).toBeDefined()
-    const levels = (row?.levels ?? []).filter(level => level.level > 0)
+    const levels = (row?.levels ?? []).filter(level => level.level > 0 && level.level <= lab.levelMax)
     expect(levels.map(level => level.level)).toEqual(lab.levels.map(level => level.level))
     for (const [i, level] of levels.entries()) {
       expect(level.cost, `${slug} L${level.level} cost`).toBe(lab.levels[i].cost)

@@ -124,7 +124,7 @@ describe('the reduction trade-offs return a multiplier, not a reduction', () => 
 
 describe('the surface refuses to invent answers', () => {
   it('returns null in the index gaps rather than a plausible zero', () => {
-    for (const index of [15, 19, 29, 39, 50, -1]) {
+    for (const index of [15, 19, 30, 39, 50, -1]) {
       expect(computePerkBenefitUp({ index, quantity: 1 }), `index ${index}`).toBeNull()
       expect(perkMaxLevel(index)).toBeNull()
     }

@@ -18,10 +18,10 @@ import {
 import { UW_PLUS_UNLOCK_STONE_COSTS_BY_OWNED as MECHANICS_UW_PLUS_UNLOCK_STONE_COSTS_BY_OWNED, uwPlusUnlockStoneCost } from '../../src/mechanics'
 
 describe('the ultimate weapon unlock ladder', () => {
-  it('has one rung per weapon: the nine with a stone ladder here, and The Dome', () => {
+  it('has one rung per weapon, and every weapon a stone ladder', () => {
     // Game v30 added a tenth weapon and a tenth rung, 3650 (facts/v30.0.0/ultimate-weapons.json).
-    // The Dome's level costs were not read, so it has no entry in uwStoneChartData yet.
-    expect(Object.keys(uwStoneChartData)).toHaveLength(9)
+    // Game data v30.0.2 gives The Dome's level costs, so it has its own entry in uwStoneChartData.
+    expect(Object.keys(uwStoneChartData)).toHaveLength(10)
     expect(ULTIMATE_WEAPON_UNLOCK_STONE_COSTS_BY_OWNED).toHaveLength(10)
     expect(ULTIMATE_WEAPON_UNLOCK_STONE_COSTS_BY_OWNED.at(-1)).toBe(3650)
     expect(ULTIMATE_WEAPON_UNLOCK_STONE_COSTS_BY_OWNED.slice(0, 9).reduce((sum, n) => sum + n, 0)).toBe(9705)

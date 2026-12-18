@@ -76,15 +76,23 @@ describe('game v30, as it was read', () => {
     expect(uw.plusMaxLevel.theDome).toEqual({ Preservation: 10 })
   })
 
-  it('gives The Dome no stone ladder, because no level cost was read', () => {
+  it('gives The Dome the stone ladder game data v30.0.2 reads, and v30.0.0 did not', () => {
     expect(uw.notRead.join(' ')).toMatch(/stone cost of any level/)
-    expect(Object.values(uwStoneChartData).map(weapon => weapon.name)).not.toContain('The Dome')
+    const dome = Object.values(uwStoneChartData).find(weapon => weapon.name === 'The Dome')
+    expect(dome?.stats.map(stat => [stat.name, stat.levels.length - 1]))
+      .toEqual([['Block %', 35], ['Amplification', 19], ['Cooldown', 25]])
+    const block = dome?.stats[0].levels
+    expect([block?.[0], block?.at(-1)]).toEqual([
+      { level: 0, value: '25%', cost: 'Unlock' }, { level: 35, value: '80%', cost: 350 },
+    ])
+    expect(dome?.stats[2].levels.at(-1)).toEqual({ level: 25, value: '50s', cost: 650 })
     expect(findUltimateWeaponCatalogRow(9)).toMatchObject({ maxLevel: null, plusMaxLevel: null, upgradeNames: null })
   })
 
-  it('leaves perk 29 out of the catalog until its text is read', () => {
+  it('puts perk 29 in the catalog, now that game data v30.0.2 gives its text', () => {
     expect(uw.theDome.perk.index).toBe(29)
-    expect(PERK_IMPORT_CATALOG.some(perk => perk.index === 29)).toBe(false)
+    expect(PERK_IMPORT_CATALOG.find(perk => perk.index === 29))
+      .toMatchObject({ pool: 'ultimate_weapon', name: 'The Dome Cooldown -20%', maxLevel: 1 })
   })
 
   it('knows every save field v30 added', () => {

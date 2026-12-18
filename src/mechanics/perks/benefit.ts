@@ -16,7 +16,7 @@
  *
  * | perks | result |
  * |---|---|
- * | 4, 7 and every UW perk 20-28 | `raw`, with NO lab scaling |
+ * | 4, 7 and every UW perk 20-29 | `raw`, with NO lab scaling |
  * | other standard perks 0-14 | `raw * (1 + StandardPerksBonus)` |
  * | trade-offs 40, 41, 44, 46, 47, 49 | `raw * (1 + ImproveTradeOffPerks)` |
  * | trade-offs 42, 43, 45 | `1 - raw * (1 + ImproveTradeOffPerks)` |
@@ -52,7 +52,7 @@ export const PERK_LAB_RESEARCH_INDEX = {
 /** Perks whose benefit ignores both labs entirely. */
 export const PERK_INDICES_WITHOUT_LAB_SCALING: readonly number[] = [
   4, 7,
-  20, 21, 22, 23, 24, 25, 26, 27, 28,
+  20, 21, 22, 23, 24, 25, 26, 27, 28, 29,
 ]
 
 /** Trade-offs whose benefit is returned as `1 - value`, i.e. a survival multiplier. */
@@ -76,7 +76,7 @@ export function perkMaxLevel(index: number): number | null {
  * The benefit a perk contributes at a given quantity.
  *
  * Returns `null` for an index the game has no perk at — the index space is
- * 0-14, 20-28 and 40-49, and the gaps are real rather than unfilled.
+ * 0-14, 20-29 and 40-49, and the gaps are real rather than unfilled.
  */
 export function computePerkBenefitUp(input: PerkBenefitInput): number | null {
   const { index } = input

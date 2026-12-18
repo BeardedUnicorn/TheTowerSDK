@@ -85,7 +85,9 @@ describe('a perk name states its own value, and the game agrees', () => {
        * is correct.
        */
       const near = (a: number, b: number) => Math.abs(a - b) < 1e-6
+      // Perk 29 "The Dome Cooldown -20%" is shown as (1 - benefit) x 100: 0.8 reads -20%.
       const ok = near(actual, claimed)
+        || near(actual, 1 - claimed)
         || near(actual, claimed - 1)
         || near(actual, claimed * 100)
         || near(actual, claimed / 100)
@@ -143,16 +145,16 @@ describe('a perk name states its own value, and the game agrees', () => {
     expect((V283_PERK_BENEFIT_UP_INCREASE as Record<string, number>)['10']).toBeCloseTo(0.2, 10)
   })
 
-  it('records the two penalties the game stores as zero', () => {
+  it('records the one penalty the game stores as zero, and 49\'s as the -70% its name states', () => {
     /*
-     * 46 "Enemy Kills Don't Give Cash" is genuinely zero — the penalty IS the
-     * zero. 49 "Knockback Force -70%" is zero too, and that one is not a value:
-     * the effect-site trace found 49's penalty is never applied through
-     * `PerkBenefitDown`, so the slot is unused rather than meaning "no penalty".
-     * Two zeroes, two different reasons, and only one of them is data.
+     * 46 "Enemy Kills Don't Give Cash" is genuinely zero — the penalty IS the zero.
+     * 49 "Knockback Force -70%" read as zero in the v28.3 tables, with a note that its penalty
+     * was never applied through `PerkBenefitDown`. Game data v30.0.2 stores 0.3 (single
+     * precision), knockback x0.3, which is the -70% its name states, and build 1330 does read it
+     * through `PerkBenefitDown` when it computes upgrade bonuses.
      */
     expect((V283_PERK_BENEFIT_DOWN as Record<string, number>)['46']).toBe(0)
-    expect((V283_PERK_BENEFIT_DOWN as Record<string, number>)['49']).toBe(0)
+    expect((V283_PERK_BENEFIT_DOWN as Record<string, number>)['49']).toBeCloseTo(0.3, 6)
     expect(findPerkCatalogRow(49)?.name).toContain('Knockback Force -70%')
   })
 })

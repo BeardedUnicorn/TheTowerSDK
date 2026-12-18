@@ -231,7 +231,7 @@ export const ULTIMATE_WEAPON_PER_WEAPON_NODES: readonly KnowledgeNode[] =
           ? []
           : [`${weapon.name} has no Cooldown stat. A control that syncs cooldowns must skip it, `
             + 'and a perma target is undefined for it.']),
-        `Maxing ${weapon.name} costs ${stoneTotal.toLocaleString()} stones. The nine weapons range `
+        `Maxing ${weapon.name} costs ${stoneTotal.toLocaleString()} stones. The weapons range `
         + `from ${UW_STONE_TOTAL_RANGE.min.toLocaleString()} to `
         + `${UW_STONE_TOTAL_RANGE.max.toLocaleString()}, so they are not interchangeable `
         + 'purchases — pricing one from another is out by more than a factor of two at the '
@@ -265,18 +265,20 @@ export const ULTIMATE_WEAPON_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     summary:
       'One of ten abilities bought with stones, each with exactly three upgradable stats. They '
       + 'fire automatically when their cooldown reaches zero. Not all of them deal damage. Game v30 '
-      + 'added the tenth, The Dome; this SDK has the full stone ladder of the other nine.',
+      + 'added the tenth, The Dome; this SDK has the stone ladder of all ten (The Dome\'s plus, '
+      + 'Preservation, aside).',
     traps: [
       'There are ten since game v30 (build 1320), which added The Dome in save slot 9. Before v30 '
       + 'there were nine, and a tenth entry in an older save means a perk-granted weapon or a mis-parse.',
-      'THE DOME HAS NO STONE LADDER HERE YET. `uwStoneChartData` and every total derived from it '
-      + 'cover the nine older weapons. Read from the v30 game files: The Dome\'s maximum levels '
-      + '(Block % 35, Amplification 19, Cooldown 25, Preservation 10) and its Block % at every '
-      + 'level. Not read: the stone cost of any level, so it cannot be priced.',
+      'THE DOME\'S LADDER HAS NO PLUS STAT. Game data v30.0.2 gives The Dome\'s three stats at every '
+      + 'level with their stone costs (Block % 25% to 80% over 35 levels, Amplification 1% to 20% '
+      + 'over 19, Cooldown 300 s to 50 s over 25), but not the stone cost of Preservation, its plus '
+      + '(maximum level 10). Its entry in `uwStoneChartData` has three stats where the other nine have '
+      + 'four, and every total derived from it leaves Preservation out.',
       'Buying offers three random choices and the price depends on how many you already own — the '
       + 'cost is positional, not per-weapon.',
       'Toggling off and on resets the cooldown, and a run allows only 40 toggles.',
-      `Maxing every stat on the nine weapons before The Dome costs ${ULTIMATE_WEAPON_STONES_TO_MAX_ALL.toLocaleString()} stones, on top of `
+      `Maxing every stat on all ten weapons (The Dome without Preservation) costs ${ULTIMATE_WEAPON_STONES_TO_MAX_ALL.toLocaleString()} stones, on top of `
       + `the ${ULTIMATE_WEAPON_TOTAL_STONE_COST.toLocaleString()} to unlock all ten. Quoting the unlock cost as "the cost of `
       + 'ultimate weapons" understates it by an order of magnitude.',
     ],

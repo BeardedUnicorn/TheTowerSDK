@@ -410,8 +410,9 @@ describe('the oracle agrees with the catalogs', () => {
 
     // One-shot labs: levelMax 1 means an unlock, not a ladder.
     const oneShot = named.filter(entry => entry.levelMax === 1)
-    expect(oneShot.length, 'labs that are unlocks rather than ladders').toBe(22)
-    expect(named.find(entry => entry.slug === 'card_presets')?.levelMax).toBe(5)
+    // 21 since v30 gave First Perk Choice three levels.
+    expect(oneShot.length, 'labs that are unlocks rather than ladders').toBe(21)
+    expect(named.find(entry => entry.slug === 'card_presets')?.levelMax).toBe(6)
     expect(oneShot.map(e => e.displayName)).toContain('Unlock Perks')
     expect(oneShot.map(e => e.displayName)).toContain('Global Presets')
 

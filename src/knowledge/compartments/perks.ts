@@ -242,12 +242,14 @@ disambiguation:
       + 'every preset. A save holds five presets whether or not they are unlocked '
       + '(`readPerkPresetsFromSaveRoot`).',
       'Since v30 First Perk Choice has three levels, one guaranteed perk for each of the first '
-      + 'three perk choices (`firstPerkIndices`), and Ban Perks nine. The cost and research time of '
-      + 'the new lab levels were not read, so the lab catalog still ends at First Perk Choice 1 and '
-      + 'Ban Perks 8 (facts/v30.0.0/announced-not-read.json).',
-      'A v30 save lists perk 29 in its auto-pick order. It sits after the nine ultimate weapon '
-      + 'perks 20-28 and arrived with The Dome, but its text was not read, so it is not in '
-      + '`PERK_IMPORT_CATALOG` and the ultimate-weapon perk count here is still nine.',
+      + 'three perk choices (`firstPerkIndices`), and Ban Perks nine. Game data v30.0.2 gives the new '
+      + 'levels (facts/v30.0.2/lab-ladders.json, in `LAB_CATALOG`): First Perk Choice 2 costs 1T '
+      + 'coins and 480 h, 3 costs 1q and 1,920 h; Ban Perks 9 costs 10q and 16,012 h; Presets 6 '
+      + '(Perk Presets) costs 350T and 432 h.',
+      'Perk 29 is The Dome\'s ultimate-weapon perk, added in v30: "The Dome Cooldown -20%" in game '
+      + 'data v30.0.2 (facts/v30.0.2/perks.json). Its increase is 0.8 and the game shows '
+      + '(1 - 0.8) x 100, so it cuts The Dome\'s cooldown to 80%. Like perks 20-28 it takes no lab '
+      + 'bonus and can be taken once. There are ten ultimate-weapon perks, 20-29.',
     ],
     implementedBy: ['PERK_IMPORT_CATALOG', 'PERK_STANDARD_INDICES', 'readPerkPresetsFromSaveRoot'],
     assertions: [
@@ -562,9 +564,9 @@ disambiguation:
     verification: 'verified_here',
     summary:
       `Three blocks with real gaps: ${PERK_STANDARD_INDICES.length} standard at 0-14, `
-      + `${PERK_UW_INDICES.length} ultimate-weapon at 20-28, ${PERK_TRADE_OFF_INDICES.length} `
+      + `${PERK_UW_INDICES.length} ultimate-weapon at 20-29, ${PERK_TRADE_OFF_INDICES.length} `
       + 'trade-off at 40-49. Saves store perk state by index, so the index IS the identity.',
-    validRange: '0-14, 20-28, 40-49. Indices 15-19 and 29-39 hold no perk and never will.',
+    validRange: '0-14, 20-29, 40-49. Indices 15-19 and 30-39 hold no perk; 29 held none until v30 added The Dome\'s.',
     disambiguation:
       'An index is not a position in a display list. The catalog\'s names were written in display '
       + 'order and read as index order, which is how thirteen of them ended up on the wrong perk.',

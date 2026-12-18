@@ -974,6 +974,7 @@ export const LAB_CATALOG: readonly LabCatalogRecord[] = [
       { level: 6, duration: "2000:00:00", cost: 1000000000000 },
       { level: 7, duration: "3999:59:59", cost: 100000000000000 },
       { level: 8, duration: "8000:00:00", cost: 1000000000000000 },
+      { level: 9, duration: "16012:00:00", cost: 10000000000000000 },
     ],
   },
 {
@@ -1344,6 +1345,8 @@ export const LAB_CATALOG: readonly LabCatalogRecord[] = [
       { level: 3, duration: "7d 0h 0m", cost: 3500000000 },
       { level: 4, duration: "10d 0h 0m", cost: 350000000000 },
       { level: 5, duration: "14d 0h 0m", cost: 35000000000000 },
+      // Perk Presets, added in v30 (game data v30.0.2, facts/v30.0.2/lab-ladders.json).
+      { level: 6, duration: "18d 0h 0m", cost: 350000000000000 },
     ],
   },
 {
@@ -4657,6 +4660,8 @@ export const LAB_CATALOG: readonly LabCatalogRecord[] = [
     value: 1,
     levels: [
       { level: 1, duration: "111:06:00", cost: 1000000000 },
+      { level: 2, duration: "480:00:00", cost: 1000000000000 },
+      { level: 3, duration: "1920:00:00", cost: 1000000000000000 },
     ],
   },
 {
@@ -4812,7 +4817,7 @@ export const LAB_CATALOG: readonly LabCatalogRecord[] = [
     value: 1,
     levels: [
       { level: 1, duration: "1500:00:00", cost: 5000000000000 },
-      { level: 2, duration: "3900:00:00", cost: 500000000000000 },
+      { level: 2, duration: "3000:00:00", cost: 500000000000000 },
       { level: 3, duration: "4900:00:00", cost: 50000000000000000 },
     ],
   },

@@ -172,9 +172,9 @@ export const LAB_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       + '(Chain Lightning Shock, Missile Barrage and Common Drop Chance each cost under 5M coins '
       + 'and take days), while NOT ONE is expensive and fast. So ranking by coins alone is right '
       + 'about the expensive end and understates exactly those three.',
-      'TWENTY-TWO LABS HAVE NO LADDER. Their levelMax is 1 — they are one-shot unlocks, not '
-      + 'upgrades: Unlock Perks, Workshop Respec, Auto Pick Perks, First Perk '
-      + 'Choice, Package After Boss and others. A planner that models every lab as a level ladder '
+      'TWENTY-ONE LABS HAVE NO LADDER. Their levelMax is 1 — they are one-shot unlocks, not '
+      + 'upgrades: Unlock Perks, Workshop Respec, Auto Pick Perks, Package After Boss and others. '
+      + 'First Perk Choice was one until v30 gave it three levels. A planner that models every lab as a level ladder '
       + 'offers "level 2 of Unlock Perks", which does not exist. levelMax otherwise clusters at '
       + '30, 20, 9 and 10, so there is no single ladder shape either.',
       'Stopping a lab before it finishes refunds the coins IN FULL — not a partial or prorated '

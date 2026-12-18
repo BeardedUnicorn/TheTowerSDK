@@ -1,0 +1,658 @@
+{
+  "gameVersion": "v30.0.2",
+  "build": 1330,
+  "dataVersion": 37,
+  "checkedAt": "2026-12-17",
+  "note": "Every perk game data v30.0.2 (build 1330) defines, by perk index. maxLevel, benefitUpBase, benefitUpIncrease and benefitDown are the game's stored values (null where the game sets none). template is the game's English perk text with {0}, {1} standing for numbers, and values says what each number is: benefitUp(i) is the perk's benefit as the game computes it for display (base plus increase; for perks 42, 43, 45 and 48 one minus that), shown with format (f2 = two decimals). name is the template filled in with no Standard Perk Bonus or trade-off lab applied. Ultimate weapon perks are 20 to 29; trade-off perks 40 to 49.",
+  "perks": [
+    {
+      "index": 0,
+      "maxLevel": 5,
+      "benefitUpBase": 1,
+      "benefitUpIncrease": 0.2,
+      "benefitDown": null,
+      "template": "x{0} max health",
+      "textIds": [
+        445
+      ],
+      "values": [
+        {
+          "value": "benefitUp(0)",
+          "format": "f2"
+        }
+      ],
+      "name": "x1.20 max health"
+    },
+    {
+      "index": 1,
+      "maxLevel": 5,
+      "benefitUpBase": 1,
+      "benefitUpIncrease": 0.15,
+      "benefitDown": null,
+      "template": "x{0} Damage",
+      "textIds": [
+        1
+      ],
+      "values": [
+        {
+          "value": "benefitUp(1)",
+          "format": "f2"
+        }
+      ],
+      "name": "x1.15 Damage"
+    },
+    {
+      "index": 2,
+      "maxLevel": 5,
+      "benefitUpBase": 1,
+      "benefitUpIncrease": 0.75,
+      "benefitDown": null,
+      "template": "x{0} Health Regen",
+      "textIds": [
+        16
+      ],
+      "values": [
+        {
+          "value": "benefitUp(2)",
+          "format": "f2"
+        }
+      ],
+      "name": "x1.75 Health Regen"
+    },
+    {
+      "index": 3,
+      "maxLevel": 5,
+      "benefitUpBase": 1,
+      "benefitUpIncrease": 0.15,
+      "benefitDown": null,
+      "template": "x{0} all coins bonuses",
+      "textIds": [
+        213
+      ],
+      "values": [
+        {
+          "value": "benefitUp(3)",
+          "format": "f2"
+        }
+      ],
+      "name": "x1.15 all coins bonuses"
+    },
+    {
+      "index": 4,
+      "maxLevel": 3,
+      "benefitUpBase": 0,
+      "benefitUpIncrease": 2,
+      "benefitDown": null,
+      "template": "Bounce Shot +{0}",
+      "textIds": [
+        698
+      ],
+      "values": [
+        {
+          "value": "benefitUp(4)",
+          "format": null
+        }
+      ],
+      "name": "Bounce Shot +2"
+    },
+    {
+      "index": 5,
+      "maxLevel": 5,
+      "benefitUpBase": 1,
+      "benefitUpIncrease": 0.5,
+      "benefitDown": null,
+      "template": "Interest x{0}",
+      "textIds": [
+        128
+      ],
+      "values": [
+        {
+          "value": "benefitUp(5)",
+          "format": "f2"
+        }
+      ],
+      "name": "Interest x1.50"
+    },
+    {
+      "index": 6,
+      "maxLevel": 5,
+      "benefitUpBase": 0,
+      "benefitUpIncrease": 3.5,
+      "benefitDown": null,
+      "template": "Land Mine Damage x{0}",
+      "textIds": [
+        56
+      ],
+      "values": [
+        {
+          "value": "benefitUp(6)",
+          "format": "f2"
+        }
+      ],
+      "name": "Land Mine Damage x3.50"
+    },
+    {
+      "index": 7,
+      "maxLevel": 2,
+      "benefitUpBase": 0,
+      "benefitUpIncrease": 1,
+      "benefitDown": null,
+      "template": "Orbs +{0}",
+      "textIds": [
+        24
+      ],
+      "values": [
+        {
+          "value": "benefitUp(7)",
+          "format": null
+        }
+      ],
+      "name": "Orbs +1"
+    },
+    {
+      "index": 8,
+      "maxLevel": 5,
+      "benefitUpBase": 0,
+      "benefitUpIncrease": 5,
+      "benefitDown": null,
+      "template": "Free upgrade chance for all +{0}%",
+      "textIds": [
+        446
+      ],
+      "values": [
+        {
+          "value": "benefitUp(8)",
+          "format": "f2"
+        }
+      ],
+      "name": "Free upgrade chance for all +5.00%"
+    },
+    {
+      "index": 9,
+      "maxLevel": 5,
+      "benefitUpBase": 0,
+      "benefitUpIncrease": 0.04,
+      "benefitDown": null,
+      "template": "Defense percent +{0}%",
+      "textIds": [
+        447
+      ],
+      "values": [
+        {
+          "value": "(benefitUp(9) * 100)",
+          "format": "f2"
+        }
+      ],
+      "name": "Defense percent +4.00%"
+    },
+    {
+      "index": 10,
+      "maxLevel": 3,
+      "benefitUpBase": 0,
+      "benefitUpIncrease": 0.2,
+      "benefitDown": null,
+      "template": "Perk wave requirement -{0}%",
+      "textIds": [
+        448
+      ],
+      "values": [
+        {
+          "value": "(benefitUp(10) * 100)",
+          "format": "f2"
+        }
+      ],
+      "name": "Perk wave requirement -20.00%"
+    },
+    {
+      "index": 11,
+      "maxLevel": 1,
+      "benefitUpBase": 0,
+      "benefitUpIncrease": 0,
+      "benefitDown": null,
+      "template": "Unlock a random ultimate weapon",
+      "textIds": [
+        449
+      ],
+      "values": [],
+      "name": "Unlock a random ultimate weapon"
+    },
+    {
+      "index": 12,
+      "maxLevel": 1,
+      "benefitUpBase": 0,
+      "benefitUpIncrease": 1,
+      "benefitDown": null,
+      "template": "Increase max game speed by +{0}",
+      "textIds": [
+        699
+      ],
+      "values": [
+        {
+          "value": "benefitUp(12)",
+          "format": "f2"
+        }
+      ],
+      "name": "Increase max game speed by +1.00"
+    },
+    {
+      "index": 13,
+      "maxLevel": 5,
+      "benefitUpBase": 1,
+      "benefitUpIncrease": 0.15,
+      "benefitDown": null,
+      "template": "x{0} Cash Bonus",
+      "textIds": [
+        27
+      ],
+      "values": [
+        {
+          "value": "benefitUp(13)",
+          "format": "f2"
+        }
+      ],
+      "name": "x1.15 Cash Bonus"
+    },
+    {
+      "index": 14,
+      "maxLevel": 5,
+      "benefitUpBase": 1,
+      "benefitUpIncrease": 0.15,
+      "benefitDown": null,
+      "template": "x{0} Defense Absolute",
+      "textIds": [
+        18
+      ],
+      "values": [
+        {
+          "value": "benefitUp(14)",
+          "format": "f2"
+        }
+      ],
+      "name": "x1.15 Defense Absolute"
+    },
+    {
+      "index": 20,
+      "maxLevel": 1,
+      "benefitUpBase": null,
+      "benefitUpIncrease": 4,
+      "benefitDown": null,
+      "template": "{0} more smart missiles",
+      "textIds": [
+        450
+      ],
+      "values": [
+        {
+          "value": "benefitUp(20)",
+          "format": null
+        }
+      ],
+      "name": "4 more smart missiles"
+    },
+    {
+      "index": 21,
+      "maxLevel": 1,
+      "benefitUpBase": null,
+      "benefitUpIncrease": 1.5,
+      "benefitDown": null,
+      "template": "Swamp radius x{0}",
+      "textIds": [
+        451
+      ],
+      "values": [
+        {
+          "value": "benefitUp(21)",
+          "format": "f1"
+        }
+      ],
+      "name": "Swamp radius x1.5"
+    },
+    {
+      "index": 22,
+      "maxLevel": 1,
+      "benefitUpBase": null,
+      "benefitUpIncrease": 1,
+      "benefitDown": null,
+      "template": "+{0} wave on death wave",
+      "textIds": [
+        452
+      ],
+      "values": [
+        {
+          "value": "benefitUp(22)",
+          "format": null
+        }
+      ],
+      "name": "+1 wave on death wave"
+    },
+    {
+      "index": 23,
+      "maxLevel": 1,
+      "benefitUpBase": null,
+      "benefitUpIncrease": 0,
+      "benefitDown": null,
+      "template": "Extra set of inner mines",
+      "textIds": [
+        453
+      ],
+      "values": [],
+      "name": "Extra set of inner mines"
+    },
+    {
+      "index": 24,
+      "maxLevel": 1,
+      "benefitUpBase": null,
+      "benefitUpIncrease": 1.5,
+      "benefitDown": null,
+      "template": "Golden tower bonus x{0}",
+      "textIds": [
+        454
+      ],
+      "values": [
+        {
+          "value": "benefitUp(24)",
+          "format": "f1"
+        }
+      ],
+      "name": "Golden tower bonus x1.5"
+    },
+    {
+      "index": 25,
+      "maxLevel": 1,
+      "benefitUpBase": null,
+      "benefitUpIncrease": 2,
+      "benefitDown": null,
+      "template": "Chain lightning damage x{0}",
+      "textIds": [
+        455
+      ],
+      "values": [
+        {
+          "value": "benefitUp(25)",
+          "format": null
+        }
+      ],
+      "name": "Chain lightning damage x2"
+    },
+    {
+      "index": 26,
+      "maxLevel": 1,
+      "benefitUpBase": null,
+      "benefitUpIncrease": 5,
+      "benefitDown": null,
+      "template": "Chrono Field Duration +{0}s",
+      "textIds": [
+        486
+      ],
+      "values": [
+        {
+          "value": "benefitUp(26)",
+          "format": "f0"
+        }
+      ],
+      "name": "Chrono Field Duration +5s"
+    },
+    {
+      "index": 27,
+      "maxLevel": 1,
+      "benefitUpBase": null,
+      "benefitUpIncrease": 12,
+      "benefitDown": null,
+      "template": "Black Hole duration +{0}s",
+      "textIds": [
+        903
+      ],
+      "values": [
+        {
+          "value": "benefitUp(27)",
+          "format": "f1"
+        }
+      ],
+      "name": "Black Hole duration +12.0s"
+    },
+    {
+      "index": 28,
+      "maxLevel": 1,
+      "benefitUpBase": null,
+      "benefitUpIncrease": 1.5,
+      "benefitDown": null,
+      "template": "Spotlight damage bonus x{0}",
+      "textIds": [
+        904
+      ],
+      "values": [
+        {
+          "value": "benefitUp(28)",
+          "format": "f1"
+        }
+      ],
+      "name": "Spotlight damage bonus x1.5"
+    },
+    {
+      "index": 29,
+      "maxLevel": 1,
+      "benefitUpBase": null,
+      "benefitUpIncrease": 0.8,
+      "benefitDown": null,
+      "template": "The Dome Cooldown -{0}%",
+      "textIds": [
+        4112,
+        42
+      ],
+      "values": [
+        {
+          "value": "((1 - benefitUp(29)) * 100)",
+          "format": "f0"
+        }
+      ],
+      "name": "The Dome Cooldown -20%"
+    },
+    {
+      "index": 40,
+      "maxLevel": 1,
+      "benefitUpBase": null,
+      "benefitUpIncrease": 1.5,
+      "benefitDown": 8,
+      "template": "x{0} tower damage, but bosses have x{1} health",
+      "textIds": [
+        457
+      ],
+      "values": [
+        {
+          "value": "benefitUp(40)",
+          "format": "f2"
+        },
+        {
+          "value": "benefitDown(40)",
+          "format": null
+        }
+      ],
+      "name": "x1.50 tower damage, but bosses have x8 health"
+    },
+    {
+      "index": 41,
+      "maxLevel": 1,
+      "benefitUpBase": null,
+      "benefitUpIncrease": 1.8,
+      "benefitDown": 0.30000001192092896,
+      "template": "x{0} coins, but tower max health -{1}%",
+      "textIds": [
+        458
+      ],
+      "values": [
+        {
+          "value": "benefitUp(41)",
+          "format": "f2"
+        },
+        {
+          "value": "((1 - benefitDown(41)) * 100)",
+          "format": "f1"
+        }
+      ],
+      "name": "x1.80 coins, but tower max health -70.0%"
+    },
+    {
+      "index": 42,
+      "maxLevel": 1,
+      "benefitUpBase": null,
+      "benefitUpIncrease": 0.5,
+      "benefitDown": 0.10000000149011612,
+      "template": "Enemies have -{0}% health, but tower health regen and lifesteal -{1}%",
+      "textIds": [
+        459
+      ],
+      "values": [
+        {
+          "value": "((1 - benefitUp(42)) * 100)",
+          "format": "f1"
+        },
+        {
+          "value": "((1 - benefitDown(42)) * 100)",
+          "format": "f0"
+        }
+      ],
+      "name": "Enemies have -50.0% health, but tower health regen and lifesteal -90%"
+    },
+    {
+      "index": 43,
+      "maxLevel": 1,
+      "benefitUpBase": null,
+      "benefitUpIncrease": 0.5,
+      "benefitDown": 0.5,
+      "template": "Enemies damage -{0}%, but tower damage -{1}%",
+      "textIds": [
+        460
+      ],
+      "values": [
+        {
+          "value": "((1 - benefitUp(43)) * 100)",
+          "format": "f1"
+        },
+        {
+          "value": "((1 - benefitDown(43)) * 100)",
+          "format": null
+        }
+      ],
+      "name": "Enemies damage -50.0%, but tower damage -50%"
+    },
+    {
+      "index": 44,
+      "maxLevel": 1,
+      "benefitUpBase": null,
+      "benefitUpIncrease": 0,
+      "benefitDown": 3,
+      "template": "Ranged enemies attack distance reduced, but ranged enemies damage x{0}",
+      "textIds": [
+        461
+      ],
+      "values": [
+        {
+          "value": "benefitDown(44)",
+          "format": null
+        }
+      ],
+      "name": "Ranged enemies attack distance reduced, but ranged enemies damage x3"
+    },
+    {
+      "index": 45,
+      "maxLevel": 1,
+      "benefitUpBase": null,
+      "benefitUpIncrease": 0.4,
+      "benefitDown": 2.5,
+      "template": "Enemies speed -{0}%, but enemies damage x{1}",
+      "textIds": [
+        462
+      ],
+      "values": [
+        {
+          "value": "((1 - benefitUp(45)) * 100)",
+          "format": "f1"
+        },
+        {
+          "value": "benefitDown(45)",
+          "format": "f1"
+        }
+      ],
+      "name": "Enemies speed -40.0%, but enemies damage x2.5"
+    },
+    {
+      "index": 46,
+      "maxLevel": 1,
+      "benefitUpBase": null,
+      "benefitUpIncrease": 12,
+      "benefitDown": 0,
+      "template": "x{0} cash per wave, but enemy kills don't give cash",
+      "textIds": [
+        463
+      ],
+      "values": [
+        {
+          "value": "benefitUp(46)",
+          "format": "f2"
+        }
+      ],
+      "name": "x12.00 cash per wave, but enemy kills don't give cash"
+    },
+    {
+      "index": 47,
+      "maxLevel": 1,
+      "benefitUpBase": null,
+      "benefitUpIncrease": 8,
+      "benefitDown": 0.4,
+      "template": "tower health regen x{0}, but tower max health -{1}%",
+      "textIds": [
+        464
+      ],
+      "values": [
+        {
+          "value": "benefitUp(47)",
+          "format": "f2"
+        },
+        {
+          "value": "((1 - benefitDown(47)) * 100)",
+          "format": null
+        }
+      ],
+      "name": "tower health regen x8.00, but tower max health -60%"
+    },
+    {
+      "index": 48,
+      "maxLevel": 1,
+      "benefitUpBase": null,
+      "benefitUpIncrease": 0.699999988079071,
+      "benefitDown": 0.5,
+      "template": "Boss health -{0}%, but boss speed +{1}%",
+      "textIds": [
+        465
+      ],
+      "values": [
+        {
+          "value": "((1 - benefitUp(48)) * 100)",
+          "format": "f1"
+        },
+        {
+          "value": "(benefitDown(48) * 100)",
+          "format": null
+        }
+      ],
+      "name": "Boss health -70.0%, but boss speed +50%"
+    },
+    {
+      "index": 49,
+      "maxLevel": 1,
+      "benefitUpBase": null,
+      "benefitUpIncrease": 2.5,
+      "benefitDown": 0.30000001192092896,
+      "template": "Lifesteal x{0}, but knockback force -70%",
+      "textIds": [
+        466
+      ],
+      "values": [
+        {
+          "value": "benefitUp(49)",
+          "format": "f2"
+        }
+      ],
+      "name": "Lifesteal x2.50, but knockback force -70%"
+    }
+  ]
+}

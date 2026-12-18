@@ -512,7 +512,8 @@ export const LAB_RESEARCH_BY_INDEX: readonly LabResearchRecord[] = [
     'description': 'Allow saving multiple configurations of cards and quickly change between them',
     'category': null,
     'slug': 'card_presets',
-    'levelMax': 5,
+    // Hand-set for game v30 (facts/v30.0.2/lab-ladders.json; was 5). Change the source table too.
+    'levelMax': 6,
     'baseCoinCost': 30,
     'baseTime': 15,
     'tierUnlock': 1,
@@ -1052,7 +1053,8 @@ export const LAB_RESEARCH_BY_INDEX: readonly LabResearchRecord[] = [
     'description': 'Select one perk that will always be available at the first perk unlock',
     'category': null,
     'slug': 'first_perk_choice',
-    'levelMax': 1,
+    // Hand-set for game v30 (facts/v30.0.2/lab-ladders.json; was 1). Change the source table too.
+    'levelMax': 3,
     'baseCoinCost': 80000,
     'baseTime': 13000,
     'tierUnlock': 2,
@@ -1076,7 +1078,8 @@ export const LAB_RESEARCH_BY_INDEX: readonly LabResearchRecord[] = [
     'description': 'Ban some perks to never show up as a choice for a new perk',
     'category': null,
     'slug': 'ban_perks',
-    'levelMax': 8,
+    // Hand-set for game v30 (facts/v30.0.2/lab-ladders.json; was 8). Change the source table too.
+    'levelMax': 9,
     'baseCoinCost': 75000,
     'baseTime': 13000,
     'tierUnlock': 5,

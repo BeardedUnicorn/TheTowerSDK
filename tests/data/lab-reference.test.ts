@@ -18,7 +18,7 @@ import { findLabResearchRecord } from '../../src/data/labs/research'
  * The reference is not the source. Nothing here is generated from it. When it
  * disagrees with us the answer is to look, not to copy.
  *
- * Game data v29.2.1 (facts/v29.2.1/lab-ladders.json) is the stronger source, and on 28 labs it
+ * Game data v29.2.1 and v30.0.2 (facts/<version>/lab-ladders.json) are the stronger source, and on 28 labs it
  * disagrees with the sheet, where our table used to agree with the sheet. Those levels now follow
  * the game, and the wiki agrees with the game on the ones checked: Super Tower Bonus L7, Cash Bonus
  * L1-L4, Lab Speed and Labs Coin Discount without their own bonus, Death Wave Cell Bonus.
@@ -26,16 +26,18 @@ import { findLabResearchRecord } from '../../src/data/labs/research'
  * our table matches the game; the labs where that happens are pinned below.
  */
 interface GameLab { index: number, levels: Array<{ level: number, cost: number, seconds: number }> }
-const game: { labs: GameLab[] } = JSON.parse(
-  readFileSync(join(__dirname, '..', '..', 'facts', 'v29.2.1', 'lab-ladders.json'), 'utf8'),
+const readGame = (version: string): { labs: GameLab[] } => JSON.parse(
+  readFileSync(join(__dirname, '..', '..', 'facts', version, 'lab-ladders.json'), 'utf8'),
 )
-const gameByIndex = new Map(game.labs.map(lab => [lab.index, lab]))
+// v30.0.2 holds every lab the game offers, including the card masteries, effect bans and
+// battle-condition labs v29.2.1 left out; where both hold a lab, the newer build wins.
+const gameByIndex = new Map([...readGame('v29.2.1').labs, ...readGame('v30.0.2').labs].map(lab => [lab.index, lab]))
 function gameLevel(slug: string, level: number) {
   const index = findLabResearchRecord(slug)?.index
   return index === undefined ? undefined : gameByIndex.get(index)?.levels.find(row => row.level === level)
 }
 
-/** Where the sheet lags game data v29.2.1, by what the sheet has wrong. */
+/** Where the sheet lags game data (v29.2.1, then v30.0.2), by what the sheet has wrong. */
 const SHEET_BEHIND_THE_GAME = {
   cost: [
     'Battle Condition Reduction', 'Cash / Wave', 'Cash Bonus', 'Coins / Kill Bonus', 'Coins / Wave',
@@ -46,7 +48,7 @@ const SHEET_BEHIND_THE_GAME = {
   ],
   duration: [
     'Cash / Wave', 'Cash Bonus', 'Coins / Kill Bonus', 'Coins / Wave', 'Damage / Meter',
-    'Death Wave Armor Stripping', 'Death Wave Cells Bonus', 'Death Wave Coin Bonus', 'Labs Speed',
+    'Death Wave Armor Stripping', 'Death Wave Cells Bonus', 'Death Wave Coin Bonus', 'Generator Effect Bans', 'Labs Speed',
     'Missiles Explosion', 'Module Coin Cost', 'Module Shard Cost', 'Waves Required',
   ],
 }

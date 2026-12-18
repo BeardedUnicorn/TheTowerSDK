@@ -1,0 +1,1038 @@
+{
+  "gameVersion": "v30.0.2",
+  "build": 1330,
+  "dataVersion": 37,
+  "checkedAt": "2026-12-17",
+  "note": "The maximum level of every lab in game data v30.0.2 (build 1330), by research index (the index a save uses). levelMax is the game's stored cap with no modifier. Per-level cost and research time are not here: the game computes them per lab at run time.",
+  "labCount": 257,
+  "labs": [
+    {
+      "index": 0,
+      "levelMax": 100
+    },
+    {
+      "index": 1,
+      "levelMax": 99
+    },
+    {
+      "index": 2,
+      "levelMax": 99
+    },
+    {
+      "index": 3,
+      "levelMax": 80
+    },
+    {
+      "index": 4,
+      "levelMax": 99
+    },
+    {
+      "index": 5,
+      "levelMax": 50
+    },
+    {
+      "index": 6,
+      "levelMax": 40
+    },
+    {
+      "index": 7,
+      "levelMax": 99
+    },
+    {
+      "index": 8,
+      "levelMax": 99
+    },
+    {
+      "index": 9,
+      "levelMax": 99
+    },
+    {
+      "index": 10,
+      "levelMax": 100
+    },
+    {
+      "index": 11,
+      "levelMax": 100
+    },
+    {
+      "index": 12,
+      "levelMax": 100
+    },
+    {
+      "index": 13,
+      "levelMax": 50
+    },
+    {
+      "index": 14,
+      "levelMax": 20
+    },
+    {
+      "index": 15,
+      "levelMax": 20
+    },
+    {
+      "index": 16,
+      "levelMax": 35
+    },
+    {
+      "index": 17,
+      "levelMax": 20
+    },
+    {
+      "index": 18,
+      "levelMax": 10
+    },
+    {
+      "index": 19,
+      "levelMax": 20
+    },
+    {
+      "index": 20,
+      "levelMax": 99
+    },
+    {
+      "index": 21,
+      "levelMax": 99
+    },
+    {
+      "index": 22,
+      "levelMax": 99
+    },
+    {
+      "index": 23,
+      "levelMax": 99
+    },
+    {
+      "index": 24,
+      "levelMax": 99
+    },
+    {
+      "index": 25,
+      "levelMax": 15
+    },
+    {
+      "index": 26,
+      "levelMax": 1
+    },
+    {
+      "index": 27,
+      "levelMax": 99
+    },
+    {
+      "index": 28,
+      "levelMax": 99
+    },
+    {
+      "index": 29,
+      "levelMax": 99
+    },
+    {
+      "index": 30,
+      "levelMax": 7
+    },
+    {
+      "index": 31,
+      "levelMax": 99
+    },
+    {
+      "index": 32,
+      "levelMax": 99
+    },
+    {
+      "index": 33,
+      "levelMax": 99
+    },
+    {
+      "index": 34,
+      "levelMax": 99
+    },
+    {
+      "index": 35,
+      "levelMax": 99
+    },
+    {
+      "index": 36,
+      "levelMax": 99
+    },
+    {
+      "index": 37,
+      "levelMax": 4
+    },
+    {
+      "index": 38,
+      "levelMax": 1
+    },
+    {
+      "index": 39,
+      "levelMax": 2
+    },
+    {
+      "index": 40,
+      "levelMax": 6
+    },
+    {
+      "index": 41,
+      "levelMax": 1
+    },
+    {
+      "index": 42,
+      "levelMax": 99
+    },
+    {
+      "index": 43,
+      "levelMax": 99
+    },
+    {
+      "index": 44,
+      "levelMax": 99
+    },
+    {
+      "index": 45,
+      "levelMax": 99
+    },
+    {
+      "index": 46,
+      "levelMax": 99
+    },
+    {
+      "index": 47,
+      "levelMax": 99
+    },
+    {
+      "index": 48,
+      "levelMax": 99
+    },
+    {
+      "index": 49,
+      "levelMax": 99
+    },
+    {
+      "index": 50,
+      "levelMax": 20
+    },
+    {
+      "index": 51,
+      "levelMax": 1
+    },
+    {
+      "index": 52,
+      "levelMax": 20
+    },
+    {
+      "index": 53,
+      "levelMax": 30
+    },
+    {
+      "index": 54,
+      "levelMax": 1
+    },
+    {
+      "index": 55,
+      "levelMax": 30
+    },
+    {
+      "index": 56,
+      "levelMax": 30
+    },
+    {
+      "index": 57,
+      "levelMax": 1
+    },
+    {
+      "index": 58,
+      "levelMax": 30
+    },
+    {
+      "index": 59,
+      "levelMax": 30
+    },
+    {
+      "index": 60,
+      "levelMax": 25
+    },
+    {
+      "index": 61,
+      "levelMax": 20
+    },
+    {
+      "index": 62,
+      "levelMax": 1
+    },
+    {
+      "index": 63,
+      "levelMax": 30
+    },
+    {
+      "index": 64,
+      "levelMax": 14
+    },
+    {
+      "index": 65,
+      "levelMax": 30
+    },
+    {
+      "index": 66,
+      "levelMax": 20
+    },
+    {
+      "index": 67,
+      "levelMax": 20
+    },
+    {
+      "index": 68,
+      "levelMax": 20
+    },
+    {
+      "index": 69,
+      "levelMax": 20
+    },
+    {
+      "index": 70,
+      "levelMax": 4
+    },
+    {
+      "index": 71,
+      "levelMax": 30
+    },
+    {
+      "index": 72,
+      "levelMax": 1
+    },
+    {
+      "index": 73,
+      "levelMax": 2
+    },
+    {
+      "index": 74,
+      "levelMax": 2
+    },
+    {
+      "index": 75,
+      "levelMax": 30
+    },
+    {
+      "index": 76,
+      "levelMax": 99
+    },
+    {
+      "index": 77,
+      "levelMax": 99
+    },
+    {
+      "index": 78,
+      "levelMax": 99
+    },
+    {
+      "index": 79,
+      "levelMax": 99
+    },
+    {
+      "index": 80,
+      "levelMax": 1
+    },
+    {
+      "index": 81,
+      "levelMax": 100
+    },
+    {
+      "index": 82,
+      "levelMax": 1
+    },
+    {
+      "index": 83,
+      "levelMax": 25
+    },
+    {
+      "index": 84,
+      "levelMax": 2
+    },
+    {
+      "index": 85,
+      "levelMax": 3
+    },
+    {
+      "index": 86,
+      "levelMax": 1
+    },
+    {
+      "index": 87,
+      "levelMax": 9
+    },
+    {
+      "index": 88,
+      "levelMax": 10
+    },
+    {
+      "index": 89,
+      "levelMax": 99
+    },
+    {
+      "index": 90,
+      "levelMax": 25
+    },
+    {
+      "index": 91,
+      "levelMax": 1
+    },
+    {
+      "index": 92,
+      "levelMax": 6
+    },
+    {
+      "index": 93,
+      "levelMax": 1
+    },
+    {
+      "index": 94,
+      "levelMax": 10
+    },
+    {
+      "index": 95,
+      "levelMax": 1
+    },
+    {
+      "index": 96,
+      "levelMax": 20
+    },
+    {
+      "index": 97,
+      "levelMax": 20
+    },
+    {
+      "index": 98,
+      "levelMax": 18
+    },
+    {
+      "index": 99,
+      "levelMax": 99
+    },
+    {
+      "index": 100,
+      "levelMax": 20
+    },
+    {
+      "index": 101,
+      "levelMax": 20
+    },
+    {
+      "index": 102,
+      "levelMax": 25
+    },
+    {
+      "index": 103,
+      "levelMax": 25
+    },
+    {
+      "index": 104,
+      "levelMax": 25
+    },
+    {
+      "index": 105,
+      "levelMax": 25
+    },
+    {
+      "index": 106,
+      "levelMax": 5
+    },
+    {
+      "index": 107,
+      "levelMax": 20
+    },
+    {
+      "index": 108,
+      "levelMax": 20
+    },
+    {
+      "index": 109,
+      "levelMax": 20
+    },
+    {
+      "index": 110,
+      "levelMax": 30
+    },
+    {
+      "index": 111,
+      "levelMax": 30
+    },
+    {
+      "index": 112,
+      "levelMax": 30
+    },
+    {
+      "index": 113,
+      "levelMax": 30
+    },
+    {
+      "index": 114,
+      "levelMax": 30
+    },
+    {
+      "index": 115,
+      "levelMax": 30
+    },
+    {
+      "index": 116,
+      "levelMax": 30
+    },
+    {
+      "index": 117,
+      "levelMax": 30
+    },
+    {
+      "index": 118,
+      "levelMax": 30
+    },
+    {
+      "index": 119,
+      "levelMax": 30
+    },
+    {
+      "index": 120,
+      "levelMax": 30
+    },
+    {
+      "index": 121,
+      "levelMax": 30
+    },
+    {
+      "index": 122,
+      "levelMax": 30
+    },
+    {
+      "index": 123,
+      "levelMax": 20
+    },
+    {
+      "index": 124,
+      "levelMax": 20
+    },
+    {
+      "index": 125,
+      "levelMax": 20
+    },
+    {
+      "index": 126,
+      "levelMax": 50
+    },
+    {
+      "index": 127,
+      "levelMax": 20
+    },
+    {
+      "index": 128,
+      "levelMax": 30
+    },
+    {
+      "index": 129,
+      "levelMax": 20
+    },
+    {
+      "index": 130,
+      "levelMax": 10
+    },
+    {
+      "index": 131,
+      "levelMax": 30
+    },
+    {
+      "index": 132,
+      "levelMax": 1
+    },
+    {
+      "index": 133,
+      "levelMax": 1
+    },
+    {
+      "index": 134,
+      "levelMax": 10
+    },
+    {
+      "index": 135,
+      "levelMax": 50
+    },
+    {
+      "index": 136,
+      "levelMax": 50
+    },
+    {
+      "index": 137,
+      "levelMax": 50
+    },
+    {
+      "index": 138,
+      "levelMax": 50
+    },
+    {
+      "index": 139,
+      "levelMax": 100
+    },
+    {
+      "index": 140,
+      "levelMax": 50
+    },
+    {
+      "index": 141,
+      "levelMax": 30
+    },
+    {
+      "index": 142,
+      "levelMax": 30
+    },
+    {
+      "index": 143,
+      "levelMax": 10
+    },
+    {
+      "index": 144,
+      "levelMax": 60
+    },
+    {
+      "index": 145,
+      "levelMax": 7
+    },
+    {
+      "index": 146,
+      "levelMax": 7
+    },
+    {
+      "index": 147,
+      "levelMax": 7
+    },
+    {
+      "index": 148,
+      "levelMax": 1
+    },
+    {
+      "index": 149,
+      "levelMax": 7
+    },
+    {
+      "index": 150,
+      "levelMax": 1
+    },
+    {
+      "index": 151,
+      "levelMax": 1
+    },
+    {
+      "index": 152,
+      "levelMax": 5
+    },
+    {
+      "index": 153,
+      "levelMax": 32
+    },
+    {
+      "index": 154,
+      "levelMax": 100
+    },
+    {
+      "index": 155,
+      "levelMax": 100
+    },
+    {
+      "index": 156,
+      "levelMax": 30
+    },
+    {
+      "index": 157,
+      "levelMax": 11
+    },
+    {
+      "index": 158,
+      "levelMax": 30
+    },
+    {
+      "index": 159,
+      "levelMax": 30
+    },
+    {
+      "index": 160,
+      "levelMax": 9
+    },
+    {
+      "index": 161,
+      "levelMax": 9
+    },
+    {
+      "index": 162,
+      "levelMax": 9
+    },
+    {
+      "index": 163,
+      "levelMax": 9
+    },
+    {
+      "index": 164,
+      "levelMax": 9
+    },
+    {
+      "index": 165,
+      "levelMax": 9
+    },
+    {
+      "index": 166,
+      "levelMax": 9
+    },
+    {
+      "index": 167,
+      "levelMax": 9
+    },
+    {
+      "index": 168,
+      "levelMax": 9
+    },
+    {
+      "index": 169,
+      "levelMax": 9
+    },
+    {
+      "index": 170,
+      "levelMax": 9
+    },
+    {
+      "index": 171,
+      "levelMax": 9
+    },
+    {
+      "index": 172,
+      "levelMax": 9
+    },
+    {
+      "index": 173,
+      "levelMax": 9
+    },
+    {
+      "index": 174,
+      "levelMax": 9
+    },
+    {
+      "index": 175,
+      "levelMax": 9
+    },
+    {
+      "index": 176,
+      "levelMax": 9
+    },
+    {
+      "index": 177,
+      "levelMax": 9
+    },
+    {
+      "index": 178,
+      "levelMax": 9
+    },
+    {
+      "index": 179,
+      "levelMax": 9
+    },
+    {
+      "index": 180,
+      "levelMax": 9
+    },
+    {
+      "index": 181,
+      "levelMax": 9
+    },
+    {
+      "index": 182,
+      "levelMax": 9
+    },
+    {
+      "index": 183,
+      "levelMax": 9
+    },
+    {
+      "index": 184,
+      "levelMax": 9
+    },
+    {
+      "index": 185,
+      "levelMax": 9
+    },
+    {
+      "index": 186,
+      "levelMax": 9
+    },
+    {
+      "index": 187,
+      "levelMax": 9
+    },
+    {
+      "index": 188,
+      "levelMax": 9
+    },
+    {
+      "index": 189,
+      "levelMax": 9
+    },
+    {
+      "index": 190,
+      "levelMax": 20
+    },
+    {
+      "index": 191,
+      "levelMax": 30
+    },
+    {
+      "index": 192,
+      "levelMax": 10
+    },
+    {
+      "index": 193,
+      "levelMax": 10
+    },
+    {
+      "index": 194,
+      "levelMax": 4
+    },
+    {
+      "index": 195,
+      "levelMax": 4
+    },
+    {
+      "index": 196,
+      "levelMax": 3
+    },
+    {
+      "index": 197,
+      "levelMax": 7
+    },
+    {
+      "index": 198,
+      "levelMax": 10
+    },
+    {
+      "index": 199,
+      "levelMax": 10
+    },
+    {
+      "index": 200,
+      "levelMax": 9
+    },
+    {
+      "index": 201,
+      "levelMax": 20
+    },
+    {
+      "index": 202,
+      "levelMax": 20
+    },
+    {
+      "index": 203,
+      "levelMax": 20
+    },
+    {
+      "index": 204,
+      "levelMax": 20
+    },
+    {
+      "index": 205,
+      "levelMax": 20
+    },
+    {
+      "index": 206,
+      "levelMax": 10
+    },
+    {
+      "index": 207,
+      "levelMax": 10
+    },
+    {
+      "index": 208,
+      "levelMax": 10
+    },
+    {
+      "index": 209,
+      "levelMax": 10
+    },
+    {
+      "index": 210,
+      "levelMax": 10
+    },
+    {
+      "index": 211,
+      "levelMax": 10
+    },
+    {
+      "index": 212,
+      "levelMax": 10
+    },
+    {
+      "index": 213,
+      "levelMax": 10
+    },
+    {
+      "index": 214,
+      "levelMax": 10
+    },
+    {
+      "index": 215,
+      "levelMax": 10
+    },
+    {
+      "index": 216,
+      "levelMax": 20
+    },
+    {
+      "index": 217,
+      "levelMax": 20
+    },
+    {
+      "index": 218,
+      "levelMax": 20
+    },
+    {
+      "index": 219,
+      "levelMax": 20
+    },
+    {
+      "index": 220,
+      "levelMax": 30
+    },
+    {
+      "index": 221,
+      "levelMax": 30
+    },
+    {
+      "index": 222,
+      "levelMax": 30
+    },
+    {
+      "index": 223,
+      "levelMax": 30
+    },
+    {
+      "index": 224,
+      "levelMax": 30
+    },
+    {
+      "index": 225,
+      "levelMax": 30
+    },
+    {
+      "index": 226,
+      "levelMax": 30
+    },
+    {
+      "index": 227,
+      "levelMax": 100
+    },
+    {
+      "index": 228,
+      "levelMax": 25
+    },
+    {
+      "index": 229,
+      "levelMax": 20
+    },
+    {
+      "index": 230,
+      "levelMax": 30
+    },
+    {
+      "index": 231,
+      "levelMax": 30
+    },
+    {
+      "index": 232,
+      "levelMax": 30
+    },
+    {
+      "index": 233,
+      "levelMax": 30
+    },
+    {
+      "index": 234,
+      "levelMax": 30
+    },
+    {
+      "index": 235,
+      "levelMax": 30
+    },
+    {
+      "index": 236,
+      "levelMax": 30
+    },
+    {
+      "index": 237,
+      "levelMax": 30
+    },
+    {
+      "index": 238,
+      "levelMax": 20
+    },
+    {
+      "index": 239,
+      "levelMax": 20
+    },
+    {
+      "index": 240,
+      "levelMax": 20
+    },
+    {
+      "index": 241,
+      "levelMax": 20
+    },
+    {
+      "index": 242,
+      "levelMax": 30
+    },
+    {
+      "index": 243,
+      "levelMax": 30
+    },
+    {
+      "index": 244,
+      "levelMax": 30
+    },
+    {
+      "index": 245,
+      "levelMax": 30
+    },
+    {
+      "index": 246,
+      "levelMax": 30
+    },
+    {
+      "index": 247,
+      "levelMax": 30
+    },
+    {
+      "index": 248,
+      "levelMax": 30
+    },
+    {
+      "index": 249,
+      "levelMax": 9
+    },
+    {
+      "index": 250,
+      "levelMax": 7
+    },
+    {
+      "index": 251,
+      "levelMax": 9
+    },
+    {
+      "index": 252,
+      "levelMax": 1
+    },
+    {
+      "index": 253,
+      "levelMax": 30
+    },
+    {
+      "index": 254,
+      "levelMax": 30
+    },
+    {
+      "index": 255,
+      "levelMax": 30
+    },
+    {
+      "index": 256,
+      "levelMax": 30
+    }
+  ]
+}

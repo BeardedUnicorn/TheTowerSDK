@@ -8,9 +8,9 @@ import type { PerkPoolKey } from '../../data/perks/types'
 import { listUltimateWeaponCatalogRows } from './ultimate-weapons'
 import type { PerkCatalogRow, PerkUnlockText, UltimateWeaponCatalogRow } from './types'
 
-/** Active perk catalog indices grouped by pool (gaps 15–19 and 29–39 are unused). */
+/** Active perk catalog indices grouped by pool (gaps 15–19 and 30–39 are unused). Perk 29 arrived with The Dome in v30. */
 export const PERK_STANDARD_INDICES = Array.from({ length: 15 }, (_, index) => index) as readonly number[]
-export const PERK_UW_INDICES = Array.from({ length: 9 }, (_, offset) => 20 + offset) as readonly number[]
+export const PERK_UW_INDICES = Array.from({ length: 10 }, (_, offset) => 20 + offset) as readonly number[]
 export const PERK_TRADE_OFF_INDICES = Array.from({ length: 10 }, (_, offset) => 40 + offset) as readonly number[]
 export const PERK_CATALOG_SIZE = 50
 
@@ -26,7 +26,7 @@ export const PERK_TRADE_OFF_TRANSPOSITION_FIXED = [40, 48, 41, 49] as const
 /**
  * Every index whose name this catalog had wrong before 2026-08-18.
  *
- * Thirteen of thirty-four. The ultimate-weapon block (20-28) was entirely
+ * Thirteen of thirty-four. The ultimate-weapon block (then 20-28) was entirely
  * correct; the standard block had eleven of fifteen wrong and the trade-off
  * block two pairs transposed.
  *
@@ -150,6 +150,7 @@ export const PERK_IMPORT_CATALOG: readonly PerkCatalogRow[] = [
   { index: 26, pool: 'ultimate_weapon', name: 'Chrono Field Duration +5s', maxLevel: 1 },
   { index: 27, pool: 'ultimate_weapon', name: 'Black Hole Duration +12.0s', maxLevel: 1 },
   { index: 28, pool: 'ultimate_weapon', name: 'Spotlight Damage Bonus x1.5', maxLevel: 1 },
+  { index: 29, pool: 'ultimate_weapon', name: 'The Dome Cooldown -20%', maxLevel: 1 },
   { index: 40, pool: 'trade_off', name: 'x1.50 Tower Damage, but Bosses Have 8x Health', maxLevel: 1 },
   { index: 41, pool: 'trade_off', name: 'x1.80 Coins, but Tower Max Health -70%', maxLevel: 1 },
   { index: 42, pool: 'trade_off', name: 'Enemies Have -50% Health, but Tower Health Regen and Lifesteal -90%', maxLevel: 1 },

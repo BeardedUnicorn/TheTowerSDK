@@ -666,6 +666,7 @@ export const TOWER_ASSET_TABLES = {
       '',
       ''
     ],
+    // Indices 40, 85 and 87 hand-set to 6, 3 and 9 for game v30 (facts/v30.0.2/lab-ladders.json).
     'researchLevelMax': [
       100,
       99,
@@ -707,7 +708,7 @@ export const TOWER_ASSET_TABLES = {
       4,
       1,
       2,
-      5,
+      6,
       1,
       99,
       99,
@@ -752,9 +753,9 @@ export const TOWER_ASSET_TABLES = {
       1,
       25,
       2,
+      3,
       1,
-      1,
-      8,
+      9,
       10,
       99,
       25,

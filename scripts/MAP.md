@@ -21,6 +21,7 @@ The checks and generators. Each is a `package.json` script; none is called from 
 | `build-lab-v29-curves.mjs` | Build the supported v29 lab reference curves at save indices 242-252. | — |
 | `build-mcpb.mjs` | Build `thetowersdk.mcpb`, the MCP server as a one-click Claude Desktop extension. | — |
 | `build-patch-notes.mjs` | Turn the raw patch-notes archive into the dataset that ships. | — |
+| `build-perk-tables.mjs` | Emit the game's perk value tables: | V283_PERK_MAX_LEVEL, V283_PERK_BENEFIT_UP_BASE, V283_PERK_BENEFIT_UP_INCREASE, V283_PERK_BENEFIT_DOWN |
 | `build-relic-game-table.mjs` | Emit the game's own relic table: | RelicGameRarity, RelicGameUnlockType, RelicGameRow, RELIC_GAME_TABLE (+1 more) |
 | `build-wiki.mjs` | Render the GitHub wiki from this package's own docs. | — |
 | `check-acronym-expansions.ts` | Invented expansions of real acronyms. | PACKAGE_ROOT, AcronymFinding, buildAcronymAuthority, buildNameAuthority (+4 more) |

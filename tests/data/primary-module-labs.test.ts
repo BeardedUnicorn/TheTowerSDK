@@ -10,10 +10,10 @@ import {
 } from '../../src/data'
 
 describe('29.1 primary-module labs', () => {
-  it('includes the active five-level Card Presets ladder', () => {
-    expect(findLabResearchByIndex(40)?.levelMax).toBe(5)
+  it('includes the six-level Presets ladder (the sixth, Perk Presets, since v30)', () => {
+    expect(findLabResearchByIndex(40)?.levelMax).toBe(6)
     const levels = LAB_CATALOG.find(row => row.slug === 'card_presets')!.levels
-    expect(levels).toHaveLength(5)
+    expect(levels).toHaveLength(6)
     expect(levels[0]).toEqual({ level: 1, duration: '13:53:20', cost: 350000 })
     expect(levels[4]).toEqual({ level: 5, duration: '14d 0h 0m', cost: 35000000000000 })
   })

@@ -88,6 +88,7 @@ export const UW_PERKS: readonly PerkEntry[] = [
   { perk: 'Chrono Field Duration +5s', quantity: 1, pool: 'ultimate_weapon' },
   { perk: 'Black Hole Duration +12.0s', quantity: 1, pool: 'ultimate_weapon' },
   { perk: 'Spotlight Damage Bonus x1.5', quantity: 1, pool: 'ultimate_weapon' },
+  { perk: 'The Dome Cooldown -20%', quantity: 1, pool: 'ultimate_weapon' },
 ] as const
 
 export const UW_PERK_NOTES = [
