@@ -7,10 +7,10 @@ Battle conditions, their counters, and the tournament heat index.
 | File | Purpose | Exports |
 |---|---|---|
 | `conditions.ts` | — | ELS_REDUCTION_SUBTRACT_SCALE, ELS_REDUCTION_CAMPAIGN_HEAT_DIVISOR, getTotalBcModifierFraction, elsReductionSubtractAbsolute (+4 more) |
-| `config.ts` | Battle condition selection, tier defaults, counter-lab mapping. | ENEMY_STATS_BATTLE_CONDITION_NAMES, EnemyStatsBattleConditionName, ENEMY_STATS_BATTLE_CONDITION_DEFINITIONS, WAVE_INFO_RESISTANCE_BATTLE_CONDITION_NAMES (+34 more) |
+| `config.ts` | Battle condition selection, tier defaults, counter-lab mapping. | ENEMY_STATS_BATTLE_CONDITION_NAMES, EnemyStatsBattleConditionName, ENEMY_STATS_BATTLE_CONDITION_DEFINITIONS, WAVE_INFO_RESISTANCE_BATTLE_CONDITION_NAMES (+36 more) |
 | `heat-bc-index.ts` | Battle-condition names mapped to positions in the save's heat-level array. | HEAT_BC_INDEX_BY_NAME, V283_HEAT_BC_INDEX |
 | `index.ts` | Battle conditions: | — |
-| `tournament-heat-bc.ts` | Tournament heat → BC level math. | HEAT_BC_INDEX_ELS_REDUCTION, GUARANTEED_ELS_REDUCTION_MAX, TOURNAMENT_THORNS_RESISTANCE_LEVELS, TOURNAMENT_HEAT_WAVE_TABLE (+10 more) |
+| `tournament-heat-bc.ts` | Tournament heat → BC level math. | HEAT_BC_INDEX_ELS_REDUCTION, GUARANTEED_ELS_REDUCTION_MAX, TOURNAMENT_THORNS_RESISTANCE_LEVELS, TOURNAMENT_HEAT_WAVE_TABLE (+12 more) |
 | `types.ts` | The types `mechanics/battle-conditions/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | HeatBcIndexKey, BattleConditionName, BattleConditionSelection, BattleConditionEnemyStatEffect |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)

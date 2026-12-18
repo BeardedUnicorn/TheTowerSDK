@@ -6,6 +6,7 @@ Tournament leagues, brackets, and the heat each tier carries.
 
 | File | Purpose | Exports |
 |---|---|---|
+| `condition-levels.data.ts` | The level of every tournament battle condition at each heat step, by league: | TournamentConditionLevels, TOURNAMENT_HEAT_STEP_WAVES, TOURNAMENT_CONDITION_LEVELS |
 | `data.ts` | Tournaments as the game defines them: | TOURNAMENT_OVERVIEW_FACTS, TOURNAMENT_ENTRY_FACTS, TOURNAMENT_TICKET_FACTS, TOURNAMENT_PROMOTION_FACTS (+27 more) |
 | `index.ts` | Tournament leagues, their brackets, and the heat each tier carries. | — |
 | `types.ts` | The types `data/tournaments/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | TournamentLeague, TournamentHeatLeague, TournamentScheduleSlot, TournamentUnlockRequirement (+9 more) |

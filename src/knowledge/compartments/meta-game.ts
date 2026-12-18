@@ -28,6 +28,7 @@ import {
   computeElsReductionHeatLevel,
   getHeatRampPercent,
   GUARANTEED_ELS_REDUCTION_MAX,
+  tournamentConditionLevelAt,
   TOURNAMENT_HEAT_WAVE_TABLE,
 } from '../../mechanics/battle-conditions/tournament-heat-bc'
 import type { KnowledgeEdge, KnowledgeNode } from '../substrate/types'
@@ -225,6 +226,7 @@ export const META_GAME_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'getHeatEffectivenessPercent',
       'computeElsReductionHeatLevel',
       'computeRandomHeatBcLevel',
+      'tournamentConditionLevelAt',
     ],
     assertions: [
       {
@@ -280,8 +282,13 @@ export const META_GAME_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'The guaranteed Enemy Level Skip Reduction is a CAP, not the value in effect — and in v29 '
       + 'every tournament league cap is 0, so `computeElsReductionHeatLevel` is always 0. Campaign '
       + 'ELS subtract is a different formula (`computeCampaignElsReductionHeatLevel`).',
-      `The resistance-effectiveness ramp still applies to other heat BCs: wave 0 is already `
-      + `${getHeatRampPercent(0, 'Legend')}% heat strength for those, because the table starts at 95.`,
+      'THE THORNS RAMP IS NOT EVERY CONDITION\'S RAMP. Each random condition has levels of its own by league '
+      + `(\`TOURNAMENT_CONDITION_LEVELS\`, game data v30.0.2): Boss's Ultimate goes from `
+      + `${tournamentConditionLevelAt('Legend', "Boss's Ultimate", 0)} to `
+      + `${tournamentConditionLevelAt('Legend', "Boss's Ultimate", 1000)} and Death Defy Down from `
+      + `${tournamentConditionLevelAt('Legend', 'Death Defy Down', 0)} to `
+      + `${tournamentConditionLevelAt('Legend', 'Death Defy Down', 1000)}. Ask \`tournamentConditionLevelAt\` for `
+      + 'the one you mean. They all rise with the wave and hold their last level from wave 1000 on.',
     ],
     sources: [{ ...WIKI_TOURNAMENTS, section: 'Battle Conditions' }, CATALOG_TOURNAMENTS],
   },

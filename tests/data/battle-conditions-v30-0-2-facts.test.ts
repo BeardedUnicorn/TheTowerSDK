@@ -2,10 +2,16 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 import { getTierData } from '../../src/data/tiers/data'
+import { TOURNAMENT_CONDITION_LEVELS, TOURNAMENT_HEAT_STEP_WAVES } from '../../src/data/tournaments/condition-levels.data'
 import { TOURNAMENT_HEAT_PROFILES } from '../../src/data/tournaments/data'
+import type { TournamentLeague } from '../../src/data/tournaments/types'
+import { getBattleConditions } from '../../src/mechanics/battle-conditions/config'
 import {
+  computeBossUltimateHeatFactor,
   computeMoreBossesHeatLevel,
+  computeRandomHeatBcLevel,
   getHeatEffectivenessPercent,
+  tournamentConditionLevelAt,
   tournamentLeagueHasHeat,
   TOURNAMENT_HEAT_WAVE_TABLE,
   TOURNAMENT_THORNS_RESISTANCE_LEVELS,
@@ -83,5 +89,37 @@ describe('battle conditions, as game data v30.0.2 has them', () => {
     for (const league of ['Champion', 'Legend', 'Mythic']) {
       expect(TOURNAMENT_HEAT_WAVE_TABLE.map(row => row.t14), league).toEqual(retention(league))
     }
+  })
+
+  it.each(Object.keys(facts.tournaments))('%s: every condition\'s level on both sides of every heat step', league => {
+    const entries = new Map(facts.tournaments[league]!.map(entry => [named(entry), entry]))
+    expect(TOURNAMENT_HEAT_STEP_WAVES).toEqual([0, ...facts.heatWaves])
+    const problems: string[] = []
+    for (const { name } of facts.conditions) {
+      const entry = entries.get(name)
+      for (const start of [0, ...facts.heatWaves, 2000, 6000]) {
+        for (const wave of [start - 1, start, start + 1].filter(w => w >= 0)) {
+          const step = facts.heatWaves.filter(w => w <= wave).length
+          const want = entry && wave >= entry.activationWave ? ladder(entry)[step]! : 0
+          const got = tournamentConditionLevelAt(league as TournamentLeague, name, wave)
+          if (got !== want) problems.push(`${name} wave ${wave}: ${got} vs ${want}`)
+        }
+      }
+    }
+    expect(problems.slice(0, 5)).toEqual([])
+  })
+
+  it('lists no condition the game does not give a tournament, and none to Copper', () => {
+    const game = new Set(Object.values(facts.tournaments).flat().map(named))
+    expect(new Set(Object.keys(TOURNAMENT_CONDITION_LEVELS))).toEqual(game)
+    for (const name of game) expect(tournamentConditionLevelAt('Copper', name, 1000), name).toBe(0)
+  })
+
+  it('gives the Enemy Stats tool each condition\'s own level, rising with the run', () => {
+    const boss = { name: "Boss's Ultimate" as const, enabled: true, level: 0 }
+    const at = (wave: number) => getBattleConditions(17, true, 'Legend', wave, [boss]).find(row => row.name === boss.name)!.level
+    expect([at(1), at(20), at(500), at(1000), at(5000)]).toEqual([5, 10, 70, 100, 100])
+    expect(computeRandomHeatBcLevel('Legend', 1000, 'Death Defy Down')).toBe(30)
+    expect([computeBossUltimateHeatFactor('Legend', 1), computeBossUltimateHeatFactor('Legend', 1000)]).toEqual([1.05, 2])
   })
 })
