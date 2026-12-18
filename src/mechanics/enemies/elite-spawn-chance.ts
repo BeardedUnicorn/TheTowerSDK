@@ -63,13 +63,23 @@ export function eliteSpawnChanceAtWave(
  * Once a second elite is certain as well the row reads 100% (wiki "Elite Enemies"; Tier 20 wave
  * 4786 panel). No reading covers the waves between a first and a second certain elite, where the
  * wiki has the row at 33%.
+ *
+ * In a tournament the panel still shows the chance of the tier, while the elites that spawn follow the
+ * league's own setup ({@link eliteSpawnChanceAtWave} with `tournament` and `league`): the Gold readings
+ * show 0.33% at wave 430, where the league's chance is 4% (game data v30.0.2).
  */
 export function waveInfoEliteSpawnChancePct(
   tier: number,
   wave: number,
   options: WaveInfoEliteSpawnOptions = {},
 ): number {
-  const { singleSpawnPct, doubleSpawnPct } = eliteSpawnChanceAtWave(tier, wave, options)
+  const { singleSpawnPct, doubleSpawnPct } = eliteSpawnChanceAtWave(tier, wave)
+  if (options.tournament && options.league) {
+    // The panel reads the tier's chances in a tournament too; only the wave it turns to 100% at is the league's.
+    const w = Math.max(1, Math.floor(wave))
+    if (w >= ELITE_SPAWN_SETUPS_BY_LEAGUE[options.league].waves.at(-1)!) return 100
+    return w >= eliteSetup(tier, {}).waves.at(-1)! ? 0 : singleSpawnPct / 3
+  }
   if (singleSpawnPct >= 100 && doubleSpawnPct >= 100) return 100
   return singleSpawnPct / 3
 }

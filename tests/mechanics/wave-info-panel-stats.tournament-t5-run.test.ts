@@ -4,7 +4,7 @@ import battle0207 from '../../fixtures/mechanics/wave-info-panel-tournament-t5-r
 import battle0239 from '../../fixtures/mechanics/wave-info-panel-tournament-t5-readings-2026-12-05T02-39-55.fixtures.json'
 import battle0357 from '../../fixtures/mechanics/wave-info-panel-tournament-t5-readings-2026-12-05T03-57-11.fixtures.json'
 import campaign from '../../fixtures/mechanics/wave-info-panel-t5-readings.fixtures.json'
-import { computeWaveInfoBossWaveInterval, eliteSpawnChanceAtWave, isBossSpawnWave } from '../../src/mechanics/enemies/elite-spawn-chance'
+import { computeWaveInfoBossWaveInterval, eliteSpawnChanceAtWave, isBossSpawnWave, waveInfoEliteSpawnChancePct } from '../../src/mechanics/enemies/elite-spawn-chance'
 import type { EnemyWaveEnemyType } from '../../src/mechanics/enemies/types'
 import {
   computeWaveInfoPanelSummary,
@@ -139,7 +139,9 @@ describe('Wave Info panel, Tier 5+ tournament — what the SDK reproduces, given
       expect(enemySpawnRateCap(r.wave, TIER, GOLD), `wave ${r.wave}`).toBe(r.spawnRate)
       expect(computeWaveInfoPanelSummary(TIER, r.wave, GOLD).spawnRateCap, `wave ${r.wave}`).toBe(r.spawnRate)
     }
-    expect(new Set(ALL.map(r => r.spawnRate))).toEqual(new Set(WAVE_INFO_TOURNAMENT_STATE_ROWS.map(row => row.spawnRate)))
+    // The sprint shows every tenth wave, so a state that begins and ends between two of them is never shown.
+    const rates = new Set(WAVE_INFO_TOURNAMENT_STATE_ROWS.map(row => row.spawnRate))
+    expect([...new Set(ALL.map(r => r.spawnRate))].filter(rate => !rates.has(rate))).toEqual([])
   })
 
   it('the speed of all twelve rows', () => {
@@ -181,10 +183,16 @@ describe('Wave Info panel, Tier 5+ tournament — what the SDK reproduces, given
     expect([...wholeOnly].sort((a, b) => a - b)).toEqual([1])
   })
 
-  it('the elite chance per row: a third of the chart value', () => {
+  it('the elite chance per row: a third of the tier\'s chance, not the league\'s', () => {
+    // The panel reads the tier's setup in a tournament too; the elites that spawn follow the league's
+    // (game data v30.0.2). So the league's chance is above what these readings show.
+    let above = 0
     for (const r of ALL) {
-      expect(Math.floor(eliteSpawnChanceAtWave(TIER, r.wave).singleSpawnPct / 3), `wave ${r.wave}`).toBe(Math.floor(r.eliteEach))
+      const shown = waveInfoEliteSpawnChancePct(TIER, r.wave, GOLD)
+      expect(Math.abs(shown - r.eliteEach), `wave ${r.wave}`).toBeLessThan(0.01)
+      if (eliteSpawnChanceAtWave(TIER, r.wave, GOLD).singleSpawnPct / 3 > r.eliteEach + 0.01) above += 1
     }
+    expect(above).toBeGreaterThan(100)
   })
 
   it('the boss waves after the Intro Sprint: More Bosses\' eight', () => {
@@ -205,9 +213,9 @@ describe('Wave Info panel, Tier 5+ tournament — what the SDK reproduces, given
 })
 
 describe('Wave Info panel, Tier 5+ tournament — what the league decides', () => {
-  it('only Gold was read: with no league, another, or no tournament, the panel functions give the tier\'s', () => {
+  it('needs a tournament and its league: with either missing, the panel functions give the tier\'s', () => {
     expect(isWaveInfoTournamentMeasured(GOLD)).toBe(true)
-    for (const other of [{ tournament: true }, { tournament: true, league: 'Platinum' }, { tournament: false, league: 'Gold' }] as const) {
+    for (const other of [{ tournament: true }, { tournament: true, league: null }, { tournament: false, league: 'Gold' }] as const) {
       expect(isWaveInfoTournamentMeasured(other)).toBe(false)
       expect(enemySpawnRateCap(250, TIER, other)).toBe(enemySpawnRateCap(250, TIER))
       expect(waveInfoSpawnChances(TIER, 250, other)).toEqual(waveInfoSpawnChances(TIER, 250))

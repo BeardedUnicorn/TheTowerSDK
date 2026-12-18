@@ -858,7 +858,9 @@ disambiguation:
       + 'chart double figure as "of the elites that spawn, this fraction are pairs" double-counts.',
       'A TOURNAMENT HAS ITS OWN SETUP, BY LEAGUE, not the tier\'s: Copper\'s first threshold is wave 500 '
       + 'like Tier 1, Gold\'s 215 (game data v30.0.2). Pass `tournament` and `league` to '
-      + '`eliteSpawnChanceAtWave`; without them a tournament run reads the tier\'s chances.',
+      + '`eliteSpawnChanceAtWave`; without them a tournament run reads the tier\'s chances. THE WAVE INFO '
+      + 'PANEL DOES NOT SHOW IT: in a tournament its elite rows still give the tier\'s chance (Gold, wave '
+      + '430: 0.33% shown, 4% in play), so do not read a league\'s elite rate off the panel.',
     ],
     implementedBy: [
       'ELITE_SPAWN_CHANCE_TIER_RATIO',
