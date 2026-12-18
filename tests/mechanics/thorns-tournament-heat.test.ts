@@ -77,18 +77,20 @@ describe('thorns reads tournament heat as an interval table', () => {
     const wave = 800
     expect(getHeatEffectivenessPercent(wave, 'Silver')).not.toBe(getHeatEffectivenessPercent(wave, 'Gold'))
 
-    /* t11 is Silver's column, t14 is Gold's; the thorns options must follow the same split. */
+    /* t11 is Silver's ladder and t14 Gold's (each league has its own, game data v30.0.2); the thorns options follow. */
     expect(hitsAtWave(wave, 't11')).not.toBe(hitsAtWave(wave, 't14'))
   })
 
-  it('treats t17 as Legend, which reads the same column as Gold', () => {
+  it('treats t17 as Legend, which has its own ladder, not Gold\'s', () => {
     /*
-     * T17 is Legend's tier base, and Legend is a Gold-and-above league. It has no column of its
-     * own and must not get one invented for it -- the oracle records that these labels name
-     * LEAGUES, not tiers.
+     * T17 is Legend's tier base. The labels name LEAGUES, not tiers, and in game data v30.0.2 Gold and
+     * Legend have different Thorns Resistance ladders (Gold 2%, Legend 5% at wave 0), so their thorns
+     * effectiveness differs from the start of a run.
      */
+    expect(getHeatEffectivenessPercent(0, 'Legend')).toBe(95)
+    expect(getHeatEffectivenessPercent(0, 'Gold')).toBe(98)
     for (const wave of [0, 137, 400, 999]) {
-      expect(hitsAtWave(wave, 't17'), `wave ${wave}`).toBe(hitsAtWave(wave, 't14'))
+      expect(getHeatEffectivenessPercent(wave, 'Legend'), `wave ${wave}`).toBeLessThan(getHeatEffectivenessPercent(wave, 'Gold'))
     }
   })
 

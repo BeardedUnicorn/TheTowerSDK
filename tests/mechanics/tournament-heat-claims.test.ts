@@ -46,7 +46,10 @@ describe('the ramp is the complement of the table, not the table', () => {
      */
     expect(getHeatEffectivenessPercent(1000, 'Silver'))
       .not.toBe(getHeatEffectivenessPercent(1000, 'Gold'))
+    // Each league has its own ladder (game data v30.0.2); Champion, Legend and Mythic share one.
     expect(getHeatEffectivenessPercent(1000, 'Gold'))
+      .not.toBe(getHeatEffectivenessPercent(1000, 'Legend'))
+    expect(getHeatEffectivenessPercent(1000, 'Champion'))
       .toBe(getHeatEffectivenessPercent(1000, 'Legend'))
   })
 
@@ -111,7 +114,7 @@ describe('More Bosses is overheat, so it does not ramp', () => {
   it('matches the boss interval it is derived from', () => {
     for (const profile of TOURNAMENT_HEAT_PROFILES) {
       expect(computeMoreBossesHeatLevel(profile.league), profile.league)
-        .toBe(11 - profile.moreBossesEveryWaves)
+        .toBe(10 - profile.moreBossesEveryWaves)
     }
   })
 
@@ -121,7 +124,7 @@ describe('More Bosses is overheat, so it does not ramp', () => {
     expect(mythic!.moreBossesEveryWaves).toBe(4)
     expect(mythic!.randomBattleConditionCount).toBe(6)
     expect(mythic!.hasHeat).toBe(true)
-    expect(computeMoreBossesHeatLevel('Mythic')).toBe(7)
+    expect(computeMoreBossesHeatLevel('Mythic')).toBe(6)
     expect(getHeatEffectivenessPercent(1000, 'Mythic'))
       .toBe(getHeatEffectivenessPercent(1000, 'Legend'))
   })

@@ -1,0 +1,4412 @@
+{
+  "gameVersion": "v30.0.2",
+  "build": 1330,
+  "dataVersion": 37,
+  "checkedAt": "2026-12-18",
+  "note": "The battle conditions of game data v30.0.2 (build 1330). conditions[] is every condition by its index, with the game's English name and description ({0} is the value). tiers maps a tier to the conditions it always has and tournaments maps a league to the conditions its tournaments have. Each entry is a condition index, the wave it starts at, whether the game lists it under Overheat, and its level at each heat step: one level when it never changes, else levels[i] from heat step 0 at wave 0 to step i at heatWaves[i-1]. A level is the number the condition is set to (a percentage for the resistances, a count for More Bosses); the effect it has is each condition's own formula.",
+  "conditions": [
+    {
+      "index": 0,
+      "name": "Orb Resistance",
+      "description": "Instead of destroying enemies, orbs deal {0} enemy health as damage"
+    },
+    {
+      "index": 1,
+      "name": "Death Ray Resistance",
+      "description": "Instead of destroying enemies, death ray deals {0} enemy health as damage"
+    },
+    {
+      "index": 2,
+      "name": "Thorns Resistance",
+      "description": "Thorns deal {0} of normal damage"
+    },
+    {
+      "index": 3,
+      "name": "Knockback Resistance",
+      "description": "Knockback force applied to enemies is reduced to {0}"
+    },
+    {
+      "index": 4,
+      "name": "Enemy Speed",
+      "description": "Enemies move {0} faster"
+    },
+    {
+      "index": 5,
+      "name": "Armored Enemies",
+      "description": "Enemies block the first {0} hits"
+    },
+    {
+      "index": 6,
+      "name": "Enemy Attack Speed",
+      "description": "Enemy attack speed is increased by {0}"
+    },
+    {
+      "index": 7,
+      "name": "More Enemies",
+      "description": null
+    },
+    {
+      "index": 8,
+      "name": "Plasma Cannon Resistance",
+      "description": "Plasma cannon deals {0} of normal damage"
+    },
+    {
+      "index": 9,
+      "name": "One Enemy Type",
+      "description": null
+    },
+    {
+      "index": 10,
+      "name": "Wave Jumps",
+      "description": "Waves go up by {0} instead of 1"
+    },
+    {
+      "index": 11,
+      "name": "More Bosses",
+      "description": "Bosses spawn every {0} waves instead of 10"
+    },
+    {
+      "index": 12,
+      "name": "Energy Shields Down",
+      "description": "Energy Shield recharge time is increased by {0}"
+    },
+    {
+      "index": 13,
+      "name": "Death Defy Down",
+      "description": "Death Defy chance is reduced by {0}"
+    },
+    {
+      "index": 14,
+      "name": "Protector's Ultimate",
+      "description": "Protector shields give knockback, shockwave, and black hole damage immunity ({0}s Duration / 300s Cooldown)"
+    },
+    {
+      "index": 15,
+      "name": "Tank's Ultimate",
+      "description": "Tanks behave like bosses but stop moving once inside tower range ({0}s Duration / 300s Cooldown)"
+    },
+    {
+      "index": 16,
+      "name": "Elite's Ultimate",
+      "description": "Ray shoots twice. Scatter splits once more. Vampire drains faster."
+    },
+    {
+      "index": 17,
+      "name": "Ultimate Weapon Durations",
+      "description": "Reduce the durations of Chrono Field, Golden Tower, Poison Swamp, and Black Hole by {0}s"
+    },
+    {
+      "index": 18,
+      "name": "Boss's Ultimate",
+      "description": "Bosses receive a boost of health when they spawn, overhealing them by {0}"
+    },
+    {
+      "index": 19,
+      "name": "Basic's Ultimate",
+      "description": "Basics have a chance to spawn as different enemies ({0} fast, {1} tank, {2} ranged, {3} boss, {4} protector)"
+    },
+    {
+      "index": 20,
+      "name": "Fast's Ultimate",
+      "description": "Fasts buff up to {0} nearby enemies to match their speed"
+    },
+    {
+      "index": 21,
+      "name": "Ranged Ultimate",
+      "description": "Ranged enemies' projectiles disable the tower from firing for {0}s"
+    },
+    {
+      "index": 22,
+      "name": "Skip Reduction - Subtract",
+      "description": "Enemy health and attack level skip chances are decreased by {0}"
+    },
+    {
+      "index": 23,
+      "name": "Ray's Ultimate",
+      "description": "Ray shoots {0} faster"
+    },
+    {
+      "index": 24,
+      "name": "Scatter's Ultimate",
+      "description": "Scatter children have {0} more health"
+    },
+    {
+      "index": 25,
+      "name": "Vampire's Ultimate",
+      "description": "Vampires drain {0} faster"
+    },
+    {
+      "index": 26,
+      "name": "Mass Enforcement",
+      "description": "Surviving enemies mass increases by {0} per wave they are alive"
+    },
+    {
+      "index": 27,
+      "name": "Skip Decay",
+      "description": "Enemy health and attack level skip chances are reduced by {0} every {1} waves"
+    },
+    {
+      "index": 28,
+      "name": "Skip Reduction - Multiply",
+      "description": "Enemy health and attack level skip chances are multiplied by {0}"
+    },
+    {
+      "index": 29,
+      "name": "Damage Decay",
+      "description": "Tower damage is reduced by {0} levels every 10 waves"
+    },
+    {
+      "index": 30,
+      "name": "Health Decay",
+      "description": "Tower health is reduced by {0} levels every 10 waves"
+    },
+    {
+      "index": 31,
+      "name": "More Fleets",
+      "description": "An additional Fleet spawns every {0} waves"
+    },
+    {
+      "index": 32,
+      "name": "More Elites",
+      "description": "An additional Elite spawns every {0} waves"
+    },
+    {
+      "index": 33,
+      "name": "Saboteur's Ultimate",
+      "description": "Saboteur has a {0}% chance to attack through the Wall."
+    },
+    {
+      "index": 34,
+      "name": "Commander's Ultimate",
+      "description": "On Pulse: Commanders lower Attack and Health of the Tower by 1 for the remainder of the run [{0}s Duration / {1}s Cooldown]."
+    },
+    {
+      "index": 35,
+      "name": "Overcharge's Ultimate",
+      "description": null
+    }
+  ],
+  "heatWaves": [
+    20,
+    40,
+    60,
+    80,
+    100,
+    150,
+    200,
+    250,
+    300,
+    350,
+    400,
+    450,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000
+  ],
+  "heatLevels": 19,
+  "tiers": {
+    "1": [
+      {
+        "condition": 27,
+        "activationWave": 15000,
+        "overheat": true,
+        "level": 100
+      },
+      {
+        "condition": 31,
+        "activationWave": 15000,
+        "overheat": true,
+        "level": 1
+      }
+    ],
+    "2": [
+      {
+        "condition": 27,
+        "activationWave": 14750,
+        "overheat": true,
+        "level": 100
+      },
+      {
+        "condition": 31,
+        "activationWave": 14750,
+        "overheat": true,
+        "level": 1
+      }
+    ],
+    "3": [
+      {
+        "condition": 27,
+        "activationWave": 14500,
+        "overheat": true,
+        "level": 100
+      },
+      {
+        "condition": 31,
+        "activationWave": 14500,
+        "overheat": true,
+        "level": 1
+      }
+    ],
+    "4": [
+      {
+        "condition": 27,
+        "activationWave": 14250,
+        "overheat": true,
+        "level": 100
+      },
+      {
+        "condition": 31,
+        "activationWave": 14250,
+        "overheat": true,
+        "level": 1
+      }
+    ],
+    "5": [
+      {
+        "condition": 27,
+        "activationWave": 14000,
+        "overheat": true,
+        "level": 100
+      },
+      {
+        "condition": 31,
+        "activationWave": 14000,
+        "overheat": true,
+        "level": 1
+      }
+    ],
+    "6": [
+      {
+        "condition": 27,
+        "activationWave": 13750,
+        "overheat": true,
+        "level": 100
+      },
+      {
+        "condition": 31,
+        "activationWave": 13750,
+        "overheat": true,
+        "level": 1
+      }
+    ],
+    "7": [
+      {
+        "condition": 27,
+        "activationWave": 13500,
+        "overheat": true,
+        "level": 100
+      },
+      {
+        "condition": 31,
+        "activationWave": 13500,
+        "overheat": true,
+        "level": 1
+      }
+    ],
+    "8": [
+      {
+        "condition": 27,
+        "activationWave": 13250,
+        "overheat": true,
+        "level": 100
+      },
+      {
+        "condition": 31,
+        "activationWave": 13250,
+        "overheat": true,
+        "level": 1
+      }
+    ],
+    "9": [
+      {
+        "condition": 27,
+        "activationWave": 13000,
+        "overheat": true,
+        "level": 100
+      },
+      {
+        "condition": 31,
+        "activationWave": 13000,
+        "overheat": true,
+        "level": 1
+      }
+    ],
+    "10": [
+      {
+        "condition": 27,
+        "activationWave": 12750,
+        "overheat": true,
+        "level": 100
+      },
+      {
+        "condition": 31,
+        "activationWave": 12750,
+        "overheat": true,
+        "level": 1
+      }
+    ],
+    "11": [
+      {
+        "condition": 27,
+        "activationWave": 12500,
+        "overheat": true,
+        "level": 100
+      },
+      {
+        "condition": 31,
+        "activationWave": 12500,
+        "overheat": true,
+        "level": 1
+      }
+    ],
+    "12": [
+      {
+        "condition": 27,
+        "activationWave": 12250,
+        "overheat": true,
+        "level": 100
+      },
+      {
+        "condition": 31,
+        "activationWave": 12250,
+        "overheat": true,
+        "level": 1
+      }
+    ],
+    "13": [
+      {
+        "condition": 27,
+        "activationWave": 12000,
+        "overheat": true,
+        "level": 100
+      },
+      {
+        "condition": 31,
+        "activationWave": 12000,
+        "overheat": true,
+        "level": 1
+      }
+    ],
+    "14": [
+      {
+        "condition": 0,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 50
+      },
+      {
+        "condition": 1,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 50
+      },
+      {
+        "condition": 2,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 20
+      },
+      {
+        "condition": 8,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 20
+      },
+      {
+        "condition": 22,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 5
+      },
+      {
+        "condition": 11,
+        "activationWave": 1,
+        "overheat": true,
+        "level": 1
+      },
+      {
+        "condition": 27,
+        "activationWave": 11750,
+        "overheat": true,
+        "level": 100
+      },
+      {
+        "condition": 31,
+        "activationWave": 11750,
+        "overheat": true,
+        "level": 1
+      }
+    ],
+    "15": [
+      {
+        "condition": 0,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 60
+      },
+      {
+        "condition": 1,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 60
+      },
+      {
+        "condition": 2,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 30
+      },
+      {
+        "condition": 3,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 40
+      },
+      {
+        "condition": 5,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 10
+      },
+      {
+        "condition": 8,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 30
+      },
+      {
+        "condition": 22,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 10
+      },
+      {
+        "condition": 11,
+        "activationWave": 1,
+        "overheat": true,
+        "level": 2
+      },
+      {
+        "condition": 27,
+        "activationWave": 11500,
+        "overheat": true,
+        "level": 100
+      },
+      {
+        "condition": 31,
+        "activationWave": 11500,
+        "overheat": true,
+        "level": 1
+      }
+    ],
+    "16": [
+      {
+        "condition": 0,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 70
+      },
+      {
+        "condition": 1,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 70
+      },
+      {
+        "condition": 2,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 40
+      },
+      {
+        "condition": 3,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 50
+      },
+      {
+        "condition": 5,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 20
+      },
+      {
+        "condition": 8,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 40
+      },
+      {
+        "condition": 14,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 20
+      },
+      {
+        "condition": 22,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 15
+      },
+      {
+        "condition": 11,
+        "activationWave": 1,
+        "overheat": true,
+        "level": 3
+      },
+      {
+        "condition": 27,
+        "activationWave": 11250,
+        "overheat": true,
+        "level": 100
+      },
+      {
+        "condition": 31,
+        "activationWave": 11250,
+        "overheat": true,
+        "level": 1
+      }
+    ],
+    "17": [
+      {
+        "condition": 0,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 80
+      },
+      {
+        "condition": 1,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 80
+      },
+      {
+        "condition": 2,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 50
+      },
+      {
+        "condition": 3,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 60
+      },
+      {
+        "condition": 5,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 30
+      },
+      {
+        "condition": 8,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 50
+      },
+      {
+        "condition": 14,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 35
+      },
+      {
+        "condition": 15,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 20
+      },
+      {
+        "condition": 22,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 20
+      },
+      {
+        "condition": 11,
+        "activationWave": 1,
+        "overheat": true,
+        "level": 4
+      },
+      {
+        "condition": 27,
+        "activationWave": 11000,
+        "overheat": true,
+        "level": 100
+      },
+      {
+        "condition": 31,
+        "activationWave": 11000,
+        "overheat": true,
+        "level": 1
+      }
+    ],
+    "18": [
+      {
+        "condition": 0,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 90
+      },
+      {
+        "condition": 1,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 90
+      },
+      {
+        "condition": 2,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 60
+      },
+      {
+        "condition": 3,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 70
+      },
+      {
+        "condition": 5,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 40
+      },
+      {
+        "condition": 8,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 60
+      },
+      {
+        "condition": 14,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 50
+      },
+      {
+        "condition": 15,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 35
+      },
+      {
+        "condition": 23,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 20
+      },
+      {
+        "condition": 22,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 25
+      },
+      {
+        "condition": 24,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 20
+      },
+      {
+        "condition": 25,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 20
+      },
+      {
+        "condition": 11,
+        "activationWave": 1,
+        "overheat": true,
+        "level": 5
+      },
+      {
+        "condition": 27,
+        "activationWave": 10750,
+        "overheat": true,
+        "level": 100
+      },
+      {
+        "condition": 31,
+        "activationWave": 10750,
+        "overheat": true,
+        "level": 1
+      }
+    ],
+    "19": [
+      {
+        "condition": 0,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 1,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 2,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 70
+      },
+      {
+        "condition": 3,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 80
+      },
+      {
+        "condition": 5,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 50
+      },
+      {
+        "condition": 8,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 70
+      },
+      {
+        "condition": 14,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 65
+      },
+      {
+        "condition": 15,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 50
+      },
+      {
+        "condition": 22,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 40
+      },
+      {
+        "condition": 23,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 35
+      },
+      {
+        "condition": 24,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 35
+      },
+      {
+        "condition": 25,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 35
+      },
+      {
+        "condition": 20,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 20
+      },
+      {
+        "condition": 11,
+        "activationWave": 1,
+        "overheat": true,
+        "level": 5
+      },
+      {
+        "condition": 27,
+        "activationWave": 10500,
+        "overheat": true,
+        "level": 100
+      },
+      {
+        "condition": 31,
+        "activationWave": 10500,
+        "overheat": true,
+        "level": 1
+      }
+    ],
+    "20": [
+      {
+        "condition": 0,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 1,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 2,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 80
+      },
+      {
+        "condition": 3,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 90
+      },
+      {
+        "condition": 5,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 60
+      },
+      {
+        "condition": 8,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 80
+      },
+      {
+        "condition": 22,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 55
+      },
+      {
+        "condition": 14,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 80
+      },
+      {
+        "condition": 15,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 65
+      },
+      {
+        "condition": 23,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 50
+      },
+      {
+        "condition": 24,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 50
+      },
+      {
+        "condition": 25,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 50
+      },
+      {
+        "condition": 20,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 35
+      },
+      {
+        "condition": 18,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 20
+      },
+      {
+        "condition": 11,
+        "activationWave": 1,
+        "overheat": true,
+        "level": 5
+      },
+      {
+        "condition": 27,
+        "activationWave": 10250,
+        "overheat": true,
+        "level": 100
+      },
+      {
+        "condition": 31,
+        "activationWave": 10250,
+        "overheat": true,
+        "level": 1
+      }
+    ],
+    "21": [
+      {
+        "condition": 0,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 1,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 2,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 90
+      },
+      {
+        "condition": 3,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 5,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 70
+      },
+      {
+        "condition": 8,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 90
+      },
+      {
+        "condition": 22,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 70
+      },
+      {
+        "condition": 14,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 15,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 80
+      },
+      {
+        "condition": 23,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 65
+      },
+      {
+        "condition": 24,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 65
+      },
+      {
+        "condition": 25,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 65
+      },
+      {
+        "condition": 20,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 50
+      },
+      {
+        "condition": 18,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 35
+      },
+      {
+        "condition": 26,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 25
+      },
+      {
+        "condition": 11,
+        "activationWave": 1,
+        "overheat": true,
+        "level": 5
+      },
+      {
+        "condition": 27,
+        "activationWave": 10000,
+        "overheat": true,
+        "level": 100
+      },
+      {
+        "condition": 31,
+        "activationWave": 10000,
+        "overheat": true,
+        "level": 1
+      }
+    ],
+    "22": [
+      {
+        "condition": 0,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 1,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 2,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 3,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 5,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 80
+      },
+      {
+        "condition": 8,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 22,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 75
+      },
+      {
+        "condition": 14,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 15,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 23,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 80
+      },
+      {
+        "condition": 24,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 80
+      },
+      {
+        "condition": 25,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 80
+      },
+      {
+        "condition": 20,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 65
+      },
+      {
+        "condition": 18,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 50
+      },
+      {
+        "condition": 26,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 35
+      },
+      {
+        "condition": 11,
+        "activationWave": 1,
+        "overheat": true,
+        "level": 5
+      },
+      {
+        "condition": 27,
+        "activationWave": 10000,
+        "overheat": true,
+        "level": 100
+      },
+      {
+        "condition": 31,
+        "activationWave": 10000,
+        "overheat": true,
+        "level": 1
+      },
+      {
+        "condition": 33,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 20
+      }
+    ],
+    "23": [
+      {
+        "condition": 0,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 1,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 2,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 3,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 5,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 90
+      },
+      {
+        "condition": 8,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 22,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 80
+      },
+      {
+        "condition": 14,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 15,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 23,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 24,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 25,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 20,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 80
+      },
+      {
+        "condition": 18,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 65
+      },
+      {
+        "condition": 26,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 50
+      },
+      {
+        "condition": 11,
+        "activationWave": 1,
+        "overheat": true,
+        "level": 5
+      },
+      {
+        "condition": 27,
+        "activationWave": 10000,
+        "overheat": true,
+        "level": 100
+      },
+      {
+        "condition": 31,
+        "activationWave": 10000,
+        "overheat": true,
+        "level": 1
+      },
+      {
+        "condition": 33,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 35
+      },
+      {
+        "condition": 34,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 20
+      }
+    ],
+    "24": [
+      {
+        "condition": 0,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 1,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 2,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 3,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 5,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 8,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 22,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 85
+      },
+      {
+        "condition": 14,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 15,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 23,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 24,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 25,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 20,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 95
+      },
+      {
+        "condition": 18,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 80
+      },
+      {
+        "condition": 26,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 65
+      },
+      {
+        "condition": 11,
+        "activationWave": 1,
+        "overheat": true,
+        "level": 5
+      },
+      {
+        "condition": 27,
+        "activationWave": 10000,
+        "overheat": true,
+        "level": 100
+      },
+      {
+        "condition": 31,
+        "activationWave": 10000,
+        "overheat": true,
+        "level": 1
+      },
+      {
+        "condition": 33,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 50
+      },
+      {
+        "condition": 34,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 35
+      },
+      {
+        "condition": 35,
+        "activationWave": 1,
+        "overheat": false,
+        "level": 20
+      }
+    ]
+  },
+  "tournaments": {
+    "Silver": [
+      {
+        "condition": 0,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          20,
+          30,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          82,
+          84,
+          86,
+          88,
+          90,
+          95
+        ]
+      },
+      {
+        "condition": 1,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          99
+        ]
+      },
+      {
+        "condition": 2,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          2,
+          3,
+          4,
+          5,
+          10,
+          15,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30,
+          32,
+          34,
+          36,
+          40,
+          45,
+          50,
+          60
+        ]
+      },
+      {
+        "condition": 3,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          2,
+          3,
+          4,
+          5,
+          10,
+          15,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30,
+          32,
+          34,
+          36,
+          40,
+          45,
+          50,
+          60
+        ]
+      },
+      {
+        "condition": 4,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          99
+        ]
+      },
+      {
+        "condition": 5,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          15,
+          20
+        ]
+      },
+      {
+        "condition": 6,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 7,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 8,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          2,
+          3,
+          4,
+          5,
+          10,
+          15,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30,
+          32,
+          34,
+          36,
+          40,
+          45,
+          50,
+          60
+        ]
+      },
+      {
+        "condition": 12,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 13,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30
+        ]
+      },
+      {
+        "condition": 14,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 15,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 17,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4,
+          4,
+          5,
+          5,
+          6,
+          6,
+          7,
+          7,
+          8,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "condition": 18,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 19,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 20,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 21,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 11,
+        "activationWave": 0,
+        "overheat": true,
+        "level": 1
+      }
+    ],
+    "Gold": [
+      {
+        "condition": 0,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          20,
+          30,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          82,
+          84,
+          86,
+          88,
+          90,
+          95
+        ]
+      },
+      {
+        "condition": 1,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          99
+        ]
+      },
+      {
+        "condition": 2,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          2,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          32,
+          34,
+          36,
+          38,
+          40,
+          42,
+          44,
+          46,
+          50,
+          55,
+          60,
+          70
+        ]
+      },
+      {
+        "condition": 3,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          2,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          32,
+          34,
+          36,
+          38,
+          40,
+          42,
+          44,
+          46,
+          50,
+          55,
+          60,
+          70
+        ]
+      },
+      {
+        "condition": 4,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          99
+        ]
+      },
+      {
+        "condition": 5,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          25,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "condition": 6,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 7,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 8,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          2,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          32,
+          34,
+          36,
+          38,
+          40,
+          42,
+          44,
+          46,
+          50,
+          55,
+          60,
+          70
+        ]
+      },
+      {
+        "condition": 12,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 13,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30
+        ]
+      },
+      {
+        "condition": 14,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 15,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 17,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4,
+          4,
+          5,
+          5,
+          6,
+          6,
+          7,
+          7,
+          8,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "condition": 18,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 19,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 20,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 21,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 11,
+        "activationWave": 0,
+        "overheat": true,
+        "level": 2
+      },
+      {
+        "condition": 27,
+        "activationWave": 0,
+        "overheat": true,
+        "level": 20
+      },
+      {
+        "condition": 28,
+        "activationWave": 0,
+        "overheat": true,
+        "level": 10
+      }
+    ],
+    "Platinum": [
+      {
+        "condition": 0,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          10,
+          25,
+          50,
+          55,
+          65,
+          70,
+          75,
+          80,
+          82,
+          84,
+          86,
+          88,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96
+        ]
+      },
+      {
+        "condition": 1,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          99
+        ]
+      },
+      {
+        "condition": 2,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          20,
+          25,
+          30,
+          35,
+          40,
+          42,
+          44,
+          46,
+          48,
+          50,
+          52,
+          54,
+          56,
+          60,
+          65,
+          70,
+          80
+        ]
+      },
+      {
+        "condition": 3,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          20,
+          25,
+          30,
+          35,
+          40,
+          42,
+          44,
+          46,
+          48,
+          50,
+          52,
+          54,
+          56,
+          60,
+          65,
+          70,
+          80
+        ]
+      },
+      {
+        "condition": 4,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          99
+        ]
+      },
+      {
+        "condition": 5,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          60
+        ]
+      },
+      {
+        "condition": 6,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 7,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 8,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          20,
+          25,
+          30,
+          35,
+          40,
+          42,
+          44,
+          46,
+          48,
+          50,
+          52,
+          54,
+          56,
+          60,
+          65,
+          70,
+          80
+        ]
+      },
+      {
+        "condition": 12,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 13,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30
+        ]
+      },
+      {
+        "condition": 14,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 15,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 17,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4,
+          4,
+          5,
+          5,
+          6,
+          6,
+          7,
+          7,
+          8,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "condition": 18,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 19,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 20,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 21,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 11,
+        "activationWave": 0,
+        "overheat": true,
+        "level": 3
+      },
+      {
+        "condition": 27,
+        "activationWave": 0,
+        "overheat": true,
+        "level": 40
+      },
+      {
+        "condition": 28,
+        "activationWave": 0,
+        "overheat": true,
+        "level": 25
+      }
+    ],
+    "Champion": [
+      {
+        "condition": 0,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          10,
+          25,
+          50,
+          60,
+          70,
+          80,
+          83,
+          86,
+          88,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ]
+      },
+      {
+        "condition": 1,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          10,
+          20,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          93,
+          96,
+          98,
+          99
+        ]
+      },
+      {
+        "condition": 2,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          20,
+          25,
+          30,
+          35,
+          40,
+          42,
+          44,
+          46,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          95
+        ]
+      },
+      {
+        "condition": 3,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          20,
+          25,
+          30,
+          35,
+          40,
+          42,
+          44,
+          46,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          95
+        ]
+      },
+      {
+        "condition": 4,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          10,
+          20,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          93,
+          96,
+          98,
+          99
+        ]
+      },
+      {
+        "condition": 5,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          2,
+          3,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 6,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 7,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 8,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          20,
+          25,
+          30,
+          35,
+          40,
+          42,
+          44,
+          46,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          95
+        ]
+      },
+      {
+        "condition": 12,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 13,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30
+        ]
+      },
+      {
+        "condition": 14,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 15,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 17,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4,
+          4,
+          5,
+          5,
+          6,
+          6,
+          7,
+          7,
+          8,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "condition": 18,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 19,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 20,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 21,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 11,
+        "activationWave": 0,
+        "overheat": true,
+        "level": 4
+      },
+      {
+        "condition": 27,
+        "activationWave": 0,
+        "overheat": true,
+        "level": 60
+      },
+      {
+        "condition": 28,
+        "activationWave": 0,
+        "overheat": true,
+        "level": 40
+      }
+    ],
+    "Legend": [
+      {
+        "condition": 0,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          10,
+          25,
+          50,
+          60,
+          70,
+          80,
+          83,
+          86,
+          88,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ]
+      },
+      {
+        "condition": 1,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          10,
+          20,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          93,
+          96,
+          98,
+          99
+        ]
+      },
+      {
+        "condition": 2,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          20,
+          25,
+          30,
+          35,
+          40,
+          42,
+          44,
+          46,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          95
+        ]
+      },
+      {
+        "condition": 3,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          20,
+          25,
+          30,
+          35,
+          40,
+          42,
+          44,
+          46,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          95
+        ]
+      },
+      {
+        "condition": 4,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          10,
+          20,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          93,
+          96,
+          98,
+          99
+        ]
+      },
+      {
+        "condition": 5,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          2,
+          3,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 6,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 7,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 8,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          20,
+          25,
+          30,
+          35,
+          40,
+          42,
+          44,
+          46,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          95
+        ]
+      },
+      {
+        "condition": 12,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 13,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30
+        ]
+      },
+      {
+        "condition": 14,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 15,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 17,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4,
+          4,
+          5,
+          5,
+          6,
+          6,
+          7,
+          7,
+          8,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "condition": 18,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 19,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 20,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 21,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 26,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 11,
+        "activationWave": 0,
+        "overheat": true,
+        "level": 5
+      },
+      {
+        "condition": 27,
+        "activationWave": 0,
+        "overheat": true,
+        "level": 80
+      },
+      {
+        "condition": 28,
+        "activationWave": 0,
+        "overheat": true,
+        "level": 55
+      },
+      {
+        "condition": 31,
+        "activationWave": 1000,
+        "overheat": true,
+        "level": 1
+      },
+      {
+        "condition": 32,
+        "activationWave": 2000,
+        "overheat": true,
+        "level": 96
+      }
+    ],
+    "Mythic": [
+      {
+        "condition": 0,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          10,
+          25,
+          50,
+          60,
+          70,
+          80,
+          83,
+          86,
+          88,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ]
+      },
+      {
+        "condition": 1,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          10,
+          20,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          93,
+          96,
+          98,
+          99
+        ]
+      },
+      {
+        "condition": 2,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          20,
+          25,
+          30,
+          35,
+          40,
+          42,
+          44,
+          46,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          95
+        ]
+      },
+      {
+        "condition": 3,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          20,
+          25,
+          30,
+          35,
+          40,
+          42,
+          44,
+          46,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          95
+        ]
+      },
+      {
+        "condition": 4,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          10,
+          20,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          93,
+          96,
+          98,
+          99
+        ]
+      },
+      {
+        "condition": 5,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          2,
+          3,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 6,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 7,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 8,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          20,
+          25,
+          30,
+          35,
+          40,
+          42,
+          44,
+          46,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          95
+        ]
+      },
+      {
+        "condition": 12,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 13,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30
+        ]
+      },
+      {
+        "condition": 14,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 15,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 17,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4,
+          4,
+          5,
+          5,
+          6,
+          6,
+          7,
+          7,
+          8,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "condition": 18,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 19,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 20,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 21,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          100
+        ]
+      },
+      {
+        "condition": 26,
+        "activationWave": 0,
+        "overheat": false,
+        "levels": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ]
+      },
+      {
+        "condition": 11,
+        "activationWave": 0,
+        "overheat": true,
+        "level": 6
+      },
+      {
+        "condition": 27,
+        "activationWave": 0,
+        "overheat": true,
+        "level": 85
+      },
+      {
+        "condition": 28,
+        "activationWave": 0,
+        "overheat": true,
+        "level": 70
+      },
+      {
+        "condition": 31,
+        "activationWave": 500,
+        "overheat": true,
+        "level": 1
+      },
+      {
+        "condition": 32,
+        "activationWave": 1000,
+        "overheat": true,
+        "level": 96
+      }
+    ]
+  }
+}

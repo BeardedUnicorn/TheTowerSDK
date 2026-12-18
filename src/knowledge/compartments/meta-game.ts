@@ -259,8 +259,10 @@ export const META_GAME_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       + 'strength is its complement, `getHeatRampPercent`. Reading the table as heat gives every '
       + 'answer backwards, and both readings produce a plausible curve.',
       'The two columns are named `t11` and `t14`, which reads as tiers 11 and 14. They are not '
-      + 'tiers. The column is chosen by LEAGUE: Silver uses `t11`, Gold and above use `t14`. A '
-      + 'tier-based selection is wrong for every tournament run.',
+      + 'tiers: `t11` is Platinum\'s resistance ladder and `t14` the one Champion, Legend and Mythic '
+      + 'share. Silver and Gold each have their own (game data v30.0.2), so '
+      + '`getHeatEffectivenessPercent` reads every league from `TOURNAMENT_THORNS_RESISTANCE_LEVELS`. '
+      + 'A tier-based selection, or one column for every league above Silver, is wrong.',
       'Copper has no heat at all, so every heat function returns its neutral value there, and the '
       + 'neutral value is not the same everywhere. `computeElsReductionHeatLevel` returns 0 but '
       + '`computeBossUltimateHeatFactor` returns 1, because one is additive and the other a '
