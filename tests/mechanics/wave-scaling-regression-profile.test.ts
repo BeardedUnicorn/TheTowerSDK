@@ -32,14 +32,10 @@ describe('wave-scaling-regression-profile coefficients', () => {
     expect(REGRESSION_DAMAGE_PROFILE).toEqual(WAVE_FORMULA.damage)
   })
 
-  it('extends tier pressure T22–24 with ×1200 ladder from T21', () => {
-    const t21 = CAMPAIGN_TIER_PRESSURE[21]!
-    const t22 = CAMPAIGN_TIER_PRESSURE[22]!
-    const t23 = CAMPAIGN_TIER_PRESSURE[23]!
-    const t24 = CAMPAIGN_TIER_PRESSURE[24]!
-    expect(t22 / t21).toBeCloseTo(1200, 6)
-    expect(t23 / t22).toBeCloseTo(1200, 6)
-    expect(t24 / t23).toBeCloseTo(1200, 6)
+  it('takes tier pressure T22–24 from game data v30.0.2, not a ladder from T21', () => {
+    expect(CAMPAIGN_TIER_PRESSURE[22]).toBe(5.961e35)
+    expect(CAMPAIGN_TIER_PRESSURE[23]).toBe(7.1532e40)
+    expect(CAMPAIGN_TIER_PRESSURE[24]).toBe(8.5838e45)
     expect(DAMAGE_TIER_ATTENUATION[22]).toBeCloseTo(DAMAGE_TIER_ATTENUATION[21]! * 5, 6)
     expect(DAMAGE_TIER_ATTENUATION[24]).toBeCloseTo(DAMAGE_TIER_ATTENUATION[21]! * 5 ** 3, 4)
   })

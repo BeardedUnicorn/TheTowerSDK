@@ -16,11 +16,14 @@ describe('tier 21-24 HP diagnostics', () => {
     perkRangedDmgX3: false,
   }
 
-  it('tier pressure ladder stays ×1200 through T24 (not ×120000 jump at T22)', () => {
+  it('tier pressure steps ×1200 to T21 and ×120000 from T21 to T24, as game data v30.0.2 has it', () => {
+    // The ×1200 ladder past T21 was an extrapolation; the game's own tier table is 5.961e35, 7.1532e40 and
+    // 8.5838e45 for tiers 22-24 (facts/v30.0.2/enemy-scaling.json).
+    // Ratios, not exact multiples: the game rounds each tier's constant (8.5838e45 is ×119999.4 from T23).
     for (let tier = 19; tier <= 23; tier += 1) {
       const ratio = CAMPAIGN_TIER_PRESSURE[tier + 1]! / CAMPAIGN_TIER_PRESSURE[tier]!
-      expect(ratio).toBeGreaterThan(1000)
-      expect(ratio).toBeLessThan(1500)
+      const step = tier < 21 ? 1200 : 120000
+      expect(Math.abs(ratio / step - 1), `tier ${tier} to ${tier + 1}`).toBeLessThan(1e-4)
     }
   })
 

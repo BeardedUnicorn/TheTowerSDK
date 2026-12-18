@@ -43,10 +43,10 @@ export const CAMPAIGN_TIER_PRESSURE: readonly number[] = [
   3.449599940780421e+24,
   4.139599895572065e+27,
   4.9675000690814487e+30,
-  /** T22–24 — ×1200 ladder from T21 (matches T1–21 tier-difficulty spacing). */
-  5.961000082897738e+33,
-  7.153200099477286e+36,
-  8.583840119372743e+39,
+  /** T22–24 — game data v30.0.2 (facts/v30.0.2/enemy-scaling.json); they were extrapolated ×1200 from T21. */
+  5.961e+35,
+  7.1532e+40,
+  8.5838e+45,
 ]
 
 /** Coin reward curve by tier. */
