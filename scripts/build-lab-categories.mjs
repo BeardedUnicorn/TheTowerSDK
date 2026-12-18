@@ -68,7 +68,7 @@ const CATEGORY_BY_CONTAINER = {
 function resolveFactsDir() {
   const flag = process.argv.indexOf('--facts')
   if (flag >= 0 && process.argv[flag + 1]) return process.argv[flag + 1]
-  const version = (process.env.TOWER_FACTS_VERSION ?? '29.0.0').replace(/^v/i, '')
+  const version = (process.env.TOWER_FACTS_VERSION ?? '30.0.2').replace(/^v/i, '')
   return path.join(SDK, 'facts', `v${version}`)
 }
 

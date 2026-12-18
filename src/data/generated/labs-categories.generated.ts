@@ -2,7 +2,7 @@
 /**
  * Lab categories by research index, generated from the versioned category fixture.
  *
- * The fixture groups 253 research slots. This module keeps those
+ * The fixture groups 257 research slots. This module keeps those
  * groupings separate from the SDK's finer catalog categories.
  *
  * Labs in `Cards Researches` and `Battle Condition Researches` are deliberately ABSENT.
@@ -199,7 +199,11 @@ export const LAB_CATEGORY_BY_INDEX: Readonly<Record<number, string>> = {
   247: 'Enemies',               // Enemies Researches
   248: 'Enemies',               // Enemies Researches
   252: 'Main',                  // Main Researches
+  253: 'Modules',               // Modules Researches
+  254: 'Modules',               // Modules Researches
+  255: 'Modules',               // Modules Researches
+  256: 'Modules',               // Modules Researches
 }
 
 /** Research slots the game defines, at the build this was generated from. */
-export const LAB_CATEGORY_RESEARCH_COUNT = 253
+export const LAB_CATEGORY_RESEARCH_COUNT = 257
