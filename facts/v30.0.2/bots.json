@@ -1,0 +1,430 @@
+{
+  "gameVersion": "v30.0.2",
+  "build": 1330,
+  "dataVersion": 37,
+  "checkedAt": "2026-12-17",
+  "note": "The bot tables of game data v30.0.2 (build 1330). Twenty stat slots; bots[].statSlots are the four a bot uses, in the order its levels are stored, and statName is the game's English name for the slot. baseBenefit is the value at level 0 and benefitPerLevel is added per level (negative for Cooldown, where lower is better). levelUpCost is the medal cost of the next level of any bot stat at the current level. botPlus: unlocking a bot's plus costs stones, upgrading it costs medals, and the step depends on the bot. synchronicity.upgradeCosts is indexed by bot slot: the first two come with the unlock. unlockCostsByOwned[i] is the medal cost of the next bot when i are owned.",
+  "levelUpCost": {
+    "base": 100,
+    "perLevel": 40,
+    "costs": [
+      100,
+      140,
+      180,
+      220,
+      260,
+      300,
+      340,
+      380,
+      420,
+      460,
+      500,
+      540,
+      580,
+      620,
+      660,
+      700,
+      740,
+      780,
+      820,
+      860,
+      900,
+      940,
+      980,
+      1020,
+      1060,
+      1100,
+      1140,
+      1180,
+      1220,
+      1260,
+      1300
+    ]
+  },
+  "unlockCostsByOwned": [
+    150,
+    300,
+    600,
+    900,
+    1200
+  ],
+  "botPlus": {
+    "unlockCost": 1250
+  },
+  "synchronicity": {
+    "unlockCost": 1500,
+    "upgradeCosts": [
+      0,
+      0,
+      1500,
+      1500,
+      1500
+    ]
+  },
+  "bots": [
+    {
+      "botType": 0,
+      "key": "Flame",
+      "name": "Flame Bot",
+      "statSlots": [
+        0,
+        1,
+        8,
+        12
+      ],
+      "stats": [
+        {
+          "slot": 0,
+          "statName": "Damage",
+          "maxLevel": 30,
+          "baseBenefit": 50,
+          "benefitPerLevel": 8,
+          "benefitAtMaxLevel": 290
+        },
+        {
+          "slot": 1,
+          "statName": "Range",
+          "maxLevel": 15,
+          "baseBenefit": 30,
+          "benefitPerLevel": 4,
+          "benefitAtMaxLevel": 90
+        },
+        {
+          "slot": 8,
+          "statName": "Cooldown",
+          "maxLevel": 15,
+          "baseBenefit": 75,
+          "benefitPerLevel": -3,
+          "benefitAtMaxLevel": 30
+        },
+        {
+          "slot": 12,
+          "statName": "Damage Reduction",
+          "maxLevel": 25,
+          "baseBenefit": 0.2,
+          "benefitPerLevel": 0.03,
+          "benefitAtMaxLevel": 0.95
+        }
+      ],
+      "plus": {
+        "maxLevel": 20,
+        "baseBenefit": 1.5,
+        "benefitPerLevel": 0.10000000149011612,
+        "upgradeCostBase": 100,
+        "upgradeCostPerLevel": 50,
+        "upgradeCosts": [
+          100,
+          150,
+          200,
+          250,
+          300,
+          350,
+          400,
+          450,
+          500,
+          550,
+          600,
+          650,
+          700,
+          750,
+          800,
+          850,
+          900,
+          950,
+          1000,
+          1050
+        ]
+      }
+    },
+    {
+      "botType": 1,
+      "key": "Thunder",
+      "name": "Thunder Bot",
+      "statSlots": [
+        2,
+        3,
+        9,
+        13
+      ],
+      "stats": [
+        {
+          "slot": 2,
+          "statName": "Duration",
+          "maxLevel": 20,
+          "baseBenefit": 5,
+          "benefitPerLevel": 0.5,
+          "benefitAtMaxLevel": 15
+        },
+        {
+          "slot": 3,
+          "statName": "Range",
+          "maxLevel": 15,
+          "baseBenefit": 25,
+          "benefitPerLevel": 3,
+          "benefitAtMaxLevel": 70
+        },
+        {
+          "slot": 9,
+          "statName": "Cooldown",
+          "maxLevel": 15,
+          "baseBenefit": 120,
+          "benefitPerLevel": -3,
+          "benefitAtMaxLevel": 75
+        },
+        {
+          "slot": 13,
+          "statName": "Linger",
+          "maxLevel": 20,
+          "baseBenefit": 0.2,
+          "benefitPerLevel": 0.03,
+          "benefitAtMaxLevel": 0.8
+        }
+      ],
+      "plus": {
+        "maxLevel": 20,
+        "baseBenefit": 0.05000000074505806,
+        "benefitPerLevel": 0.009999999776482582,
+        "upgradeCostBase": 100,
+        "upgradeCostPerLevel": 50,
+        "upgradeCosts": [
+          100,
+          150,
+          200,
+          250,
+          300,
+          350,
+          400,
+          450,
+          500,
+          550,
+          600,
+          650,
+          700,
+          750,
+          800,
+          850,
+          900,
+          950,
+          1000,
+          1050
+        ]
+      }
+    },
+    {
+      "botType": 2,
+      "key": "Golden",
+      "name": "Golden Bot",
+      "statSlots": [
+        4,
+        5,
+        10,
+        14
+      ],
+      "stats": [
+        {
+          "slot": 4,
+          "statName": "Bonus",
+          "maxLevel": 30,
+          "baseBenefit": 2,
+          "benefitPerLevel": 0.2,
+          "benefitAtMaxLevel": 8
+        },
+        {
+          "slot": 5,
+          "statName": "Range",
+          "maxLevel": 20,
+          "baseBenefit": 20,
+          "benefitPerLevel": 2,
+          "benefitAtMaxLevel": 60
+        },
+        {
+          "slot": 10,
+          "statName": "Cooldown",
+          "maxLevel": 15,
+          "baseBenefit": 120,
+          "benefitPerLevel": -3,
+          "benefitAtMaxLevel": 75
+        },
+        {
+          "slot": 14,
+          "statName": "Duration",
+          "maxLevel": 30,
+          "baseBenefit": 20,
+          "benefitPerLevel": 0.5,
+          "benefitAtMaxLevel": 35
+        }
+      ],
+      "plus": {
+        "maxLevel": 25,
+        "baseBenefit": 1.25,
+        "benefitPerLevel": 0.05000000074505806,
+        "upgradeCostBase": 100,
+        "upgradeCostPerLevel": 50,
+        "upgradeCosts": [
+          100,
+          150,
+          200,
+          250,
+          300,
+          350,
+          400,
+          450,
+          500,
+          550,
+          600,
+          650,
+          700,
+          750,
+          800,
+          850,
+          900,
+          950,
+          1000,
+          1050,
+          1100,
+          1150,
+          1200,
+          1250,
+          1300
+        ]
+      }
+    },
+    {
+      "botType": 3,
+      "key": "Amplify",
+      "name": "Amplify Bot",
+      "statSlots": [
+        6,
+        7,
+        11,
+        15
+      ],
+      "stats": [
+        {
+          "slot": 6,
+          "statName": "Bonus",
+          "maxLevel": 30,
+          "baseBenefit": 3.5,
+          "benefitPerLevel": 0.4,
+          "benefitAtMaxLevel": 15.5
+        },
+        {
+          "slot": 7,
+          "statName": "Range",
+          "maxLevel": 18,
+          "baseBenefit": 25,
+          "benefitPerLevel": 2,
+          "benefitAtMaxLevel": 61
+        },
+        {
+          "slot": 11,
+          "statName": "Cooldown",
+          "maxLevel": 15,
+          "baseBenefit": 120,
+          "benefitPerLevel": -3,
+          "benefitAtMaxLevel": 75
+        },
+        {
+          "slot": 15,
+          "statName": "Duration",
+          "maxLevel": 30,
+          "baseBenefit": 20,
+          "benefitPerLevel": 0.5,
+          "benefitAtMaxLevel": 35
+        }
+      ],
+      "plus": {
+        "maxLevel": 9,
+        "baseBenefit": 3,
+        "benefitPerLevel": 1,
+        "upgradeCostBase": 100,
+        "upgradeCostPerLevel": 200,
+        "upgradeCosts": [
+          100,
+          300,
+          500,
+          700,
+          900,
+          1100,
+          1300,
+          1500,
+          1700
+        ]
+      }
+    },
+    {
+      "botType": 4,
+      "key": "Bot",
+      "name": "Bot Bot",
+      "statSlots": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "stats": [
+        {
+          "slot": 16,
+          "statName": "Bonus",
+          "maxLevel": 19,
+          "baseBenefit": 1.05,
+          "benefitPerLevel": 0.05,
+          "benefitAtMaxLevel": 2
+        },
+        {
+          "slot": 17,
+          "statName": "Range",
+          "maxLevel": 20,
+          "baseBenefit": 20,
+          "benefitPerLevel": 2,
+          "benefitAtMaxLevel": 60
+        },
+        {
+          "slot": 18,
+          "statName": "Cooldown",
+          "maxLevel": 15,
+          "baseBenefit": 120,
+          "benefitPerLevel": -3,
+          "benefitAtMaxLevel": 75
+        },
+        {
+          "slot": 19,
+          "statName": "Duration",
+          "maxLevel": 30,
+          "baseBenefit": 20,
+          "benefitPerLevel": 0.5,
+          "benefitAtMaxLevel": 35
+        }
+      ],
+      "plus": {
+        "maxLevel": 20,
+        "baseBenefit": 1.25,
+        "benefitPerLevel": 0.05000000074505806,
+        "upgradeCostBase": 100,
+        "upgradeCostPerLevel": 50,
+        "upgradeCosts": [
+          100,
+          150,
+          200,
+          250,
+          300,
+          350,
+          400,
+          450,
+          500,
+          550,
+          600,
+          650,
+          700,
+          750,
+          800,
+          850,
+          900,
+          950,
+          1000,
+          1050
+        ]
+      }
+    }
+  ]
+}
