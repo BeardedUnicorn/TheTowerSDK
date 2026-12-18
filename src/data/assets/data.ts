@@ -4559,6 +4559,42 @@ export const TOWER_ASSET_TABLES = {
         'benefitType': 3,
         'clusterIndex': 44,
       },
+      // The Dome's substats, effects 332-336, added with game data v30.0.2 (facts/v30.0.2/modules.json).
+      '332': {
+        'type': 3,
+        'rarity': 10,
+        'benefit': 0.05,
+        'benefitType': 5,
+        'clusterIndex': 75,
+      },
+      '333': {
+        'type': 3,
+        'rarity': 8,
+        'benefit': 0.01,
+        'benefitType': 5,
+        'clusterIndex': 76,
+      },
+      '334': {
+        'type': 3,
+        'rarity': 10,
+        'benefit': 0.015,
+        'benefitType': 5,
+        'clusterIndex': 76,
+      },
+      '335': {
+        'type': 3,
+        'rarity': 8,
+        'benefit': 5,
+        'benefitType': 10,
+        'clusterIndex': 77,
+      },
+      '336': {
+        'type': 3,
+        'rarity': 10,
+        'benefit': 10,
+        'benefitType': 10,
+        'clusterIndex': 77,
+      },
     },
   },
   'techTree': {

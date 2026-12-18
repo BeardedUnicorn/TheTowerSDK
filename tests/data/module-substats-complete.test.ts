@@ -38,19 +38,11 @@ const CANONICAL_TO_SAVE: Record<ModuleSubstatCanonicalCategory, ModuleSaveSlotCa
  * `Category::Label::Rarity`. Each needs reference reconciliation; pinned so the
  * set cannot grow silently.
  */
-const KNOWN_CATALOG_ONLY: Record<string, string> = {
-  // Whole label: the chart names this Core slot "Poison Swamp - Chance"; the
-  // game effect registry names it "Poison Swamp - Cooldown" (see below).
-  'Core::Poison Swamp - Chance': 'chart label; game registry has "Poison Swamp - Cooldown" for this slot',
-  // Single rarities the chart shows a value for but the effect-id run omits.
-  'Cannon::Multishot Chance::Common': 'chart shows a Common value; the effect-id run starts at Rare',
-  'Core::Death Wave - Quantity::Epic': 'chart shows an Epic value; the effect-id run skips Epic',
-}
+const KNOWN_CATALOG_ONLY: Record<string, string> = {}
 
 /** Game effect labels absent from the display catalog. Pinned with a reason. */
 const KNOWN_REGISTRY_ONLY: Record<string, string> = {
-  'Core::Poison Swamp - Cooldown': 'game effect; the chart lists "Poison Swamp - Chance" for this slot',
-  'Core::Unknown Stat 0': 'a save effect id with no verified display label',
+  'Core::Unknown Stat 0': 'effect 327 (Ancestral, +1): game data v30.0.2 stores it under cluster None',
 }
 
 function catalogLabels(saveCategory: ModuleSaveSlotCategory): Set<string> {

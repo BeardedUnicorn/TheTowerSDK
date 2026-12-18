@@ -1,0 +1,1566 @@
+{
+  "gameVersion": "v30.0.2",
+  "build": 1330,
+  "dataVersion": 37,
+  "checkedAt": "2026-12-17",
+  "note": "The modules of game data v30.0.2 (build 1330). modules[] is every module by its game id, with its English name, its type (Cannon, Armor, Generator, Core) and the rarity it drops at. A module with a unique effect has unique.values by rarity, from Epic to Ancestral. substats[] is every substat value the game can roll, grouped by cluster, the id a save stores for a substat. values are as the game stores them; benefitType says how they display: Percentage is a fraction shown as a percent (0.2 is 20%), Percentage100 is already a percent, Meters is shown times ten in meters (0.2 is 2m), Add10 is shown times ten, SubtractTime is seconds taken off, AddTime is seconds added, AddMult and Multiply are multipliers, Angle is degrees. One Core value (Ancestral, +1, Add) is stored under cluster None, and Spotlight_Quantity has no values.",
+  "modules": [
+    {
+      "id": 1,
+      "name": "Energy Cannon",
+      "type": "Cannon",
+      "rarity": "Common",
+      "unique": null
+    },
+    {
+      "id": 2,
+      "name": "Matter Cannon",
+      "type": "Cannon",
+      "rarity": "Common",
+      "unique": null
+    },
+    {
+      "id": 3,
+      "name": "Bounce Blitzer",
+      "type": "Cannon",
+      "rarity": "Rare",
+      "unique": null
+    },
+    {
+      "id": 4,
+      "name": "Swiftstrike Blitzer",
+      "type": "Cannon",
+      "rarity": "Rare",
+      "unique": null
+    },
+    {
+      "id": 5,
+      "name": "Rapidreach Blitzer",
+      "type": "Cannon",
+      "rarity": "Rare",
+      "unique": null
+    },
+    {
+      "id": 6,
+      "name": "Omniboost Blitzer",
+      "type": "Cannon",
+      "rarity": "Rare",
+      "unique": null
+    },
+    {
+      "id": 7,
+      "name": "Havoc Bringer",
+      "type": "Cannon",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Percentage",
+        "values": {
+          "Epic": 0.1,
+          "Legendary": 0.13,
+          "Mythic": 0.15,
+          "Ancestral": 0.2
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Death Penalty",
+      "type": "Cannon",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Percentage",
+        "values": {
+          "Epic": 0.05,
+          "Legendary": 0.08,
+          "Mythic": 0.11,
+          "Ancestral": 0.15
+        }
+      }
+    },
+    {
+      "id": 9,
+      "name": "Being Annihilator",
+      "type": "Cannon",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Percentage",
+        "values": {
+          "Epic": 0.05,
+          "Legendary": 0.07,
+          "Mythic": 0.1,
+          "Ancestral": 0.14
+        }
+      }
+    },
+    {
+      "id": 10,
+      "name": "Astral Deliverance",
+      "type": "Cannon",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Percentage",
+        "values": {
+          "Epic": 0.2,
+          "Legendary": 0.4,
+          "Mythic": 0.6,
+          "Ancestral": 0.8
+        }
+      }
+    },
+    {
+      "id": 11,
+      "name": "Energy Barrier",
+      "type": "Armor",
+      "rarity": "Common",
+      "unique": null
+    },
+    {
+      "id": 12,
+      "name": "Matter Barrier",
+      "type": "Armor",
+      "rarity": "Common",
+      "unique": null
+    },
+    {
+      "id": 13,
+      "name": "Nano Intercept",
+      "type": "Armor",
+      "rarity": "Rare",
+      "unique": null
+    },
+    {
+      "id": 14,
+      "name": "Photon Counter",
+      "type": "Armor",
+      "rarity": "Rare",
+      "unique": null
+    },
+    {
+      "id": 15,
+      "name": "Solar Reflector",
+      "type": "Armor",
+      "rarity": "Rare",
+      "unique": null
+    },
+    {
+      "id": 16,
+      "name": "Diamond Nanowall",
+      "type": "Armor",
+      "rarity": "Rare",
+      "unique": null
+    },
+    {
+      "id": 17,
+      "name": "Wormhole Redirector",
+      "type": "Armor",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Percentage",
+        "values": {
+          "Epic": 0.25,
+          "Legendary": 0.5,
+          "Mythic": 0.75,
+          "Ancestral": 1
+        }
+      }
+    },
+    {
+      "id": 18,
+      "name": "Negative Mass Projector",
+      "type": "Armor",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Percentage",
+        "values": {
+          "Epic": 0.01,
+          "Legendary": 0.015,
+          "Mythic": 0.02,
+          "Ancestral": 0.025
+        }
+      }
+    },
+    {
+      "id": 19,
+      "name": "Space Displacer",
+      "type": "Armor",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Percentage",
+        "values": {
+          "Epic": 0.15,
+          "Legendary": 0.2,
+          "Mythic": 0.25,
+          "Ancestral": 0.3
+        }
+      }
+    },
+    {
+      "id": 20,
+      "name": "Anti-Cube Portal",
+      "type": "Armor",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Multiply",
+        "values": {
+          "Epic": 10,
+          "Legendary": 15,
+          "Mythic": 20,
+          "Ancestral": 25
+        }
+      }
+    },
+    {
+      "id": 21,
+      "name": "Matter Converter",
+      "type": "Generator",
+      "rarity": "Common",
+      "unique": null
+    },
+    {
+      "id": 22,
+      "name": "Energy Converter",
+      "type": "Generator",
+      "rarity": "Common",
+      "unique": null
+    },
+    {
+      "id": 23,
+      "name": "Stellar Lift",
+      "type": "Generator",
+      "rarity": "Rare",
+      "unique": null
+    },
+    {
+      "id": 24,
+      "name": "Orbital Sail",
+      "type": "Generator",
+      "rarity": "Rare",
+      "unique": null
+    },
+    {
+      "id": 25,
+      "name": "Solar Dyson Sphere",
+      "type": "Generator",
+      "rarity": "Rare",
+      "unique": null
+    },
+    {
+      "id": 26,
+      "name": "Antimatter Reactor",
+      "type": "Generator",
+      "rarity": "Rare",
+      "unique": null
+    },
+    {
+      "id": 27,
+      "name": "Black Hole Digestor",
+      "type": "Generator",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Percentage",
+        "values": {
+          "Epic": 0.03,
+          "Legendary": 0.05,
+          "Mythic": 0.07,
+          "Ancestral": 0.1
+        }
+      }
+    },
+    {
+      "id": 28,
+      "name": "Pulsar Harvester",
+      "type": "Generator",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Percentage",
+        "values": {
+          "Epic": 0.01,
+          "Legendary": 0.015,
+          "Mythic": 0.02,
+          "Ancestral": 0.025
+        }
+      }
+    },
+    {
+      "id": 29,
+      "name": "Galaxy Compressor",
+      "type": "Generator",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "SubtractTime",
+        "values": {
+          "Epic": 10,
+          "Legendary": 13,
+          "Mythic": 17,
+          "Ancestral": 20
+        }
+      }
+    },
+    {
+      "id": 30,
+      "name": "Singularity Harness",
+      "type": "Generator",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Meters",
+        "values": {
+          "Epic": 0.5,
+          "Legendary": 0.8,
+          "Mythic": 1.1,
+          "Ancestral": 1.5
+        }
+      }
+    },
+    {
+      "id": 31,
+      "name": "Energy Chip",
+      "type": "Core",
+      "rarity": "Common",
+      "unique": null
+    },
+    {
+      "id": 32,
+      "name": "Matter Chip",
+      "type": "Core",
+      "rarity": "Common",
+      "unique": null
+    },
+    {
+      "id": 33,
+      "name": "Chronosync",
+      "type": "Core",
+      "rarity": "Rare",
+      "unique": null
+    },
+    {
+      "id": 34,
+      "name": "Eon Mind",
+      "type": "Core",
+      "rarity": "Rare",
+      "unique": null
+    },
+    {
+      "id": 35,
+      "name": "Galactic Librarian",
+      "type": "Core",
+      "rarity": "Rare",
+      "unique": null
+    },
+    {
+      "id": 36,
+      "name": "Matrix Sim",
+      "type": "Core",
+      "rarity": "Rare",
+      "unique": null
+    },
+    {
+      "id": 37,
+      "name": "Multiverse Nexus",
+      "type": "Core",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "AddTime",
+        "values": {
+          "Epic": 20,
+          "Legendary": 10,
+          "Mythic": 1,
+          "Ancestral": -10
+        }
+      }
+    },
+    {
+      "id": 38,
+      "name": "Dimension Core",
+      "type": "Core",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Normal",
+        "values": {
+          "Epic": 5,
+          "Legendary": 10,
+          "Mythic": 15,
+          "Ancestral": 20
+        }
+      }
+    },
+    {
+      "id": 39,
+      "name": "Harmony Conductor",
+      "type": "Core",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Percentage",
+        "values": {
+          "Epic": 0.15,
+          "Legendary": 0.2,
+          "Mythic": 0.25,
+          "Ancestral": 0.3
+        }
+      }
+    },
+    {
+      "id": 40,
+      "name": "Om Chip",
+      "type": "Core",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Multiply",
+        "values": {
+          "Epic": 2,
+          "Legendary": 4,
+          "Mythic": 7,
+          "Ancestral": 15
+        }
+      }
+    },
+    {
+      "id": 41,
+      "name": "Shrink Ray",
+      "type": "Cannon",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Percentage",
+        "values": {
+          "Epic": 0.1,
+          "Legendary": 0.2,
+          "Mythic": 0.3,
+          "Ancestral": 0.4
+        }
+      }
+    },
+    {
+      "id": 42,
+      "name": "Sharp Fortitude",
+      "type": "Armor",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Multiply",
+        "values": {
+          "Epic": 1.25,
+          "Legendary": 1.5,
+          "Mythic": 2,
+          "Ancestral": 2.5
+        }
+      }
+    },
+    {
+      "id": 43,
+      "name": "Project Funding",
+      "type": "Generator",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Percentage",
+        "values": {
+          "Epic": 0.125,
+          "Legendary": 0.25,
+          "Mythic": 0.5,
+          "Ancestral": 1
+        }
+      }
+    },
+    {
+      "id": 44,
+      "name": "Magnetic Hook",
+      "type": "Core",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Normal",
+        "values": {
+          "Epic": 1,
+          "Legendary": 2,
+          "Mythic": 3,
+          "Ancestral": 4
+        }
+      }
+    },
+    {
+      "id": 45,
+      "name": "Amplifying Strike",
+      "type": "Cannon",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Time",
+        "values": {
+          "Epic": 5,
+          "Legendary": 11,
+          "Mythic": 18,
+          "Ancestral": 26
+        }
+      }
+    },
+    {
+      "id": 46,
+      "name": "Orbital Augment",
+      "type": "Armor",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Normal",
+        "values": {
+          "Epic": 2,
+          "Legendary": 4,
+          "Mythic": 6,
+          "Ancestral": 8
+        }
+      }
+    },
+    {
+      "id": 47,
+      "name": "Restorative Bonus",
+      "type": "Generator",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Time",
+        "values": {
+          "Epic": 15,
+          "Legendary": 20,
+          "Mythic": 25,
+          "Ancestral": 30
+        }
+      }
+    },
+    {
+      "id": 48,
+      "name": "Primordial Collapse",
+      "type": "Core",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Percentage",
+        "values": {
+          "Epic": 0.6,
+          "Legendary": 0.65,
+          "Mythic": 0.75,
+          "Ancestral": 0.9
+        }
+      }
+    },
+    {
+      "id": 49,
+      "name": "Acceleration Augment",
+      "type": "Cannon",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Percentage",
+        "values": {
+          "Epic": 0.0005,
+          "Legendary": 0.00075,
+          "Mythic": 0.001,
+          "Ancestral": 0.00125
+        }
+      }
+    },
+    {
+      "id": 50,
+      "name": "Sentry Protocol",
+      "type": "Armor",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Normal",
+        "values": {
+          "Epic": 1,
+          "Legendary": 2,
+          "Mythic": 3,
+          "Ancestral": 4
+        }
+      }
+    },
+    {
+      "id": 51,
+      "name": "Gilded Sniper",
+      "type": "Cannon",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Percentage",
+        "values": {
+          "Epic": 0.1,
+          "Legendary": 0.2,
+          "Mythic": 0.3,
+          "Ancestral": 0.4
+        }
+      }
+    },
+    {
+      "id": 52,
+      "name": "Tactical Barrage",
+      "type": "Core",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Time",
+        "values": {
+          "Epic": 14,
+          "Legendary": 10,
+          "Mythic": 6,
+          "Ancestral": 2
+        }
+      }
+    },
+    {
+      "id": 53,
+      "name": "Infinity Threshold",
+      "type": "Generator",
+      "rarity": "Epic",
+      "unique": {
+        "benefitType": "Normal",
+        "values": {
+          "Epic": 1000,
+          "Legendary": 2000,
+          "Mythic": 3000,
+          "Ancestral": 4000
+        }
+      }
+    }
+  ],
+  "substats": [
+    {
+      "cluster": "None",
+      "clusterId": 0,
+      "type": "Core",
+      "benefitType": "Add",
+      "values": {
+        "Ancestral": 1
+      }
+    },
+    {
+      "cluster": "Attack_Speed",
+      "clusterId": 1,
+      "type": "Cannon",
+      "benefitType": "Add",
+      "values": {
+        "Common": 0.3,
+        "Rare": 0.5,
+        "Epic": 0.7,
+        "Legendary": 1,
+        "Mythic": 3,
+        "Ancestral": 5
+      }
+    },
+    {
+      "cluster": "Critical_Chance",
+      "clusterId": 2,
+      "type": "Cannon",
+      "benefitType": "Percentage100",
+      "values": {
+        "Common": 2,
+        "Rare": 3,
+        "Epic": 4,
+        "Legendary": 6,
+        "Mythic": 8,
+        "Ancestral": 10
+      }
+    },
+    {
+      "cluster": "Critical_Factor",
+      "clusterId": 3,
+      "type": "Cannon",
+      "benefitType": "AddMult",
+      "values": {
+        "Common": 2,
+        "Rare": 4,
+        "Epic": 6,
+        "Legendary": 8,
+        "Mythic": 12,
+        "Ancestral": 15
+      }
+    },
+    {
+      "cluster": "Attack_Range",
+      "clusterId": 4,
+      "type": "Cannon",
+      "benefitType": "Meters",
+      "values": {
+        "Common": 0.2,
+        "Rare": 0.4,
+        "Epic": 0.8,
+        "Legendary": 1.2,
+        "Mythic": 2,
+        "Ancestral": 3
+      }
+    },
+    {
+      "cluster": "Attack_Per_Meter",
+      "clusterId": 5,
+      "type": "Cannon",
+      "benefitType": "AddMult",
+      "values": {
+        "Common": 0.005,
+        "Rare": 0.01,
+        "Epic": 0.025,
+        "Legendary": 0.04,
+        "Mythic": 0.075,
+        "Ancestral": 0.15
+      }
+    },
+    {
+      "cluster": "Multishot_Chance",
+      "clusterId": 6,
+      "type": "Cannon",
+      "benefitType": "Percentage100",
+      "values": {
+        "Rare": 3,
+        "Epic": 5,
+        "Legendary": 7,
+        "Mythic": 10,
+        "Ancestral": 13
+      }
+    },
+    {
+      "cluster": "Multishot_Targets",
+      "clusterId": 7,
+      "type": "Cannon",
+      "benefitType": "Add",
+      "values": {
+        "Epic": 1,
+        "Legendary": 2,
+        "Mythic": 3,
+        "Ancestral": 4
+      }
+    },
+    {
+      "cluster": "Rapid_Fire_Chance",
+      "clusterId": 8,
+      "type": "Cannon",
+      "benefitType": "Percentage100",
+      "values": {
+        "Rare": 2,
+        "Epic": 4,
+        "Legendary": 6,
+        "Mythic": 9,
+        "Ancestral": 12
+      }
+    },
+    {
+      "cluster": "Rapid_Fire_Duration",
+      "clusterId": 9,
+      "type": "Cannon",
+      "benefitType": "AddTime",
+      "values": {
+        "Rare": 0.4,
+        "Epic": 0.8,
+        "Legendary": 1.4,
+        "Mythic": 2.5,
+        "Ancestral": 3.5
+      }
+    },
+    {
+      "cluster": "Bounce_Shot_Chance",
+      "clusterId": 10,
+      "type": "Cannon",
+      "benefitType": "Percentage100",
+      "values": {
+        "Rare": 2,
+        "Epic": 3,
+        "Legendary": 5,
+        "Mythic": 9,
+        "Ancestral": 12
+      }
+    },
+    {
+      "cluster": "Bounce_Shot_Targets",
+      "clusterId": 11,
+      "type": "Cannon",
+      "benefitType": "Add",
+      "values": {
+        "Epic": 1,
+        "Legendary": 2,
+        "Mythic": 3,
+        "Ancestral": 4
+      }
+    },
+    {
+      "cluster": "Bounce_Shot_Range",
+      "clusterId": 12,
+      "type": "Cannon",
+      "benefitType": "Meters",
+      "values": {
+        "Rare": 0.05,
+        "Epic": 0.08,
+        "Legendary": 0.12,
+        "Mythic": 0.18,
+        "Ancestral": 0.2
+      }
+    },
+    {
+      "cluster": "Super_Critical_Chance",
+      "clusterId": 13,
+      "type": "Cannon",
+      "benefitType": "Percentage100",
+      "values": {
+        "Epic": 3,
+        "Legendary": 5,
+        "Mythic": 7,
+        "Ancestral": 10
+      }
+    },
+    {
+      "cluster": "Super_Critical_Factor",
+      "clusterId": 14,
+      "type": "Cannon",
+      "benefitType": "AddMult",
+      "values": {
+        "Epic": 2,
+        "Legendary": 3,
+        "Mythic": 5,
+        "Ancestral": 7
+      }
+    },
+    {
+      "cluster": "Rend_Armor_Chance",
+      "clusterId": 15,
+      "type": "Cannon",
+      "benefitType": "Percentage100",
+      "values": {
+        "Legendary": 2,
+        "Mythic": 5,
+        "Ancestral": 8
+      }
+    },
+    {
+      "cluster": "Rend_Armor_Mult",
+      "clusterId": 16,
+      "type": "Cannon",
+      "benefitType": "AddMult",
+      "values": {
+        "Legendary": 0.02,
+        "Mythic": 0.05,
+        "Ancestral": 0.08
+      }
+    },
+    {
+      "cluster": "Rend_Armor_Max",
+      "clusterId": 17,
+      "type": "Cannon",
+      "benefitType": "AddMult",
+      "values": {
+        "Legendary": 2,
+        "Mythic": 3,
+        "Ancestral": 5
+      }
+    },
+    {
+      "cluster": "Health_Regen",
+      "clusterId": 18,
+      "type": "Armor",
+      "benefitType": "Percentage",
+      "values": {
+        "Common": 0.2,
+        "Rare": 0.4,
+        "Epic": 0.6,
+        "Legendary": 1,
+        "Mythic": 2,
+        "Ancestral": 4
+      }
+    },
+    {
+      "cluster": "Defense_Percent",
+      "clusterId": 19,
+      "type": "Armor",
+      "benefitType": "Percentage100",
+      "values": {
+        "Common": 1,
+        "Rare": 2,
+        "Epic": 3,
+        "Legendary": 5,
+        "Mythic": 6,
+        "Ancestral": 8
+      }
+    },
+    {
+      "cluster": "Defense_Absolute",
+      "clusterId": 20,
+      "type": "Armor",
+      "benefitType": "Percentage",
+      "values": {
+        "Common": 0.15,
+        "Rare": 0.25,
+        "Epic": 0.4,
+        "Legendary": 1,
+        "Mythic": 5,
+        "Ancestral": 10
+      }
+    },
+    {
+      "cluster": "Thorn_Damage",
+      "clusterId": 21,
+      "type": "Armor",
+      "benefitType": "Percentage100",
+      "values": {
+        "Epic": 2,
+        "Legendary": 4,
+        "Mythic": 7,
+        "Ancestral": 10
+      }
+    },
+    {
+      "cluster": "Lifesteal",
+      "clusterId": 22,
+      "type": "Armor",
+      "benefitType": "Percentage100",
+      "values": {
+        "Epic": 0.3,
+        "Legendary": 0.5,
+        "Mythic": 1.5,
+        "Ancestral": 2
+      }
+    },
+    {
+      "cluster": "Knockback_Chance",
+      "clusterId": 23,
+      "type": "Armor",
+      "benefitType": "Percentage100",
+      "values": {
+        "Epic": 2,
+        "Legendary": 4,
+        "Mythic": 6,
+        "Ancestral": 9
+      }
+    },
+    {
+      "cluster": "Knockback_Force",
+      "clusterId": 24,
+      "type": "Armor",
+      "benefitType": "Add",
+      "values": {
+        "Epic": 0.1,
+        "Legendary": 0.4,
+        "Mythic": 0.9,
+        "Ancestral": 1.5
+      }
+    },
+    {
+      "cluster": "Orb_Speed",
+      "clusterId": 25,
+      "type": "Armor",
+      "benefitType": "Add10",
+      "values": {
+        "Epic": 0.1,
+        "Legendary": 0.15,
+        "Mythic": 0.2,
+        "Ancestral": 0.3
+      }
+    },
+    {
+      "cluster": "Orbs",
+      "clusterId": 26,
+      "type": "Armor",
+      "benefitType": "Add",
+      "values": {
+        "Mythic": 1,
+        "Ancestral": 2
+      }
+    },
+    {
+      "cluster": "Shockwave_Size",
+      "clusterId": 27,
+      "type": "Armor",
+      "benefitType": "Add",
+      "values": {
+        "Epic": 0.1,
+        "Legendary": 0.3,
+        "Mythic": 0.7,
+        "Ancestral": 1
+      }
+    },
+    {
+      "cluster": "Shockwave_Frequency",
+      "clusterId": 28,
+      "type": "Armor",
+      "benefitType": "SubtractTime",
+      "values": {
+        "Epic": 1,
+        "Legendary": 2,
+        "Mythic": 3,
+        "Ancestral": 4
+      }
+    },
+    {
+      "cluster": "Land_Mine_Chance",
+      "clusterId": 29,
+      "type": "Armor",
+      "benefitType": "Percentage100",
+      "values": {
+        "Rare": 1.5,
+        "Epic": 3,
+        "Legendary": 6,
+        "Mythic": 9,
+        "Ancestral": 12
+      }
+    },
+    {
+      "cluster": "Land_Mine_Damage",
+      "clusterId": 30,
+      "type": "Armor",
+      "benefitType": "Percentage100",
+      "values": {
+        "Rare": 30,
+        "Epic": 50,
+        "Legendary": 150,
+        "Mythic": 500,
+        "Ancestral": 800
+      }
+    },
+    {
+      "cluster": "Land_Mine_Radius",
+      "clusterId": 31,
+      "type": "Armor",
+      "benefitType": "Add",
+      "values": {
+        "Rare": 0.1,
+        "Epic": 0.15,
+        "Legendary": 0.3,
+        "Mythic": 0.75,
+        "Ancestral": 1
+      }
+    },
+    {
+      "cluster": "Death_Defy",
+      "clusterId": 32,
+      "type": "Armor",
+      "benefitType": "Percentage100",
+      "values": {
+        "Legendary": 1.5,
+        "Mythic": 3.5,
+        "Ancestral": 5
+      }
+    },
+    {
+      "cluster": "Wall_Health",
+      "clusterId": 33,
+      "type": "Armor",
+      "benefitType": "Percentage100",
+      "values": {
+        "Epic": 20,
+        "Legendary": 40,
+        "Mythic": 90,
+        "Ancestral": 120
+      }
+    },
+    {
+      "cluster": "Wall_Rebuild",
+      "clusterId": 34,
+      "type": "Armor",
+      "benefitType": "SubtractTime",
+      "values": {
+        "Epic": 20,
+        "Legendary": 40,
+        "Mythic": 80,
+        "Ancestral": 100
+      }
+    },
+    {
+      "cluster": "Cash_Bonus",
+      "clusterId": 35,
+      "type": "Generator",
+      "benefitType": "AddMult",
+      "values": {
+        "Common": 0.1,
+        "Rare": 0.2,
+        "Epic": 0.3,
+        "Legendary": 0.5,
+        "Mythic": 1.2,
+        "Ancestral": 2.5
+      }
+    },
+    {
+      "cluster": "Cash_Per_Wave",
+      "clusterId": 36,
+      "type": "Generator",
+      "benefitType": "Add",
+      "values": {
+        "Common": 30,
+        "Rare": 50,
+        "Epic": 100,
+        "Legendary": 200,
+        "Mythic": 500,
+        "Ancestral": 1000
+      }
+    },
+    {
+      "cluster": "Coins_Per_Kill",
+      "clusterId": 37,
+      "type": "Generator",
+      "benefitType": "AddMult",
+      "values": {
+        "Common": 0.1,
+        "Rare": 0.2,
+        "Epic": 0.3,
+        "Legendary": 0.4,
+        "Mythic": 0.5,
+        "Ancestral": 0.6
+      }
+    },
+    {
+      "cluster": "Coins_Per_Wave",
+      "clusterId": 38,
+      "type": "Generator",
+      "benefitType": "Add",
+      "values": {
+        "Common": 20,
+        "Rare": 35,
+        "Epic": 60,
+        "Legendary": 120,
+        "Mythic": 200,
+        "Ancestral": 350
+      }
+    },
+    {
+      "cluster": "Free_Attack_Upgrade",
+      "clusterId": 39,
+      "type": "Generator",
+      "benefitType": "Percentage100",
+      "values": {
+        "Common": 2,
+        "Rare": 4,
+        "Epic": 6,
+        "Legendary": 8,
+        "Mythic": 10,
+        "Ancestral": 12
+      }
+    },
+    {
+      "cluster": "Free_Defense_Upgrade",
+      "clusterId": 40,
+      "type": "Generator",
+      "benefitType": "Percentage100",
+      "values": {
+        "Common": 2,
+        "Rare": 4,
+        "Epic": 6,
+        "Legendary": 8,
+        "Mythic": 10,
+        "Ancestral": 12
+      }
+    },
+    {
+      "cluster": "Free_Utility_Upgrade",
+      "clusterId": 41,
+      "type": "Generator",
+      "benefitType": "Percentage100",
+      "values": {
+        "Common": 2,
+        "Rare": 4,
+        "Epic": 6,
+        "Legendary": 8,
+        "Mythic": 10,
+        "Ancestral": 12
+      }
+    },
+    {
+      "cluster": "Interest_Per_Wave",
+      "clusterId": 42,
+      "type": "Generator",
+      "benefitType": "Percentage100",
+      "values": {
+        "Epic": 2,
+        "Legendary": 4,
+        "Mythic": 6,
+        "Ancestral": 8
+      }
+    },
+    {
+      "cluster": "Recovery_Amount",
+      "clusterId": 43,
+      "type": "Generator",
+      "benefitType": "Percentage",
+      "values": {
+        "Epic": 0.03,
+        "Legendary": 0.05,
+        "Mythic": 0.07,
+        "Ancestral": 0.1
+      }
+    },
+    {
+      "cluster": "Max_Recovery",
+      "clusterId": 44,
+      "type": "Generator",
+      "benefitType": "AddMult",
+      "values": {
+        "Epic": 0.4,
+        "Legendary": 0.7,
+        "Mythic": 1,
+        "Ancestral": 1.5
+      }
+    },
+    {
+      "cluster": "Package_Chance",
+      "clusterId": 45,
+      "type": "Generator",
+      "benefitType": "Percentage",
+      "values": {
+        "Epic": 0.05,
+        "Legendary": 0.08,
+        "Mythic": 0.11,
+        "Ancestral": 0.15
+      }
+    },
+    {
+      "cluster": "Enemy_Attack_Level_Skip",
+      "clusterId": 46,
+      "type": "Generator",
+      "benefitType": "Percentage",
+      "values": {
+        "Epic": 0.02,
+        "Legendary": 0.04,
+        "Mythic": 0.06,
+        "Ancestral": 0.08
+      }
+    },
+    {
+      "cluster": "Enemy_Health_Level_Skip",
+      "clusterId": 47,
+      "type": "Generator",
+      "benefitType": "Percentage",
+      "values": {
+        "Epic": 0.02,
+        "Legendary": 0.04,
+        "Mythic": 0.06,
+        "Ancestral": 0.08
+      }
+    },
+    {
+      "cluster": "Chain_Lightning_Damage",
+      "clusterId": 48,
+      "type": "Core",
+      "benefitType": "AddMult",
+      "values": {
+        "Common": 8,
+        "Rare": 15,
+        "Epic": 25,
+        "Legendary": 50,
+        "Mythic": 100,
+        "Ancestral": 250
+      }
+    },
+    {
+      "cluster": "Chain_Lightning_Quantity",
+      "clusterId": 49,
+      "type": "Core",
+      "benefitType": "Add",
+      "values": {
+        "Epic": 1,
+        "Legendary": 2,
+        "Mythic": 3,
+        "Ancestral": 4
+      }
+    },
+    {
+      "cluster": "Chain_Lightning_Chance",
+      "clusterId": 50,
+      "type": "Core",
+      "benefitType": "Percentage",
+      "values": {
+        "Common": 0.02,
+        "Rare": 0.04,
+        "Epic": 0.06,
+        "Legendary": 0.09,
+        "Mythic": 0.12,
+        "Ancestral": 0.15
+      }
+    },
+    {
+      "cluster": "Smart_Missiles_Damage",
+      "clusterId": 51,
+      "type": "Core",
+      "benefitType": "AddMult",
+      "values": {
+        "Common": 8,
+        "Rare": 15,
+        "Epic": 25,
+        "Legendary": 50,
+        "Mythic": 100,
+        "Ancestral": 250
+      }
+    },
+    {
+      "cluster": "Smart_Missiles_Quantity",
+      "clusterId": 52,
+      "type": "Core",
+      "benefitType": "Add",
+      "values": {
+        "Epic": 1,
+        "Legendary": 2,
+        "Mythic": 4,
+        "Ancestral": 5
+      }
+    },
+    {
+      "cluster": "Smart_Missiles_Cooldown",
+      "clusterId": 53,
+      "type": "Core",
+      "benefitType": "SubtractTime",
+      "values": {
+        "Legendary": 2,
+        "Mythic": 4,
+        "Ancestral": 6
+      }
+    },
+    {
+      "cluster": "Death_Wave_Damage",
+      "clusterId": 54,
+      "type": "Core",
+      "benefitType": "AddMult",
+      "values": {
+        "Common": 8,
+        "Rare": 15,
+        "Epic": 25,
+        "Legendary": 50,
+        "Mythic": 100,
+        "Ancestral": 250
+      }
+    },
+    {
+      "cluster": "Death_Wave_Quantity",
+      "clusterId": 55,
+      "type": "Core",
+      "benefitType": "Add",
+      "values": {
+        "Legendary": 1,
+        "Mythic": 2,
+        "Ancestral": 3
+      }
+    },
+    {
+      "cluster": "Death_Wave_Cooldown",
+      "clusterId": 56,
+      "type": "Core",
+      "benefitType": "SubtractTime",
+      "values": {
+        "Legendary": 6,
+        "Mythic": 10,
+        "Ancestral": 13
+      }
+    },
+    {
+      "cluster": "Chrono_Field_Duration",
+      "clusterId": 57,
+      "type": "Core",
+      "benefitType": "AddTime",
+      "values": {
+        "Legendary": 4,
+        "Mythic": 7,
+        "Ancestral": 10
+      }
+    },
+    {
+      "cluster": "Chrono_Field_Speed_Reduction",
+      "clusterId": 58,
+      "type": "Core",
+      "benefitType": "Percentage",
+      "values": {
+        "Epic": 0.03,
+        "Legendary": 0.08,
+        "Mythic": 0.11,
+        "Ancestral": 0.15
+      }
+    },
+    {
+      "cluster": "Chrono_Field_Cooldown",
+      "clusterId": 59,
+      "type": "Core",
+      "benefitType": "SubtractTime",
+      "values": {
+        "Legendary": 4,
+        "Mythic": 7,
+        "Ancestral": 10
+      }
+    },
+    {
+      "cluster": "Inner_Land_Mines_Damage",
+      "clusterId": 60,
+      "type": "Core",
+      "benefitType": "AddMult",
+      "values": {
+        "Common": 8,
+        "Rare": 15,
+        "Epic": 25,
+        "Legendary": 50,
+        "Mythic": 100,
+        "Ancestral": 250
+      }
+    },
+    {
+      "cluster": "Inner_Land_Mines_Quantity",
+      "clusterId": 61,
+      "type": "Core",
+      "benefitType": "Add",
+      "values": {
+        "Legendary": 1,
+        "Mythic": 2,
+        "Ancestral": 3
+      }
+    },
+    {
+      "cluster": "Inner_Land_Mines_Cooldown",
+      "clusterId": 62,
+      "type": "Core",
+      "benefitType": "SubtractTime",
+      "values": {
+        "Epic": 5,
+        "Legendary": 8,
+        "Mythic": 10,
+        "Ancestral": 13
+      }
+    },
+    {
+      "cluster": "Golden_Tower_Bonus",
+      "clusterId": 63,
+      "type": "Core",
+      "benefitType": "AddMult",
+      "values": {
+        "Epic": 1,
+        "Legendary": 2,
+        "Mythic": 3,
+        "Ancestral": 4
+      }
+    },
+    {
+      "cluster": "Golden_Tower_Duration",
+      "clusterId": 64,
+      "type": "Core",
+      "benefitType": "AddTime",
+      "values": {
+        "Legendary": 2,
+        "Mythic": 4,
+        "Ancestral": 7
+      }
+    },
+    {
+      "cluster": "Golden_Tower_Cooldown",
+      "clusterId": 65,
+      "type": "Core",
+      "benefitType": "SubtractTime",
+      "values": {
+        "Legendary": 5,
+        "Mythic": 8,
+        "Ancestral": 12
+      }
+    },
+    {
+      "cluster": "Poison_Swamp_Damage",
+      "clusterId": 66,
+      "type": "Core",
+      "benefitType": "AddMult",
+      "values": {
+        "Common": 8,
+        "Rare": 15,
+        "Epic": 25,
+        "Legendary": 50,
+        "Mythic": 100,
+        "Ancestral": 250
+      }
+    },
+    {
+      "cluster": "Poison_Swamp_Duration",
+      "clusterId": 67,
+      "type": "Core",
+      "benefitType": "AddTime",
+      "values": {
+        "Legendary": 2,
+        "Mythic": 5,
+        "Ancestral": 10
+      }
+    },
+    {
+      "cluster": "Poison_Swamp_Cooldown",
+      "clusterId": 68,
+      "type": "Core",
+      "benefitType": "SubtractTime",
+      "values": {
+        "Rare": 2,
+        "Epic": 4,
+        "Legendary": 6,
+        "Mythic": 8,
+        "Ancestral": 10
+      }
+    },
+    {
+      "cluster": "Black_Hole_Size",
+      "clusterId": 69,
+      "type": "Core",
+      "benefitType": "Meters",
+      "values": {
+        "Common": 0.2,
+        "Rare": 0.4,
+        "Epic": 0.6,
+        "Legendary": 0.8,
+        "Mythic": 1,
+        "Ancestral": 1.2
+      }
+    },
+    {
+      "cluster": "Black_Hole_Duration",
+      "clusterId": 70,
+      "type": "Core",
+      "benefitType": "AddTime",
+      "values": {
+        "Legendary": 2,
+        "Mythic": 3,
+        "Ancestral": 4
+      }
+    },
+    {
+      "cluster": "Black_Hole_Cooldown",
+      "clusterId": 71,
+      "type": "Core",
+      "benefitType": "SubtractTime",
+      "values": {
+        "Legendary": 2,
+        "Mythic": 3,
+        "Ancestral": 4
+      }
+    },
+    {
+      "cluster": "Spotlight_Bonus",
+      "clusterId": 72,
+      "type": "Core",
+      "benefitType": "AddMult",
+      "values": {
+        "Common": 1.2,
+        "Rare": 2.5,
+        "Epic": 3.5,
+        "Legendary": 10,
+        "Mythic": 15,
+        "Ancestral": 20
+      }
+    },
+    {
+      "cluster": "Spotlight_Angle",
+      "clusterId": 73,
+      "type": "Core",
+      "benefitType": "Angle",
+      "values": {
+        "Epic": 3,
+        "Legendary": 6,
+        "Mythic": 11,
+        "Ancestral": 15
+      }
+    },
+    {
+      "cluster": "The_Dome_Block",
+      "clusterId": 75,
+      "type": "Core",
+      "benefitType": "Percentage",
+      "values": {
+        "Ancestral": 0.05
+      }
+    },
+    {
+      "cluster": "The_Dome_Amplification",
+      "clusterId": 76,
+      "type": "Core",
+      "benefitType": "Percentage",
+      "values": {
+        "Mythic": 0.01,
+        "Ancestral": 0.015
+      }
+    },
+    {
+      "cluster": "The_Dome_Cooldown",
+      "clusterId": 77,
+      "type": "Core",
+      "benefitType": "SubtractTime",
+      "values": {
+        "Mythic": 5,
+        "Ancestral": 10
+      }
+    }
+  ]
+}
