@@ -36,8 +36,8 @@ const DISPLAY: Record<string, number> = { Percentage: 100, Meters: 10, Add10: 10
 const shown = (value: number, benefitType: string) => value * (DISPLAY[benefitType] ?? 1)
 const close = (a: number, b: number) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b))
 
-/** Game modules the SDK does not list: Acceleration Augment is defined in game data but not in any SDK catalog. */
-const NOT_IN_SDK = ['Acceleration Augment']
+/** Game modules the SDK does not list. Acceleration Augment, defined in game data but unannounced, is listed. */
+const NOT_IN_SDK: string[] = []
 /** Unique templates that keep the stored fraction rather than the shown percent. */
 const STORED_FRACTION = new Set(['Gilded Sniper'])
 /** Clusters with no catalog row: None holds one stray Core value; Spotlight_Quantity has no values. */

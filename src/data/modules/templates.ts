@@ -405,6 +405,25 @@ const uniqueModules: ModuleTemplate[] = [
     ],
   },
   {
+    // Defined in game data v30.0.2 (module 49, its name, values and description), but no patch note
+    // announces it and the game files cannot say whether a banner offers it.
+    id: 'acceleration-augment',
+    name: 'Acceleration Augment',
+    initials: 'AA',
+    type: 'Cannon',
+    unique: true,
+    minRarity: 'Epic',
+    maxRarity: 'Ancestral 5',
+    description: (value?: number) => `Increase the duration of Rapid Fire by +1.5s. Consecutive hits on the same target during Rapid Fire increase the Rend Armor multiplier by an additional +${value ?? 0.125}%.`,
+    // Unique-effect values per rarity: game data v30.0.2, stored as fractions (0.0005 is 0.05%).
+    rarityBonuses: [
+      { rarity: 'Epic', value: 0.05 },
+      { rarity: 'Legendary', value: 0.075 },
+      { rarity: 'Mythic', value: 0.1 },
+      { rarity: 'Ancestral', value: 0.125 },
+    ],
+  },
+  {
     id: 'sentry-protocol',
     name: 'Sentry Protocol',
     initials: 'SP',

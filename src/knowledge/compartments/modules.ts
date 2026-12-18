@@ -349,7 +349,7 @@ export const MODULE_SHATTER_SHARDS = { common: 5, rare: 10 } as const
 export const UNIQUE_MODULE_NAMES_BY_TYPE: Readonly<Record<string, readonly string[]>> = {
   Cannon: [
     'Astral Deliverance', 'Being Annihilator', 'Death Penalty', 'Havoc Bringer',
-    'Shrink Ray', 'Amplifying Strike', 'Gilded Sniper',
+    'Shrink Ray', 'Amplifying Strike', 'Gilded Sniper', 'Acceleration Augment',
   ],
   Armor: [
     'Anti-Cube Portal', 'Negative Mass Projector', 'Wormhole Redirector',
@@ -380,7 +380,7 @@ const CATALOG_UNIQUE_MODULES = {
   verifiedAt: '2026-08-18',
 } as const
 
-const CATALOG_DOCUMENTED_MODULES = new Set(['Sentry Protocol', 'Tactical Barrage', 'Infinity Threshold', 'Gilded Sniper'])
+const CATALOG_DOCUMENTED_MODULES = new Set(['Sentry Protocol', 'Tactical Barrage', 'Infinity Threshold', 'Gilded Sniper', 'Acceleration Augment'])
 
 const UNIQUE_TEMPLATE_BY_NAME = new Map(
   (UNIQUE_MODULE_TEMPLATES as readonly {

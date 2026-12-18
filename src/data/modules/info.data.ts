@@ -504,6 +504,16 @@ export const MODULE_INFO_CATALOG = [
     'slug': 'primordial-collapse',
   },
   {
+    'infoIndex': 49,
+    'index': 49,
+    'name': 'Acceleration Augment',
+    'initials': 'AA',
+    'category': 'Cannon',
+    'unique': true,
+    'iconName': 'Acceleration Augment',
+    'slug': 'acceleration-augment',
+  },
+  {
     'infoIndex': 50,
     'index': 50,
     'name': 'Sentry Protocol',
