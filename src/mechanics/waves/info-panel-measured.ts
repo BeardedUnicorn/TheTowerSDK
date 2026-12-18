@@ -77,9 +77,9 @@ export const WAVE_INFO_SPAWN_STATE_ROWS: readonly WaveInfoSpawnStateRow[] = [
 ]
 
 /**
- * The wave whose state a wave takes with Wave Accelerator mastery: the wave times one plus the
- * mastery's bonus (`waveAcceleratorSpawnMasteryBonusPercent`), rounded half to even, as game data
- * v30.0.2 computes it. The type chances, the spawn chance and the double-spawn base follow it; speed
+ * The wave whose state a wave takes with Wave Accelerator mastery: the wave times the mastery's value
+ * (1.1 at mastery level 0 to 2 at level 9, one plus `waveAcceleratorSpawnMasteryBonusPercent`; game
+ * data v30.0.2, facts/v30.0.2/card-masteries.json), rounded half to even. The type chances, the spawn chance and the double-spawn base follow it; speed
  * and mass follow the wave itself. Without mastery (`null`) it is the wave.
  */
 export function waveAcceleratorEffectiveWave(wave: number, waveAcceleratorMastery?: number | null): number {
@@ -87,7 +87,9 @@ export function waveAcceleratorEffectiveWave(wave: number, waveAcceleratorMaster
   if (waveAcceleratorMastery == null) return w
   const level = Math.floor(Number(waveAcceleratorMastery))
   if (!Number.isFinite(level) || level < 0) return w
-  const mult = Math.fround(1 + (Math.min(9, level) + 1) / 10)
+  // The mastery lab's value at the level, as the game builds it: 1.1 + 0.1 x level in single
+  // precision (level 2 is 1.3000001, not the nearest float to 1.3).
+  const mult = Math.fround(Math.fround(1.1) + Math.fround(Math.fround(0.1) * Math.min(9, level)))
   const x = Math.fround(mult * w)
   const floor = Math.floor(x)
   const frac = x - floor
