@@ -1,0 +1,421 @@
+{
+  "gameVersion": "v30.0.2",
+  "build": 1330,
+  "dataVersion": 37,
+  "checkedAt": "2026-12-17",
+  "note": "The workshop of game data v30.0.2 (build 1330), by category in the game's own order (the order a save stores levels in). upgrades[].maxLevel is the highest coin (workshop) level. unlockCosts[i] is the coin price of the category's (i+1)th unlock button, in the order the buttons appear. enhancements[].maxLevel is the enhancement's cap and baseCoinCost the coin cost of its first level. enhancementUnlockSpend[i] is the coins spent on the category's enhancements that unlocks its (i+2)th enhancement; the first is open. Names are the game's English text. Per-level prices and values are not here: the game computes them.",
+  "attack": {
+    "upgrades": [
+      {
+        "index": 0,
+        "name": "Damage",
+        "maxLevel": 6000
+      },
+      {
+        "index": 1,
+        "name": "Attack Speed",
+        "maxLevel": 99
+      },
+      {
+        "index": 2,
+        "name": "Critical Chance",
+        "maxLevel": 79
+      },
+      {
+        "index": 3,
+        "name": "Critical Factor",
+        "maxLevel": 150
+      },
+      {
+        "index": 4,
+        "name": "Attack Range",
+        "maxLevel": 79
+      },
+      {
+        "index": 5,
+        "name": "Damage / Meter",
+        "maxLevel": 200
+      },
+      {
+        "index": 6,
+        "name": "Multishot Chance",
+        "maxLevel": 99
+      },
+      {
+        "index": 7,
+        "name": "Multishot Targets",
+        "maxLevel": 7
+      },
+      {
+        "index": 8,
+        "name": "Rapid Fire Chance",
+        "maxLevel": 85
+      },
+      {
+        "index": 9,
+        "name": "Rapid Fire Duration",
+        "maxLevel": 99
+      },
+      {
+        "index": 10,
+        "name": "Bounce Shot Chance",
+        "maxLevel": 85
+      },
+      {
+        "index": 11,
+        "name": "Bounce Shot Targets",
+        "maxLevel": 7
+      },
+      {
+        "index": 12,
+        "name": "Bounce Shot Range",
+        "maxLevel": 60
+      },
+      {
+        "index": 13,
+        "name": "Super Crit Chance",
+        "maxLevel": 100
+      },
+      {
+        "index": 14,
+        "name": "Super Crit Mult",
+        "maxLevel": 120
+      },
+      {
+        "index": 15,
+        "name": "Rend Armor Chance",
+        "maxLevel": 299
+      },
+      {
+        "index": 16,
+        "name": "Rend Armor Mult",
+        "maxLevel": 299
+      }
+    ],
+    "unlockCosts": [
+      50,
+      400,
+      1500,
+      10000,
+      100000000,
+      500000000000
+    ],
+    "enhancements": [
+      {
+        "index": 0,
+        "name": "Damage +",
+        "maxLevel": 600,
+        "baseCoinCost": 5000000000
+      },
+      {
+        "index": 1,
+        "name": "Rend Armor",
+        "maxLevel": 600,
+        "baseCoinCost": 5000000000
+      },
+      {
+        "index": 2,
+        "name": "Critical Factor +",
+        "maxLevel": 600,
+        "baseCoinCost": 5000000000
+      },
+      {
+        "index": 3,
+        "name": "Damage/meter +",
+        "maxLevel": 600,
+        "baseCoinCost": 5000000000
+      },
+      {
+        "index": 4,
+        "name": "Super Crit Mult +",
+        "maxLevel": 600,
+        "baseCoinCost": 5000000000
+      },
+      {
+        "index": 5,
+        "name": "Attack Speed +",
+        "maxLevel": 100,
+        "baseCoinCost": 5000000000
+      }
+    ],
+    "enhancementUnlockSpend": [
+      50000000000,
+      500000000000,
+      5000000000000,
+      50000000000000,
+      500000000000000
+    ]
+  },
+  "defense": {
+    "upgrades": [
+      {
+        "index": 0,
+        "name": "Health",
+        "maxLevel": 6000
+      },
+      {
+        "index": 1,
+        "name": "Health Regen",
+        "maxLevel": 6000
+      },
+      {
+        "index": 2,
+        "name": "Defense %",
+        "maxLevel": 99
+      },
+      {
+        "index": 3,
+        "name": "Defense Absolute",
+        "maxLevel": 5000
+      },
+      {
+        "index": 4,
+        "name": "Thorn Damage",
+        "maxLevel": 99
+      },
+      {
+        "index": 5,
+        "name": "Lifesteal",
+        "maxLevel": 80
+      },
+      {
+        "index": 6,
+        "name": "Knockback Chance",
+        "maxLevel": 80
+      },
+      {
+        "index": 7,
+        "name": "Knockback Force",
+        "maxLevel": 40
+      },
+      {
+        "index": 8,
+        "name": "Orb Speed",
+        "maxLevel": 38
+      },
+      {
+        "index": 9,
+        "name": "Orbs",
+        "maxLevel": 4
+      },
+      {
+        "index": 10,
+        "name": "Shockwave Size",
+        "maxLevel": 35
+      },
+      {
+        "index": 11,
+        "name": "Shockwave Frequency",
+        "maxLevel": 40
+      },
+      {
+        "index": 12,
+        "name": "Land Mine Chance",
+        "maxLevel": 50
+      },
+      {
+        "index": 13,
+        "name": "Land Mine Damage",
+        "maxLevel": 200
+      },
+      {
+        "index": 14,
+        "name": "Land Mine Radius",
+        "maxLevel": 50
+      },
+      {
+        "index": 15,
+        "name": "Death Defy",
+        "maxLevel": 75
+      },
+      {
+        "index": 16,
+        "name": "Wall Health",
+        "maxLevel": 1800
+      },
+      {
+        "index": 17,
+        "name": "Wall Rebuild",
+        "maxLevel": 300
+      }
+    ],
+    "unlockCosts": [
+      75,
+      500,
+      2000,
+      5000,
+      15000,
+      100000,
+      400000,
+      1500000,
+      500000000
+    ],
+    "enhancements": [
+      {
+        "index": 0,
+        "name": "Health +",
+        "maxLevel": 600,
+        "baseCoinCost": 5000000000
+      },
+      {
+        "index": 1,
+        "name": "Health Regen +",
+        "maxLevel": 600,
+        "baseCoinCost": 5000000000
+      },
+      {
+        "index": 2,
+        "name": "Defense Absolute +",
+        "maxLevel": 600,
+        "baseCoinCost": 5000000000
+      },
+      {
+        "index": 3,
+        "name": "Land Mine Damage +",
+        "maxLevel": 600,
+        "baseCoinCost": 5000000000
+      },
+      {
+        "index": 4,
+        "name": "Wall Health +",
+        "maxLevel": 600,
+        "baseCoinCost": 5000000000
+      },
+      {
+        "index": 5,
+        "name": "Orb Size",
+        "maxLevel": 250,
+        "baseCoinCost": 5000000000
+      }
+    ],
+    "enhancementUnlockSpend": [
+      50000000000,
+      500000000000,
+      5000000000000,
+      50000000000000,
+      500000000000000
+    ]
+  },
+  "utility": {
+    "upgrades": [
+      {
+        "index": 0,
+        "name": "Cash Bonus",
+        "maxLevel": 149
+      },
+      {
+        "index": 1,
+        "name": "Cash / Wave",
+        "maxLevel": 149
+      },
+      {
+        "index": 2,
+        "name": "Coins / Kill Bonus",
+        "maxLevel": 149
+      },
+      {
+        "index": 3,
+        "name": "Coins / Wave",
+        "maxLevel": 149
+      },
+      {
+        "index": 4,
+        "name": "Free Attack Upgrade",
+        "maxLevel": 99
+      },
+      {
+        "index": 5,
+        "name": "Free Defense Upgrade",
+        "maxLevel": 99
+      },
+      {
+        "index": 6,
+        "name": "Free Utility Upgrade",
+        "maxLevel": 99
+      },
+      {
+        "index": 7,
+        "name": "Interest / Wave",
+        "maxLevel": 99
+      },
+      {
+        "index": 8,
+        "name": "Recovery Amount",
+        "maxLevel": 300
+      },
+      {
+        "index": 9,
+        "name": "Max Recovery",
+        "maxLevel": 500
+      },
+      {
+        "index": 10,
+        "name": "Package Chance",
+        "maxLevel": 60
+      },
+      {
+        "index": 11,
+        "name": "Enemy Attack Level Skip",
+        "maxLevel": 699
+      },
+      {
+        "index": 12,
+        "name": "Enemy Health Level Skip",
+        "maxLevel": 699
+      }
+    ],
+    "unlockCosts": [
+      40,
+      100,
+      800,
+      5000,
+      1500000,
+      1000000000
+    ],
+    "enhancements": [
+      {
+        "index": 0,
+        "name": "Cash Bonus +",
+        "maxLevel": 600,
+        "baseCoinCost": 5000000000
+      },
+      {
+        "index": 1,
+        "name": "Coin Bonus +",
+        "maxLevel": 300,
+        "baseCoinCost": 5000000000
+      },
+      {
+        "index": 2,
+        "name": "Cells / Kill Bonus",
+        "maxLevel": 300,
+        "baseCoinCost": 5000000000
+      },
+      {
+        "index": 3,
+        "name": "Free Upgrades +",
+        "maxLevel": 150,
+        "baseCoinCost": 5000000000
+      },
+      {
+        "index": 4,
+        "name": "Recovery Package +",
+        "maxLevel": 600,
+        "baseCoinCost": 5000000000
+      },
+      {
+        "index": 5,
+        "name": "Enemy Level Skip +",
+        "maxLevel": 60,
+        "baseCoinCost": 5000000000
+      }
+    ],
+    "enhancementUnlockSpend": [
+      50000000000,
+      500000000000,
+      5000000000000,
+      50000000000000,
+      500000000000000
+    ]
+  }
+}
