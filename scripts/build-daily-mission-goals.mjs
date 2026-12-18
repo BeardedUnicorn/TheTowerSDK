@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(here, '..')
-const VERSION = 'v29.0.0'
+const VERSION = 'v30.0.2'
 const factPath = path.join(root, 'facts', VERSION, 'daily-mission-goals.json')
 const outPath = path.join(root, 'src', 'data', 'generated', 'daily-mission-goals.generated.ts')
 
@@ -43,7 +43,9 @@ const rows = missions
     const text = JSON.stringify(m.text ?? '')
     const type = JSON.stringify(m.missionType ?? '')
     const goals = m.goalValues.map(v => (Number.isInteger(v) ? v : Number(v.toFixed(4)))).join(', ')
-    return `  { index: ${m.index}, missionType: ${type}, text: ${text}, goals: [${goals}] },`
+    const extra = (m.requiredTier ? `, requiredTier: ${m.requiredTier}` : '')
+      + (m.requirementIndex != null ? `, requirementIndex: ${m.requirementIndex}` : '')
+    return `  { index: ${m.index}, missionType: ${type}, text: ${text}, goals: [${goals}]${extra} },`
   })
   .join('\n')
 
@@ -63,6 +65,13 @@ export interface DailyMissionGoal {
   text: string
   /** The goal at each tier, in tier order. */
   goals: readonly number[]
+  /** The highest tier the player must have unlocked to be offered the mission. */
+  requiredTier?: number
+  /**
+   * What the mission needs owned or unlocked: the ultimate weapon id (UltimateWeapon), the card id
+   * (Card), or the upgrade's index in its workshop category (AtkUpgrade, DefUpgrade, UtlUpgrade).
+   */
+  requirementIndex?: number
 }
 
 export const DAILY_MISSION_GOALS: readonly DailyMissionGoal[] = [
