@@ -244,6 +244,8 @@ export function waveInfoSpawnChancePct(input: WaveInfoPanelStatsInput): number {
   if (isEliteEnemyType(input.enemyType)) {
     return waveInfoEliteSpawnChancePct(input.tier, input.wave, {
       enemyBalanceMastery: input.enemyBalanceMastery,
+      tournament: input.tournament,
+      league: input.league,
     })
   }
 
@@ -289,6 +291,8 @@ export function computeWaveInfoPanelEnemyExtras(input: WaveInfoPanelStatsInput):
   } else if (isEliteEnemyType(input.enemyType)) {
     const doublePct = waveInfoEliteEffectiveDoubleSpawnPct(input.tier, input.wave, {
       enemyBalanceMastery: input.enemyBalanceMastery,
+      tournament: input.tournament,
+      league: input.league,
     })
     spawnColumn = doublePct > 0
       ? { kind: 'percent', pct: spawnChancePct, doublePct, eliteDoublePrefix: '2x' }

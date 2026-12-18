@@ -45,4 +45,27 @@ describe('elite spawn chances, as game data v30.0.2 has them', () => {
     }
     expect(problems.slice(0, 5)).toEqual([])
   })
+
+  it.each(Object.keys(facts.tournaments))('%s tournament: the league\'s chance and next threshold at every wave to 20000', league => {
+    const setup = facts.tournaments[league]!
+    const options = { tournament: true, league: league as keyof typeof ELITE_SPAWN_SETUPS_BY_LEAGUE }
+    const problems: string[] = []
+    for (let wave = 1; wave <= 20000; wave += 1) {
+      const [single, double] = gameChance(setup, wave)
+      // The tier passed does not matter in a tournament: the league's setup applies.
+      const got = eliteSpawnChanceAtWave(1, wave, options)
+      if (got.singleSpawnPct !== single || got.doubleSpawnPct !== double) {
+        problems.push(`wave ${wave}: ${got.singleSpawnPct}/${got.doubleSpawnPct} vs ${single}/${double}`)
+      }
+      const next = wavesUntilNextEliteSpawnTier(24, wave, options)
+      const want = single >= 100 || double >= 100 ? null : setup.waves.find(threshold => threshold > wave)
+      if ((next?.waves ?? null) !== (want == null ? null : want - wave)) problems.push(`wave ${wave}: next ${next?.waves}`)
+    }
+    expect(problems.slice(0, 5)).toEqual([])
+  })
+
+  it('reads the tier\'s setup outside a tournament, and without a league', () => {
+    expect(eliteSpawnChanceAtWave(1, 1200, { tournament: false, league: 'Mythic' })).toEqual(eliteSpawnChanceAtWave(1, 1200))
+    expect(eliteSpawnChanceAtWave(1, 1200, { tournament: true, league: null })).toEqual(eliteSpawnChanceAtWave(1, 1200))
+  })
 })

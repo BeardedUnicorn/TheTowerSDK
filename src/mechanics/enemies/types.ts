@@ -139,6 +139,9 @@ export type EliteSpawnChanceAtWave = {
 export type WaveInfoEliteSpawnOptions = {
   /** Enemy Balance mastery — adds double-elite spawn chance from card template. */
   enemyBalanceMastery?: number | null
+  /** In a tournament (with `league`), the league's own elite setup applies instead of the tier's. */
+  tournament?: boolean | null
+  league?: TournamentLeague | null
 }
 
 export type WaveInfoBossWaveIntervalInput = {

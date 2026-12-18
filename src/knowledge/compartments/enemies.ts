@@ -856,6 +856,9 @@ disambiguation:
       + 'shipped chances from its server at run time.',
       'Double-spawn chance is a separate column, not a share of the single column. Reading the '
       + 'chart double figure as "of the elites that spawn, this fraction are pairs" double-counts.',
+      'A TOURNAMENT HAS ITS OWN SETUP, BY LEAGUE, not the tier\'s: Copper\'s first threshold is wave 500 '
+      + 'like Tier 1, Gold\'s 215 (game data v30.0.2). Pass `tournament` and `league` to '
+      + '`eliteSpawnChanceAtWave`; without them a tournament run reads the tier\'s chances.',
     ],
     implementedBy: [
       'ELITE_SPAWN_CHANCE_TIER_RATIO',
