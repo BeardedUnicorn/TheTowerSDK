@@ -52,9 +52,10 @@ describe('lab unlock requirements', () => {
     expect(isLabUnlockedAt('Health', 1, 0)).toBe(true)
   })
 
-  it('does not hide the one lab gated on an ultimate weapon', () => {
-    expect(LAB_UNLOCKS['Inner Land Mine - Chrono Jump']).toBe(UNLOCKED_BY_ULTIMATE)
-    expect(isLabUnlockedAt('Inner Land Mine - Chrono Jump', 1, 0)).toBe(true)
+  it('gives no lab the ultimate-weapon marker since game data v30.0.2', () => {
+    // Inner Land Mine - Chrono Jump was the one; the game gates it at tier 7 wave 40.
+    expect(Object.values(LAB_UNLOCKS)).not.toContain(UNLOCKED_BY_ULTIMATE)
+    expect(isLabUnlockedAt('Inner Land Mine - Chrono Jump', 1, 0)).toBe(false)
   })
 })
 

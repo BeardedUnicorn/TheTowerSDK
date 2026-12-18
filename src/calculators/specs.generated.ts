@@ -222,6 +222,7 @@ import {
   normalizeLabsLabLevelMap,
 } from '../data/labs/research-level'
 import {
+  findLabUnlock,
   furthestRunFromTierPersonalBests,
   isLabUnlockedAt,
   isLabUnlockedByTierPersonalBests,
@@ -21264,6 +21265,23 @@ const GENERATED_DATA: readonly CalculatorSpec[] = [
     dependsOn: [],
   },
   {
+    id: 'data.findLabUnlock',
+    title: 'findLabUnlock',
+    entry: 'data',
+    module: 'src/data/labs/unlocks.ts',
+    symbol: 'findLabUnlock',
+    tier: 'generated',
+    because: 'Exported from data and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'labName', kind: 'string', describes: 'string' },
+    ],
+    returns: { kind: 'object', nullable: true, describes: 'LabUnlock | undefined' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['data.findLabUnlock'],
+    dependsOn: [],
+  },
+  {
     id: 'data.isLabUnlockedAt',
     title: 'isLabUnlockedAt',
     entry: 'data',
@@ -31410,6 +31428,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'data.findLabResearchByDisplayName': a => findLabResearchByDisplayName(a.displayName as never),
   'data.findLabResearchRecord': a => findLabResearchRecord(a.nameOrSlug as never),
   'data.findLabResearchByLooseName': a => findLabResearchByLooseName(a.name as never),
+  'data.findLabUnlock': a => findLabUnlock(a.labName as never),
   'data.isLabUnlockedAt': a => isLabUnlockedAt(a.labName as never, a.tier as never, a.wave as never),
   'data.isLabUnlockedByTierPersonalBests': a => isLabUnlockedByTierPersonalBests(a.labName as never, a.wavesByTier as never),
   'data.isLabUnlockedForPath': a => isLabUnlockedForPath(a.labName as never, a.options as never),

@@ -18,6 +18,6 @@ Lab catalogs: categories, unlocks, research and display names.
 | `research-level.ts` | — | computeResearchLabLevel, coerceLabsLabLevel, findCanonicalLabResearchSlug, normalizeLabsLabLevelMap |
 | `research.ts` | Lab research identity: | findLabResearchByIndex, findLabResearchBySlug, findLabResearchByDisplayName, findLabResearchRecord (+6 more) |
 | `types.ts` | The types `data/labs/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | LabCatalogLevel, LabCatalogRecord, LabResearchImportRow, ToolLabLevel (+4 more) |
-| `unlocks.ts` | — | UNLOCKED_BY_ULTIMATE, LabUnlock, LAB_UNLOCKS, isLabUnlockedAt (+3 more) |
+| `unlocks.ts` | — | UNLOCKED_BY_ULTIMATE, LabUnlock, LAB_UNLOCKS, findLabUnlock (+4 more) |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)
