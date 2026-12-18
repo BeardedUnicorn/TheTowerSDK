@@ -117,13 +117,14 @@ export const WORKSHOP_DECREASING_UPGRADES: readonly string[] = WORKSHOP_UPGRADE_
 /**
  * Upgrades whose value curve is not monotonic — it moves the wrong way somewhere.
  *
- * Exactly one: Knockback Force dips at level 30, from 4.750 to 4.655, because
- * the curve re-bases there (levels 0-29 follow `0.4 + 0.15 x level`; from 30 it
- * is `0.38 + 0.1425 x level`). Buying that one level makes the stat *worse*.
+ * None in game data v30.0.2. Knockback Force used to dip at level 30, from 4.750
+ * to 4.655 (the earlier table, and the wiki still shows it). The game computes
+ * `v = 0.4 + 0.15 x level` and, above 5, scales it by `1 - 0.15 x min((v - 5) / 5, 1)`,
+ * so it keeps rising, more slowly, to 6.1312 at level 40
+ * (facts/v30.0.2/workshop-ladders.json). A live screen agrees: 6.25 at level 40
+ * with a 2% Knockback Force relic (facts/v29.2.2/live-ui-check.json).
  *
- * Recorded rather than corrected. This is extracted game data, and the repo's
- * rule is to suspect the fixture before the source — but it is real enough that
- * a planner assuming "every level is an improvement" will mis-order it.
+ * Kept as a guard: a table with a level that moves the wrong way lists it here.
  */
 export const WORKSHOP_NON_MONOTONIC_UPGRADES: readonly string[] = WORKSHOP_UPGRADE_NAMES.filter(name => {
   const levels = sortedLevels(name)
@@ -381,10 +382,10 @@ export const WORKSHOP_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'UNLOCK BUTTONS ARE NOT DISCOUNTED. With the attack discount lab at 32 and the defense one at 30, '
       + 'v29.2.2 showed "Unlock Rend Armor 500.00B" and "Unlock The Wall 500.00M" — the full prices. '
       + 'Running an unlock price through the section discount understates it by up to half.',
-      `NOT EVERY UPGRADE CURVE RISES. ${WORKSHOP_DECREASING_UPGRADES.length} decrease with level `
-      + `and ${WORKSHOP_NON_MONOTONIC_UPGRADES.length} are not monotonic at all. A planner that `
-      + 'assumes "higher level is a bigger number" misreads those, and the error looks like a small '
-      + 'number rather than a wrong one.',
+      `NOT EVERY UPGRADE CURVE RISES. ${WORKSHOP_DECREASING_UPGRADES.length} decrease with level, `
+      + 'and Knockback Force rises ever more slowly above 5. A planner that assumes "higher level is '
+      + 'a bigger number" misreads the first, one that assumes a steady step misreads the second, '
+      + 'and the error looks like a small number rather than a wrong one.',
     ],
     implementedBy: ['WORKSHOP_UPGRADE_NAMES', 'WORKSHOP_CATEGORIES', 'WORKSHOP_UNLOCK_ROWS', 'getNextWorkshopUnlock'],
     assertions: [
@@ -540,7 +541,9 @@ export const WORKSHOP_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       + 'one costs.',
       '`cash` does NOT follow that convention: it is 0 on the final row of only 17 of the 48. So '
       + 'terminality cannot be inferred from the cash column, and code that tests either column '
-      + 'for 0 to find the cap will disagree with itself depending on which it picked.',
+      + 'for 0 to find the cap will disagree with itself depending on which it picked. The other 31 '
+      + 'hold the game\'s stored cash cost at the cap; its price function charges nothing there, '
+      + 'since there is no next level (game data v30.0.2).',
       'THE CASH COLUMN IS INDEXED BY LEVELS GAINED THIS RUN, NOT BY THE LEVEL IN THE RUN. A run '
       + 'starts each upgrade at its workshop level but its price at row 0: the next in-run level '
       + 'costs row `inRun - workshop`, and a free upgrade moves that row exactly as a bought level '
@@ -552,9 +555,10 @@ export const WORKSHOP_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       + 'game\'s base cash costs, and whether any effect lowers a cash price is not verified.',
       `Lower is better for ${WORKSHOP_DECREASING_UPGRADES.join(' and ')} — both timers, both counting DOWN as the level `
       + 'rises. Every other upgrade rises. Ranking by "bigger is better" inverts exactly these two.',
-      `${WORKSHOP_NON_MONOTONIC_UPGRADES.join(', ')} is not monotonic: it dips at level 30, from 4.750 to 4.655, `
-      + 'because the curve re-bases to a smaller step. One level of it is a downgrade. Any '
-      + '"more levels is more stat" assumption is false here, and it is the only place it is false.',
+      'Knockback Force has diminishing returns above 5: the game scales `0.4 + 0.15 x level` by '
+      + '`1 - 0.15 x min((v - 5) / 5, 1)`, giving 4.9 at level 30 and 6.1312 at level 40. The wiki and '
+      + 'earlier tables show a dip to 4.655 at level 30; game data v30.0.2 has none, and a live '
+      + 'screen at level 40 (6.25 with a 2% relic) agrees with the game.',
       'Level count and maximum value are different numbers. Multishot Targets has 8 rows and a max '
       + 'of 9, because it starts at 2. Using the row count as the cap is wrong wherever level 0 is '
       + 'non-zero, which is most of the table.',

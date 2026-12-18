@@ -96,9 +96,9 @@ describe('the five the screen could not show', () => {
     // Wall Rebuild: 2 seconds less a level, to 600 seconds.
     expect(workshopGameValueAtLevel('Wall Rebuild', 0)).toEqual({ value: 1200, unit: 'seconds' })
     expect(workshopGameValueAtLevel('Wall Rebuild', 300)!.value).toBe(600)
-    // Knockback Force: base 0.4, maximum 6.08, no unit.
+    // Knockback Force: base 0.4, no unit; maximum 6.1312, game data v30.0.2 (the wiki still shows 6.08).
     expect(workshopGameValueAtLevel('Knockback Force', 0)).toEqual({ value: expect.closeTo(0.4, 6), unit: 'unitless' })
-    expect(workshopGameValueAtLevel('Knockback Force', 40)!.value).toBeCloseTo(6.08, 6)
+    expect(workshopGameValueAtLevel('Knockback Force', 40)!.value).toBeCloseTo(6.1312, 6)
   })
 
   it('marks them as taken from the wiki', () => {

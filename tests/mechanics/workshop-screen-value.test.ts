@@ -130,10 +130,12 @@ describe('Knockback Force, which the screen could not settle', () => {
     expect(computeWorkshopScreenValue({ ...account, stat: reading.stat, level: reading.level })).toBeNull()
   })
 
-  it('fits only with the attack boost on a defense stat, as the facts say', () => {
+  it('fits the table times its relic, with no boost, now the table has the game\'s curve', () => {
+    // The facts record that this reading fit only with the attack boost on a defense stat: the table
+    // then said 6.08 at level 40. Game data v30.0.2 gives 6.1312, and 6.1312 x the 2% relic is the 6.25
+    // the screen showed.
     const relic = 1 + account.relicBenefitByStat!.KnockbackForce
-    expect((table(reading.stat, reading.level) * relic * account.dissonantBoost!.attack!).toFixed(2)).toBe(reading.shown)
-    expect((table(reading.stat, reading.level) * relic).toFixed(2)).not.toBe(reading.shown)
+    expect((table(reading.stat, reading.level) * relic).toFixed(2)).toBe(reading.shown)
   })
 })
 
