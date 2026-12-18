@@ -36,7 +36,14 @@ export const BOT_BENEFIT_DURATION_LAB_INDICES = {
 } as const
 
 export const BOT_BENEFIT_RELIC_RANGE_STAT = 30
+/** Range slots 1, 3, 5 and 7 as a bit mask. Bot Bot's Range is slot 17, which the mask cannot hold. */
 export const BOT_BENEFIT_RELIC_RANGE_BOT_MASK = 170
+
+/**
+ * Every bot's Range slot, the Bot Bot's (17) included: the slots the module, vault and relic range terms
+ * reach in game data v30.0.2 (facts/v30.0.2/bot-formulas.json externalTerms).
+ */
+const RANGE_SLOTS: ReadonlySet<number> = new Set([1, 3, 5, 7, 17])
 
 export const BOT_BENEFIT_TECH_TREE_RANGE_STAT = 13
 
@@ -57,12 +64,11 @@ export function computeBotGetBenefit(input: BotGetBenefitInput): number {
     benefit += input.durationLabFlatBonus
   }
 
-  if (input.relicRangeBonus != null && input.statIndex < 8 && (BOT_BENEFIT_RELIC_RANGE_BOT_MASK & (1 << input.statIndex)) !== 0) {
-    benefit += input.relicRangeBonus * 10
-  }
-
-  if (input.techTreeRangeBonus != null && input.statIndex < 8 && (BOT_BENEFIT_RELIC_RANGE_BOT_MASK & (1 << input.statIndex)) !== 0) {
-    benefit += input.techTreeRangeBonus
+  if (RANGE_SLOTS.has(input.statIndex)) {
+    // Singularity Harness (x10), the vault's Bot Range and the relics' Bot Range, as the game adds them.
+    if (input.relicRangeBonus != null) benefit += input.relicRangeBonus * 10
+    if (input.techTreeRangeBonus != null) benefit += input.techTreeRangeBonus
+    if (input.relicBotRange != null) benefit += input.relicBotRange
   }
 
   return benefit

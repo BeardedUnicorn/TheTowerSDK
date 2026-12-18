@@ -41,8 +41,15 @@ export interface BotGetBenefitInput {
   statIndex: number
   cooldownLab?: BotCooldownLabInput
   durationLabFlatBonus?: number
+  /**
+   * Singularity Harness's unique benefit (module 30, `BOT_BENEFIT_RELIC_RANGE_STAT`); the game adds 10 times it
+   * to every bot's Range. The name predates the reading; it is the module's term, not a relic's.
+   */
   relicRangeBonus?: number
+  /** The vault's Bot Range upgrade (metres), added to every bot's Range. */
   techTreeRangeBonus?: number
+  /** The relics' Bot Range total, added to every bot's Range as it is. */
+  relicBotRange?: number
 }
 
 // from hit-multiplier.ts

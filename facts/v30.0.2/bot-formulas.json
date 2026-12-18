@@ -1,0 +1,164 @@
+{
+  "gameVersion": "v30.0.2",
+  "build": 1330,
+  "dataVersion": 37,
+  "checkedAt": "2026-12-18",
+  "note": "How a bot stat is computed in game data v30.0.2 (build 1330). benefit[slot] = baseBenefit[slot] + benefitPerLevel[slot] x level, then the terms below by slot. levelIndexDrivesSlots[k] are the five slots a bot's k-th stat level moves (one per bot). labs.cooldown subtracts the lab's base + increase x level; labs.duration adds the lab's benefit; from is the slot at bot level 0 and to the same with the lab at level 1. externalTerms are the module, vault upgrades and relic field that reach a bot stat, by slot: with Bot Cooldown Sliders owned, the cooldown labs are read at the level the player selects rather than the level researched. Only what the game code computes is here; the effect model, uptime and geometry notes of the v29.0.0 file were not read again.",
+  "benefitFormula": {
+    "expression": "benefit[slot] = baseBenefit[slot] + benefitPerLevel[slot] * level",
+    "levelIndexDrivesSlots": {
+      "0": [
+        0,
+        2,
+        4,
+        6,
+        16
+      ],
+      "1": [
+        1,
+        3,
+        5,
+        7,
+        17
+      ],
+      "2": [
+        8,
+        9,
+        10,
+        11,
+        18
+      ],
+      "3": [
+        12,
+        13,
+        14,
+        15,
+        19
+      ]
+    }
+  },
+  "labs": {
+    "cooldown": {
+      "operation": "subtract",
+      "entries": {
+        "102": {
+          "slot": 8,
+          "from": 75,
+          "to": 74
+        },
+        "103": {
+          "slot": 9,
+          "from": 120,
+          "to": 119
+        },
+        "104": {
+          "slot": 10,
+          "from": 120,
+          "to": 119
+        },
+        "105": {
+          "slot": 11,
+          "from": 120,
+          "to": 119
+        },
+        "228": {
+          "slot": 18,
+          "from": 120,
+          "to": 119
+        }
+      }
+    },
+    "duration": {
+      "operation": "add",
+      "entries": {
+        "108": {
+          "slot": 14,
+          "from": 20,
+          "to": 20.5
+        },
+        "109": {
+          "slot": 15,
+          "from": 20,
+          "to": 20.5
+        },
+        "229": {
+          "slot": 19,
+          "from": 20,
+          "to": 20.5
+        }
+      }
+    }
+  },
+  "externalTerms": {
+    "module": {
+      "ids": [
+        30
+      ],
+      "names": [
+        "Singularity Harness"
+      ],
+      "appliesTo": [
+        1,
+        3,
+        5,
+        7,
+        17
+      ],
+      "combines": "add uniqueBenefit x 10"
+    },
+    "vaultBotRange": {
+      "id": 1810,
+      "appliesTo": [
+        1,
+        3,
+        5,
+        7,
+        17
+      ],
+      "combines": "add"
+    },
+    "vaultBotCooldownSliders": {
+      "id": 1820,
+      "labsReadAtSelectedLevel": [
+        102,
+        103,
+        104,
+        105,
+        228
+      ]
+    },
+    "relicBotRange": {
+      "field": "botRange",
+      "appliesTo": [
+        1,
+        3,
+        5,
+        7,
+        17
+      ],
+      "combines": "add"
+    }
+  },
+  "statNames": {
+    "0": "Damage",
+    "1": "Range",
+    "2": "Duration",
+    "3": "Range",
+    "4": "Bonus",
+    "5": "Range",
+    "6": "Bonus",
+    "7": "Range",
+    "8": "Cooldown",
+    "9": "Cooldown",
+    "10": "Cooldown",
+    "11": "Cooldown",
+    "12": "Damage Reduction",
+    "13": "Linger",
+    "14": "Duration",
+    "15": "Duration",
+    "16": "Bonus",
+    "17": "Range",
+    "18": "Cooldown",
+    "19": "Duration"
+  }
+}
