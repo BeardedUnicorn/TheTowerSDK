@@ -1267,6 +1267,24 @@ export const GUARDIAN_SKIN_IMPORT_CATALOG = [
       'selected': 'guardianSkinIndex',
     },
   },
+  {
+    'index': 25,
+    'name': 'Jazz',
+    'label': 'Jazz',
+    'saveFields': {
+      'unlocked': 'guardianSkinUnlocked',
+      'selected': 'guardianSkinIndex',
+    },
+  },
+  {
+    'index': 26,
+    'name': 'Junior',
+    'label': 'Junior',
+    'saveFields': {
+      'unlocked': 'guardianSkinUnlocked',
+      'selected': 'guardianSkinIndex',
+    },
+  },
 ] as const
 
 /**
@@ -6874,6 +6892,18 @@ export const THEME_CATALOG = [
     'label': 'Morning Star',
   },
   {
+    'category': 'tower',
+    'catalogIndex': 87,
+    'name': 'Penguin',
+    'label': 'Penguin',
+  },
+  {
+    'category': 'tower',
+    'catalogIndex': 88,
+    'name': 'Vinyl Record',
+    'label': 'Vinyl Record',
+  },
+  {
     'category': 'background',
     'catalogIndex': 0,
     'name': 'Default',
@@ -7246,6 +7276,18 @@ export const THEME_CATALOG = [
     'label': "Tower's Workshop",
   },
   {
+    'category': 'background',
+    'catalogIndex': 62,
+    'name': 'Ice Skating',
+    'label': 'Ice Skating',
+  },
+  {
+    'category': 'background',
+    'catalogIndex': 63,
+    'name': 'Vinyl',
+    'label': 'Vinyl',
+  },
+  {
     'category': 'menu',
     'catalogIndex': 0,
     'name': 'Default',
@@ -7322,6 +7364,12 @@ export const THEME_CATALOG = [
     'catalogIndex': 12,
     'name': 'Dragon Treasure',
     'label': 'Dragon Treasure',
+  },
+  {
+    'category': 'menu',
+    'catalogIndex': 13,
+    'name': 'Vinyl',
+    'label': 'Vinyl',
   },
   {
     'category': 'profileBanner',
@@ -7406,6 +7454,12 @@ export const THEME_CATALOG = [
     'catalogIndex': 13,
     'name': 'Dragon Treasure',
     'label': 'Dragon Treasure',
+  },
+  {
+    'category': 'profileBanner',
+    'catalogIndex': 14,
+    'name': 'Vinyl',
+    'label': 'Vinyl',
   },
   {
     'category': 'guardian',
@@ -7556,6 +7610,18 @@ export const THEME_CATALOG = [
     'catalogIndex': 24,
     'name': 'Mercy',
     'label': 'Mercy',
+  },
+  {
+    'category': 'guardian',
+    'catalogIndex': 25,
+    'name': 'Jazz',
+    'label': 'Jazz',
+  },
+  {
+    'category': 'guardian',
+    'catalogIndex': 26,
+    'name': 'Junior',
+    'label': 'Junior',
   },
   {
     'category': 'song',

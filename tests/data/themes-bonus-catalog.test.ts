@@ -20,13 +20,13 @@ import { THEME_CATALOG } from '../../src/save/catalogs/indexes.data'
  * v29.2.1 defines.
  */
 const EXPECTED_COUNTS: Record<string, number> = {
-  TOWER: 62,
-  BACKGROUND: 61,
+  TOWER: 64,
+  BACKGROUND: 63,
   MILESTONE: 24,
   SONGS: 9,
-  GUARDIAN: 25,
-  MENU: 12,
-  PROFILE_BANNER: 13,
+  GUARDIAN: 27,
+  MENU: 13,
+  PROFILE_BANNER: 14,
 }
 
 describe('theme bonus catalog', () => {

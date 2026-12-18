@@ -95,6 +95,8 @@ export const TOWER: ThemeItem[] = [
   { name: 'Fractal Tower' },
   { name: 'Baby Dragon' },
   { name: 'Morning Star' },
+  { name: 'Penguin' },
+  { name: 'Vinyl Record' },
 ]
 
 export const BACKGROUND: ThemeItem[] = [
@@ -159,6 +161,8 @@ export const BACKGROUND: ThemeItem[] = [
   { name: 'Fractals' },
   { name: 'Dragon Treasure' },
   { name: "Tower's Workshop" },
+  { name: 'Ice Skating' },
+  { name: 'Vinyl' },
 ]
 
 export const MILESTONE: ThemeItem[] = [
@@ -227,6 +231,8 @@ export const GUARDIAN: ThemeItem[] = [
   { name: 'Pal' },
   { name: 'Yorick' },
   { name: 'Mercy' },
+  { name: 'Jazz' },
+  { name: 'Junior' },
 ]
 
 export const MENU: ThemeItem[] = [
@@ -242,6 +248,7 @@ export const MENU: ThemeItem[] = [
   { name: 'Coral Reef' },
   { name: 'Fairy Forest' },
   { name: 'Dragon Treasure' },
+  { name: 'Vinyl' },
 ]
 
 export const PROFILE_BANNER: ThemeItem[] = [
@@ -258,6 +265,7 @@ export const PROFILE_BANNER: ThemeItem[] = [
   { name: 'Coral Reef' },
   { name: 'Fairy Forest' },
   { name: 'Dragon Treasure' },
+  { name: 'Vinyl' },
 ]
 
 export const THEMES = {

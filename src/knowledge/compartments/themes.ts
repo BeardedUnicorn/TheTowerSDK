@@ -39,12 +39,12 @@ const CATALOG_THEME_FORMULA = {
   verifiedAt: '2026-08-18',
 } as const
 
-/** The game's own theme slots, as facts/v29.2.1/theme-names.json holds them. */
-const GAME_THEME_SLOTS_V29_2_1 = {
+/** The game's own theme slots, as facts/v30.0.2/theme-names.json holds them. */
+const GAME_THEME_SLOTS_V30_0_2 = {
   origin: 'game',
-  ref: 'game data v29.2.1 (build 1294), facts/v29.2.1/theme-names.json',
-  sourceVersion: 'v29.2.1',
-  verifiedAt: '2026-11-19',
+  ref: 'game data v30.0.2 (build 1330), facts/v30.0.2/theme-names.json',
+  sourceVersion: 'v30.0.2',
+  verifiedAt: '2026-12-18',
 } as const
 
 /** What the game printed for themes on 2026-11-24: store rates, and the Themes screen total. */
@@ -262,7 +262,7 @@ export const THEME_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
         verification: 'verified_here',
       },
     ],
-    sources: [CATALOG_THEME_BONUS, CATALOG_THEME_FORMULA, WIKI_MILESTONE_THEMES, GAME_THEME_SLOTS_V29_2_1],
+    sources: [CATALOG_THEME_BONUS, CATALOG_THEME_FORMULA, WIKI_MILESTONE_THEMES, GAME_THEME_SLOTS_V30_0_2],
   },
   {
     id: 'theme.unpricedGroups',

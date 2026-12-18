@@ -5,7 +5,7 @@ import { GUARDIAN_SKIN_IMPORT_CATALOG, THEME_CATALOG } from '../../src/save/cata
 import { readThemesFromSaveRoot } from '../../src/save/themes/read'
 
 /*
- * Every theme slot against game data v29.2.1 (facts/v29.2.1/theme-names.json), by the index the
+ * Every theme slot against game data v30.0.2 (facts/v30.0.2/theme-names.json), by the index the
  * save uses.
  *
  * Songs are indexed by trackAvailable. The game shows the event songs as tracks 4, 5 and 8, so
@@ -13,7 +13,7 @@ import { readThemesFromSaveRoot } from '../../src/save/themes/read'
  * now sits on its own track: row names are persisted by consumers, so 4 keeps the spelling
  * "Krisu - Oceans Sings" and carries the game's wording as its label.
  */
-const facts = JSON.parse(readFileSync(new URL('../../facts/v29.2.1/theme-names.json', import.meta.url), 'utf8'))
+const facts = JSON.parse(readFileSync(new URL('../../facts/v30.0.2/theme-names.json', import.meta.url), 'utf8'))
 const CATEGORIES = [
   ['tower', 'tower'],
   ['background', 'background'],
@@ -23,9 +23,9 @@ const CATEGORIES = [
   ['song', 'song'],
 ] as const
 
-describe('theme slots, as game data v29.2.1 has them', () => {
+describe('theme slots, as game data v30.0.2 has them', () => {
   it('reads facts for the right build', () => {
-    expect(facts.gameVersion).toBe('v29.2.1')
+    expect(facts.gameVersion).toBe('v30.0.2')
   })
 
   it.each(CATEGORIES)('%s has the game name at every index', (category, key) => {
