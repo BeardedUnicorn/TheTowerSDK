@@ -77,11 +77,13 @@ export const BUILD_TARGET_PERMA_WEAPONS: readonly string[] = WEAPON_NAMES
 export const BUILD_TARGET_QUANTITY_WEAPONS: readonly string[] = weaponsWith('Quantity')
 
 /**
- * The two sets are exact complements, which makes one shorthand impossible.
+ * The two sets never overlap, which makes one shorthand impossible.
  *
  * Every weapon that can be perma has no Quantity stat, and every weapon with a
  * Quantity stat is missing Duration, Cooldown or both. Four and five, disjoint,
- * covering all nine. So no weapon supports a perma target and a quantity target
+ * covering the nine weapons before v30. The Dome (Block %, Amplification,
+ * Cooldown) has neither Duration nor Quantity, so neither kind of target is
+ * defined for it. So no weapon supports a perma target and a quantity target
  * at once, and a compound like `PDW3` is not merely unusual — it asks for two
  * things that cannot both hold of Death Wave.
  *
@@ -91,8 +93,6 @@ export const BUILD_TARGET_QUANTITY_WEAPONS: readonly string[] = weaponsWith('Qua
  */
 export const BUILD_TARGET_PERMA_AND_QUANTITY_ARE_DISJOINT
   = BUILD_TARGET_PERMA_WEAPONS.every(weapon => !BUILD_TARGET_QUANTITY_WEAPONS.includes(weapon))
-    && BUILD_TARGET_PERMA_WEAPONS.length + BUILD_TARGET_QUANTITY_WEAPONS.length
-      === WEAPON_NAMES.length
 
 /**
  * The shorthand grammar, so an unseen combination still parses.
@@ -113,6 +113,7 @@ export const BUILD_TARGET_GRAMMAR = {
     SM: 'Smart Missiles',
     CL: 'Chain Lightning',
     ILM: 'Inner Land Mines',
+    // The Dome (v30) has no initial the community uses yet, and no perma or quantity target.
   },
   quantitySuffix: 'a digit — the Quantity stat breakpoint, e.g. DW3 is Death Wave quantity 3',
   percentSuffix: 'a percentage — a stat threshold, e.g. CF75 is Chrono Field 75% slow',

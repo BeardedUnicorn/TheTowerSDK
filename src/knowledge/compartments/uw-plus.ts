@@ -74,6 +74,11 @@ export const UW_PLUS_ABILITIES: Readonly<Record<string, { name: string, effect: 
     name: 'Charged Mines',
     effect: 'mines charge over time at a rate per second',
   },
+  'The Dome': {
+    name: 'Preservation',
+    effect: 'when The Dome is hit it keeps up to level + 1 of its activations rather than resetting to '
+      + 'its base (game data v30.0.2)',
+  },
   'Death Wave': {
     name: 'Kill Wall',
     effect: 'each Effect Wave hit amplifies the Death Wave damage store ADDITIVELY',
@@ -226,7 +231,7 @@ export const UW_PLUS_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A second named ability attached to each ultimate weapon, unlocked and upgraded with '
       + 'stones separately from the weapon itself. One per weapon: ten since game v30 added The '
       + 'Dome\'s Preservation. The nine older ones each have 15 upgrade tiers above their unlock; '
-      + 'Preservation has 10 levels, and its costs and its place in these tables are not read yet.',
+      + 'Preservation has 10 levels at 250 stones a level more each level (game data v30.0.2).',
     disambiguation:
       'NOT a stronger version of the weapon. Each is a distinct mechanic with its own name — '
       + 'Golden Combo, Smite, Kill Wall, Consume — and several do something the base weapon does '

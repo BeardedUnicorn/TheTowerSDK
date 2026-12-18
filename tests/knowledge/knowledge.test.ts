@@ -201,7 +201,7 @@ describe('the facts that were got wrong', () => {
   })
 
   it('knows every ultimate weapon has exactly three stats', () => {
-    expect(Object.keys(ULTIMATE_WEAPON_STATS)).toHaveLength(9)
+    expect(Object.keys(ULTIMATE_WEAPON_STATS)).toHaveLength(10) // The Dome since v30
     for (const [name, stats] of Object.entries(ULTIMATE_WEAPON_STATS)) {
       expect(stats, `${name} does not have three stats`).toHaveLength(3)
     }

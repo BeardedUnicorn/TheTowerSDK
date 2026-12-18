@@ -62,6 +62,7 @@ export const ULTIMATE_WEAPON_STATS: Readonly<Record<string, readonly [string, st
   'Poison Swamp': ['Damage', 'Duration', 'Cooldown'],
   'Black Hole': ['Size', 'Duration', 'Cooldown'],
   'Spotlight': ['Bonus', 'Angle', 'Quantity'],
+  'The Dome': ['Block %', 'Amplification', 'Cooldown'],
 }
 
 /** The two weapons with no Cooldown stat at all. */
@@ -99,6 +100,7 @@ export const ULTIMATE_WEAPON_PLUS_STAT: Readonly<Record<string, string>> = {
   'Poison Swamp': 'Death Creep',
   'Black Hole': 'Consume',
   Spotlight: 'Light Range',
+  'The Dome': 'Preservation',
 }
 
 /** `camelCase` id fragment for a weapon, e.g. Golden Tower -> goldenTower. */
@@ -265,20 +267,18 @@ export const ULTIMATE_WEAPON_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     summary:
       'One of ten abilities bought with stones, each with exactly three upgradable stats. They '
       + 'fire automatically when their cooldown reaches zero. Not all of them deal damage. Game v30 '
-      + 'added the tenth, The Dome; this SDK has the stone ladder of all ten (The Dome\'s plus, '
-      + 'Preservation, aside).',
+      + 'added the tenth, The Dome; this SDK has the stone ladder of all ten, plus included.',
     traps: [
       'There are ten since game v30 (build 1320), which added The Dome in save slot 9. Before v30 '
       + 'there were nine, and a tenth entry in an older save means a perk-granted weapon or a mis-parse.',
-      'THE DOME\'S LADDER HAS NO PLUS STAT. Game data v30.0.2 gives The Dome\'s three stats at every '
-      + 'level with their stone costs (Block % 25% to 80% over 35 levels, Amplification 1% to 20% '
-      + 'over 19, Cooldown 300 s to 50 s over 25), but not the stone cost of Preservation, its plus '
-      + '(maximum level 10). Its entry in `uwStoneChartData` has three stats where the other nine have '
-      + 'four, and every total derived from it leaves Preservation out.',
+      'THE DOME\'S PLUS IS PRICED BY ITS OWN TABLE. Game data v30.0.2: Preservation costs 250 stones '
+      + 'a level more each level (250 to 2,500 over levels 1-10) and keeps level + 1 activations when '
+      + 'The Dome is hit, where the other plus abilities share three price trees (Golden Tower has its '
+      + 'own too). An account given The Dome in its beta upgrades Preservation for no stones.',
       'Buying offers three random choices and the price depends on how many you already own — the '
       + 'cost is positional, not per-weapon.',
       'Toggling off and on resets the cooldown, and a run allows only 40 toggles.',
-      `Maxing every stat on all ten weapons (The Dome without Preservation) costs ${ULTIMATE_WEAPON_STONES_TO_MAX_ALL.toLocaleString()} stones, on top of `
+      `Maxing every stat on all ten weapons costs ${ULTIMATE_WEAPON_STONES_TO_MAX_ALL.toLocaleString()} stones, on top of `
       + `the ${ULTIMATE_WEAPON_TOTAL_STONE_COST.toLocaleString()} to unlock all ten. Quoting the unlock cost as "the cost of `
       + 'ultimate weapons" understates it by an order of magnitude.',
     ],

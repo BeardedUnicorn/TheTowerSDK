@@ -24,8 +24,8 @@ const catalogStatsByWeapon = new Map(
 describe('the UW stone catalog corresponds to the UW knowledge', () => {
   const weapons = Object.keys(ULTIMATE_WEAPON_STATS)
 
-  it('covers all nine weapons in both sources', () => {
-    expect(weapons.length).toBe(9)
+  it('covers all ten weapons in both sources', () => {
+    expect(weapons.length).toBe(10) // The Dome since v30
     const missing = weapons.filter(name => !catalogStatsByWeapon.has(name))
     expect(missing, `weapons absent from the stone catalog:\n  ${missing.join('\n  ')}`).toEqual([])
   })

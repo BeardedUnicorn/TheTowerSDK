@@ -981,8 +981,9 @@ export const uwStoneChartData: UwStoneChartDataMap = {
   the_dome: {
     // Game data v30.0.2 (facts/v30.0.2/ultimate-weapons.json): stone costs and Block % per level
     // as the game stores them; Amplification is 1% + 1% a level and Cooldown 300 s - 10 s a level,
-    // as the game computes them (the patch notes give the same ends). Preservation, its plus, has no
-    // stone ladder here: its costs were not read.
+    // as the game computes them (the patch notes give the same ends). Preservation, its plus, keeps
+    // level + 1 activations when The Dome is hit and costs 250 stones a level more each level (an
+    // account given The Dome in its beta pays nothing for Preservation).
     name: 'The Dome',
     stats: [
       {
@@ -1077,6 +1078,21 @@ export const uwStoneChartData: UwStoneChartDataMap = {
           { level: 23, value: '70s', cost: 550 },
           { level: 24, value: '60s', cost: 600 },
           { level: 25, value: '50s', cost: 650 },
+        ],
+      },
+      {
+        name: 'Preservation', levels: [
+          { level: 0, value: '1', cost: 'Unlock' },
+          { level: 1, value: '2', cost: 250 },
+          { level: 2, value: '3', cost: 500 },
+          { level: 3, value: '4', cost: 750 },
+          { level: 4, value: '5', cost: 1000 },
+          { level: 5, value: '6', cost: 1250 },
+          { level: 6, value: '7', cost: 1500 },
+          { level: 7, value: '8', cost: 1750 },
+          { level: 8, value: '9', cost: 2000 },
+          { level: 9, value: '10', cost: 2250 },
+          { level: 10, value: '11', cost: 2500 },
         ],
       },
     ],

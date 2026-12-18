@@ -3,7 +3,7 @@
   "build": 1330,
   "dataVersion": 37,
   "checkedAt": "2026-12-17",
-  "note": "The ultimate weapon tables of game data v30.0.2 (build 1330). Every value here is source gameData unless a field says text. unlockStoneCostsByOwned[i] is the stone cost of the next weapon when i are owned; plusUnlockStoneCostsByOwned the same for a weapon's plus. statMaxLevels lists the three stat maximum levels of each weapon in the game's weapon order (id 0 Chain Lightning to id 9 The Dome); plusMaxLevels the plus maximum level of each. theDome gives The Dome's own tables: blockPercentByLevel[L] is Block % at level L (0 to the maximum), as a fraction; stoneCostsByLevel[stat][i] is the stone cost of level i+1 of that stat.",
+  "note": "The ultimate weapon tables of game data v30.0.2 (build 1330). Every value here is source gameData unless a field says text. unlockStoneCostsByOwned[i] is the stone cost of the next weapon when i are owned; plusUnlockStoneCostsByOwned the same for a weapon's plus. statMaxLevels lists the three stat maximum levels of each weapon in the game's weapon order (id 0 Chain Lightning to id 9 The Dome); plusMaxLevels the plus maximum level of each. theDome gives The Dome's own tables: blockPercentByLevel[L] is Block % at level L (0 to the maximum), as a fraction; stoneCostsByLevel[stat][i] is the stone cost of level i+1 of that stat. plusStoneCostsByLevel[i] is the stone cost of level i+1 of each weapon's plus, from levels 1 to its plus maximum. theDome.plus is Preservation: activationsKeptByLevel[L] is how many activations The Dome keeps when hit at Preservation level L (the level plus one). An account given The Dome in its beta upgrades Preservation for no stones.",
   "unlockStoneCostsByOwned": [
     5,
     50,
@@ -172,6 +172,202 @@
       "level": 10
     }
   ],
+  "plusStoneCostsByLevel": [
+    {
+      "id": 0,
+      "internalName": "ChainLightning",
+      "costs": [
+        300,
+        375,
+        475,
+        600,
+        725,
+        925,
+        1150,
+        1450,
+        1800,
+        2200,
+        2650
+      ]
+    },
+    {
+      "id": 1,
+      "internalName": "SmartMissile",
+      "costs": [
+        300,
+        375,
+        475,
+        600,
+        725,
+        925,
+        1150,
+        1450,
+        1800,
+        2200,
+        2650
+      ]
+    },
+    {
+      "id": 2,
+      "internalName": "DeathWave",
+      "costs": [
+        400,
+        500,
+        610,
+        730,
+        860,
+        1000,
+        1150,
+        1300,
+        1500,
+        1700,
+        1950,
+        2200,
+        2450,
+        2700
+      ]
+    },
+    {
+      "id": 3,
+      "internalName": "ChronoField",
+      "costs": [
+        400,
+        500,
+        610,
+        730,
+        860,
+        1000,
+        1150,
+        1300,
+        1500,
+        1700,
+        1950,
+        2200,
+        2450
+      ]
+    },
+    {
+      "id": 4,
+      "internalName": "InnerLandMines",
+      "costs": [
+        300,
+        360,
+        430,
+        510,
+        620,
+        750,
+        900,
+        1100,
+        1350,
+        1650,
+        2000,
+        2400,
+        2850,
+        3350
+      ]
+    },
+    {
+      "id": 5,
+      "internalName": "GoldenTower",
+      "costs": [
+        300,
+        360,
+        430,
+        510,
+        620,
+        750,
+        900,
+        1100,
+        1350,
+        1650,
+        2050,
+        2600,
+        3300,
+        4150
+      ]
+    },
+    {
+      "id": 6,
+      "internalName": "PoisonSwamp",
+      "costs": [
+        300,
+        375,
+        475,
+        600,
+        725,
+        925,
+        1150,
+        1450,
+        1800,
+        2200,
+        2650,
+        3150,
+        3700,
+        4300
+      ]
+    },
+    {
+      "id": 7,
+      "internalName": "BlackHole",
+      "costs": [
+        400,
+        500,
+        610,
+        730,
+        860,
+        1000,
+        1150,
+        1300,
+        1500,
+        1700,
+        1950,
+        2200,
+        2450,
+        2700
+      ]
+    },
+    {
+      "id": 8,
+      "internalName": "Spotlight",
+      "costs": [
+        400,
+        500,
+        610,
+        730,
+        860,
+        1000,
+        1150,
+        1300,
+        1500,
+        1700,
+        1950,
+        2200,
+        2450,
+        2700,
+        3000,
+        3300,
+        3600,
+        3900,
+        4200
+      ]
+    },
+    {
+      "id": 9,
+      "internalName": "Shield",
+      "costs": [
+        250,
+        500,
+        750,
+        1000,
+        1250,
+        1500,
+        1750,
+        2000,
+        2250,
+        2500
+      ]
+    }
+  ],
   "theDome": {
     "id": 9,
     "internalName": "Shield",
@@ -337,6 +533,35 @@
         550,
         600,
         650
+      ]
+    },
+    "plus": {
+      "name": "Preservation",
+      "maxLevel": 10,
+      "activationsKeptByLevel": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "stoneCostsByLevel": [
+        250,
+        500,
+        750,
+        1000,
+        1250,
+        1500,
+        1750,
+        2000,
+        2250,
+        2500
       ]
     }
   }

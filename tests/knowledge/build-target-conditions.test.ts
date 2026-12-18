@@ -15,11 +15,12 @@ const has = (weapon: string, stat: string): boolean =>
   ULTIMATE_WEAPON_STATS[weapon]!.includes(stat)
 
 describe('build target shorthand resolves against the real weapons', () => {
-  it('gives every initial a weapon that exists, and every weapon an initial', () => {
+  it('gives every initial a weapon that exists, and every weapon but The Dome an initial', () => {
     const initials = Object.values(BUILD_TARGET_GRAMMAR.weaponInitials)
     for (const weapon of initials) expect(WEAPONS, weapon).toContain(weapon)
-    for (const weapon of WEAPONS) expect(initials, weapon).toContain(weapon)
-    expect(new Set(initials).size).toBe(WEAPONS.length)
+    const named = WEAPONS.filter(weapon => weapon !== 'The Dome')
+    for (const weapon of named) expect(initials, weapon).toContain(weapon)
+    expect(new Set(initials).size).toBe(named.length)
   })
 })
 
@@ -56,13 +57,13 @@ describe('perma and quantity never apply to the same weapon', () => {
       .toEqual(WEAPONS.filter(w => has(w, 'Quantity')).sort())
   })
 
-  it('partitions all nine weapons between the two sets', () => {
+  it('partitions the nine weapons before v30 between the two sets, and leaves The Dome in neither', () => {
     expect(BUILD_TARGET_PERMA_AND_QUANTITY_ARE_DISJOINT).toBe(true)
     const overlap = BUILD_TARGET_PERMA_WEAPONS
       .filter(w => BUILD_TARGET_QUANTITY_WEAPONS.includes(w))
     expect(overlap).toEqual([])
-    expect(BUILD_TARGET_PERMA_WEAPONS.length + BUILD_TARGET_QUANTITY_WEAPONS.length)
-      .toBe(WEAPONS.length)
+    const neither = WEAPONS.filter(w => !BUILD_TARGET_PERMA_WEAPONS.includes(w) && !BUILD_TARGET_QUANTITY_WEAPONS.includes(w))
+    expect(neither).toEqual(['The Dome'])
   })
 
   it('makes a compound like PDW3 unsatisfiable, which is the point', () => {

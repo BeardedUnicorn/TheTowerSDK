@@ -27,7 +27,7 @@ import { enhancementCoinCost, enhancementStats } from '../../src/mechanics/effec
  * is published is the number of series that can actually be asked for.
  */
 
-const PUBLISHED_TOTAL = 917
+const PUBLISHED_TOTAL = 919
 
 describe('chartable series count published in the docs', () => {
   it('still matches the shipped catalogs', () => {
@@ -36,7 +36,7 @@ describe('chartable series count published in the docs', () => {
       'lab': 424,
       'workshop': 144,
       'card': 64,
-      'ultimate-weapon': 78,
+      'ultimate-weapon': 80,
       'bot': 25,
       'guardian': 36,
       'module': 2,

@@ -80,7 +80,8 @@ describe('game v30, as it was read', () => {
     expect(uw.notRead.join(' ')).toMatch(/stone cost of any level/)
     const dome = Object.values(uwStoneChartData).find(weapon => weapon.name === 'The Dome')
     expect(dome?.stats.map(stat => [stat.name, stat.levels.length - 1]))
-      .toEqual([['Block %', 35], ['Amplification', 19], ['Cooldown', 25]])
+      .toEqual([['Block %', 35], ['Amplification', 19], ['Cooldown', 25], ['Preservation', 10]])
+    expect(dome?.stats[3].levels.at(-1)).toEqual({ level: 10, value: '11', cost: 2500 })
     const block = dome?.stats[0].levels
     expect([block?.[0], block?.at(-1)]).toEqual([
       { level: 0, value: '25%', cost: 'Unlock' }, { level: 35, value: '80%', cost: 350 },

@@ -58,8 +58,8 @@ describe('getNextUltimateWeaponStoneCost', () => {
 describe('the ultimate weapon plus unlock ladder', () => {
   it('is the wiki\'s Unlocking table for the first nine, and v30\'s 4800 for the tenth', () => {
     expect(UW_PLUS_UNLOCK_STONE_COSTS_BY_OWNED).toEqual([500, 625, 750, 975, 1250, 1650, 2200, 2900, 3800, 4800])
-    // The Dome's plus, Preservation, has no ability entry yet: its costs were not read.
-    expect(Object.keys(UW_PLUS_ABILITIES)).toHaveLength(9)
+    // The Dome's plus, Preservation, is the tenth (game data v30.0.2).
+    expect(Object.keys(UW_PLUS_ABILITIES)).toHaveLength(10)
   })
 
   it('sums to the total knowledge states and the chart prints', () => {
