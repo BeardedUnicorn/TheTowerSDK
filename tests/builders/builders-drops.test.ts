@@ -152,30 +152,16 @@ describe('enemy drops', () => {
     expect(getShatterShards('common', 0)).toBe(getShatterShards('common', 19))
   })
 
-  it('reports the long flat stretch in Shatter Shards rather than leaving it a mystery', () => {
-    const common = enemyDropsCalculator.compute({ shatterRarity: 'common', shatterShardsLabLevel: 0 })
-    // Ninety-nine dead levels is the whole reason this number is on the result.
-    expect(common.shatterShardsDeadLevels).toBeGreaterThan(50)
-    expect(common.notes.join(' ')).toMatch(/Shatter Shards level\(s\) do not change the common payout/)
-
-    // And the count is honest: the level it names still pays the same, the next one does not.
-    const atEdge = enemyDropsCalculator.compute({
-      shatterRarity: 'common',
-      shatterShardsLabLevel: common.shatterShardsDeadLevels,
-    })
-    const past = enemyDropsCalculator.compute({
-      shatterRarity: 'common',
-      shatterShardsLabLevel: common.shatterShardsDeadLevels + 1,
-    })
-    expect(atEdge.shatterShards).toBe(common.shatterShards)
-    expect(past.shatterShards).toBeGreaterThan(common.shatterShards)
+  it('pays 20% more per Shatter Shards level, so no level of the lab is dead', () => {
+    const at = (shatterShardsLabLevel: number) => enemyDropsCalculator.compute({ shatterRarity: 'common', shatterShardsLabLevel })
+    expect([0, 1, 2, 3, 4, 5].map(level => at(level).shatterShards)).toEqual([5, 6, 7, 8, 9, 10])
+    expect([0, 1, 2, 3, 4].map(level => at(level).shatterShardsDeadLevels)).toEqual([0, 0, 0, 0, 0])
   })
 
-  it('a coarser rarity goes flat for fewer levels than a fine one', () => {
-    // Epic's scale is 90 against common's 5, so it clears the floor far sooner.
-    const epic = enemyDropsCalculator.compute({ shatterRarity: 'epic', shatterShardsLabLevel: 0 })
-    const common = enemyDropsCalculator.compute({ shatterRarity: 'common', shatterShardsLabLevel: 0 })
-    expect(epic.shatterShardsDeadLevels).toBeLessThan(common.shatterShardsDeadLevels)
+  it('looks no further than the lab goes', () => {
+    const maxed = enemyDropsCalculator.compute({ shatterRarity: 'common', shatterShardsLabLevel: 5 })
+    expect(maxed.shatterShardsDeadLevels).toBe(-1)
+    expect(maxed.notes.join(' ')).toMatch(/No further Shatter Shards level changes the payout/)
   })
 
   it('names the dead levels rather than leaving a flat number unexplained', () => {

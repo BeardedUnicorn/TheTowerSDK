@@ -13,6 +13,7 @@ import { ELITE_CELL_TIER_FACTS } from '../../data/currency/data'
 import { type FetchUpgrade, guardianUpgrades } from '../../data'
 import {
   FETCH_LOOT_OUTCOME_WEIGHTS,
+  FETCH_MODULE_SHARDS_PER_FIND,
   getEnemyDropsLabBenefits,
   getFetchRerollShardCount,
   getShatterShards,
@@ -117,10 +118,11 @@ export function simulateFetchDrops(input: EnemyDropsSimulationInput): FetchResou
 
   const commonModules = expectedProcs * FETCH_LOOT_OUTCOME_WEIGHTS.commonModule
   const rareModules = expectedProcs * FETCH_LOOT_OUTCOME_WEIGHTS.rareModule
-  const cannonShards = expectedProcs * FETCH_LOOT_OUTCOME_WEIGHTS.cannonShard
-  const armorShards = expectedProcs * FETCH_LOOT_OUTCOME_WEIGHTS.armorShard
-  const generatorShards = expectedProcs * FETCH_LOOT_OUTCOME_WEIGHTS.generatorShard
-  const coreShards = expectedProcs * FETCH_LOOT_OUTCOME_WEIGHTS.coreShard
+  const shardsPerProc = expectedProcs * FETCH_MODULE_SHARDS_PER_FIND
+  const cannonShards = shardsPerProc * FETCH_LOOT_OUTCOME_WEIGHTS.cannonShard
+  const armorShards = shardsPerProc * FETCH_LOOT_OUTCOME_WEIGHTS.armorShard
+  const generatorShards = shardsPerProc * FETCH_LOOT_OUTCOME_WEIGHTS.generatorShard
+  const coreShards = shardsPerProc * FETCH_LOOT_OUTCOME_WEIGHTS.coreShard
   const directModuleShards = cannonShards + armorShards + generatorShards + coreShards
 
   const commonShatterYield = getShatterShards('common', labs.shatterBenefit)
@@ -130,7 +132,7 @@ export function simulateFetchDrops(input: EnemyDropsSimulationInput): FetchResou
   if (input.shatterCommonModules) moduleShards += commonModules * commonShatterYield
   if (input.shatterRareModules) moduleShards += rareModules * rareShatterYield
 
-  const fetchRerollPerProc = getFetchRerollShardCount(ctx.tier, labs.rerollShardsBenefit)
+  const fetchRerollPerProc = getFetchRerollShardCount(ctx.tier)
 
   return {
     expectedProcs,
@@ -149,7 +151,7 @@ export function simulateFetchDrops(input: EnemyDropsSimulationInput): FetchResou
 
 export const ENEMY_DROPS_MECHANICS_NOTES = [
   ...ELITE_CELL_TIER_FACTS,
-  'Module drop chances: common/rare drop formulas (labBenefit × 0.01 + base).',
+  'Module drop chances: common/rare drop formulas (labBenefit × 0.01 + base, plus the vault on Common).',
   'Boss reroll shards: 15% proc × (tier table + round(reroll_shards lab)) reroll shard drop rules.',
   'Shatter yields: floor(shatter_shards lab / 100 × scale) + the applicable rarity constant.',
   'Wave Skip grants skipped-wave enemy value at ×1.10; multi-skip distribution from community chart data.',

@@ -8,9 +8,13 @@ import type { ModuleCostRoundingMode, ModuleCostRow } from './types'
 /** Cost to reach `targetLevel` from `targetLevel − 1` (matches game index: level 2 → index 0). */
 export const MODULE_COST_TABLE_LENGTH = 300
 
-/** Reroll Dice cost to reroll a module's substats, by how many are locked (0–7). Index 7 is unused. */
+/**
+ * Reroll shards to reroll a module's substats, by how many are locked (0–7). Game data v30.0.2 and
+ * wiki "Modules" agree. It started at 40 here, which charged every reroll for one lock too many and
+ * made one with 7 locked free.
+ */
 export const MODULE_REROLL_COSTS_BY_LOCKED_SUBSTATS: readonly number[] = [
-  40, 160, 500, 1000, 1600, 2250, 3000, 0,
+  10, 40, 160, 500, 1000, 1600, 2250, 3000,
 ]
 
 /**

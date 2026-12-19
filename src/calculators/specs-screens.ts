@@ -148,11 +148,11 @@ export const SCREEN_CALCULATORS: readonly CalculatorSpec[] = [
       kind: 'object',
       describes: 'an array of { card, rarity: common|rare|epic, drawable }',
     }],
-    returns: { kind: 'object', unit: 'fraction', describes: '{ rarities, cards, unverified }, chances 0 to 1' },
+    returns: { kind: 'object', unit: 'fraction', describes: '{ rarities, cards, panelRarities, unverified }, chances 0 to 1' },
     invariants: [
       'the rarity chances sum to 1 while any card is drawable',
       'an undrawable card has chance 0',
-      'every share move the game has not been seen to make is listed in unverified',
+      'rarities is what a pull gives; panelRarities, what the Card Chances panel shows, differs once every Rare is maxed',
     ],
     reads: ['card.pool'],
     produces: ['card.drawChance'],

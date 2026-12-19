@@ -8164,7 +8164,7 @@ export const LAB_CATALOG: readonly LabCatalogRecord[] = [
     name: "Shatter Shards",
     category: "Modules",
     base: 0,
-    value: 0.2,
+    value: 20,
     levels: [
       { level: 1, duration: "3422:13:19", cost: 10000000000000 },
       { level: 2, duration: "4588:53:19", cost: 87000000000000 },

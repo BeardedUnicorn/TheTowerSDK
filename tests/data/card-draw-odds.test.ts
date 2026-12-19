@@ -75,12 +75,16 @@ describe('computeCardDrawOdds', () => {
     expect(odds.unverified).toEqual([])
   })
 
-  it('names every move the game has not been seen to make', () => {
+  it('gives everything to the last rarity with cards left', () => {
     const odds = computeCardDrawOdds(pool(card => card.rarity === 'common'))
     expect(odds.rarities.common).toBeCloseTo(1, 12)
-    expect(odds.unverified).toHaveLength(2)
-    expect(odds.unverified.join(' ')).toMatch(/Rare/)
-    expect(odds.unverified.join(' ')).toMatch(/Epic/)
+    expect(odds.unverified).toEqual([])
+  })
+
+  it('pulls a Common where the panel promises an Epic, once every Rare is maxed', () => {
+    const odds = computeCardDrawOdds(pool(card => card.rarity !== 'rare'))
+    expect([odds.rarities.common, odds.rarities.epic]).toEqual([expect.closeTo(0.97, 12), expect.closeTo(0.03, 12)])
+    expect([odds.panelRarities.common, odds.panelRarities.epic]).toEqual([expect.closeTo(0.8, 12), expect.closeTo(0.2, 12)])
   })
 
   it('is all zero once nothing can be drawn', () => {

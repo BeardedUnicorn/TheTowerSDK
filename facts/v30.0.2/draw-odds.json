@@ -1,0 +1,141 @@
+{
+  "gameVersion": "v30.0.2",
+  "build": 1330,
+  "dataVersion": 37,
+  "checkedAt": "2026-12-19",
+  "note": "What a card pull and a perk offer give in game data v30.0.2 (build 1330), in shares of 1. cards.rows: for the rarities with every card maxed, pull is what a pull really gives and panel what the Card Chances panel shows, each as [Common, Rare, Epic]. They differ when every Rare is maxed and a Common is not: the pull goes to Common, the panel adds it to Epic. Within a rarity every card left is equally likely. perks: each choice is first rolled for an Ultimate Weapon perk, then for a trade-off, else it is a standard perk; shares gives the result, and sharesWithoutUltimate the same when no Ultimate Weapon perk can be offered. The perk rolls were read in the code, not run. modules: pityPulls is the pull that guarantees an Epic without one before it, rarePityPulls the same for a Rare, and maxedMultiplier what an Epic owned at five stars has its chance multiplied by. The banners and their rarity chances come from the server and are not here.",
+  "cards": {
+    "rarityChance": [
+      0.8,
+      0.17,
+      0.03
+    ],
+    "rows": [
+      {
+        "maxed": [],
+        "pull": [
+          0.8,
+          0.17,
+          0.03
+        ],
+        "panel": [
+          0.8,
+          0.17,
+          0.03
+        ]
+      },
+      {
+        "maxed": [
+          "epic"
+        ],
+        "pull": [
+          0.8,
+          0.2,
+          0.0
+        ],
+        "panel": [
+          0.8,
+          0.2,
+          0.0
+        ]
+      },
+      {
+        "maxed": [
+          "rare"
+        ],
+        "pull": [
+          0.97,
+          0.0,
+          0.03
+        ],
+        "panel": [
+          0.8,
+          0.0,
+          0.2
+        ]
+      },
+      {
+        "maxed": [
+          "rare",
+          "epic"
+        ],
+        "pull": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "panel": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "maxed": [
+          "common"
+        ],
+        "pull": [
+          0.0,
+          0.97,
+          0.03
+        ],
+        "panel": [
+          0.0,
+          0.97,
+          0.03
+        ]
+      },
+      {
+        "maxed": [
+          "common",
+          "epic"
+        ],
+        "pull": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "panel": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "maxed": [
+          "common",
+          "rare"
+        ],
+        "pull": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "panel": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "perks": {
+    "ultimateWeaponRoll": 0.2,
+    "tradeOffRoll": 0.15,
+    "shares": {
+      "ultimateWeapon": 0.2,
+      "tradeOff": 0.12,
+      "standard": 0.68
+    },
+    "sharesWithoutUltimate": {
+      "ultimateWeapon": 0.0,
+      "tradeOff": 0.15,
+      "standard": 0.85
+    }
+  },
+  "modules": {
+    "pityPulls": 150,
+    "rarePityPulls": 10,
+    "maxedMultiplier": 0.25
+  }
+}

@@ -10456,6 +10456,7 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
     params: [
       { name: 'labBenefit', kind: 'number', describes: 'number' },
+      { name: 'vaultFraction', kind: 'number', optional: true, describes: 'number' },
     ],
     returns: { kind: 'number', describes: 'number' },
     invariants: ['not yet checked — this entry is generated, not curated'],
@@ -10525,7 +10526,6 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
     params: [
       { name: 'tier', kind: 'number', describes: 'number' },
-      { name: 'rerollShardsLabBenefit', kind: 'number', describes: 'number' },
     ],
     returns: { kind: 'number', describes: 'number' },
     invariants: ['not yet checked — this entry is generated, not curated'],
@@ -10578,7 +10578,7 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     tier: 'generated',
     because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
     params: [
-      { name: 'levels', kind: 'object', describes: '{ commonDropLabLevel: number rareDropLabLevel: number rerollShardsLabLevel: number shatterShardsLabLevel: number deathWaveCellsBonusLevel: number }' },
+      { name: 'levels', kind: 'object', describes: '{ commonDropLabLevel: number rareDropLabLevel: number rerollShardsLabLevel: number shatterShardsLabLevel: number deathWaveCellsBonusLevel: number commonDropVaultFraction?: number }' },
     ],
     returns: { kind: 'object', describes: 'ResolvedEnemyDropsLabs' },
     invariants: ['not yet checked — this entry is generated, not curated'],
@@ -31063,11 +31063,11 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'mechanics.workshopStatMaxLevel': a => workshopStatMaxLevel(a.stat as never),
   'mechanics.inRunWorkshopStatValue': a => inRunWorkshopStatValue(a.stat as never, a.level as never),
   'mechanics.workshopStatsWithSheetMapping': a => workshopStatsWithSheetMapping(),
-  'mechanics.getCommonModuleDropChance': a => getCommonModuleDropChance(a.labBenefit as never),
+  'mechanics.getCommonModuleDropChance': a => getCommonModuleDropChance(a.labBenefit as never, a.vaultFraction as never),
   'mechanics.getRareModuleDropChance': a => getRareModuleDropChance(a.labBenefit as never),
   'mechanics.getRerollShardsBaseForTier': a => getRerollShardsBaseForTier(a.tier as never),
   'mechanics.getBossRerollShardCount': a => getBossRerollShardCount(a.tier as never, a.rerollShardsLabBenefit as never),
-  'mechanics.getFetchRerollShardCount': a => getFetchRerollShardCount(a.tier as never, a.rerollShardsLabBenefit as never),
+  'mechanics.getFetchRerollShardCount': a => getFetchRerollShardCount(a.tier as never),
   'mechanics.getExpectedBossRerollShardsPerKill': a => getExpectedBossRerollShardsPerKill(a.tier as never, a.rerollShardsLabBenefit as never),
   'mechanics.getShatterShards': a => getShatterShards(a.rarity as never, a.shatterLabBenefit as never),
   'mechanics.getEnemyDropsLabBenefits': a => getEnemyDropsLabBenefits(a.levels as never),

@@ -25,9 +25,8 @@ export interface CardDrawOdds {
   rarities: Record<CardTemplate['rarity'], number>
   /** Chance a pull is each card, 0 to 1, in the order the candidates were given. */
   cards: { card: string, rarity: CardTemplate['rarity'], chance: number }[]
-  /**
-   * Each move of an emptied rarity's share that the game has not been seen to make. Empty when
-   * every step is verified; only Common's share moving to Rare has been seen on screen.
-   */
+  /** What the Card Chances panel shows per rarity, which is not the pull's once every Rare is maxed. */
+  panelRarities: Record<CardTemplate['rarity'], number>
+  /** @deprecated Always empty: game data v30.0.2 settles every move of an emptied rarity's share. */
   unverified: string[]
 }

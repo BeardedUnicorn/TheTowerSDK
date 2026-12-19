@@ -6,11 +6,11 @@
  * pulled until its milestone is claimed, so both leave the pool and their rarity's share is split
  * among the cards left in it.
  *
- * When a whole rarity is out of cards, its share goes to another rarity. The game's Card Chances
- * panel on a v29.2.2 account with every Common maxed showed Common 0%, Rare 97% and Epic 3%
- * (2026-11-24): Common's 80% went entirely to Rare, and each of the nine Rares showed 10.78%.
- * That is the only move seen. The others follow the same rule — up to the next rarity that still
- * has cards, else down to the nearest — and are reported in `unverified` whenever they apply.
+ * When a whole rarity is out of cards, its share goes to another one. Game data v30.0.2
+ * (`facts/v30.0.2/draw-odds.json`) does this in two places that do not agree: a pull, single or x10,
+ * gives a Rare roll to Common while any Common is left, and the Card Chances panel adds it to Epic.
+ * So with every Rare maxed a pull is 97% Common and 3% Epic, where the panel shows 80% and 20%.
+ * `rarities` and `cards` are what a pull gives; `panelRarities` is what the panel shows.
  */
 /* ── file map ─────────────────────────────────────────────────────────────────
  * exports    computeCardDrawOdds
@@ -24,41 +24,35 @@ import type { CardDrawCandidate, CardDrawOdds } from './types'
 
 type Rarity = CardTemplate['rarity']
 
-/** Lowest to highest, the order an emptied rarity's share moves up through. */
-const RARITY_ORDER: readonly Rarity[] = ['common', 'rare', 'epic']
+/** Where a pull sends the share of a rarity with no cards left: the first of these that has some. */
+const PULL_MOVES: Readonly<Record<Rarity, readonly Rarity[]>> = {
+  common: ['rare', 'epic'],
+  rare: ['common', 'epic'],
+  epic: ['rare', 'common'],
+}
 
-const LABEL: Record<Rarity, string> = { common: 'Common', rare: 'Rare', epic: 'Epic' }
+/** The same for the Card Chances panel. */
+const PANEL_MOVES: Readonly<Record<Rarity, readonly Rarity[]>> = { ...PULL_MOVES, rare: ['epic', 'common'] }
 
-/** The only redistribution seen in the game so far. */
-const SEEN_MOVES = new Set(['common>rare'])
+function sharesAfter(moves: typeof PULL_MOVES, drawable: Readonly<Record<Rarity, number>>): Record<Rarity, number> {
+  const shares: Record<Rarity, number> = { common: 0, rare: 0, epic: 0 }
+  for (const rarity of Object.keys(moves) as Rarity[]) {
+    const target = drawable[rarity] > 0 ? rarity : moves[rarity].find(next => drawable[next] > 0)
+    if (target) shares[target] += RARITY_CHANCES[rarity]
+  }
+  return shares
+}
 
-/** Draw odds for a pool of cards. See the module comment for the rules and what is verified. */
+/** Draw odds for a pool of cards. See the module comment for the rules. */
 export function computeCardDrawOdds(candidates: readonly CardDrawCandidate[]): CardDrawOdds {
   const drawableCount: Record<Rarity, number> = { common: 0, rare: 0, epic: 0 }
   for (const candidate of candidates) if (candidate.drawable) drawableCount[candidate.rarity] += 1
 
-  const rarities: Record<Rarity, number> = { ...RARITY_CHANCES }
-  const unverified: string[] = []
-  RARITY_ORDER.forEach((rarity, position) => {
-    if (drawableCount[rarity] > 0 || rarities[rarity] === 0) return
-    const above = RARITY_ORDER.slice(position + 1).find(next => drawableCount[next] > 0)
-    const below = RARITY_ORDER.slice(0, position).reverse().find(next => drawableCount[next] > 0)
-    const target = above ?? below
-    const share = rarities[rarity]
-    rarities[rarity] = 0
-    if (!target) return
-    rarities[target] += share
-    if (!SEEN_MOVES.has(`${rarity}>${target}`)) {
-      unverified.push(
-        `${LABEL[rarity]}'s ${(share * 100).toFixed(0)}% was moved to ${LABEL[target]}; the game has only been seen moving Common to Rare.`,
-      )
-    }
-  })
-
+  const rarities = sharesAfter(PULL_MOVES, drawableCount)
   const cards = candidates.map(candidate => ({
     card: candidate.card,
     rarity: candidate.rarity,
     chance: candidate.drawable ? rarities[candidate.rarity] / drawableCount[candidate.rarity] : 0,
   }))
-  return { rarities, cards, unverified }
+  return { rarities, cards, panelRarities: sharesAfter(PANEL_MOVES, drawableCount), unverified: [] }
 }

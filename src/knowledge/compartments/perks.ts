@@ -70,12 +70,12 @@ const GAME_PERKS_PANEL = {
 
 
 export const PERK_POOL_WEIGHTS: Readonly<Record<string, number>> = {
-  standard: 1 - 0.2 - 0.15,
+  standard: (1 - 0.2) * (1 - 0.15),
   ultimateWeapon: 0.2,
-  tradeOff: 0.15,
+  tradeOff: (1 - 0.2) * 0.15,
 }
 
-/** The two rates the game actually declares. The third is what is left over. */
+/** The two rolls the game declares. The second is made only when the first fails. */
 export const PERK_POOL_WEIGHTS_FROM_GAME_CONSTANTS = {
   ultimateWeapon: 0.2,
   tradeOff: 0.15,
@@ -227,8 +227,8 @@ disambiguation:
     label: 'Perk',
     kind: 'system',
     summary:
-      'An in-run advantage chosen at wave milestones. Three kinds — standard (65% of the pool), '
-      + 'ultimate-weapon (20%) and trade-off (15%). Unlocked via the Unlock Perks lab, itself '
+      'An in-run advantage chosen at wave milestones. Three kinds — standard (68% of choices), '
+      + 'ultimate-weapon (20%) and trade-off (12%, a 15% roll made when the first one fails). Unlocked via the Unlock Perks lab, itself '
       + 'gated behind the Tier 2 Wave 150 milestone.',
     traps: [
       'Perks last for the run only. Treating a perk bonus as a permanent account stat overstates '

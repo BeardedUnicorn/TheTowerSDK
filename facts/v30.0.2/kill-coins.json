@@ -1,0 +1,22 @@
+{
+  "gameVersion": "v30.0.2",
+  "build": 1330,
+  "dataVersion": 37,
+  "checkedAt": "2026-12-19",
+  "note": "What a kill pays in game data v30.0.2 (build 1330): the enemy's base coins times every factor, all of them multiplied. coinsPerKill is the Coins / Kill Bonus stat and allCoins the All Coins Bonuses total. A factor counts when its condition holds and is 1 otherwise. A Basic enemy has no base coins; one marked by Critical Coin pays them whatever kills it. A kill by Black Hole damage counts as one inside a Black Hole. A bounty's factor was read in the code, not run.",
+  "factors": {
+    "coinsPerKill": "always",
+    "allCoins": "always",
+    "goldenTower": "while Golden Tower is active",
+    "goldenBot": "in Golden Bot's range",
+    "blackHole": "inside a Black Hole",
+    "spotlight": "in a Spotlight",
+    "deathWave": "marked by Death Wave",
+    "orb": "marked by orbs, with the Extra Orb mastery",
+    "livedWaves": "alive 3 or more waves after it spawned",
+    "introSprint": "during Intro Sprint",
+    "bounty": "with a bounty on it"
+  },
+  "livedWavesFactor": 0.5,
+  "introSprintFactor": 0.0
+}

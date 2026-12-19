@@ -54,24 +54,17 @@ describe('assist stone costs reconcile', () => {
   })
 })
 
-describe('the reroll table is read by price, not by length', () => {
-  it('has a trailing zero that is padding rather than a free reroll', () => {
-    const costs = MODULE_REROLL_COSTS_BY_LOCKED_SUBSTATS
-    expect(costs[costs.length - 1]).toBe(0)
-    expect(costs.slice(0, -1).every(cost => cost > 0)).toBe(true)
-  })
+describe('the reroll table is read by the number of locks', () => {
+  const costs = MODULE_REROLL_COSTS_BY_LOCKED_SUBSTATS
 
-  it('asserts the priced tiers separately from the table length', () => {
-    const priced = MODULE_REROLL_COSTS_BY_LOCKED_SUBSTATS.filter(cost => cost > 0).length
-    expect(claim('module.economy', 'pricedRerollTiers')).toBe(priced)
-    expect(claim('module.economy', 'rerollCostTableLength'))
-      .toBe(MODULE_REROLL_COSTS_BY_LOCKED_SUBSTATS.length)
-    expect(priced).not.toBe(MODULE_REROLL_COSTS_BY_LOCKED_SUBSTATS.length)
+  it('starts with nothing locked and prices seven locks', () => {
+    expect(costs).toEqual([10, 40, 160, 500, 1000, 1600, 2250, 3000])
+    expect(claim('module.economy', 'rerollCostWithNothingLocked')).toBe(costs[0])
+    expect(claim('module.economy', 'rerollCostTableLength')).toBe(costs.length)
   })
 
   it('rises monotonically, so a cheaper deeper lock is a defect', () => {
-    const priced = MODULE_REROLL_COSTS_BY_LOCKED_SUBSTATS.filter(cost => cost > 0)
-    for (let i = 1; i < priced.length; i += 1) expect(priced[i]).toBeGreaterThan(priced[i - 1])
+    for (let i = 1; i < costs.length; i += 1) expect(costs[i]).toBeGreaterThan(costs[i - 1])
   })
 })
 

@@ -40,10 +40,9 @@ describe('enemy-drops-game-data', () => {
     expect(Array.from({ length: 24 }, (_, i) => getRerollShardsBaseForTier(i + 1))).toEqual(expected)
   })
 
-  it('pays Guardian Fetch the same per-tier reroll table as a boss', () => {
-    // Game data v29.2.0 reads Fetch and boss reroll shards from one table. Wiki "Currency/Shards"
-    // says Fetch pays half the boss amount; the game table does not halve it.
-    expect(getFetchRerollShardCount(10, 0)).toBe(getBossRerollShardCount(10, 0))
+  it('pays Guardian Fetch half the boss amount, rounded up, without the lab', () => {
+    // Game data v30.0.2, and wiki "Currency/Shards": half the boss amount for the tier.
+    expect([1, 2, 10, 24].map(getFetchRerollShardCount)).toEqual([1, 2, 18, 53])
   })
 
   it('returns fleet reroll shards by tier, including the high-wave fleets of tiers 1-13', () => {

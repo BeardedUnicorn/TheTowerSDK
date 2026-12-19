@@ -43,7 +43,7 @@ export interface EnemyDropsSimulationInput {
   enemyBalanceMasteryLevel: number
   waveSkipCardLevel: number
   waveSkipMasteryLevel: number
-  commonDropLabLevel: number
+  commonDropLabLevel: number; commonDropVaultFraction?: number
   rareDropLabLevel: number
   rerollShardsLabLevel: number
   shatterShardsLabLevel: number

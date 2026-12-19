@@ -46,10 +46,15 @@ export const STANDARD_PERK_MATH_FACTS = [
   'Multiplicative perks such as Coin Bonus, Health, and Damage use (1 + Base Value × Quantity) × (1 + Standard Perk Bonus).',
 ] as const
 
+/**
+ * The kind of each perk choice. The game rolls 20% for an Ultimate Weapon perk first and 15% for a
+ * trade-off only when that fails, so a trade-off is 12% (game data v30.0.2; wiki "Perks"). With no
+ * Ultimate Weapon perk to offer it is 15% trade-off and 85% standard.
+ */
 export const PERK_POOL_RATES: readonly PerkPoolRate[] = [
-  { pool: 'standard', chancePercent: 65 },
+  { pool: 'standard', chancePercent: 68 },
   { pool: 'ultimate_weapon', chancePercent: 20 },
-  { pool: 'trade_off', chancePercent: 15 },
+  { pool: 'trade_off', chancePercent: 12 },
 ] as const
 
 export const STANDARD_PERKS: readonly PerkEntry[] = [

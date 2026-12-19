@@ -832,12 +832,11 @@ disambiguation:
       'REROLL SHARDS ARE NOT PER TYPE. They are one shared pool spent across every module. So the '
       + 'two shard currencies behave OPPOSITELY, and both are called shards.',
       'Reroll cost is a function of how many sub-effects you LOCK, not of the module, its level or '
-      + `its rarity: ${MODULE_REROLL_COSTS_BY_LOCKED_SUBSTATS.filter(cost => cost > 0).join(' / ')} `
+      + `its rarity: ${MODULE_REROLL_COSTS_BY_LOCKED_SUBSTATS.join(' / ')} `
       + 'as locks increase. Pricing a reroll from module properties gets it wrong every time.',
-      `THE REROLL TABLE HAS ${MODULE_REROLL_COSTS_BY_LOCKED_SUBSTATS.length} ENTRIES AND THE LAST `
-      + 'IS 0. That trailing zero is padding, not a free reroll. Reading the table by length, or '
-      + 'indexing it with a lock count that can reach the end, prices a reroll at nothing — a '
-      + 'plausible-looking free action rather than an error.',
+      'THE REROLL TABLE STARTS AT 10, WITH NOTHING LOCKED (game data v30.0.2 and wiki "Modules"). The SDK '
+      + 'held it one entry along, from 40, so every reroll was priced with one lock too many and one '
+      + 'with 7 locked came out free.',
       'Stones fund TWO independent assist ladders — rarity (1000/1000/1200/1400) and efficiency '
       + '(+3 stones per percentage point). Spending on one does not advance the other.',
       'ASSIST EFFICIENCY IS PER MODULE TYPE, not per module. One value covers every generator, '
@@ -858,10 +857,7 @@ disambiguation:
       { subject: 'module.economy', predicate: 'currencyCount', value: Object.keys(MODULE_CURRENCIES).length, provenance: CATALOG_MODULE_COSTS, verification: 'verified_here' as const },
       { subject: 'module.economy', predicate: 'progressionAxes', value: 4, provenance: { ...WIKI_MODULES, section: 'Upgrading Modules' } },
       { subject: 'module.economy', predicate: 'assistPurchases', value: Object.keys(ASSIST_STONE_COST_BY_PURCHASE).length, provenance: OWNER_CHART, verification: 'verified_here' as const },
-      // Priced tiers, not array length. The table is 8 long and its last entry
-      // is 0 -- padding, not a free reroll -- so `.length` overstates the ladder
-      // by one and a planner reading the 8th entry prices a reroll at nothing.
-      { subject: 'module.economy', predicate: 'pricedRerollTiers', value: MODULE_REROLL_COSTS_BY_LOCKED_SUBSTATS.filter(cost => cost > 0).length, provenance: CATALOG_MODULE_COSTS, verification: 'verified_here' as const },
+      { subject: 'module.economy', predicate: 'rerollCostWithNothingLocked', value: MODULE_REROLL_COSTS_BY_LOCKED_SUBSTATS[0], provenance: CATALOG_MODULE_COSTS, verification: 'verified_here' as const },
       { subject: 'module.economy', predicate: 'rerollCostTableLength', value: MODULE_REROLL_COSTS_BY_LOCKED_SUBSTATS.length, provenance: CATALOG_MODULE_COSTS, verification: 'verified_here' as const },
       { subject: 'module.economy', predicate: 'rarityCount', value: MODULE_RARITIES.length, provenance: CATALOG_MODULE_RARITY, verification: 'verified_here' as const },
       { subject: 'module.economy', predicate: 'maxLevelAtTopRarity', value: ABSOLUTE_MAX_MODULE_LEVEL, provenance: CATALOG_MODULE_RARITY, verification: 'verified_here' as const },
