@@ -1,5 +1,36 @@
 # Changelog
 
+## 5.0.0 (2026-12-19)
+
+
+* feat(workshop)!: the game's formula for all 48 Workshop upgrades, from game data v30.0.2 ([f63933b](https://github.com/BeardedUnicorn/TheTowerSDK/commit/f63933bcf02a38e89bf27336f150700902231c2c))
+* fix(combat)!: thorns, level reductions, Death Wave and battle conditions from game data v30.0.2 ([c2064bb](https://github.com/BeardedUnicorn/TheTowerSDK/commit/c2064bb4bae7b271bd071d6e7774c56861c911ed))
+* fix(modules)!: reroll costs, Fetch, shatter, card and perk odds from game data v30.0.2 ([73fe4a9](https://github.com/BeardedUnicorn/TheTowerSDK/commit/73fe4a9f0d49cf459c487eeae820a4bc0c14f2f4))
+
+
+### Features
+
+* **survival:** how enemies move and attack, from game data v30.0.2 ([c58c432](https://github.com/BeardedUnicorn/TheTowerSDK/commit/c58c4325e22bb2cdc06e17c930a8bbd2339de96c))
+* **waves:** the game's spawn loop, and tournament wave timing, from game data v30.0.2 ([c1b492d](https://github.com/BeardedUnicorn/TheTowerSDK/commit/c1b492d8a9bd5060621f45f93d4eda80c08c662c))
+
+
+### BREAKING CHANGES
+
+* getFetchRerollShardCount takes only the tier. computeCardDrawOdds returns what a pull gives, with the
+panel's shares in panelRarities.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* rendArmorProcCoefficients returns chancePerProjectileHit (capped at 1), additionalMultiplierPerProc,
+chanceEnhancementMultiplier and enhancementMultiplier, and no longer chanceBeforeProcInterpretation,
+overOneChanceUnresolved or enhancementBasis. getOutOfRoundMaxDistance takes moduleAttackRange instead of
+moduleAttackPerMeter. IN_RUN_CARD_RULE_BY_STAT is empty and deprecated.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* the wave panel inputs no longer take bossUltimateHeatFactor, which was never read. Boss rows carry the
+extra health as spawnHp.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
 ## 4.6.1 (2026-12-18)
 
 
