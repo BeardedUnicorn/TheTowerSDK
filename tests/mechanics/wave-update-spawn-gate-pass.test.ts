@@ -45,16 +45,16 @@ describe('wave-update-spawn-gate-pass', () => {
   })
 
   it('quantum model: 26s wave, threshold 56, base double 5, no ME', () => {
-    // ticks=208, master=0.56, inner=1+0.8+0+0.06=1.86 -> 208*0.56*1.86
-    expect(
-      expectedEnemiesPerWaveFromQuantumV29({
-        waveLengthSeconds: 26,
-        enemySpawnChanceThreshold: 56,
-        enemyDoubleSpawnThreshold: 5,
-        moreEnemiesResistance: 1,
-        enemyBalanceMult: 1,
-      }),
-    ).toBeCloseTo(208 * 0.56 * 1.86, 5)
+    // ticks=208, master=0.56; inner=1+0+0.06 without Enemy Balance, 1+0.8+0+0.06 with it at any level
+    const wave = { waveLengthSeconds: 26, enemySpawnChanceThreshold: 56, enemyDoubleSpawnThreshold: 5, moreEnemiesResistance: 1 }
+    expect(expectedEnemiesPerWaveFromQuantumV29({ ...wave, enemyBalanceMult: 1 })).toBeCloseTo(208 * 0.56 * 1.06, 5)
+    expect(expectedEnemiesPerWaveFromQuantumV29({ ...wave, enemyBalanceMult: 1.3 })).toBeCloseTo(208 * 0.56 * 1.86, 5)
+    expect(expectedEnemiesPerWaveFromQuantumV29({ ...wave, enemyBalanceMult: 1.9 })).toBeCloseTo(208 * 0.56 * 1.86, 5)
+    expect(expectedEnemiesPerWaveFromQuantumV29({ ...wave, enemyBalanceMult: 0 })).toBe(0)
+  })
+
+  it('a fractional spawn chance passes the next whole number of draws', () => {
+    expect(waveUpdateTickCapGatePassRate(12.5)).toBeCloseTo(0.13, 10)
   })
 
   it('double threshold gte: F=5 -> 0.06, F=24 -> 0.25', () => {

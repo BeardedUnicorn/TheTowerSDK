@@ -88,8 +88,13 @@ export function superTowerCycleTiming(hasMastery: boolean, masteryLevel = 0): {
  * - Tier 10, one battle at level 7, waves below 1000: x1.656 (1.610-1.702);
  * - Tier 1, two runs to wave 100 with and without the card: x1.63.
  *
- * 1.612 lies inside both intervals. Why it is not 1.8 is not known; the 120-enemy cap does not
- * explain it, since the ratio holds from spawn rate 18 to 39. Only level 7 has been measured.
+ * 1.612 lies inside both intervals. Only level 7 has been measured.
+ *
+ * It holds two cards. By the game's own rule (game data v30.0.2) this card alone brings about x1.73:
+ * it adds an 80% roll to each spawn, beside the double spawn. The Tier 7 and 10 battles also had Wave
+ * Accelerator level 2, which the no-card battles lacked; its shorter cooldown banks fewer spawn
+ * rolls, and the two cards together come to x1.58. The Tier 1 pair does not fit that, so the fit
+ * stays. `expectedSpawnedOrdinaryEnemiesPerWave` takes the two apart.
  */
 export const ENEMY_BALANCE_ORDINARY_ENEMIES_MULTIPLIER = 1.612
 

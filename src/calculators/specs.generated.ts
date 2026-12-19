@@ -1694,6 +1694,10 @@ import {
   getWavesToSkipForIntroSprint,
 } from '../mechanics/waves/skip'
 import {
+  expectedSpawnedOrdinaryEnemiesPerWave,
+  spawnRollsPerWave,
+} from '../mechanics/waves/spawn-loop'
+import {
   defaultCalibratedWaveSpawnYieldV29,
   expectedEnemiesPerSpawnTickFromWaveGates,
 } from '../mechanics/waves/spawn-tick-constants'
@@ -19029,6 +19033,40 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     dependsOn: [],
   },
   {
+    id: 'mechanics.spawnRollsPerWave',
+    title: 'spawnRollsPerWave',
+    entry: 'mechanics',
+    module: 'src/mechanics/waves/spawn-loop.ts',
+    symbol: 'spawnRollsPerWave',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'input', kind: 'object', optional: true, describes: 'SpawnRollsPerWaveInput' },
+    ],
+    returns: { kind: 'number', unit: 'rolls', describes: 'number' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.spawnRollsPerWave'],
+    dependsOn: [],
+  },
+  {
+    id: 'mechanics.expectedSpawnedOrdinaryEnemiesPerWave',
+    title: 'expectedSpawnedOrdinaryEnemiesPerWave',
+    entry: 'mechanics',
+    module: 'src/mechanics/waves/spawn-loop.ts',
+    symbol: 'expectedSpawnedOrdinaryEnemiesPerWave',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'input', kind: 'object', describes: 'SpawnedOrdinaryEnemiesInput' },
+    ],
+    returns: { kind: 'number', unit: 'enemies', describes: 'number' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.expectedSpawnedOrdinaryEnemiesPerWave'],
+    dependsOn: [],
+  },
+  {
     id: 'mechanics.defaultCalibratedWaveSpawnYieldV29',
     title: 'defaultCalibratedWaveSpawnYieldV29',
     entry: 'mechanics',
@@ -19240,7 +19278,7 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     tier: 'generated',
     because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
     params: [
-      { name: 'input', kind: 'object', describes: '{ enemySpawnChanceThreshold: number enemyDoubleSpawnThreshold?: number | null moreEnemiesResistance?: number | null }' },
+      { name: 'input', kind: 'object', describes: '{ enemySpawnChanceThreshold: number enemyDoubleSpawnThreshold?: number | null moreEnemiesResistance?: number | null enemyBalance?: boolean | null }' },
     ],
     returns: { kind: 'number', describes: 'number' },
     invariants: ['not yet checked — this entry is generated, not curated'],
@@ -31419,6 +31457,8 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'mechanics.expectedEnemiesPerSpawnTickFromAccount': a => expectedEnemiesPerSpawnTickFromAccount(a.input as never),
   'mechanics.expectedEnemiesPerWaveFromAccount': a => expectedEnemiesPerWaveFromAccount(a.input as never),
   'mechanics.getWavesToSkipForIntroSprint': a => getWavesToSkipForIntroSprint(a.input as never),
+  'mechanics.spawnRollsPerWave': a => spawnRollsPerWave(a.input as never),
+  'mechanics.expectedSpawnedOrdinaryEnemiesPerWave': a => expectedSpawnedOrdinaryEnemiesPerWave(a.input as never),
   'mechanics.defaultCalibratedWaveSpawnYieldV29': a => defaultCalibratedWaveSpawnYieldV29(),
   'mechanics.expectedEnemiesPerSpawnTickFromWaveGates': a => expectedEnemiesPerSpawnTickFromWaveGates(a.input as never),
   'mechanics.ordinarySpawnChancesForCoinMix': a => ordinarySpawnChancesForCoinMix(a.tier as never),

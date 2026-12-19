@@ -98,8 +98,8 @@ describe('resolve-wave-spawn-yield', () => {
       enemyDoubleSpawnThreshold: 5,
       moreEnemiesResistance: 1,
     })
-    // master 0.56 * (1 + 0.8 + 0 + 0.06) = 0.56 * 1.86
-    expect(perQuantum).toBeCloseTo(0.56 * 1.86, 5)
+    // master 0.56 * (1 + 0 + 0 + 0.06): the 0.8 roll belongs to Enemy Balance, which is not equipped here
+    expect(perQuantum).toBeCloseTo(0.56 * 1.06, 5)
   })
 
 

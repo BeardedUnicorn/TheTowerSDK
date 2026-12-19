@@ -76,7 +76,7 @@ describe('wave-spawn-yield', () => {
         waveLengthSeconds: 26,
       },
     })
-    expect(kills).toBeCloseTo(208 * 0.56 * 1.86, 5)
+    expect(kills).toBeCloseTo(208 * 0.56 * 1.06, 5)
   })
 
   it('useSpawnGates additive probe still uses chart cap as tick count', () => {

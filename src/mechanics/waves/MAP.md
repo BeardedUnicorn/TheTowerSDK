@@ -24,10 +24,11 @@ Wave scaling and pacing — enemy counts, spawn rates and skips.
 | `scaling-regression-profile.ts` | Regression coefficients for wave scaling. | CAMPAIGN_TIER_PRESSURE, CAMPAIGN_COIN_REWARD_CURVE, DAMAGE_TIER_ATTENUATION, REGRESSION_HP_PROFILE (+3 more) |
 | `skip.ts` | — | getWavesToSkipForIntroSprint |
 | `spawn-gate-constants.ts` | — | WAVE_UPDATE_SPAWN_BASIC_GATE_KINDS_V29, WaveUpdateSpawnBasicGateKindV29, WAVE_UPDATE_GATE2_INT_THRESHOLD_V29, WAVE_UPDATE_GATE2_RANDOM_EXCLUSIVE_MAX_V29 (+6 more) |
+| `spawn-loop.ts` | How many ordinary enemies (Basic, Fast, Tank, Ranged, Protector) a wave spawns, by the game's own rule. | spawnRollsPerWave, expectedSpawnedOrdinaryEnemiesPerWave |
 | `spawn-tick-constants.ts` | How many basic enemies one wave-spawn tick produces, as of v29. | WAVE_SPAWN_RANDOM_BASIC_CALL_SITE_COUNT_V29, WAVE_SPAWN_CALIBRATED_RANDOM_BASIC_GATE_PASS_RATE_V29, WAVE_SPAWN_CALIBRATED_ENEMY_DOUBLE_SPAWN_CHANCE_V29, defaultCalibratedWaveSpawnYieldV29 (+1 more) |
 | `spawn-type-chances-coin-mix.ts` | Ordinary spawn chances for coin-weight estimation - protector excluded. | ordinarySpawnChancesForCoinMix |
 | `spawn-yield.ts` | Expected enemy yield per spawn tick (v29). | WAVE_SPAWN_CALIBRATED_ENEMIES_PER_TICK, WAVE_SPAWN_RANDOM_BASIC_CALL_SITES_DEFAULT, expectedEnemiesPerSpawnTick, killsPerWaveFromSpawnContext (+4 more) |
-| `types.ts` | The types `mechanics/waves/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | WaveAcceleratorSpawnRateCapInput, WaveBaseScalingInput, WaveInfoEnemyStatsInput, WaveInfoPanelStatsInput (+10 more) |
+| `types.ts` | The types `mechanics/waves/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | WaveAcceleratorSpawnRateCapInput, WaveBaseScalingInput, WaveInfoEnemyStatsInput, WaveInfoPanelStatsInput (+12 more) |
 | `update-spawn-gate-pass.ts` | Pass rates for the three gates on a wave's basic-enemy spawn attempts (game v29.0.0). | waveUpdateTickCapGatePassRate, waveUpdateThresholdGtPassRate, waveUpdateThresholdGtePassRate, waveUpdateFixedIntGatePassRate (+6 more) |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)

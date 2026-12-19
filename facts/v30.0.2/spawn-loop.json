@@ -1,0 +1,124 @@
+{
+  "gameVersion": "v30.0.2",
+  "build": 1330,
+  "dataVersion": 37,
+  "checkedAt": "2026-12-18",
+  "note": "How a wave spawns its ordinary enemies in game data v30.0.2 (build 1330). A wave is lengthSeconds of spawning and then a cooldown in which nothing spawns, in game time: cooldownSeconds, times cooldownTournamentFactor in a tournament, times the Wave Accelerator card's level value (cards.json) when it is equipped. The length is the same in a tournament. Every rollSeconds of game time buys one spawn roll. The clock that buys rolls also runs through the cooldown, where they are kept and then spent in the next wave, but a frame spends at most one. So a wave after the first rolls (length + cooldown) / rollSeconds times, or once a frame of its length if that is fewer; the first wave has no cooldown before it. A roll draws a whole number from 0 to 99 and spawns an ordinary enemy when it is below the wave's spawn chance (wave-spawns.json, tournament-waves.json); if not, nothing else on that roll is tried. When it spawns, three more are tried, each adding one ordinary enemy: Enemy Balance, only with the card equipped, at enemyBalancePercent whatever its level; the More Enemies battle condition at its percentage; and the double spawn, of the same type as the roll's first enemy, when a draw from 0 to 99 is at or below the wave's double-spawn chance. eliteAt and secondEliteAt are the share of the length at which a wave's elites come. rollsPerWave gives whole waves the game played: the rolls of the first, second and third wave at frames of frameSeconds of game time (real frame time x game speed). These are enemies spawned: one that is pushed out of the arena is removed without being counted as destroyed.",
+  "lengthSeconds": 26,
+  "cooldownSeconds": 9,
+  "cooldownTournamentFactor": 0.5,
+  "rollSeconds": 0.125,
+  "enemyBalancePercent": 80,
+  "eliteAt": 0.5,
+  "secondEliteAt": 0.52,
+  "rollsPerWave": [
+    {
+      "frameSeconds": 0.015625,
+      "cooldownSeconds": 9,
+      "rolls": [
+        207,
+        280,
+        280
+      ]
+    },
+    {
+      "frameSeconds": 0.0625,
+      "cooldownSeconds": 9,
+      "rolls": [
+        207,
+        280,
+        280
+      ]
+    },
+    {
+      "frameSeconds": 0.09375,
+      "cooldownSeconds": 9,
+      "rolls": [
+        207,
+        277,
+        277
+      ]
+    },
+    {
+      "frameSeconds": 0.125,
+      "cooldownSeconds": 9,
+      "rolls": [
+        207,
+        208,
+        208
+      ]
+    },
+    {
+      "frameSeconds": 0.15625,
+      "cooldownSeconds": 9,
+      "rolls": [
+        166,
+        167,
+        167
+      ]
+    },
+    {
+      "frameSeconds": 0.25,
+      "cooldownSeconds": 9,
+      "rolls": [
+        103,
+        104,
+        104
+      ]
+    },
+    {
+      "frameSeconds": 0.015625,
+      "cooldownSeconds": 4.5,
+      "rolls": [
+        207,
+        244,
+        244
+      ]
+    },
+    {
+      "frameSeconds": 0.0625,
+      "cooldownSeconds": 4.5,
+      "rolls": [
+        207,
+        244,
+        244
+      ]
+    },
+    {
+      "frameSeconds": 0.09375,
+      "cooldownSeconds": 4.5,
+      "rolls": [
+        207,
+        244,
+        244
+      ]
+    },
+    {
+      "frameSeconds": 0.125,
+      "cooldownSeconds": 4.5,
+      "rolls": [
+        207,
+        208,
+        208
+      ]
+    },
+    {
+      "frameSeconds": 0.15625,
+      "cooldownSeconds": 4.5,
+      "rolls": [
+        166,
+        166,
+        166
+      ]
+    },
+    {
+      "frameSeconds": 0.25,
+      "cooldownSeconds": 4.5,
+      "rolls": [
+        103,
+        104,
+        104
+      ]
+    }
+  ]
+}

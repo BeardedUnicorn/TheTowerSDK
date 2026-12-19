@@ -18,6 +18,12 @@
  * against 171 to 179), in battles that ended at waves 2,527 to 3,621. Use this for enemies
  * spawned, and a run's own counts for enemies killed late in a battle.
  *
+ * The enemies the game spawns, by its own rule, are `expectedSpawnedOrdinaryEnemiesPerWave`: 4% to 17%
+ * more than the counts. Scaled by one fitted share, 0.87, that rule is as close to the counts as this
+ * fit over all waves (1.9% against 2.0%) and further off battle by battle (3.8% against 2.1%), so this
+ * fit is kept for enemies destroyed. It was made without Wave Accelerator, or at its level 2 with
+ * Enemy Balance, and does not move with that card's level.
+ *
  * Enemy Balance multiplies the result by the caller's `enemyBalanceMult`, which is
  * `enemyBalanceSpawnMultiplier` with the card equipped: a fitted 1.612 at any level (four battles on
  * Tiers 7 and 10 and a Tier 1 pair measured 1.60 to 1.66), not the card's value, which is cash.

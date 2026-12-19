@@ -271,7 +271,9 @@ summary: 'Coins from kills cannot be reasoned from an average wave payout — th
       + 'three to four times low until 2026-08-18, then ramped a Wave Accelerator chart cap from 1 '
       + 'at wave 1, which gave a tenth of the enemies early in a run and too many late. Since '
       + '2026-12-05 a played wave brings the Wave Info panel\'s spawn rate times 2.65 ordinary '
-      + 'enemies (2.37 in a Gold tournament), fitted to the STATS tab at every wave of whole battles.',
+      + 'enemies (2.37 in a Gold tournament), fitted to the STATS tab at every wave of whole battles. '
+      + 'That counts enemies destroyed; `expectedSpawnedOrdinaryEnemiesPerWave` gives the enemies the game '
+      + 'spawns by its own rule (game data v30.0.2), 4 to 17% more.',
 claimType: 'objective',
 verification: 'unverified',
 sources: [{ origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }],
@@ -584,13 +586,18 @@ units: 'multiplier'},
       + 'wave, against the SDK\'s no-card figure: three Tier 7 battles below wave 2000, x1.599 (95% 1.584-1.613); '
       + 'a Tier 10 battle below wave 1000, x1.656 (1.610-1.702); and two Tier 1 runs to wave 100 on one card '
       + 'preset, 7,584 kills with the card against 4,642 without (x1.63). `enemyBalanceSpawnMultiplier` returns a '
-      + 'fitted 1.612 at any level. Why it falls short of 1.8 is not known: the ratio holds from spawn rate 18 '
-      + 'to 39, so the 120-enemy cap does not explain it. Only level 7 has been measured.',
+      + 'fitted 1.612 at any level. Only level 7 has been measured.',
+      'THE 1.612 IS TWO CARDS, NOT ONE. The card adds one roll at 80% to each spawn and leaves the double spawn '
+      + 'alone, which by itself is about x1.73 (game data v30.0.2). The Tier 7 and 10 battles also had Wave '
+      + 'Accelerator level 2, which the no-card battles lacked: a shorter cooldown banks fewer spawn rolls, and '
+      + 'the two together come to x1.58. An account with only one of the cards is not what 1.612 was fitted to. '
+      + 'The two Tier 1 runs on one preset (x1.63) do not fit this, so it is not settled. '
+      + '`expectedSpawnedOrdinaryEnemiesPerWave` takes both cards apart, for enemies spawned.',
       'THE SECOND SPAWN IS AN ORDINARY ENEMY OF ANY TYPE, NOT A BASIC. With the card, the STATS tab\'s type mix '
       + 'matches the Wave Info panel\'s chances (Basic 56-61% on Tiers 7 and 10); extra Basics only would make '
       + 'it 71-74%.',
     ],
-    implementedBy: ['ENEMY_BALANCE_SPAWN_MULTIPLIER', 'ENEMY_BALANCE_ORDINARY_ENEMIES_MULTIPLIER', 'enemyBalanceSpawnMultiplier'],
+    implementedBy: ['ENEMY_BALANCE_SPAWN_MULTIPLIER', 'ENEMY_BALANCE_ORDINARY_ENEMIES_MULTIPLIER', 'enemyBalanceSpawnMultiplier', 'expectedSpawnedOrdinaryEnemiesPerWave'],
     assertions: [
       { subject: 'enemyBalance', predicate: 'spawnMultiplier', value: ENEMY_BALANCE_SPAWN_MULTIPLIER, provenance: { origin: 'wiki', ref: 'Enemy Balance', verifiedAt: '2026-08-16' } },
       { subject: 'enemyBalance', predicate: 'secondSpawnChance', value: 0.8, provenance: WIKI_CARDS_BALANCE },

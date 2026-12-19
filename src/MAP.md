@@ -77,7 +77,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/mechanics/uptime`](mechanics/uptime/MAP.md) | 6 | How long a thing is active, and how often it comes back. |
 | [`src/mechanics/uw-stones`](mechanics/uw-stones/MAP.md) | 4 | Where an ultimate weapon's stones go next: to a permanent weapon, or Golden Tower's duration against its combo. |
 | [`src/mechanics/vault`](mechanics/vault/MAP.md) | 5 | Source-qualified v29 Power Vault effect fractions, distinct from legacy identities and costs. |
-| [`src/mechanics/waves`](mechanics/waves/MAP.md) | 23 | Wave scaling and pacing — enemy counts, spawn rates and skips. |
+| [`src/mechanics/waves`](mechanics/waves/MAP.md) | 24 | Wave scaling and pacing — enemy counts, spawn rates and skips. |
 | [`src/mechanics/waves/reference`](mechanics/waves/reference/MAP.md) | 5 | Earlier public wave formulas, kept as the reference the current ones are checked against. |
 | [`src/mechanics/workshop`](mechanics/workshop/MAP.md) | 13 | Workshop upgrades: their stats, costs and the tables that describe them. |
 | [`src/node`](node/MAP.md) | 5 | Decoding playerInfo.dat in Node. |

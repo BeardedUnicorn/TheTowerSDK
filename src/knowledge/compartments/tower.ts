@@ -133,7 +133,7 @@ const GAME_EXPORT_CLOCKS = {
   ref: 'Export clocks across 49 five-minute intervals of one Tier 5 battle at x5, and 913 played waves timed on screen',
   sourceVersion: 'v29.2.3',
   verifiedAt: '2026-12-05',
-  note: 'Build 1301. 3.895 game seconds a real second (95% 3.871-3.918); a wave of 26 s plus its 8.7 s cooldown took a median 8.69 s, x3.99.',
+  note: 'Build 1301. 3.895 game seconds a real second (95% 3.871-3.918); a wave of 26 s plus its 9 s cooldown took a median 8.69 s, x4.03.',
 } as const
 const WIKI_DEFENSE_PERCENT = { origin: 'wiki', ref: 'Defense Percent', verifiedAt: '2026-08-16' } as const
 
@@ -449,8 +449,8 @@ units: 'percent'},
       + 'thresholds rather than scaling time linearly.',
       'Because it scales timers, it changes ultimate weapon and bot uptime as well as wave pace — '
       + 'it is not merely a wall-clock convenience.',
-      'MEASURED AT x5: 3.9 TO 4.0. The game\'s own clocks gave 3.895 game seconds a real second through '
-      + 'a Tier 5 battle, and its waves (26 s and an 8.7 s cooldown) took 8.69 s, x3.99. Gold tournaments '
+      'MEASURED AT x5: ABOUT 3.9 TO 4. The game\'s own clocks gave 3.895 game seconds a real second through '
+      + 'a Tier 5 battle, and its waves (26 s and a 9 s cooldown) took 8.69 s, x4.03. Gold tournaments '
       + 'measured 3.45 to 3.52 on the clocks, over a few intervals that included pauses made by the '
       + 'capture tool; whether a tournament runs slower is not settled.',
     ],
