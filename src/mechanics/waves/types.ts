@@ -50,7 +50,6 @@ export type WaveInfoEnemyStatsInput = {
   enemyLabBenefitAtLevel?: (slug: string, level: number) => number
   /** Per-level `value` from boss_health lab record (default 0.3). */
   bossHealthLabValuePerLevel?: number
-  bossUltimateHeatFactor?: number
   towerMaxHealth?: number | null
 }
 

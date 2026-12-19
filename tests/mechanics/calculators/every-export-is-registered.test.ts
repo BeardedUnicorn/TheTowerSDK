@@ -135,8 +135,8 @@ describe('every exported function is registered', () => {
     // The same square series, nine rows apart.
     expect([0, 1, 5, 10, 19].map(row => run('mechanics.eliteSpawnSinglePercentAtRow', { row }))).toEqual([0, 1, 25, 100, 100])
     expect([9, 10, 14, 19].map(row => run('mechanics.eliteSpawnDoublePercentAtRow', { row }))).toEqual([0, 1, 25, 100])
-    // Nothing lost to 100, flat at 100 from 101 to 1599, then a step.
-    expect([50, 100, 101, 1599, 1600].map(raw => run('mechanics.diminishedLevelReductions', { raw }))).toEqual([50, 100, 100, 100, 289])
+    // Nothing lost to 100, then a smooth curve.
+    expect([50, 100, 101, 850, 1600].map(raw => run('mechanics.diminishedLevelReductions', { raw }))).toEqual([50, 100, 100, 218, 289])
     expect(run('mechanics.guardianCostColumn', { track: 'percentage' })).toBe('attackCost')
     expect(run('mechanics.guardianCostColumn', { track: 'cooldown' })).toBe('cooldownCost')
   })

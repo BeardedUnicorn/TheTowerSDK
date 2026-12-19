@@ -413,7 +413,6 @@ export interface WaveInfoPipelineInput {
   enemyLabLevels?: Readonly<Record<string, number>>
   enemyLabBenefitAtLevel?: (slug: string, level: number) => number
   bossHealthLabValuePerLevel?: number
-  bossUltimateHeatFactor?: number
   towerMaxHealth?: number | null
   perks?: EnemyHeaderPerkToggles
   improveTradeOffLabPct?: number
@@ -463,6 +462,7 @@ export interface AdjustedEnemyWaveRow {
   baseDamage: number
   adjustedHp: number
   adjustedDamage: number
+  /** `adjustedHp`, and for a Boss what Boss's Ultimate adds as it spawns; the panel does not show it. */ spawnHp: number
   speed: number
   mass: number
   hpPerkMultiplier: number

@@ -8,8 +8,10 @@
  * level 30). On Tier 7 at lab level 18 the game showed x1.98 at wave 61 and x9.42 at wave 2103,
  * 13,550 tagged kills in.
  *
- * Exact in its shape (1 + rate x kills, capped), measured in its rate: the share per kill is not
- * the lab text's 0.05%, and differs by tier and tournament league.
+ * A kill adds 0.05% of base max health, as the lab says, and every skipped wave adds the last wave's
+ * whole gain again (game data v30.0.2). So the bonus per kill counted is 0.05% / (1 - the share of
+ * waves skipped): 0.0625% at a 20% wave skip, where a Tier 7 battle measured 0.0626%, and 0.5% in an
+ * Intro Sprint, where Gold tournaments measured 0.5%.
  */
 /* ── file map ─────────────────────────────────────────────────────────────────
  * exports    deathWaveHealthCap, deathWaveHealthMultiplier, deathWaveHealthBonusPerTaggedKill
@@ -21,6 +23,7 @@ import { LAB_CATALOG } from '../../data/labs/catalog.data'
 import type { TournamentLeague } from '../../data/tournaments/types'
 import { ownLookup } from '../../support/own-lookup'
 import {
+  DEATH_WAVE_HEALTH_BONUS_PER_KILL,
   DEATH_WAVE_HEALTH_BONUS_PER_TAGGED_KILL_BY_LEAGUE,
   DEATH_WAVE_HEALTH_BONUS_PER_TAGGED_KILL_BY_TIER,
 } from './constants'
@@ -66,14 +69,19 @@ export function deathWaveHealthMultiplier(input: DeathWaveHealthInput): DeathWav
 }
 
 /**
- * The measured Death Wave health bonus per tagged kill for a battle on `tierOrLeague`: a tier
- * number for a farming battle, a league for a tournament.
+ * The Death Wave health bonus per tagged kill for a battle on `tierOrLeague`: a tier number for a
+ * farming battle, a league for a tournament.
  *
- * `null` where no battle has been measured — every tier but 7 and every league but Gold. The
- * rate is not one figure, so do not stand one in for another: use the bonus at x1 and say so,
- * or measure it (one pop-up reading less 1, over the STATS count at the same moment).
+ * `waveSkipShare` is the share of waves the battle skips, 0 to 1, and gives the game's own rate on any
+ * tier or league: 0.05% / (1 - share). Without it, the rate measured there, or `null` where no battle
+ * was measured — every tier but 7 and every league but Gold — because the rate moves with the skips.
  */
-export function deathWaveHealthBonusPerTaggedKill(tierOrLeague: number | TournamentLeague): number | null {
+export function deathWaveHealthBonusPerTaggedKill(
+  tierOrLeague: number | TournamentLeague,
+  options: { waveSkipShare?: number | null } = {},
+): number | null {
+  const skipped = options.waveSkipShare
+  if (skipped != null && skipped >= 0 && skipped < 1) return DEATH_WAVE_HEALTH_BONUS_PER_KILL / (1 - skipped)
   const rate = typeof tierOrLeague === 'number'
     ? ownLookup(DEATH_WAVE_HEALTH_BONUS_PER_TAGGED_KILL_BY_TIER, tierOrLeague)
     : ownLookup(DEATH_WAVE_HEALTH_BONUS_PER_TAGGED_KILL_BY_LEAGUE, tierOrLeague)

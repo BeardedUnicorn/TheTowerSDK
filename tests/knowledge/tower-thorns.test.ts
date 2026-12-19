@@ -25,13 +25,12 @@ import { V283_HEAT_BC_INDEX } from '../../src/data/generated'
  * Checking it exposed which comparison the game uses. Under `ceil(100 / p)` the
  * minimal thresholds would be 10, 12, 13, 15, 17, 20, 25, 34, 50 — and the guide
  * says 11, 12, 13, 15, 17, 21, 26, 34, 51. The two differ at exactly the four
- * points where 100 / p divides evenly, and nowhere else.
+ * points where 100 / p divides evenly, which looked like a strict comparison.
  *
- * That is the signature of a STRICT comparison: the enemy dies when cumulative
- * thorns damage EXCEEDS its max health, not when it reaches it. At 50% two hits
- * deal exactly 100% and the enemy lives; at 51% two hits deal 102% and it does
- * not. So `hitsToKill = floor(100 / p) + 1`, and under that rule all nine of the
- * guide's entries are minimal.
+ * It is not. Game data v30.0.2 kills an enemy whose health reaches 0 exactly, and
+ * holds the percentage in single precision: 10% and 20% come out just under, and
+ * take the extra hit; 25% and 50% are exact, and do not. So the thresholds are
+ * 11, 12, 13, 15, 17, 21, 25, 34, 50, and the guide is a point high at two.
  *
  * The same `>` versus `>=` distinction decides the enemy-level-skip counter, and
  * in both places it is worth exactly one step at the boundary.
@@ -104,8 +103,9 @@ describe('every breakpoint earns its place', () => {
     // kills in two.
     expect(THORNS_KILL_BREAKPOINTS).not.toContain(THORNS_BOSS_BREAKPOINT)
     expect(hitsToKill(51)).toBe(2)
-    // 50 is the case that proves the strict rule: exactly 100% is not enough.
-    expect(hitsToKill(50)).toBe(3)
+    // Exactly 100% is enough; 20% misses it by the game's rounding.
+    expect(hitsToKill(50)).toBe(2)
+    expect(hitsToKill(20)).toBe(6)
   })
 })
 

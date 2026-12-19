@@ -241,15 +241,17 @@ describe('the Death Wave health bonus a run grows', () => {
     expect(built.state.deathWave.maxHealthFractionCap).toBeCloseTo(8.5, 12)
     /* Eight Tier 7 runs tagged 8.96 to 11.16 enemies a played wave; the middle two give 10.004. */
     expect(built.measured?.deathWaveTaggedKillsPerPlayedWave).toBeCloseTo(10.0038, 4)
-    /* At Tier 7's 0.0626% a tagged kill. */
-    expect(built.state.deathWave.maxHealthFractionPerWave).toBeCloseTo(10.0038 * 0.000626, 7)
+    /* 0.05% a tagged kill over the share of waves played, which is within 1% of the 0.0626% measured on Tier 7. */
+    const played = 1 - built.measured!.waveSkipChance
+    expect(built.state.deathWave.maxHealthFractionPerWave).toBeCloseTo(10.0038 * 0.0005 / played, 7)
+    expect(0.0005 / played / 0.000626).toBeCloseTo(1, 2)
     expect(built.warnings.join(' ')).not.toMatch(/Death Wave/)
   })
 
-  it('leaves the bonus out, and says why, where the rate per tagged kill is unknown', () => {
+  it('grows on a tier whose rate no battle measured, from the waves its runs skipped', () => {
     const tier6 = buildSurvivalState(planning, 6, { measureFrom: survivalRunsOnTier(planning, 7) })
-    expect(tier6.state.deathWave).toEqual({ maxHealthFractionPerWave: 0, maxHealthFractionCap: 0 })
-    expect(tier6.warnings.join(' ')).toMatch(/rate per tagged kill on tier 6 has not been measured/)
+    expect(tier6.state.deathWave).toEqual(built.state.deathWave)
+    expect(tier6.warnings.join(' ')).not.toMatch(/Death Wave/)
   })
 
   it('leaves it out when no run records what Death Wave tagged, or the lab is not researched', () => {

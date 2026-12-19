@@ -78,7 +78,7 @@ function survivalDeathWave(
 ): SurvivalDeathWaveProfile {
   const none = { maxHealthFractionPerWave: 0, maxHealthFractionCap: 0 }
   const labLevel = reading.labLevels.death_wave_health ?? 0
-  const rate = deathWaveHealthBonusPerTaggedKill(tier)
+  const rate = deathWaveHealthBonusPerTaggedKill(tier, { waveSkipShare: measured?.waveSkipChance })
   const perWave = measured?.deathWaveTaggedKillsPerPlayedWave ?? null
   const leftOut = 'the Death Wave health bonus is left out'
   if (labLevel < 1) {

@@ -135,6 +135,8 @@ const GAME_EXPORT_CLOCKS = {
   verifiedAt: '2026-12-05',
   note: 'Build 1301. 3.895 game seconds a real second (95% 3.871-3.918); a wave of 26 s plus its 9 s cooldown took a median 8.69 s, x4.03.',
 } as const
+/** How hits, thorns and their exceptions work, from `facts/v30.0.2/damage-rules.json`. */
+const GAME_DATA_DAMAGE = { origin: 'game', ref: 'game data v30.0.2 (facts/v30.0.2/damage-rules.json)', sourceVersion: 'v30.0.2', verifiedAt: '2026-12-18' } as const
 const WIKI_DEFENSE_PERCENT = { origin: 'wiki', ref: 'Defense Percent', verifiedAt: '2026-08-16' } as const
 
 /** The basic effective-HP formula. */
@@ -184,14 +186,15 @@ export const TOWER_HARD_CAPS = {
  *
  * Thorns deals a share of an enemy's MAX health, not its current health, so the
  * damage per hit never falls as the enemy weakens — which is what makes clean
- * breakpoints exist at all. At `p` percent an enemy dies on the ceil(100/p)-th
- * hit, so the useful thresholds are the ones where that ceiling drops.
+ * breakpoints exist at all. The useful thresholds are the percentages where
+ * `thornsHitsToKill` drops by a hit.
  *
- * From the community guide, which lists them as the practical targets. The
- * arithmetic is checkable and is checked in `tower-thorns.test.ts`: each entry
- * is the smallest percentage that kills in one fewer hit than the entry below.
+ * The community guide lists them with 26 and 51 in place of 25 and 50. The game
+ * kills at those two already (game data v30.0.2); at 10 and 20 its rounding does
+ * cost a hit, so 11 and 21 stand. Each entry is checked in `tower-thorns.test.ts`
+ * to be the smallest percentage that kills in one fewer hit than the entry below.
  */
-export const THORNS_KILL_BREAKPOINTS = [11, 12, 13, 15, 17, 21, 26, 34, 51] as const
+export const THORNS_KILL_BREAKPOINTS = [11, 12, 13, 15, 17, 21, 25, 34, 50] as const
 
 /** The boss-only breakpoint, above the rest because bosses halve thorns. */
 export const THORNS_BOSS_BREAKPOINT = 67
@@ -312,7 +315,7 @@ verification: 'unverified',
 sources: [{ origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, { origin: 'wiki', ref: 'Thorn Damage', verifiedAt: '2026-08-16' }, COMMUNITY_GUIDE],
 traps: ['Thorns does NOT trigger lifesteal, so a lifesteal-sustain model must exclude it.',
 'It is halved against bosses and reduced inside a Protector — but by THIRTY percent, not '
-      + 'the sixty the wiki gives. Sixty is the Protector\'s GENERAL damage reduction; thorns '
+      + 'the sixty the wiki gives (game data v30.0.2). Sixty is the Protector\'s GENERAL damage reduction; thorns '
       + 'takes its own path with its own constant and its own lab, and conflating the two '
       + 'understates thorns against exactly the enemy that most needs killing.',
 'The tower does not need to take damage for thorns to fire.',
@@ -320,11 +323,10 @@ traps: ['Thorns does NOT trigger lifesteal, so a lifesteal-sustain model must ex
       + 'hits-to-kill is a step function and the value only matters where the step falls. '
       + 'Between breakpoints more thorns buys literally nothing — 13% and 14% both kill in eight '
       + 'hits.',
-'THE KILL NEEDS TO EXCEED MAX HEALTH, NOT REACH IT, which is why the breakpoints sit one '
-      + 'point above the round numbers: 51 rather than 50, 26 rather than 25, 21 rather than 20. '
-      + 'At 50% two hits deal exactly 100% and the enemy survives to a third. A model using '
-      + '`ceil(100 / percent)` is right at five of the nine breakpoints and wrong at four, always '
-      + 'in the optimistic direction.',
+'REACHING MAX HEALTH KILLS, BUT THE GAME ROUNDS THE PERCENTAGE. At 50% two hits kill and at 25% four '
+      + 'do; at 10% and 20% the single-precision share falls just short, so they take 11 and 6 hits, not 10 '
+      + 'and 5 (game data v30.0.2). The community guide\'s 51 and 26 ask for a point too many, and '
+      + '`ceil(100 / percent)` is wrong at 10 and 20. Use `thornsHitsToKill`, which rounds as the game does.',
 'The breakpoints are where the investment is, and they are NOT evenly spaced: '
       + `${THORNS_KILL_BREAKPOINTS.join(', ')}. A linear "more is better" model recommends `
       + 'upgrades that change no outcome.',
@@ -342,10 +344,9 @@ implementedBy: ['THORNS_KILL_BREAKPOINTS', 'thornsHitsToKill'],
 assertions: [{ subject: 'thorns', predicate: 'scalesOffMaxHealth', value: true, provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const },
 { subject: 'thorns', predicate: 'bossMultiplier', value: THORNS_BOSS_MULTIPLIER, provenance: { origin: 'wiki', ref: 'Thorn Damage', verifiedAt: '2026-08-16' }, verification: 'unverified' as const },
 { subject: 'thorns', predicate: 'breakpointCount', value: THORNS_KILL_BREAKPOINTS.length, provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const },
-{ subject: 'thorns', predicate: 'killRequiresExceedingMaxHealth', value: true, provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const },
+{ subject: 'thorns', predicate: 'killRequiresExceedingMaxHealth', value: false, provenance: GAME_DATA_DAMAGE, verification: 'verified_here' as const },
 { subject: 'thorns', predicate: 'resistanceConditionIndex', value: THORNS_RESISTANCE_CONDITION_INDEX, provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const },
-{ subject: 'thorns', predicate: 'protectorPenaltyPercent', value: THORNS_PROTECTOR_BASE_PENALTY_PERCENT, provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const },
-{ subject: 'thorns', predicate: 'protectorPenaltyPercent', value: 60, provenance: { origin: 'wiki', ref: 'Thorn Damage', verifiedAt: '2026-08-16' }, verification: 'unverified' as const },
+{ subject: 'thorns', predicate: 'protectorPenaltyPercent', value: THORNS_PROTECTOR_BASE_PENALTY_PERCENT, provenance: GAME_DATA_DAMAGE, verification: 'verified_here' as const },
 { subject: 'thorns', predicate: 'protectorLabResearchIndex', value: THORNS_PROTECTOR_LAB_RESEARCH_INDEX, provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const },
 { subject: 'thorns', predicate: 'bossBreakpointPercent', value: THORNS_BOSS_BREAKPOINT, provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const }]
 ,

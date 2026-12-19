@@ -362,7 +362,7 @@ const GAME_DAMAGE_ORDER = { origin: 'code', ref: 'SDK reference model; independe
  * total is flat across each band and then jumps. Modelling it as a continuous
  * curve is close in the middle of a band and wrong at both ends of one.
  */
-const GAME_LEVEL_REDUCTION_CURVE = { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' } as const
+const GAME_LEVEL_REDUCTION_CURVE = { origin: 'game', ref: 'game data v30.0.2 (facts/v30.0.2/damage-rules.json)', sourceVersion: 'v30.0.2', verifiedAt: '2026-12-18' } as const
 
 /* The curve and its four constants live in mechanics/enemies/level-reduction-curve. */
 export {
@@ -697,10 +697,10 @@ disambiguation:
     summary:
       `Up to ${LEVEL_REDUCTION_FREE_THRESHOLD} raw reductions count in full. Above that the `
       + `effective count is ${LEVEL_REDUCTION_ASYMPTOTE} minus ${LEVEL_REDUCTION_AMPLITUDE} times `
-      + `e to the minus floor((raw - ${LEVEL_REDUCTION_FREE_THRESHOLD}) / `
-      + `${LEVEL_REDUCTION_STEP_SIZE}) — a STEP function, not a smooth curve.`,
+      + `e to the minus (raw - ${LEVEL_REDUCTION_FREE_THRESHOLD}) / `
+      + `${LEVEL_REDUCTION_STEP_SIZE}, rounded down: a smooth curve.`,
     units: 'effective level reductions',
-    validRange: `Identity to ${LEVEL_REDUCTION_FREE_THRESHOLD}; then stepped, rising toward `
+    validRange: `Identity to ${LEVEL_REDUCTION_FREE_THRESHOLD}; then a smooth curve toward `
       + `${LEVEL_REDUCTION_ASYMPTOTE} and reaching it once the exponential underflows.`,
     disambiguation:
       'This diminishes the COUNT of level reductions, not the value of a level. The count comes '
@@ -708,12 +708,9 @@ disambiguation:
       + 'the history of ONE enemy rather than an account-wide total.',
     implementedBy: ['diminishedLevelReductions'],
     traps: [
-      `THE CURVE IS FLAT FROM ${LEVEL_REDUCTION_FREE_THRESHOLD + 1} TO `
-      + `${LEVEL_REDUCTION_FREE_THRESHOLD + LEVEL_REDUCTION_STEP_SIZE - 1}. Because the exponent `
-      + 'is an integer division, every raw count in that range yields exactly '
-      + `${LEVEL_REDUCTION_FREE_THRESHOLD} effective reductions. Going from 101 to 1599 buys `
-      + 'NOTHING, and a smooth interpolation through those points is wrong everywhere between the '
-      + 'steps.',
+      'THE CURVE IS SMOOTH, NOT STEPPED. 850 raw reductions count as 218 and 1,599 as 289 (game data '
+      + 'v30.0.2). The SDK held it flat at 100 until 1,600, reading the division as a whole-number one, so '
+      + 'anything it worked out between 101 and 1,599 was too low.',
       `EFFECTIVE REDUCTIONS CAP AT ${LEVEL_REDUCTION_ASYMPTOTE}. The curve approaches its `
       + 'asymptote and then reaches it exactly, because once the exponential term underflows the '
       + 'subtraction leaves the asymptote unchanged. A first version of this node said "never '
@@ -732,7 +729,7 @@ disambiguation:
       { subject: 'enemy.levelReductionCurve', predicate: 'stepSize', value: LEVEL_REDUCTION_STEP_SIZE, provenance: GAME_LEVEL_REDUCTION_CURVE, verification: 'unverified' as const },
       { subject: 'enemy.levelReductionCurve', predicate: 'asymptote', value: LEVEL_REDUCTION_ASYMPTOTE, provenance: GAME_LEVEL_REDUCTION_CURVE, verification: 'unverified' as const },
       { subject: 'enemy.levelReductionCurve', predicate: 'amplitude', value: LEVEL_REDUCTION_AMPLITUDE, provenance: GAME_LEVEL_REDUCTION_CURVE, verification: 'unverified' as const },
-      { subject: 'enemy.levelReductionCurve', predicate: 'exponentIsStepped', value: true, provenance: GAME_LEVEL_REDUCTION_CURVE, verification: 'unverified' as const },
+      { subject: 'enemy.levelReductionCurve', predicate: 'exponentIsStepped', value: false, provenance: GAME_LEVEL_REDUCTION_CURVE, verification: 'unverified' as const },
       { subject: 'enemy.levelReductionCurve', predicate: 'resultIsTruncated', value: true, provenance: GAME_LEVEL_REDUCTION_CURVE, verification: 'unverified' as const },
       // Continuity at the boundary is what corroborates the reading: at exactly
       // the threshold both branches give the same answer.

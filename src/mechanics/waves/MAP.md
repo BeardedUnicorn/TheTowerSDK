@@ -14,7 +14,7 @@ Wave scaling and pacing — enemy counts, spawn rates and skips.
 | `info-enemy-stats.ts` | Wave Info enemy row health and damage. | bossOverhealWaveMult, getWaveInfoEnemyStatsUnfloored, getWaveInfoEnemyStats, WAVE_INFO_ENEMY_RULES (+1 more) |
 | `info-panel-constants.ts` | The constants the wave info panel uses for growth and spawns: | WAVE_INFO_MASS_GROWTH_PER_WAVE_ABOVE_4000, WAVE_INFO_SPEED_GROWTH_PER_WAVE_ABOVE_100, WAVE_INFO_TIER_SPAWN_CHANCE_SCALE, WAVE_INFO_FAST_SPEED_TYPE_MULT (+12 more) |
 | `info-panel-measured.ts` | Wave Info panel values read from the game itself, for the tiers they were read on. | WAVE_INFO_MEASURED_MAX_TIER, isWaveInfoMeasuredTier, WAVE_INFO_SPAWN_STATE_ROWS, waveAcceleratorEffectiveWave (+9 more) |
-| `info-panel-stats.ts` | Wave Info panel ancillary stats — spawn weights, speed, mass, protector radius, spawn rate cap. | protectorRadiusGrowthFactor, enemyMassWaveMult, waveInfoMeasuredMassWaveMult, enemySpeedWaveMult (+14 more) |
+| `info-panel-stats.ts` | Wave Info panel ancillary stats — spawn weights, speed, mass, protector radius, spawn rate cap. | protectorRadiusGrowthFactor, enemyMassWaveMult, waveInfoMeasuredMassWaveMult, enemySpeedWaveMult (+15 more) |
 | `info-panel-timing.ts` | Wave Info panel footer timing — wave combat duration and inter-wave cooldown. | WAVE_INFO_PANEL_WAVE_TIME_SECONDS, waveInfoPanelWaveTimeSeconds, waveInfoPanelWaveCooldownSeconds |
 | `info-panel-tournament.ts` | A tournament's waves, by league: | WAVE_INFO_TOURNAMENT_MEASURED_LEAGUES, isWaveInfoTournamentMeasured, WAVE_INFO_TOURNAMENT_PROTECTOR_POINTS, WAVE_INFO_TOURNAMENT_MASS_GROWTH_BY_LEAGUE (+10 more) |
 | `main-spawn-type-chances-constants.ts` | — | COIN_MIX_TIER_SPAWN_COEFF_V29 |

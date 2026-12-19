@@ -14,7 +14,7 @@ import { getBasicEnemyWaveStats } from './wave-stats'
 import { getTierBattleConditionLevel } from '../../data'
 import type { TournamentLeague } from '../../data'
 import { applyTierBattleConditionsToSkipChance } from './level-skip'
-import { BC_TIER_MIN, computeBossUltimateHeatFactor, ENEMY_STATS_BATTLE_CONDITION_NAMES, type EnemyStatsBattleConditionName, filterEnemyStatsBattleConditions, getBattleConditionLevel, getWaveInfoBattleConditions, mergeEnemyStatsBattleConditions } from '../battle-conditions/config'
+import { BC_TIER_MIN, ENEMY_STATS_BATTLE_CONDITION_NAMES, type EnemyStatsBattleConditionName, filterEnemyStatsBattleConditions, getBattleConditionLevel, getWaveInfoBattleConditions, mergeEnemyStatsBattleConditions } from '../battle-conditions/config'
 import { type BattleConditionSelection } from '../battle-conditions/types'
 import {
   bcCounterLabBenefitIncreaseAtLevel,
@@ -195,9 +195,6 @@ export function getEnemyStatsAtWave(
     battleConditions,
     bcLabLevels,
     labBenefitIncreaseAtLevel: bcCounterLabBenefitIncreaseAtLevel,
-    bossUltimateHeatFactor: modifiers.tournament && modifiers.tournamentLeague
-      ? computeBossUltimateHeatFactor(modifiers.tournamentLeague, w)
-      : 1,
   })
 
   const perkMult = modifiers.skipPagePerkMults

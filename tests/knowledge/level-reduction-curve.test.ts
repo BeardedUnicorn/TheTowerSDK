@@ -7,12 +7,11 @@ import {
 } from '../../src/knowledge/compartments/enemies'
 
 /**
- * The diminishing curve, and the step in it.
+ * The diminishing curve, which game data v30.0.2 shows to be smooth.
  *
- * The claim that needed checking hardest is that the exponent advances in whole
- * steps of 1500 rather than continuously — that turns a smooth curve into a
- * step function, which is a large difference to take on one reading. It was
- * confirmed independently. These tests pin the consequences.
+ * It was first read as advancing in whole steps of 1500, flat at 100 from 101 to
+ * 1,599 raw reductions. The counts the game returns (`facts/v30.0.2/damage-rules.json`)
+ * rise all the way through that range. These tests pin the consequences.
  */
 
 describe('below the threshold nothing is lost', () => {
@@ -21,19 +20,15 @@ describe('below the threshold nothing is lost', () => {
   })
 })
 
-describe('the curve is stepped, not smooth', () => {
-  it('is flat across the whole first step', () => {
-    const first = diminishedLevelReductions(LEVEL_REDUCTION_FREE_THRESHOLD + 1)
-    const last = diminishedLevelReductions(LEVEL_REDUCTION_FREE_THRESHOLD + LEVEL_REDUCTION_STEP_SIZE - 1)
-    expect(first).toBe(last)
-    // And going from 101 to 1599 really does buy nothing.
-    expect(first).toBe(LEVEL_REDUCTION_FREE_THRESHOLD)
+describe('the curve is smooth, not stepped', () => {
+  it('keeps rising inside what used to be read as one flat step', () => {
+    expect([150, 500, 850, 1000, 1599].map(diminishedLevelReductions)).toEqual([109, 170, 218, 235, 289])
   })
 
-  it('moves only when the step index changes', () => {
+  it('does not jump at a whole multiple of the scale', () => {
     const before = diminishedLevelReductions(LEVEL_REDUCTION_FREE_THRESHOLD + LEVEL_REDUCTION_STEP_SIZE - 1)
     const after = diminishedLevelReductions(LEVEL_REDUCTION_FREE_THRESHOLD + LEVEL_REDUCTION_STEP_SIZE)
-    expect(after).toBeGreaterThan(before)
+    expect(after - before).toBeLessThanOrEqual(1)
   })
 
   it('is continuous at the threshold, which corroborates the reading', () => {
@@ -67,8 +62,7 @@ describe('effective reductions are bounded', () => {
   it('truncates rather than rounds', () => {
     // Every result is an integer, and never above the exact curve.
     for (const raw of [1600, 3100, 4600, 6100]) {
-      const step = Math.floor((raw - LEVEL_REDUCTION_FREE_THRESHOLD) / LEVEL_REDUCTION_STEP_SIZE)
-      const exact = LEVEL_REDUCTION_ASYMPTOTE - 300 * Math.exp(-step)
+      const exact = LEVEL_REDUCTION_ASYMPTOTE - 300 * Math.exp((LEVEL_REDUCTION_FREE_THRESHOLD - raw) / LEVEL_REDUCTION_STEP_SIZE)
       expect(Number.isInteger(diminishedLevelReductions(raw))).toBe(true)
       expect(diminishedLevelReductions(raw)).toBeLessThanOrEqual(exact)
     }

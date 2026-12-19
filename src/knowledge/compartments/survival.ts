@@ -304,11 +304,12 @@ export const SURVIVAL_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       + 'tagged-kill count instead and is x1 without one; pass `deathWaveTaggedKills: Infinity` for the '
       + 'sheet\'s reading. In the game, at lab level 18 (cap x9.5), a Tier 7 battle showed x1.98 at wave 61, '
       + 'x4.02 at 218, x5.42 at 1081 and x9.42 at 2103, so the cap is not reached until past wave 2,100.',
-      'THE BONUS PER TAGGED KILL IS NOT THE LAB\'S 0.05%, AND NOT ONE FIGURE. In two Gold tournaments it was '
+      'THE BONUS PER TAGGED KILL IS THE LAB\'S 0.05% DIVIDED BY THE SHARE OF WAVES PLAYED. A skipped wave adds '
+      + 'the last wave\'s whole gain again (game data v30.0.2), so it is not one figure. In two Gold tournaments it was '
       + '0.5% for every enemy killed with Death Wave\'s effect active, at every reading from 31 to 227 '
-      + 'kills; in two Tier 7 battles it was 0.0617% to 0.0647% (76 readings, median 0.0626%). The patch '
-      + 'notes give 0.05% per enemy, so what multiplies it is not known. Use a rate only on the tier or '
-      + 'league it was measured on (`deathWaveHealthBonusPerTaggedKill` returns null elsewhere).',
+      + 'kills; in two Tier 7 battles it was 0.0617% to 0.0647% (76 readings, median 0.0626%): nine waves in ten skipped in '
+      + 'the Intro Sprint, and one in five by Wave Skip. Pass `waveSkipShare` to `deathWaveHealthBonusPerTaggedKill` '
+      + 'for any tier or league; without it the function returns null where no battle was measured.',
       'A DEATH WAVE HEALTH LAB LEVEL RAISES ONLY THE CAP. Below the cap the bonus is set by tagged kills, '
       + 'so the next level adds nothing until a battle reaches it: about 13,600 tagged kills at level 18 '
       + 'on Tier 7.',

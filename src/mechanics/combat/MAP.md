@@ -10,7 +10,7 @@ What the tower does to enemies — damage, its multipliers, and every on-hit eff
 | `bonuses.ts` | Small compounding bonuses. | goldenComboBonus, mineChargeMultiplier |
 | `chrono-field.ts` | — | CHRONO_KNOT_1, CHRONO_KNOT_2, CHRONO_KNOT_3, CHRONO_SLOW_COEFF (+7 more) |
 | `crowd-control.ts` | — | tickCcTimers, isStunned, isPoisoned, isSlowedByShockwave (+7 more) |
-| `damage-reduction.ts` | Damage reduction from relative/absolute defense and multiplicative mitigation layers. | applyDamageReductionStats, DEFENSE_PERCENT_MAX, applyRelativeDefense, effectiveRelativeDefenseReductionPct (+2 more) |
+| `damage-reduction.ts` | Damage reduction from relative/absolute defense and multiplicative mitigation layers. | applyDamageReductionStats, DEFENSE_PERCENT_MAX, applyRelativeDefense, effectiveRelativeDefenseReductionPct (+3 more) |
 | `damage-redux-calculator.ts` | Configured damage mitigation. | applyDamageReduxLayerStack, effectiveRelativeDefenseReductionPct |
 | `damage-redux-constants.ts` | — | SMITE_DAMAGE_BY_CL_PLUS_LEVEL, CHAIN_THUNDER_ACCUMULATED_HP_SCALE, CHAIN_THUNDER_LAB_MAX_PER_LEVEL |
 | `damage-redux-layers.ts` | Damage-reduction layer formulas — run-report / combat parity. | CHRONO_FIELD_REDUCTION_LAB_BASE_PCT, CHRONO_FIELD_REDUCTION_LAB_PER_LEVEL_PCT, NMP_MAX_DAMAGE_REDUCTION_PCT, FLAME_BOT_BASE_REDUCTION_PCT (+19 more) |
@@ -25,7 +25,7 @@ What the tower does to enemies — damage, its multipliers, and every on-hit eff
 | `multishot-bounce.ts` | Multishot (MST) and Bounce Shot (BST) targeting. | ENEMY_TYPE_TO_PRIORITY_BUCKET, ENEMY_TYPE_TO_SORT_BUCKET, DEFAULT_TARGET_PRIORITY_MASK, BOSS_ENEMY_TYPE (+16 more) |
 | `poison-swamp.ts` | Poison Swamp: | getSwampRendMult, poisonSwampTickDamage, poisonStackIncrement, refreshPoisonLinger (+3 more) |
 | `projectile-damage.ts` | Projectile damage: | projectileHitDamage, projectileDamageWithImpetus, waveBaseStatRatio, applyHpPoolRatioStep (+1 more) |
-| `rend-armor.ts` | Rend Armor: | REND_WORKSHOP_SLOT_PRIMARY, REND_WORKSHOP_SLOT_SECONDARY, REND_MODULE_SLOT, rendArmorMultiplier (+1 more) |
+| `rend-armor.ts` | Rend Armor: | REND_WORKSHOP_SLOT_PRIMARY, REND_WORKSHOP_SLOT_SECONDARY, REND_MODULE_SLOT, rendArmorMultiplier (+2 more) |
 | `shockwave.ts` | — | SHOCKWAVE_MIN_FREQUENCY_SECONDS, SHOCKWAVE_ENHANCEMENT_BASE, SHOCKWAVE_ENHANCEMENT_STEP, SHOCKWAVE_MODULE_STAT_INDEX (+6 more) |
 | `thorns-calculator.ts` | Thorns: | ThornsCalculatorInput, normalizeThornsInput, buildThornsWallChart, buildThornsBaseChart |
 | `thorns.ts` | — | towerThornsFraction, THORN_DAMAGE_SCALE, THORN_LAB_INDEX, THORN_MODULE_BENEFIT_SLOT (+6 more) |

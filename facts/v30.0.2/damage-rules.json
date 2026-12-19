@@ -1,0 +1,109 @@
+{
+  "gameVersion": "v30.0.2",
+  "build": 1330,
+  "dataVersion": 37,
+  "checkedAt": "2026-12-18",
+  "note": "How damage works in game data v30.0.2 (build 1330). reductionOrder: a hit is multiplied by 1 - share for each entry in turn, Defense % counting as one of them, and Defense Absolute is then taken off what is left; a result of 0 or less does nothing. While Bastion is up its pool takes what is left after The Dome and Bastion's mastery, and nothing else reduces the hit. caps are in percent. thorns: a hit returns the thorns percentage of the enemy's max health, times bossFactor for a Boss, and protectorPenaltyPercent points less (the Protector Damage Reduction lab gives points back) for an enemy in a Protector's radius and for the Protector itself. A fleet enemy instead loses that percentage of the health it has left, times fleetFactorOfHealthLeft. Damage equal to the health left kills; thornsHitsToKill gives the hits an unhurt enemy takes at a thorns percentage, which single precision puts one above 100 / percentage at some (10 and 20) and not at others (25 and 50). With Sharp Fortitude each earlier wall hit on the same enemy adds wallRepeatPercent. vampire: one drains maxHealthShare of max health every everySeconds, which nothing reduces. deathWaveHealth: each enemy killed while marked by Death Wave adds perKill of max health, up to the lab's value less 1; a skipped wave adds the last wave's whole gain again. Boss's Ultimate and Enemy Speed give the percentage a level adds to a Boss's health as it spawns and to the wave's speed factor, which stays at its cap. levelReductions: an enemy's health or attack level reductions count in full to freeUpTo; above it, raw of them count as limit - span x e^(-(raw - freeUpTo) / scale), rounded down. samples gives what the game returns.",
+  "reductionOrder": [
+    "The Dome",
+    "Bastion mastery",
+    "Chain Thunder",
+    "Chrono Field",
+    "Flame Bot",
+    "Magic orbs",
+    "Primordial Collapse",
+    "Defense %",
+    "Defense Absolute"
+  ],
+  "caps": {
+    "defensePercent": 98,
+    "domeBlockPercent": 99.99,
+    "domeStartingBlockPercent": 85
+  },
+  "thorns": {
+    "bossFactor": 0.5,
+    "protectorPenaltyPercent": 30.0,
+    "fleetFactorOfHealthLeft": 0.15,
+    "wallRepeatPercent": 1.0
+  },
+  "thornsHitsToKill": {
+    "Basic": {
+      "5": 21,
+      "10": 11,
+      "11": 10,
+      "12": 9,
+      "13": 8,
+      "15": 7,
+      "17": 6,
+      "20": 6,
+      "21": 5,
+      "25": 4,
+      "26": 4,
+      "33": 4,
+      "34": 3,
+      "50": 2,
+      "51": 2,
+      "66": 2,
+      "67": 2,
+      "99": 2
+    },
+    "Boss": {
+      "5": 41,
+      "10": 21,
+      "11": 19,
+      "12": 17,
+      "13": 16,
+      "15": 14,
+      "17": 12,
+      "20": 11,
+      "21": 10,
+      "26": 8,
+      "33": 7,
+      "34": 6,
+      "50": 4,
+      "51": 4,
+      "66": 4,
+      "67": 3,
+      "99": 3
+    }
+  },
+  "vampire": {
+    "everySeconds": 0.1,
+    "maxHealthShare": 0.002
+  },
+  "deathWaveHealth": {
+    "perKill": 0.0005,
+    "skippedWavesRepeatLastGain": true
+  },
+  "bossUltimateHealthPercentPerLevel": 1,
+  "enemySpeedPercentPerLevel": 2,
+  "levelReductions": {
+    "freeUpTo": 100,
+    "limit": 400,
+    "span": 300,
+    "scale": 1500,
+    "samples": {
+      "1": 1,
+      "50": 50,
+      "99": 99,
+      "100": 100,
+      "101": 100,
+      "105": 100,
+      "106": 101,
+      "150": 109,
+      "250": 128,
+      "500": 170,
+      "850": 218,
+      "1000": 235,
+      "1599": 289,
+      "1600": 289,
+      "1601": 289,
+      "2500": 339,
+      "3100": 359,
+      "5000": 388,
+      "8000": 398,
+      "12000": 399,
+      "30000": 400
+    }
+  }
+}

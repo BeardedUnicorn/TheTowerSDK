@@ -43,7 +43,7 @@ export function thornAccumulatorNext(existing: number, thornMultiplier: number):
   return existing + thornMultiplier + 1
 }
 
-/** Percentage points of thorns an enemy in, or being, a Protector takes off before any lab. */
+/** Percentage points of thorns an enemy in, or being, a Protector takes off before any lab (game data v30.0.2). */
 export const THORNS_PROTECTOR_BASE_PENALTY_PERCENT = 30
 
 /** The thorns multiplier for an enemy in or being a Protector. */
@@ -59,9 +59,16 @@ export const THORNS_BOSS_MULTIPLIER = 0.5
  *
  * Thorns deals a share of max health, not current health, so the damage per hit never falls as
  * the enemy weakens. Null when the percentage is not positive: no number of hits kills.
+ *
+ * Damage equal to the health left kills, but the game holds the share in single precision, which
+ * falls just short of some percentages: 10% takes 11 hits and 20% takes 6, while 25% takes 4 and 50%
+ * takes 2 (game data v30.0.2). The same rounding is done here, so do not replace it with a division.
  */
 export function thornsHitsToKill(percentOfMaxHealth: number, isBoss = false): number | null {
-  const effective = percentOfMaxHealth * (isBoss ? THORNS_BOSS_MULTIPLIER : 1)
-  if (!(effective > 0)) return null
-  return Math.floor(100 / effective) + 1
+  const share = Math.fround(percentOfMaxHealth * Math.fround(THORN_DAMAGE_SCALE)) * (isBoss ? THORNS_BOSS_MULTIPLIER : 1)
+  if (!(share > 0)) return null
+  if (share < 1e-4) return Math.ceil(1 / share)
+  let hits = 0
+  for (let health = 1; health > 0; health -= share) hits += 1
+  return hits
 }

@@ -71,7 +71,6 @@ export function computeWaveInfoDisplayStats(input: WaveInfoPipelineInput): WaveI
     enemyLabLevels: input.enemyLabLevels,
     enemyLabBenefitAtLevel: input.enemyLabBenefitAtLevel,
     bossHealthLabValuePerLevel: input.bossHealthLabValuePerLevel,
-    bossUltimateHeatFactor: input.bossUltimateHeatFactor,
     towerMaxHealth: input.towerMaxHealth,
   }
 

@@ -83,6 +83,15 @@ describe('the Death Wave health bonus', () => {
     expect(deathWaveHealthBonusPerTaggedKill(8)).toBeNull()
     expect(deathWaveHealthBonusPerTaggedKill('Platinum')).toBeNull()
   })
+
+  it('gives both measured rates from the share of waves skipped', () => {
+    /* Wave Skip at level 6 skipped 20.0 to 20.5% of Tier 7's waves; an Intro Sprint skips nine in ten. */
+    expect(deathWaveHealthBonusPerTaggedKill(7, { waveSkipShare: 0.2 })).toBeCloseTo(0.000626, 5)
+    expect(deathWaveHealthBonusPerTaggedKill('Gold', { waveSkipShare: 0.9 })).toBeCloseTo(0.005, 10)
+    expect(deathWaveHealthBonusPerTaggedKill(8, { waveSkipShare: 0 })).toBe(0.0005)
+    /* All waves skipped has no rate: the measured one is used, or none. */
+    expect(deathWaveHealthBonusPerTaggedKill(8, { waveSkipShare: 1 })).toBeNull()
+  })
 })
 
 describe('effective health with the Death Wave health bonus', () => {
