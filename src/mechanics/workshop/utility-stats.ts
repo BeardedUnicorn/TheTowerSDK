@@ -40,7 +40,7 @@ export function getOutOfRoundLifestealPreview(input: LifestealPreviewInput): num
 export function getOutOfRoundFreeUpgradeChancePreview(input: FreeUpgradeChancePreviewInput): number {
   let core = input.workshopCurveValue + input.levelField * FREE_UPGRADE_LEVEL_SCALE
   if (input.enhancementRowAdd != null) core += input.enhancementRowAdd
-  core = (core + (input.labMult ?? 0)) + 1
+  core *= (input.labMult ?? 0) + 1
   if (input.cardMultA != null) core *= input.cardMultA
   if (input.cardMultB != null) core *= input.cardMultB
   return core

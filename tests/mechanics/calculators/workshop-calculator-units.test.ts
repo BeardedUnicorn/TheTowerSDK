@@ -142,10 +142,9 @@ describe('the declared units are the game\'s', () => {
     }
   })
 
-  it('the two previews left unlabelled do not give their upgrade\'s table row', () => {
-    // Recorded so the gap is a fact rather than an impression. Free Attack Upgrade is 49.5% at
-    // level 99; the shared tail gives 50.5 from the level alone. Lifesteal is 4.46% at level 80.
-    expect(run('mechanics.getOutOfRoundFreeUpgradeChancePreview', { input: { workshopCurveValue: 0, levelField: 99 } })).toBe(50.5)
+  it('the free upgrade preview gives its table row, and Lifesteal\'s stays unlabelled', () => {
+    // Free Attack Upgrade is 49.5% at level 99. Lifesteal is 4.46% at level 80, which its preview misses.
+    expect(run('mechanics.getOutOfRoundFreeUpgradeChancePreview', { input: { workshopCurveValue: 0, levelField: 99 } })).toBe(49.5)
     expect(run('mechanics.getOutOfRoundLifestealPreview', { input: { workshopCurveValue: 0, catalogTier: 80 } }))
       .not.toBeCloseTo(4.46, 1)
   })

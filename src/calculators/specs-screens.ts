@@ -35,9 +35,13 @@ const SCREEN_INPUT_FIELDS = [
   { name: 'level', kind: 'number', describes: 'the bought workshop level, or the card\'s in-run level in a battle' },
   { name: 'labLevels', kind: 'object', describes: 'completed level per lab, by any lab name or slug' },
   { name: 'relicBenefitByStat', kind: 'object', describes: 'from workshop.relicBenefitByStat' },
-  { name: 'cards', kind: 'object', describes: 'array of { slug, level, active }' },
-  { name: 'modules', kind: 'object', describes: 'array of { category, rarityLabel, level, substatEffectIds }' },
+  { name: 'cards', kind: 'object', describes: 'array of { slug, level, active, masteryLevel? }; give masteryLevel only for an unlocked mastery' },
+  { name: 'modules', kind: 'object', describes: 'array of { category, rarityLabel, level, substatEffectIds, name? }' },
   { name: 'dissonantBoost', kind: 'object', describes: '{ attack?, defense? } for the tier selected' },
+  { name: 'enhancementLevels', kind: 'object', describes: 'level per enhancement, as workshop.active.enhancementLevels' },
+  { name: 'vaultLevels', kind: 'object', describes: 'the v29:power:… levels of vault.v29.levels' },
+  { name: 'selectedLabLevels', kind: 'object', describes: 'the level on the range and shockwave_size sliders' },
+  { name: 'towerRangeMetres', kind: 'number', describes: 'the tower\'s range, read only with Astral Deliverance' },
 ] as const
 
 export const SCREEN_CALCULATORS: readonly CalculatorSpec[] = [
@@ -163,8 +167,8 @@ export const SCREEN_CALCULATORS: readonly CalculatorSpec[] = [
     module: `${MECH}/workshop/screen-value.ts`,
     symbol: 'computeWorkshopScreenValue',
     because:
-      'The Workshop screen does not show the upgrade table\'s value: labs, relics, cards, modules '
-      + 'and the dissonant boost are folded in first. Modules must be given with only the '
+      'The Workshop screen does not show the upgrade table\'s value: labs, relics, cards, masteries, modules, '
+      + 'enhancements, the vault and the dissonant boost are folded in first. Modules must be given with only the '
       + 'substats in effect; a save also lists slots the module has not opened.',
     params: [{
       name: 'input',
@@ -178,7 +182,7 @@ export const SCREEN_CALCULATORS: readonly CalculatorSpec[] = [
       describes: '{ stat, level, value, unit, basis, formula, unread }; unit percent means value 0.05 is 0.05%',
     },
     invariants: [
-      'null for an upgrade without a verified formula, or a level the table has no row for',
+      'null for an upgrade the workshop does not have, or a level the table has no row for',
       'a bare { stat, level } returns the value with nothing added',
     ],
     reads: ['workshop.level', 'lab.level', 'relic.benefit', 'card.level', 'module.subEffect'],
@@ -189,18 +193,17 @@ export const SCREEN_CALCULATORS: readonly CalculatorSpec[] = [
     id: 'workshop.inRunCardValue',
     title: 'The number an in-run upgrade card shows',
     entry: 'mechanics',
-    module: `${MECH}/workshop/in-run-value.ts`,
+    module: `${MECH}/workshop/screen-value.ts`,
     symbol: 'computeInRunCardValue',
-    because: 'An in-run card is the Workshop screen\'s number at the in-run level with the Damage and '
-      + 'Cash cards and the Armor Death Defy and Orb Speed substats folded in; perks are not applied.',
+    because: 'An in-run card is the Workshop screen\'s number at the in-run level, without perks.',
     params: [{
       name: 'input',
       kind: 'object',
       describes: 'the workshop.screenValue input, with level the in-run level and cards the preset in use',
       fields: SCREEN_INPUT_FIELDS,
     }],
-    returns: { kind: 'object', nullable: true, describes: 'as workshop.screenValue; unread names in-run sources not settled' },
-    invariants: ['null wherever workshop.screenValue is null; a stat with no in-run rule returns the screen value'],
+    returns: { kind: 'object', nullable: true, describes: 'as workshop.screenValue; unread names what the card shows that the input does not give' },
+    invariants: ['null wherever workshop.screenValue is null; otherwise the screen value'],
     reads: ['workshop.level', 'lab.level', 'relic.benefit', 'card.level', 'module.subEffect'],
     produces: ['workshop.inRunCardValue'],
     dependsOn: ['workshop.screenValue'],

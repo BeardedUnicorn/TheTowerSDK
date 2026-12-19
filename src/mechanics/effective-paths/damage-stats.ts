@@ -323,38 +323,36 @@ export function maxRendArmourMultiplier(input: {
 }
 
 /**
- * Selected Rend proc inputs under the documented community half-enhancement
- * interpretation, separately from the full-enhancement total cap above.
- * A dated owner example reports enhancement1.39 and about36% maxed chance
- * (30% * 1.195 = 35.85%); a June2026 reply explicitly says multiplier half
- * effective. This is a source-qualified composition, not native proof.
- * https://www.reddit.com/r/TheTowerGame/comments/1jgmrbl/
- * https://www.reddit.com/r/TheTowerGame/comments/1ucyi04/comment/ot7wkhe/
+ * Rend Armor's chance per projectile hit and what each one adds to the enemy's damage multiplier.
  *
- * Workshop chance and substat are fractions; the step is an additive damage
- * multiplier increment. Above-one chance returns null rather than guessing
- * extra procs or silently clipping. No buildup or current-cap grant occurs.
+ * Game data v30.0.2 (`facts/v30.0.2/stat-formulas.json`): the chance takes half the enhancement, on
+ * the Workshop part only, then the vault and the substat add to it and it stops at 100%. The step
+ * takes the whole enhancement on the Workshop part, the substat adds to that, and relics and the
+ * vault multiply the sum. Chances, relics and vault are fractions.
  */
 export function rendArmorProcCoefficients(input: {
   hasRend: boolean; workshopChanceFraction: number; workshopAdditionalMultiplierPerProc: number
   chanceSubstatFraction: number; additionalMultiplierSubstat: number; enhancementLevel: number
+  chanceVaultFraction?: number; multiplierRelicPct?: number; multiplierVaultPct?: number
 }) {
+  const { chanceVaultFraction = 0, multiplierRelicPct = 0, multiplierVaultPct = 0 } = input
   for (const value of [input.workshopChanceFraction, input.workshopAdditionalMultiplierPerProc,
-    input.chanceSubstatFraction, input.additionalMultiplierSubstat, input.enhancementLevel]) {
+    input.chanceSubstatFraction, input.additionalMultiplierSubstat, input.enhancementLevel,
+    chanceVaultFraction, multiplierRelicPct, multiplierVaultPct]) {
     if (!Number.isFinite(value) || value < 0) throw new Error('REND_PROC_FINITE_NONNEGATIVE_INPUT_REQUIRED')
   }
   if (!Number.isSafeInteger(input.enhancementLevel)) throw new Error('REND_PROC_INTEGER_ENHANCEMENT_REQUIRED')
-  const enhancementMultiplier = 1 + input.enhancementLevel * 0.005
-  const chanceBeforeProcInterpretation = input.hasRend
-    ? (input.workshopChanceFraction + input.chanceSubstatFraction) * enhancementMultiplier : 0
+  const chanceEnhancementMultiplier = 1 + input.enhancementLevel * 0.005
+  const enhancementMultiplier = 1 + input.enhancementLevel * 0.01
+  const uncappedChance = input.hasRend
+    ? input.workshopChanceFraction * chanceEnhancementMultiplier + chanceVaultFraction + input.chanceSubstatFraction : 0
   const additionalMultiplierPerProc = input.hasRend
-    ? (input.workshopAdditionalMultiplierPerProc + input.additionalMultiplierSubstat) * enhancementMultiplier : 0
-  if (![enhancementMultiplier, chanceBeforeProcInterpretation, additionalMultiplierPerProc].every(Number.isFinite))
+    ? (input.workshopAdditionalMultiplierPerProc * enhancementMultiplier + input.additionalMultiplierSubstat)
+      * (1 + multiplierRelicPct) * (1 + multiplierVaultPct) : 0
+  if (![enhancementMultiplier, uncappedChance, additionalMultiplierPerProc].every(Number.isFinite))
     throw new Error('REND_PROC_COEFFICIENT_OVERFLOW')
-  return { chanceBeforeProcInterpretation, additionalMultiplierPerProc,
-    chancePerProjectileHit: chanceBeforeProcInterpretation <= 1 ? chanceBeforeProcInterpretation : null,
-    overOneChanceUnresolved: chanceBeforeProcInterpretation > 1,
-    enhancementMultiplier, enhancementBasis: 'community_half_effect' as const }
+  return { chancePerProjectileHit: Math.min(1, uncappedChance), additionalMultiplierPerProc,
+    chanceEnhancementMultiplier, enhancementMultiplier }
 }
 
 /**

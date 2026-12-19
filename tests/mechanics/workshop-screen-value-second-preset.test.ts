@@ -6,7 +6,6 @@ import {
   computeWorkshopScreenValue,
   dissonantBoostOfType,
   totalRelicBenefitByStat,
-  WORKSHOP_SCREEN_FORMULA_BY_STAT,
 } from '../../src/mechanics'
 import type { WorkshopScreenInput, WorkshopScreenModule } from '../../src/mechanics'
 
@@ -43,6 +42,7 @@ const first = read<First>('../../facts/v29.2.2/live-ui-check.json')
 const { tier, boostWaves } = first.dissonance
 const account: Omit<WorkshopScreenInput, 'stat' | 'level'> = {
   labLevels: second.labLevels,
+  selectedLabLevels: { range: 0, shockwave_size: second.labLevels.shockwave_size },
   relicBenefitByStat: totalRelicBenefitByStat(second.relics.unlockedIndices),
   cards: second.activeCards.map(card => ({ slug: card.slug, level: card.level, active: true })),
   modules: first.modules.map((module): WorkshopScreenModule => ({
@@ -92,7 +92,6 @@ describe('Health Regen and Defense Absolute, which the first preset had at level
 
   it('Health Regen is the table times its lab, its relics and the Armor substat', () => {
     const result = screen(regen)!
-    expect(result.formula).toBe('table × Health Regen lab × (1 + HealthRegen relics) × (1 + Armor Health Regen substat)')
     expect(result.unit).toBe('amount')
     expect(formatGameNumber(result.value)).toBe('448.00K')
   })
@@ -107,7 +106,6 @@ describe('Health Regen and Defense Absolute, which the first preset had at level
 
   it('Defense Absolute is the table times its lab and its relics', () => {
     const result = screen(absolute)!
-    expect(result.formula).toBe('table × Defense Absolute lab × (1 + TowerDefenseAbs relics)')
     expect(formatGameNumber(result.value)).toBe('339.58K')
     expect(formatGameNumber(computeWorkshopScreenValue({
       ...account, relicBenefitByStat: {}, stat: absolute.stat, level: absolute.level,
@@ -139,17 +137,10 @@ describe('the Farm rows that moved overnight', () => {
   })
 })
 
-describe('what is still not settled', () => {
-  it('Knockback Force has no formula, and the second preset did not change that', () => {
+describe('what this preset did not settle', () => {
+  it('Knockback Force is the table times its relic, as game data v30.0.2 has it', () => {
     const [reading] = second.unconfirmed
     expect(reading.stat).toBe('Knockback Force')
-    expect(WORKSHOP_SCREEN_FORMULA_BY_STAT['Knockback Force']).toBeUndefined()
-    expect(screen(reading)).toBeNull()
-  })
-
-  it('Rend Armor and the Wall have none either: they are locked and their rows were never seen', () => {
-    for (const stat of ['Rend Armor Chance', 'Rend Armor Mult', 'Wall Health', 'Wall Rebuild']) {
-      expect(WORKSHOP_SCREEN_FORMULA_BY_STAT[stat], stat).toBeUndefined()
-    }
+    expect(asShown(screen(reading)!.value, reading.shown)).toBe(expected(reading.shown))
   })
 })

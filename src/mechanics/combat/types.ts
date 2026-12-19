@@ -453,9 +453,9 @@ export interface RangePipelineInput {
 
 export interface WorkshopRangePreviewInput {
   rangeLabBenefit: number
-  /** Workshop upgrade level at index 13. */
+  /** Workshop level of Range, attack upgrade 4. */
   workshopRangeLevel: number
-  moduleAttackPerMeter?: number
+  moduleAttackRange?: number
   rangeCardMultiplier?: number
 }
 

@@ -1013,7 +1013,7 @@ export const LAB_CATALOG: readonly LabCatalogRecord[] = [
     name: "Battle Condition Reduction",
     category: "Main",
     base: 0,
-    value: 1,
+    value: 2,
     levels: [
       { level: 1, duration: "400:00:00", cost: 1000000000000000 },
       { level: 2, duration: "800:00:00", cost: 2050000000000000 },
@@ -5858,7 +5858,7 @@ export const LAB_CATALOG: readonly LabCatalogRecord[] = [
     name: "Max Interest",
     category: "Utility",
     base: 0,
-    value: 100,
+    value: { 0: 50, 1: 100, 2: 200, 3: 300, 4: 500, 5: 700, 6: 1000, 7: 1500, 8: 2000, 9: 2500, 10: 3500, 11: 5000, 12: 7500, 13: 10000, 14: 12500, 15: 15000 },
     levels: [
       { level: 1, duration: "00:41:39", cost: 250 },
       { level: 2, duration: "01:09:00", cost: 910 },
@@ -7694,7 +7694,7 @@ export const LAB_CATALOG: readonly LabCatalogRecord[] = [
     name: "Recovery Package Amount",
     category: "Utility",
     base: 0,
-    value: 0.04,
+    value: 0.4,
     levels: [
       { level: 1, duration: "55:33:00", cost: 20000000000 },
       { level: 2, duration: "63:54:00", cost: 25010000000 },

@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { SUB_MODULE_SLOT_LEVELS } from '../../src/knowledge/compartments/modules'
 import { computeInRunCardValue, computeWorkshopScreenValue, IN_RUN_CARD_RULE_BY_STAT } from '../../src/mechanics'
 import type { WorkshopScreenInput } from '../../src/mechanics'
 
@@ -33,8 +34,21 @@ function agrees(value: number, shown: string): boolean {
   return Math.abs(value - printed) <= step / 2 + tolerance || (value >= printed - tolerance && value < printed + step)
 }
 
+/**
+ * The fixture keeps every effect id the save lists, slots the module has not opened included. A
+ * module has two slots, then one more at each of `SUB_MODULE_SLOT_LEVELS`.
+ */
+const accounts: Record<string, Account> = Object.fromEntries(Object.entries(fixture.accounts).map(([name, account]) => [name, {
+  ...account,
+  selectedLabLevels: { range: 0, shockwave_size: account.labLevels?.shockwave_size ?? 0 },
+  modules: account.modules!.map(module => ({
+    ...module,
+    substatEffectIds: module.substatEffectIds.slice(0, 2 + SUB_MODULE_SLOT_LEVELS.filter(level => module.level >= level).length),
+  })),
+}]))
+
 const result = (row: Fixture['rows'][number]) =>
-  computeInRunCardValue({ ...fixture.accounts[row.account]!, stat: row.stat, level: row.level })
+  computeInRunCardValue({ ...accounts[row.account]!, stat: row.stat, level: row.level })
 
 describe('computeInRunCardValue', () => {
   it('reproduces every set-up card read', () => {
@@ -46,36 +60,38 @@ describe('computeInRunCardValue', () => {
     expect(fixture.rows.length).toBeGreaterThan(70)
   })
 
-  it('adds what the Workshop screen leaves out for each in-run rule', () => {
-    for (const stat of Object.keys(IN_RUN_CARD_RULE_BY_STAT)) {
-      const rows = fixture.rows.filter(row => row.stat === stat)
-      expect(rows.length, stat).toBeGreaterThan(0)
-      // Each rule is needed: the Workshop screen's number misses at least one read.
-      const missed = rows.filter(row => {
-        const screen = computeWorkshopScreenValue({ ...fixture.accounts[row.account]!, stat: row.stat, level: row.level })
-        return !screen || !agrees(screen.value, row.shown)
-      })
-      expect(missed.length, stat).toBeGreaterThan(0)
+  it('is the Workshop screen\'s number for every stat', () => {
+    expect(IN_RUN_CARD_RULE_BY_STAT).toEqual({})
+    for (const row of fixture.rows) {
+      const screen = computeWorkshopScreenValue({ ...accounts[row.account]!, stat: row.stat, level: row.level })!
+      expect(result(row)!.value, row.stat).toBe(screen.value)
     }
   })
 
+  it('caps Range softly: the Tier 14 set-up showed 98.38 m at level 79', () => {
+    // 69.5 m with the Range card at level 7 (x1.45) is 100.775 m before the cap.
+    const range = computeInRunCardValue({ ...accounts.a3!, stat: 'Range', level: 79 })!
+    expect(range.value.toFixed(2)).toBe('98.38')
+    expect(range.unread).toEqual([])
+  })
+
   it('takes the Damage and Cash cards only when active', () => {
-    const account = fixture.accounts.a3!
+    const account = accounts.a3!
     const off = { ...account, cards: account.cards!.map(card => ({ ...card, active: false })) }
-    const screen = computeWorkshopScreenValue({ ...off, stat: 'Damage', level: 1505 })!
-    expect(computeInRunCardValue({ ...off, stat: 'Damage', level: 1505 })!.value).toBe(screen.value)
-    expect(computeInRunCardValue({ ...account, stat: 'Damage', level: 1505 })!.value).toBeCloseTo(screen.value * 4, 6)
-    expect(computeInRunCardValue({ ...account, stat: 'Cash Bonus', level: 149 })!.formula).toMatch(/Cash card/)
+    const ratio = (stat: string, level: number) =>
+      computeInRunCardValue({ ...account, stat, level })!.value / computeInRunCardValue({ ...off, stat, level })!.value
+    expect(ratio('Damage', 1505)).toBeCloseTo(4, 9)
+    expect(ratio('Cash Bonus', 149)).toBeCloseTo(2.4, 9)
   })
 
-  it('names the in-run sources it does not settle', () => {
-    const range = computeInRunCardValue({ ...fixture.accounts.a3!, stat: 'Range', level: 79 })!
-    expect(range.unread.some(entry => entry.startsWith('in-run:'))).toBe(true)
-    const lms = computeInRunCardValue({ ...fixture.accounts.a1!, stat: 'Land Mine Damage', level: 70 })!
-    expect(lms.unread.some(entry => /damage, not the Workshop percentage/.test(entry))).toBe(true)
+  it('names what the card shows that the input does not give', () => {
+    const mines = computeInRunCardValue({ ...accounts.a1!, stat: 'Land Mine Damage', level: 70 })!
+    expect(mines.unread.some(entry => /damage, not the Workshop percentage/.test(entry))).toBe(true)
+    const skip = computeInRunCardValue({ ...accounts.a1!, stat: 'Enemy Attack Level Skip', level: 0 })!
+    expect(skip.unread.some(entry => /battle condition/.test(entry))).toBe(true)
   })
 
-  it('returns null where the Workshop screen has no formula', () => {
-    expect(computeInRunCardValue({ stat: 'Knockback Force', level: 10 })).toBeNull()
+  it('returns null where the workshop has no such upgrade', () => {
+    expect(computeInRunCardValue({ stat: 'Cells', level: 10 })).toBeNull()
   })
 })

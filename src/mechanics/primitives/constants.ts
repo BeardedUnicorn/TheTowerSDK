@@ -7,16 +7,16 @@
 // --- Range ---
 /** Soft-cap knee: internal 8 = 80 m display. */
 export const RANGE_SOFT_CAP_KNEE = 8
-/** Soft-cap asymptote anchor: internal 22 = 220 m display. */
+/** Where the soft cap stops growing: internal 22 = 220 m display. */
 export const RANGE_SOFT_CAP_CEILING = 22
-/** Soft-cap slope: scale += 0.16 × (min(r, 22) − 8) / 14 when r ≥ 8. */
+/** Soft-cap slope: scale −= 0.16 × (min(r, 22) − 8) / 14 when r ≥ 8 (game data v30.0.2). */
 export const RANGE_SOFT_CAP_SLOPE = 0.16
 /** Attack upgrade slot for in-battle range multiplier step (×0.05 per level + 3.0). */
-export const RANGE_BATTLE_UPGRADE_INDEX = 12
+export const RANGE_BATTLE_UPGRADE_INDEX = 4
 export const RANGE_UPGRADE_STEP = 0.05
 export const RANGE_UPGRADE_BASE = 3.0
-/** Workshop preview uses upgrade index 13 (not battle index 12). */
-export const RANGE_WORKSHOP_UPGRADE_INDEX = 13
+/** The same attack upgrade on the Workshop screen (game data v30.0.2). */
+export const RANGE_WORKSHOP_UPGRADE_INDEX = 4
 /** Lab research index for range. */
 export const LAB_RANGE_INDEX = 3
 

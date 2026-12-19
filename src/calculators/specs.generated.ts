@@ -7127,9 +7127,9 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     tier: 'generated',
     because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
     params: [
-      { name: 'input', kind: 'object', describes: '{ hasRend: boolean; workshopChanceFraction: number; workshopAdditionalMultiplierPerProc: number chanceSubstatFraction: number; additionalMultiplierSubstat: number; enhancementLevel: number }' },
+      { name: 'input', kind: 'object', describes: '{ hasRend: boolean; workshopChanceFraction: number; workshopAdditionalMultiplierPerProc: number chanceSubstatFraction: number; additionalMultiplierSubstat: number; enhancementLevel: number chanceVaultFraction?: number; multiplierRelicPct?: number; multiplierVaultPct?: number }' },
     ],
-    returns: { kind: 'object', describes: '{ chanceBeforeProcInterpretation: number; additionalMultiplierPerProc: number; chancePerProjectileHit: number | null; overOneChanceUnresolved: boolean; enhancementMultiplier: number; enhancementBasis: "community_half_effect"; }' },
+    returns: { kind: 'object', describes: '{ chancePerProjectileHit: number; additionalMultiplierPerProc: number; chanceEnhancementMultiplier: number; enhancementMultiplier: number; }' },
     invariants: ['not yet checked — this entry is generated, not curated'],
     reads: [],
     produces: ['mechanics.rendArmorProcCoefficients'],

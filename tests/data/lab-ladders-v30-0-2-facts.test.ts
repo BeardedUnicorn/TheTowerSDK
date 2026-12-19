@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
+import { computeLabValueAtLevel, findToolLabBySlug } from '../../src/data'
 import { LAB_CATALOG } from '../../src/data/labs/catalog.data'
 import { findLabResearchRecord } from '../../src/data/labs/research'
 import { costIsWrittenFrom, timeIsWrittenFrom } from '../helpers/lab-ladder-written'
@@ -62,5 +63,15 @@ describe('lab ladders, as game data v30.0.2 has them', () => {
     expect(at, `${slug} L${level}`).toBeDefined()
     expect(costIsWrittenFrom(at!.cost, cost)).toBe(true)
     expect(timeIsWrittenFrom(at!.duration, seconds)).toBe(true)
+  })
+
+  it.each([
+    ['recovery_package_amount', 1], ['max_interest', 1], ['battle_condition_reduction', 100],
+  ] as const)('%s gives what the game gives at every level', (slug, scale) => {
+    // The catalog holds the last one in percent, the game as a fraction.
+    const lab = findToolLabBySlug(slug)!
+    for (const { level, benefit } of factByIndex.get(indexOf(slug)!)!.levels) {
+      expect(computeLabValueAtLevel(lab, level), `L${level}`).toBeCloseTo(benefit * scale, 4)
+    }
   })
 })

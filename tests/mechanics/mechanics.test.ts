@@ -644,7 +644,9 @@ describe('mechanics/tower-range', () => {
   it('soft cap knee at internal 8', () => {
     expect(rangeSoftCap(6)).toBe(6)
     expect(rangeSoftCap(8)).toBe(8)
-    expect(rangeSoftCap(15)).toBeCloseTo(16.2, 1)
+    // Half way from 80 m to 220 m, half of the 16% comes off.
+    expect(rangeSoftCap(15)).toBeCloseTo(13.8, 9)
+    expect(rangeSoftCap(30)).toBeCloseTo(30 * 0.84, 9)
   })
 })
 
@@ -927,7 +929,7 @@ describe('mechanics/workshop-utility-stats', () => {
     expect(ls).toBe(1 + 4 * 0.1 * 2)
   })
 
-  it('free upgrade chance adds lab + 1', () => {
+  it('free upgrade chance multiplies by 1 + the lab term', () => {
     const ch = getOutOfRoundFreeUpgradeChancePreview({
       workshopCurveValue: 0.1,
       levelField: 0,
@@ -935,7 +937,7 @@ describe('mechanics/workshop-utility-stats', () => {
       cardMultA: 1,
       cardMultB: 1,
     })
-    expect(ch).toBeCloseTo(1.6, 5)
+    expect(ch).toBeCloseTo(0.15, 5)
   })
 })
 

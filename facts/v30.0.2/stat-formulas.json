@@ -1,0 +1,2039 @@
+{
+  "gameVersion": "v30.0.2",
+  "build": 1330,
+  "dataVersion": 37,
+  "checkedAt": "2026-12-18",
+  "note": "How game data v30.0.2 (build 1330) puts each workshop stat and ultimate weapon stat together. Start from the Workshop value at the stat's level (workshop-ladders.json) or the ultimate weapon stat's value at its level and apply steps in order, then min and max. A multiply step multiplies by every term, an add step adds every term and a subtract step takes every term off; times scales a term first. Terms: lab is the lab's value at its level; relic, vault and enhancement are totals as fractions (0.25 for 25%, or the plain number for seconds and orbs) and multiply as 1 + the total; card is an equipped card's value and cardMastery its mastery's value (multiplying as 1 + it where plusOne), which counts only while that card is equipped; substat is the main and assist modules' effects of that name added up, multiplying as 1 + the sum; moduleMainStat is the main and assist modules' main stats multiplied; equipped is a flat amount a module gives while equipped, whatever its rarity; unique is a module's unique effect; dissonance is the tier's Dissonance boost; perk is the perk's value with its picks and perk lab, perkDown its trade-off. Terms with battleOnly count in a battle and not on the Workshop screen. whenDisabled is the value while Dissonance turns the category off. An enhancement adds 1% a level once the Workshop Enhancements lab is researched. atSelectedLevel reads the lab at the level the player set. rangeOf multiplies by that stat's current value (Range is in tens of metres), and ofGainFromLevels by what the stat's levels add over level 0. softCap takes a share off a value v above from: share x (min(v, to) - from) / (to - from). Not here: Demon Mode's and Second Wind's masteries, Project Funding and the damage cap slider, which also change Damage or Health Regen in a battle.",
+  "enhancementPerLevel": 0.01,
+  "enhancementLab": 150,
+  "attack": [
+    {
+      "index": 0,
+      "name": "Damage",
+      "steps": [
+        {
+          "multiply": [
+            {
+              "lab": 0
+            },
+            {
+              "relic": "TowerDamage"
+            },
+            {
+              "enhancement": "Damage +"
+            },
+            {
+              "vault": 1,
+              "name": "Damage"
+            },
+            {
+              "dissonance": "DamageBoost"
+            },
+            {
+              "moduleMainStat": "Cannon"
+            },
+            {
+              "card": 0,
+              "name": "Damage"
+            },
+            {
+              "cardMastery": 0,
+              "name": "Damage"
+            },
+            {
+              "perk": 1,
+              "battleOnly": true
+            },
+            {
+              "perk": 40,
+              "battleOnly": true
+            },
+            {
+              "perkDown": 43,
+              "battleOnly": true
+            }
+          ]
+        }
+      ],
+      "min": 1,
+      "whenDisabled": 1
+    },
+    {
+      "index": 1,
+      "name": "Attack Speed",
+      "steps": [
+        {
+          "multiply": [
+            {
+              "lab": 1
+            },
+            {
+              "card": 1,
+              "name": "AttackSpeed"
+            },
+            {
+              "cardMastery": 1,
+              "name": "AttackSpeed"
+            }
+          ]
+        },
+        {
+          "add": [
+            {
+              "substat": 1,
+              "name": "Attack Speed"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "relic": "AttackSpeed"
+            },
+            {
+              "enhancement": "Attack Speed +"
+            },
+            {
+              "vault": 10,
+              "name": "Attack Speed"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 1
+    },
+    {
+      "index": 2,
+      "name": "Critical Chance",
+      "steps": [
+        {
+          "add": [
+            {
+              "relic": "CriticalChance",
+              "times": 100
+            },
+            {
+              "vault": 20,
+              "times": 100,
+              "name": "Critical Chance"
+            },
+            {
+              "substat": 2,
+              "name": "Critical Chance"
+            },
+            {
+              "card": 10,
+              "name": "CriticalChance"
+            },
+            {
+              "cardMastery": 10,
+              "times": 100,
+              "name": "CriticalChance"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0
+    },
+    {
+      "index": 3,
+      "name": "Critical Factor",
+      "steps": [
+        {
+          "multiply": [
+            {
+              "lab": 2
+            }
+          ]
+        },
+        {
+          "add": [
+            {
+              "substat": 3,
+              "name": "Critical Factor"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "relic": "TowerCritFactor"
+            },
+            {
+              "enhancement": "Critical Factor +"
+            },
+            {
+              "vault": 30,
+              "name": "Crit Factor"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 1
+    },
+    {
+      "index": 4,
+      "name": "Attack Range",
+      "steps": [
+        {
+          "multiply": [
+            {
+              "lab": 3,
+              "atSelectedLevel": true
+            },
+            {
+              "card": 4,
+              "name": "Range"
+            }
+          ]
+        },
+        {
+          "add": [
+            {
+              "substat": 4,
+              "name": "Attack Range"
+            }
+          ]
+        }
+      ],
+      "softCap": {
+        "from": 8,
+        "to": 22,
+        "share": 0.16
+      },
+      "whenDisabled": 3
+    },
+    {
+      "index": 5,
+      "name": "Damage / Meter",
+      "steps": [
+        {
+          "multiply": [
+            {
+              "lab": 4
+            }
+          ]
+        },
+        {
+          "add": [
+            {
+              "substat": 5,
+              "times": 1000,
+              "name": "Attack Per Meter"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "relic": "DamagePerMeter"
+            },
+            {
+              "enhancement": "Damage/meter +"
+            },
+            {
+              "vault": 40,
+              "name": "Damage / Meter"
+            },
+            {
+              "cardMastery": 4,
+              "name": "Range"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0
+    },
+    {
+      "index": 6,
+      "name": "Multishot Chance",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 6,
+              "name": "Multishot Chance"
+            },
+            {
+              "vault": 50,
+              "times": 100,
+              "name": "Multishot Chance"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0
+    },
+    {
+      "index": 7,
+      "name": "Multishot Targets",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 7,
+              "name": "Multishot Targets"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 2
+    },
+    {
+      "index": 8,
+      "name": "Rapid Fire Chance",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 8,
+              "name": "Rapid Fire Chance"
+            },
+            {
+              "vault": 60,
+              "times": 100,
+              "name": "Rapid Fire Chance"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0
+    },
+    {
+      "index": 9,
+      "name": "Rapid Fire Duration",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 9,
+              "name": "Rapid Fire Duration"
+            },
+            {
+              "equipped": 49,
+              "times": 1.5,
+              "name": "Acceleration Augment"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0.6
+    },
+    {
+      "index": 10,
+      "name": "Bounce Shot Chance",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 10,
+              "name": "Bounce Shot Chance"
+            },
+            {
+              "vault": 70,
+              "times": 100,
+              "name": "Bounce Shot Chance"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0
+    },
+    {
+      "index": 11,
+      "name": "Bounce Shot Targets",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 11,
+              "name": "Bounce Shot Targets"
+            },
+            {
+              "perk": 4,
+              "battleOnly": true
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 1
+    },
+    {
+      "index": 12,
+      "name": "Bounce Shot Range",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 12,
+              "times": 10,
+              "name": "Bounce Shot Range"
+            },
+            {
+              "equipped": 10,
+              "times": 0.3,
+              "rangeOf": "Attack Range",
+              "name": "Astral Deliverance"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 2
+    },
+    {
+      "index": 13,
+      "name": "Super Crit Chance",
+      "steps": [
+        {
+          "add": [
+            {
+              "lab": 5
+            },
+            {
+              "relic": "SuperCritChance",
+              "times": 100
+            },
+            {
+              "unique": 9,
+              "times": 100,
+              "name": "Being Annihilator"
+            },
+            {
+              "vault": 80,
+              "times": 100,
+              "name": "Super Crit Chance"
+            },
+            {
+              "substat": 13,
+              "name": "Super Critical Chance"
+            },
+            {
+              "cardMastery": 10,
+              "times": 100,
+              "name": "CriticalChance"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0
+    },
+    {
+      "index": 14,
+      "name": "Super Crit Mult",
+      "steps": [
+        {
+          "multiply": [
+            {
+              "lab": 6
+            }
+          ]
+        },
+        {
+          "add": [
+            {
+              "substat": 14,
+              "name": "Super Critical Factor"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "relic": "SuperCritMult"
+            },
+            {
+              "enhancement": "Super Crit Mult +"
+            },
+            {
+              "vault": 90,
+              "name": "Super Crit Mult"
+            },
+            {
+              "cardMastery": 10,
+              "plusOne": true,
+              "name": "CriticalChance"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 1
+    },
+    {
+      "index": 15,
+      "name": "Rend Armor Chance",
+      "steps": [
+        {
+          "multiply": [
+            {
+              "enhancement": "Rend Armor",
+              "times": 0.5
+            }
+          ]
+        },
+        {
+          "add": [
+            {
+              "vault": 100,
+              "times": 100,
+              "name": "Rend Armor Chance"
+            },
+            {
+              "substat": 15,
+              "name": "Rend Armor Chance"
+            }
+          ]
+        }
+      ],
+      "max": 100,
+      "whenDisabled": 0
+    },
+    {
+      "index": 16,
+      "name": "Rend Armor Mult",
+      "steps": [
+        {
+          "multiply": [
+            {
+              "enhancement": "Rend Armor"
+            }
+          ]
+        },
+        {
+          "add": [
+            {
+              "substat": 16,
+              "name": "Rend Armor Mult"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "relic": "RendArmorMult"
+            },
+            {
+              "vault": 110,
+              "name": "Rend Armor Mult"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0.001
+    }
+  ],
+  "defense": [
+    {
+      "index": 0,
+      "name": "Health",
+      "steps": [
+        {
+          "multiply": [
+            {
+              "lab": 10
+            },
+            {
+              "relic": "TowerHealth"
+            },
+            {
+              "enhancement": "Health +"
+            },
+            {
+              "vault": 200,
+              "name": "Health"
+            },
+            {
+              "dissonance": "HealthBoost"
+            },
+            {
+              "moduleMainStat": "Armor"
+            },
+            {
+              "card": 2,
+              "name": "Health"
+            },
+            {
+              "cardMastery": 2,
+              "name": "Health"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 1
+    },
+    {
+      "index": 1,
+      "name": "Health Regen",
+      "steps": [
+        {
+          "multiply": [
+            {
+              "lab": 11
+            },
+            {
+              "relic": "HealthRegen"
+            },
+            {
+              "enhancement": "Health Regen +"
+            },
+            {
+              "vault": 210,
+              "name": "Health Regen"
+            },
+            {
+              "substat": 18,
+              "name": "Health Regen"
+            },
+            {
+              "card": 3,
+              "name": "HealthRegen"
+            },
+            {
+              "cardMastery": 3,
+              "name": "HealthRegen"
+            },
+            {
+              "perk": 2,
+              "battleOnly": true
+            },
+            {
+              "perk": 47,
+              "battleOnly": true
+            },
+            {
+              "perkDown": 42,
+              "battleOnly": true
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 1
+    },
+    {
+      "index": 2,
+      "name": "Defense %",
+      "steps": [
+        {
+          "add": [
+            {
+              "lab": 13
+            },
+            {
+              "relic": "DefensePercent",
+              "times": 100
+            },
+            {
+              "vault": 220,
+              "times": 100,
+              "name": "Defense %"
+            },
+            {
+              "substat": 19,
+              "name": "Defense Percent"
+            },
+            {
+              "card": 12,
+              "name": "ExtraDefenses"
+            },
+            {
+              "cardMastery": 12,
+              "times": 100,
+              "name": "ExtraDefenses"
+            },
+            {
+              "perk": 9,
+              "times": 100,
+              "battleOnly": true
+            }
+          ]
+        }
+      ],
+      "max": 98,
+      "whenDisabled": 0
+    },
+    {
+      "index": 3,
+      "name": "Defense Absolute",
+      "steps": [
+        {
+          "multiply": [
+            {
+              "lab": 12
+            },
+            {
+              "relic": "TowerDefenseAbs"
+            },
+            {
+              "enhancement": "Defense Absolute +"
+            },
+            {
+              "vault": 230,
+              "name": "Defense Absolute"
+            },
+            {
+              "substat": 20,
+              "name": "Defense Absolute"
+            },
+            {
+              "card": 13,
+              "name": "Fortress"
+            },
+            {
+              "perk": 14,
+              "battleOnly": true
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0
+    },
+    {
+      "index": 4,
+      "name": "Thorn Damage",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 21,
+              "name": "Thorn Damage"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "relic": "Thorns"
+            },
+            {
+              "vault": 240,
+              "name": "Thorn Damage"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0
+    },
+    {
+      "index": 5,
+      "name": "Lifesteal",
+      "steps": [
+        {
+          "multiply": [
+            {
+              "perk": 49,
+              "battleOnly": true
+            },
+            {
+              "perkDown": 42,
+              "battleOnly": true
+            }
+          ]
+        },
+        {
+          "add": [
+            {
+              "substat": 22,
+              "name": "Lifesteal"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0
+    },
+    {
+      "index": 6,
+      "name": "Knockback Chance",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 23,
+              "name": "Knockback Chance"
+            },
+            {
+              "vault": 250,
+              "times": 100,
+              "name": "Knockback Chance"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0
+    },
+    {
+      "index": 7,
+      "name": "Knockback Force",
+      "steps": [
+        {
+          "multiply": [
+            {
+              "perkDown": 49,
+              "battleOnly": true
+            }
+          ]
+        },
+        {
+          "add": [
+            {
+              "substat": 24,
+              "name": "Knockback Force"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "relic": "KnockbackForce"
+            },
+            {
+              "vault": 260,
+              "name": "Knockback Force"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0
+    },
+    {
+      "index": 8,
+      "name": "Orb Speed",
+      "steps": [
+        {
+          "add": [
+            {
+              "lab": 14
+            },
+            {
+              "substat": 25,
+              "name": "Orb Speed"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "relic": "OrbSpeed"
+            },
+            {
+              "vault": 270,
+              "name": "Orb Speed"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0.04
+    },
+    {
+      "index": 9,
+      "name": "Orbs",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 26,
+              "name": "Orbs"
+            },
+            {
+              "vault": 280,
+              "name": "Orbs"
+            },
+            {
+              "perk": 7,
+              "battleOnly": true
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0
+    },
+    {
+      "index": 10,
+      "name": "Shockwave Size",
+      "steps": [
+        {
+          "add": [
+            {
+              "lab": 17,
+              "atSelectedLevel": true
+            },
+            {
+              "substat": 27,
+              "name": "Shockwave Size"
+            },
+            {
+              "vault": 290,
+              "ofGainFromLevels": true,
+              "name": "Shockwave Size"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0.6
+    },
+    {
+      "index": 11,
+      "name": "Shockwave Frequency",
+      "steps": [
+        {
+          "subtract": [
+            {
+              "substat": 28,
+              "name": "Shockwave Frequency"
+            },
+            {
+              "vault": 300,
+              "name": "Shockwave Frequency"
+            }
+          ]
+        }
+      ],
+      "min": 7,
+      "whenDisabled": 20
+    },
+    {
+      "index": 12,
+      "name": "Land Mine Chance",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 29,
+              "name": "Land Mine Chance"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0
+    },
+    {
+      "index": 13,
+      "name": "Land Mine Damage",
+      "steps": [
+        {
+          "add": [
+            {
+              "lab": 15
+            },
+            {
+              "substat": 30,
+              "name": "Land Mine Damage"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "enhancement": "Land Mine Damage +"
+            },
+            {
+              "perk": 6,
+              "battleOnly": true
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 100
+    },
+    {
+      "index": 14,
+      "name": "Land Mine Radius",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 31,
+              "name": "Land Mine Radius"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0.5
+    },
+    {
+      "index": 15,
+      "name": "Death Defy",
+      "steps": [
+        {
+          "add": [
+            {
+              "vault": 310,
+              "times": 100,
+              "name": "Death Defy"
+            },
+            {
+              "substat": 32,
+              "name": "Death Defy"
+            }
+          ]
+        }
+      ],
+      "min": 0,
+      "whenDisabled": 0
+    },
+    {
+      "index": 16,
+      "name": "Wall Health",
+      "steps": [
+        {
+          "add": [
+            {
+              "lab": 126,
+              "times": 100
+            },
+            {
+              "substat": 33,
+              "name": "Wall Health"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "enhancement": "Wall Health +"
+            },
+            {
+              "vault": 320,
+              "name": "Wall Health"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "name": "Wall Rebuild",
+      "steps": [
+        {
+          "subtract": [
+            {
+              "lab": 127
+            },
+            {
+              "relic": "WallRebuild"
+            },
+            {
+              "vault": 330,
+              "name": "Wall Rebuild"
+            },
+            {
+              "substat": 34,
+              "name": "Wall Rebuild"
+            },
+            {
+              "cardMastery": 13,
+              "name": "Fortress"
+            }
+          ]
+        }
+      ],
+      "min": 150,
+      "whenDisabled": 1200
+    }
+  ],
+  "utility": [
+    {
+      "index": 0,
+      "name": "Cash Bonus",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 35,
+              "name": "Cash Bonus"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "lab": 20
+            },
+            {
+              "relic": "CashBonus"
+            },
+            {
+              "enhancement": "Cash Bonus +"
+            },
+            {
+              "vault": 400,
+              "name": "Cash Bonus"
+            },
+            {
+              "card": 5,
+              "name": "Cash"
+            },
+            {
+              "perk": 13,
+              "battleOnly": true
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0
+    },
+    {
+      "index": 1,
+      "name": "Cash / Wave",
+      "steps": [
+        {
+          "multiply": [
+            {
+              "lab": 21
+            }
+          ]
+        },
+        {
+          "add": [
+            {
+              "substat": 36,
+              "name": "Cash Per Wave"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "vault": 410,
+              "name": "Cash / Wave"
+            },
+            {
+              "perk": 46,
+              "battleOnly": true
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0
+    },
+    {
+      "index": 2,
+      "name": "Coins / Kill Bonus",
+      "steps": [
+        {
+          "multiply": [
+            {
+              "lab": 22
+            }
+          ]
+        },
+        {
+          "add": [
+            {
+              "substat": 37,
+              "name": "Coins Per Kill"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "enhancement": "Coin Bonus +"
+            },
+            {
+              "vault": 420,
+              "name": "Coins / Kill"
+            },
+            {
+              "perk": 3,
+              "battleOnly": true
+            },
+            {
+              "perk": 41,
+              "battleOnly": true
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0
+    },
+    {
+      "index": 3,
+      "name": "Coins / Wave",
+      "steps": [
+        {
+          "multiply": [
+            {
+              "lab": 23
+            }
+          ]
+        },
+        {
+          "add": [
+            {
+              "substat": 38,
+              "name": "Coins Per Wave"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "vault": 430,
+              "name": "Coins / Wave"
+            },
+            {
+              "perk": 3,
+              "battleOnly": true
+            },
+            {
+              "perk": 41,
+              "battleOnly": true
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0
+    },
+    {
+      "index": 4,
+      "name": "Free Attack Upgrade",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 39,
+              "name": "Free Attack Upgrade"
+            },
+            {
+              "card": 15,
+              "name": "FreeUpgrades"
+            },
+            {
+              "perk": 8,
+              "battleOnly": true
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "relic": "FreeAttackUpgrade"
+            },
+            {
+              "enhancement": "Free Upgrades +"
+            },
+            {
+              "vault": 440,
+              "name": "Free Attack Upgrade"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0
+    },
+    {
+      "index": 5,
+      "name": "Free Defense Upgrade",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 40,
+              "name": "Free Defense Upgrade"
+            },
+            {
+              "card": 15,
+              "name": "FreeUpgrades"
+            },
+            {
+              "perk": 8,
+              "battleOnly": true
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "relic": "FreeDefenseUpgrade"
+            },
+            {
+              "enhancement": "Free Upgrades +"
+            },
+            {
+              "vault": 450,
+              "name": "Free Defense Upgrade"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0
+    },
+    {
+      "index": 6,
+      "name": "Free Utility Upgrade",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 41,
+              "name": "Free Utility Upgrade"
+            },
+            {
+              "card": 15,
+              "name": "FreeUpgrades"
+            },
+            {
+              "perk": 8,
+              "battleOnly": true
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "relic": "FreeUtilityUpgrade"
+            },
+            {
+              "enhancement": "Free Upgrades +"
+            },
+            {
+              "vault": 460,
+              "name": "Free Utility Upgrade"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0
+    },
+    {
+      "index": 7,
+      "name": "Interest / Wave",
+      "steps": [
+        {
+          "multiply": [
+            {
+              "lab": 24
+            }
+          ]
+        },
+        {
+          "add": [
+            {
+              "substat": 42,
+              "name": "Interest Per Wave"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "enhancement": "Cash Bonus +"
+            },
+            {
+              "vault": 470,
+              "name": "Interest / Wave"
+            },
+            {
+              "perk": 5,
+              "battleOnly": true
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0
+    },
+    {
+      "index": 8,
+      "name": "Recovery Amount",
+      "steps": [
+        {
+          "add": [
+            {
+              "lab": 19,
+              "times": 0.01
+            },
+            {
+              "substat": 43,
+              "name": "Recovery Amount"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "enhancement": "Recovery Package +"
+            }
+          ]
+        },
+        {
+          "add": [
+            {
+              "vault": 480,
+              "name": "Recovery Amount"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "relic": "RecoveryAmount"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 0
+    },
+    {
+      "index": 9,
+      "name": "Max Recovery",
+      "steps": [
+        {
+          "add": [
+            {
+              "lab": 100,
+              "times": 0.01
+            },
+            {
+              "substat": 44,
+              "name": "Max Recovery"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "enhancement": "Recovery Package +"
+            },
+            {
+              "vault": 490,
+              "name": "Max Recovery"
+            }
+          ]
+        }
+      ],
+      "whenDisabled": 1.5
+    },
+    {
+      "index": 10,
+      "name": "Package Chance",
+      "steps": [
+        {
+          "add": [
+            {
+              "lab": 101,
+              "times": 0.01
+            },
+            {
+              "substat": 45,
+              "name": "Package Chance"
+            },
+            {
+              "card": 23,
+              "times": 0.01,
+              "name": "RecoveryPackageChance"
+            }
+          ]
+        }
+      ],
+      "max": 1,
+      "whenDisabled": 0
+    },
+    {
+      "index": 11,
+      "name": "Enemy Attack Level Skip",
+      "steps": [
+        {
+          "add": [
+            {
+              "lab": 124,
+              "times": 0.01
+            },
+            {
+              "relic": "EnemyAttackSkip"
+            },
+            {
+              "vault": 500,
+              "name": "Enemy Attack Skip"
+            },
+            {
+              "substat": 46,
+              "name": "Enemy Attack Level Skip"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "enhancement": "Enemy Level Skip +"
+            }
+          ]
+        }
+      ],
+      "min": 0,
+      "max": 1,
+      "whenDisabled": 0
+    },
+    {
+      "index": 12,
+      "name": "Enemy Health Level Skip",
+      "steps": [
+        {
+          "add": [
+            {
+              "lab": 125,
+              "times": 0.01
+            },
+            {
+              "relic": "EnemyHealthSkip"
+            },
+            {
+              "vault": 510,
+              "name": "Enemy Health Skip"
+            },
+            {
+              "substat": 47,
+              "name": "Enemy Health Level Skip"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "enhancement": "Enemy Level Skip +"
+            }
+          ]
+        }
+      ],
+      "min": 0,
+      "max": 1,
+      "whenDisabled": 0
+    }
+  ],
+  "ultimateWeapons": [
+    {
+      "weapon": "Chain Lightning",
+      "stat": "Damage",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 48,
+              "name": "Chain Lightning Damage"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "vault": 600,
+              "name": "Ultimate Damage"
+            },
+            {
+              "vault": 610,
+              "name": "Chain Lightning Damage"
+            },
+            {
+              "relic": "UltimateDamage"
+            },
+            {
+              "dissonance": "UltDamageBoost"
+            },
+            {
+              "perk": 25,
+              "battleOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weapon": "Chain Lightning",
+      "stat": "Quantity",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 49,
+              "name": "Chain Lightning Quantity"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weapon": "Chain Lightning",
+      "stat": "Chance",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 50,
+              "name": "Chain Lightning Chance"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weapon": "Smart Missiles",
+      "stat": "Damage",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 51,
+              "name": "Smart Missiles Damage"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "vault": 600,
+              "name": "Ultimate Damage"
+            },
+            {
+              "vault": 620,
+              "name": "Smart Missile Damage"
+            },
+            {
+              "relic": "UltimateDamage"
+            },
+            {
+              "dissonance": "UltDamageBoost"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weapon": "Smart Missiles",
+      "stat": "Quantity",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 52,
+              "name": "Smart Missiles Quantity"
+            },
+            {
+              "perk": 20,
+              "battleOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weapon": "Smart Missiles",
+      "stat": "Cooldown",
+      "steps": [
+        {
+          "subtract": [
+            {
+              "substat": 53,
+              "name": "Smart Missiles Cooldown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weapon": "Death Wave",
+      "stat": "Damage",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 54,
+              "name": "Death Wave Damage"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "vault": 600,
+              "name": "Ultimate Damage"
+            },
+            {
+              "vault": 630,
+              "name": "Death Wave Damage"
+            },
+            {
+              "relic": "UltimateDamage"
+            },
+            {
+              "dissonance": "UltDamageBoost"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weapon": "Death Wave",
+      "stat": "Quantity",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 55,
+              "name": "Death Wave Quantity"
+            },
+            {
+              "perk": 22,
+              "battleOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weapon": "Death Wave",
+      "stat": "Cooldown",
+      "steps": [
+        {
+          "subtract": [
+            {
+              "substat": 56,
+              "name": "Death Wave Cooldown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weapon": "Chrono Field",
+      "stat": "Duration",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 57,
+              "name": "Chrono Field Duration"
+            },
+            {
+              "lab": 53
+            },
+            {
+              "perk": 26,
+              "battleOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weapon": "Chrono Field",
+      "stat": "Speed Reduction",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 58,
+              "name": "Chrono Field Speed Reduction"
+            }
+          ]
+        }
+      ],
+      "max": 0.9
+    },
+    {
+      "weapon": "Chrono Field",
+      "stat": "Cooldown",
+      "steps": [
+        {
+          "subtract": [
+            {
+              "substat": 59,
+              "name": "Chrono Field Cooldown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weapon": "Inner Land Mines",
+      "stat": "Damage",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 60,
+              "name": "Inner Land Mines Damage"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "vault": 600,
+              "name": "Ultimate Damage"
+            },
+            {
+              "vault": 640,
+              "name": "Inner Land Mine Damage"
+            },
+            {
+              "relic": "UltimateDamage"
+            },
+            {
+              "dissonance": "UltDamageBoost"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weapon": "Inner Land Mines",
+      "stat": "Quantity",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 61,
+              "name": "Inner Land Mines Quantity"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weapon": "Inner Land Mines",
+      "stat": "Cooldown",
+      "steps": [
+        {
+          "subtract": [
+            {
+              "substat": 62,
+              "name": "Inner Land Mines Cooldown"
+            }
+          ]
+        }
+      ],
+      "min": 37
+    },
+    {
+      "weapon": "Golden Tower",
+      "stat": "Bonus",
+      "steps": [
+        {
+          "add": [
+            {
+              "lab": 60
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "perk": 24,
+              "battleOnly": true
+            }
+          ]
+        },
+        {
+          "add": [
+            {
+              "substat": 63,
+              "name": "Golden Tower Bonus"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "vault": 650,
+              "name": "Golden Tower Bonus"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weapon": "Golden Tower",
+      "stat": "Duration",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 64,
+              "name": "Golden Tower Duration"
+            },
+            {
+              "lab": 61
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weapon": "Golden Tower",
+      "stat": "Cooldown",
+      "steps": [
+        {
+          "subtract": [
+            {
+              "substat": 65,
+              "name": "Golden Tower Cooldown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weapon": "Poison Swamp",
+      "stat": "Damage",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 66,
+              "name": "Poison Swamp Damage"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "vault": 600,
+              "name": "Ultimate Damage"
+            },
+            {
+              "vault": 660,
+              "name": "Swamp Damage"
+            },
+            {
+              "relic": "UltimateDamage"
+            },
+            {
+              "dissonance": "UltDamageBoost"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weapon": "Poison Swamp",
+      "stat": "Duration",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 67,
+              "name": "Poison Swamp Duration"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weapon": "Poison Swamp",
+      "stat": "Cooldown",
+      "steps": [
+        {
+          "subtract": [
+            {
+              "substat": 68,
+              "name": "Poison Swamp Cooldown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weapon": "Black Hole",
+      "stat": "Size",
+      "steps": [
+        {
+          "multiply": [
+            {
+              "vault": 680,
+              "name": "Black Hole Size"
+            }
+          ]
+        },
+        {
+          "add": [
+            {
+              "substat": 69,
+              "name": "Black Hole Size"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weapon": "Black Hole",
+      "stat": "Duration",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 70,
+              "name": "Black Hole Duration"
+            },
+            {
+              "perk": 27,
+              "battleOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weapon": "Black Hole",
+      "stat": "Cooldown",
+      "steps": [
+        {
+          "subtract": [
+            {
+              "substat": 71,
+              "name": "Black Hole Cooldown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weapon": "The Dome",
+      "stat": "Attack Reduction",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 75,
+              "name": "The Dome Block"
+            }
+          ]
+        }
+      ],
+      "max": 0.85
+    },
+    {
+      "weapon": "The Dome",
+      "stat": "Amplification",
+      "steps": [
+        {
+          "add": [
+            {
+              "substat": 76,
+              "name": "The Dome Amplification"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weapon": "The Dome",
+      "stat": "Cooldown",
+      "steps": [
+        {
+          "subtract": [
+            {
+              "substat": 77,
+              "name": "The Dome Cooldown"
+            }
+          ]
+        },
+        {
+          "multiply": [
+            {
+              "perk": 29,
+              "battleOnly": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

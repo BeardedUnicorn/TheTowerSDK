@@ -77,8 +77,7 @@ describe('the values the Workshop screen showed', () => {
       }
       checked.push(stat)
     }
-    // 43 of the 48: all but Knockback Force, Rend Armor Chance and Mult, Wall Health and Rebuild.
-    expect(checked).toHaveLength(43)
+    expect(checked).toHaveLength(48)
   })
 })
 
