@@ -1537,6 +1537,10 @@ import {
   deathWaveHealthMultiplier,
 } from '../mechanics/survival/death-wave'
 import {
+  enemyTravelSeconds,
+  expectedEnemyAttacks,
+} from '../mechanics/survival/enemy-timeline'
+import {
   survivalExpectedPackagesForWave,
   survivalHealthAfterCappedHeal,
   survivalHealthAfterPackage,
@@ -17125,6 +17129,40 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     dependsOn: [],
   },
   {
+    id: 'mechanics.enemyTravelSeconds',
+    title: 'enemyTravelSeconds',
+    entry: 'mechanics',
+    module: 'src/mechanics/survival/enemy-timeline.ts',
+    symbol: 'enemyTravelSeconds',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'input', kind: 'object', describes: '{ kind: SpawnKind, tier: number, wave: number, speedMultiplier?: number, rangeRadius?: number }' },
+    ],
+    returns: { kind: 'number', unit: 'seconds', describes: 'number' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.enemyTravelSeconds'],
+    dependsOn: [],
+  },
+  {
+    id: 'mechanics.expectedEnemyAttacks',
+    title: 'expectedEnemyAttacks',
+    entry: 'mechanics',
+    module: 'src/mechanics/survival/enemy-timeline.ts',
+    symbol: 'expectedEnemyAttacks',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'input', kind: 'object', describes: '{ kind: SpawnKind tier: number wave: number lifeSeconds: number attackSpeedPercent?: number speedMultiplier?: number rangeRadius?: number }' },
+    ],
+    returns: { kind: 'number', unit: 'hits per enemy', describes: 'number' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.expectedEnemyAttacks'],
+    dependsOn: [],
+  },
+  {
     id: 'mechanics.survivalHealthAfterPackage',
     title: 'survivalHealthAfterPackage',
     entry: 'mechanics',
@@ -31348,6 +31386,8 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'mechanics.deathWaveHealthCap': a => deathWaveHealthCap(a.labLevel as never),
   'mechanics.deathWaveHealthMultiplier': a => deathWaveHealthMultiplier(a.input as never),
   'mechanics.deathWaveHealthBonusPerTaggedKill': a => deathWaveHealthBonusPerTaggedKill(a.tierOrLeague as never),
+  'mechanics.enemyTravelSeconds': a => enemyTravelSeconds(a.input as never),
+  'mechanics.expectedEnemyAttacks': a => expectedEnemyAttacks(a.input as never),
   'mechanics.survivalHealthAfterPackage': a => survivalHealthAfterPackage(a.health as never, a.maxHealth as never, a.recoveryAmount as never, a.maxRecovery as never, a.share as never),
   'mechanics.survivalHealthAfterCappedHeal': a => survivalHealthAfterCappedHeal(a.health as never, a.maxHealth as never, a.amount as never),
   'mechanics.survivalExpectedPackagesForWave': a => survivalExpectedPackagesForWave(a.state as never, a.wave as never, a.packageChance as never),

@@ -2327,6 +2327,19 @@
       "reason": "Linked to knowledge-oracle nodes via implementedBy."
     },
     {
+      "id": "sdk-module:survival/enemy-timeline",
+      "surface": "sdk-module",
+      "label": "survival/enemy-timeline",
+      "graphNodeIds": [
+        "oracle.enemy.movementAndTargeting"
+      ],
+      "coverageStatus": "modeled",
+      "sources": [
+        "src/mechanics/survival/enemy-timeline.ts"
+      ],
+      "reason": "Linked to knowledge-oracle nodes via implementedBy."
+    },
+    {
       "id": "sdk-module:survival/healing",
       "surface": "sdk-module",
       "label": "survival/healing",

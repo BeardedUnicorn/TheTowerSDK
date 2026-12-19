@@ -2,12 +2,17 @@
  * How many hits one spawned enemy lands before it dies — the only term of incoming damage with no
  * game data behind it.
  *
- * **Fitted, not derived.** Deriving it needs enemy movement speed, range, knockback and attack
- * rate, which the SDK does not ship. So the model uses the one driver it does have: how long an
- * enemy outlives the tower's damage. Hits rise with that survival ratio along a power curve, one
- * curve per class group, and `fitSurvivalCalibration` finds the curve's two numbers from run
- * history. A damage upgrade lowers the ratio and so lowers incoming damage too; orb kills enter the
- * same way, through whatever kill speed the state's `effectiveDamage` reports.
+ * **Fitted, not derived.** The walk to the tower and the attack clock are known
+ * (`enemy-timeline.ts`, game data v30.0.2); how long an enemy lives against a whole build is not. The
+ * two were tried here together, with the lifetime fitted in place of these curves. Over six AFK Tier 7
+ * runs they predicted a run held out of the fit worse (6.2% to 10.6% off, by where the search began)
+ * than these curves do (5.3%), so the curves stay.
+ *
+ * The model uses the one driver a state has: how long an enemy outlives the tower's damage. Hits rise
+ * with that survival ratio along a power curve, one curve per class group, and
+ * `fitSurvivalCalibration` finds the curve's two numbers from run history. A damage upgrade lowers the
+ * ratio and so lowers incoming damage too; orb kills enter the same way, through whatever kill speed
+ * the state's `effectiveDamage` reports.
  */
 /* ── file map ─────────────────────────────────────────────────────────────────
  * exports    SURVIVAL_MAX_HITS_PER_ENEMY, survivalRatioAtWave, survivalStateForCalibration, survivalReferenceRatio, survivalHitsPerEnemy, survivalMeleeHeatUpFactor

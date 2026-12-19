@@ -1,0 +1,83 @@
+{
+  "gameVersion": "v30.0.2",
+  "build": 1330,
+  "dataVersion": 37,
+  "checkedAt": "2026-12-18",
+  "note": "How an enemy reaches the tower and attacks it in game data v30.0.2 (build 1330). Distances are from the tower's centre in game units, 1 unit being 10 m; times are game seconds. spawn: an enemy appears at one of points places about radius out (the nearest and farthest are given), moved by up to jitter each way on both axes. It walks straight in at speedFactor x its type's base speed (enemy-scaling.json) x the wave's speed factor (wave-spawns.json), no faster than nearWallLimit once within nearWallRadius of the tower with the wall up. stops: a melee enemy is in contact when its edge is within meleeReach, or touches the wall's edge at wallRadius; a Ranged enemy stops once its edge is inside rangedRadius; an enemy's edge is half its size ahead of its centre. attacks: the first attack comes firstSeconds after the enemy is in place, then one every everySeconds; Saboteur and Overcharge give wave 1, and wait less as the wave rises (fleetIntervals), Overcharge with chargeSeconds on top. Enemy Attack Speed at p percent divides every interval and Ranged's first delay is not changed by it. heatUpPerHit multiplies a melee enemy's damage after each of its hits. decays multiply an effect on one enemy each time it is used on it: the miss chance, a stun's length, the Death Defy chance.",
+  "spawn": {
+    "points": 21,
+    "radius": 4.529,
+    "nearest": 4.464,
+    "farthest": 4.582,
+    "jitter": 0.6
+  },
+  "speedFactor": 0.41,
+  "nearWallLimit": 4.5,
+  "nearWallRadius": 1.35,
+  "stops": {
+    "meleeReach": 0.3,
+    "wallRadius": 0.78,
+    "rangedRadius": 1.5
+  },
+  "sizes": {
+    "Basic": 0.222,
+    "Fast": 0.222,
+    "Tank": 0.4,
+    "Boss": 0.76,
+    "Ranged": 0.222,
+    "Protector": 0.222,
+    "Vampire": 0.55,
+    "Scatter": 0.55,
+    "Ray": 0.55,
+    "Saboteur": 0.55,
+    "Commander": 0.55,
+    "Overcharge": 0.55
+  },
+  "attacks": {
+    "Melee": {
+      "firstSeconds": 0,
+      "everySeconds": 2
+    },
+    "Ranged": {
+      "firstSeconds": 0.5,
+      "everySeconds": 2.5
+    },
+    "Ray": {
+      "firstSeconds": 30,
+      "everySeconds": 30
+    },
+    "Saboteur": {
+      "firstSeconds": 0,
+      "everySeconds": 5
+    },
+    "Overcharge": {
+      "firstSeconds": 0,
+      "everySeconds": 15
+    }
+  },
+  "fleetIntervals": {
+    "Saboteur": {
+      "atWave1": 5,
+      "least": 1,
+      "leastFromWave": 4001
+    },
+    "Commander": {
+      "atWave1": 10,
+      "least": 2,
+      "leastFromWave": 4001
+    },
+    "Overcharge": {
+      "atWave1": 15,
+      "least": 1,
+      "leastFromWave": 4001
+    },
+    "chargeSeconds": 3
+  },
+  "enemyProjectileSpeed": 1.9,
+  "heatUpPerHit": 1.04,
+  "decays": {
+    "miss": 0.875,
+    "stun": 0.995,
+    "deathDefy": 0.9
+  }
+}

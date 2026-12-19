@@ -485,8 +485,13 @@ traps: ['TWO TRADE-OFF PERKS MOVE IT, IN OPPOSITE DIRECTIONS AND FOR DIFFERENT S
       + 'orderings makes the other nine meaningless. They are two kinds of rule sharing one enum.',
 'SPOTLIGHT IS IN THE TARGET LIST AND IS NOT AN ENEMY TYPE. It sits between Boss and '
       + 'Protector at index 6, so an index-to-enemy-type mapping built by position is wrong from '
-      + 'there onward — the same off-by-position shape that has bitten every catalog in this repo.'],
-implementedBy: ['TOWER_TARGET_PRIORITIES', 'ENEMY_SPEED_PERK_INDICES'],
+      + 'there onward — the same off-by-position shape that has bitten every catalog in this repo.',
+'THE WALK IS SHORT AND THE ATTACK CLOCK IS NOT THE WAVE. An enemy spawns about 45 m out and walks at 4.1 m a '
+      + 'second times its type\'s base speed and the wave\'s factor, so a Basic needs 10 s at wave 1 and about a '
+      + 'twelfth of that at the x12 speed cap. A melee enemy hits on contact and every 2 s after, a Ranged one '
+      + '0.5 s after stopping at 15 m and every 2.5 s, a Ray after 30 s; Enemy Attack Speed divides the waits '
+      + '(game data v30.0.2). `enemyTravelSeconds` and `expectedEnemyAttacks` have them.'],
+implementedBy: ['TOWER_TARGET_PRIORITIES', 'ENEMY_SPEED_PERK_INDICES', 'enemyTravelSeconds', 'expectedEnemyAttacks'],
 assertions: [{ subject: 'enemy.movementAndTargeting', predicate: 'targetPriorityCount', value: TOWER_TARGET_PRIORITIES.length, provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const },
 { subject: 'enemy.movementAndTargeting', predicate: 'positionalPriorityCount', value: 1, provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const },
 { subject: 'enemy.movementAndTargeting', predicate: 'closestPriorityIndex', value: TOWER_TARGET_PRIORITIES.indexOf('Closest'), provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const },
