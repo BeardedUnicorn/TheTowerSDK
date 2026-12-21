@@ -526,8 +526,8 @@
 				<GlassPanel>
 					<h3 class="text-lg font-medium">MCP Server</h3>
 					<p class="mt-2 text-sm text-muted">
-						Fifty tools for Cursor, Claude or Copilot. It can run the shipped calculators and
-						get the real number, work in an instrumented sandbox, and trace what it produced.
+						Fifty tools for Cursor, Claude or Copilot. It can run the shipped calculators and get
+						the real number, work in an instrumented sandbox, and trace what it produced.
 						<code>list_exports</code> and <code>describe_schema</code> for the API,
 						<code>decode_save</code> for a real account, <code>wiki_page</code> for mechanics, and
 						<code>sdk_graph_render</code> for a Mermaid diagram.
