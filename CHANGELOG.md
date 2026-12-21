@@ -1,5 +1,25 @@
 # Changelog
 
+## 6.0.0 (2026-12-21)
+
+
+* fix(combat)!: take weapon hits from game data v30.0.2 ([eedddd6](https://github.com/BeardedUnicorn/TheTowerSDK/commit/eedddd6a9abd63e6ef5b8612b6c8043d237e6fa5))
+
+
+### Features
+
+* **survival:** take kill speed and max health from the account ([42223b6](https://github.com/BeardedUnicorn/TheTowerSDK/commit/42223b6ff05cf56cfab585c4a613274b49bf2ced))
+
+
+### BREAKING CHANGES
+
+* poisonSwampTickDamage takes the plain hit, the tick and Swamp
+Rend. getSwampRendMult, poisonStackIncrement, impetusDistanceTierBase,
+impetusStatTierMultiplier, bonusDamageFromImpetusWithTiers and
+IMPETUS_STAT_MULT_BY_TIER are gone.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
 ## 5.0.0 (2026-12-19)
 
 
