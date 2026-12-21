@@ -1,0 +1,176 @@
+{
+  "gameVersion": "v30.0.2",
+  "build": 1330,
+  "dataVersion": 37,
+  "checkedAt": "2026-12-20",
+  "note": "What one hit does to an enemy in game data v30.0.2 (build 1330), before battle conditions' resistances. critAverage is what every weapon but the bullets carries instead of a critical roll: (1 + Critical Factor x Critical Chance) x (1 + Super Crit Mult x Critical Chance x Super Crit Chance), chances as shares. A bullet rolls: x Critical Factor, and x Super Crit Mult too on a super critical. hits: damage is Damage times every factor named. stat is the weapon's own Damage; core the equipped Core module's main effect; marks the product of the enemy's marks. ultimateCrit: the card's roll multiplies the hit by Critical Factor; its mastery adds to the chance for Chain Lightning only. areaOfEffect: the card's multiplier. rend: the enemy's Rend Armor multiplier, at least 1. marks: shock counts 1 + (Shock Multiplier - 1) x stacks, at least one stack; the others count in full while the enemy has them. swampRend adds lab x Rend Armor Mult x rend, from the level of Swamp Rend - Additional Enemies given for each enemy type (null: at no level). A missile's stack is 1 for the first hit, then the earlier hits x the Missile Amplifier value, twice that with Tactical Barrage; without the lab the value is 1 and nothing stacks. Poison deals the plain hit on touch, then every second tick n deals n x perTick of it (the Poison Swamp enhancement's value replaces perTick). A burning enemy takes the Flame Bot's hit x stacks, every 1 / stacks seconds. Death Wave adds its hit to a pool; an enemy takes the pool x marks x the Effect Waves' amplifier, up to its health, and the pool loses what that took. scatterAmp: Chain Lightning's hit n on a Scatter counts 1 + lab x (n - 1). echoes: with Amplify Bot's Echoing Shot a bullet hits ceil(bonus) times, a missile or an Inner Land Mine floor(bonus / 3) times, at least once. shares: hits that take a share of max health, health left or health lost. damagePerMeter: Damage / Meter's 1 + value x metres is multiplied by times from that size on; with Light Range it also multiplies the Spotlight bonus.",
+  "hits": {
+    "bullet": [
+      "criticalRoll",
+      "superTower",
+      "demonMode",
+      "damagePerMeter",
+      "marks",
+      "rend"
+    ],
+    "chainLightning": [
+      "core",
+      "stat",
+      "critAverage",
+      "marks",
+      "superTowerMastery",
+      "ultimateCrit",
+      "scatterAmp"
+    ],
+    "smartMissile": [
+      "core",
+      "stat",
+      "critAverage",
+      "marks",
+      "missileStack",
+      "ultimateCrit",
+      "areaOfEffect"
+    ],
+    "innerLandMine": [
+      "core",
+      "stat",
+      "critAverage",
+      "marks",
+      "chargedMines",
+      "ultimateCrit",
+      "areaOfEffect"
+    ],
+    "poisonSwamp": [
+      "core",
+      "stat",
+      "critAverage",
+      "marks",
+      "swampRend",
+      "poisonTicks",
+      "ultimateCrit",
+      "areaOfEffect"
+    ],
+    "deathWave": [
+      "core",
+      "stat",
+      "critAverage",
+      "killWall",
+      "marks",
+      "effectWaves",
+      "ultimateCrit"
+    ],
+    "flameBot": [
+      "stat",
+      "critAverage",
+      "marks",
+      "burnStacks",
+      "areaOfEffect"
+    ],
+    "landMine": [
+      "stat",
+      "critAverage",
+      "marks",
+      "rend",
+      "areaOfEffect"
+    ]
+  },
+  "poisonPerTick": 1.5,
+  "scatterAmpTypes": [
+    "ScatterChild",
+    "ScatterMain"
+  ],
+  "tacticalBarrageFactor": 2,
+  "singularityHarnessFactor": 2,
+  "superTowerMasteryShare": 0.35,
+  "demonModeFactor": 300,
+  "swampRendFromLevel": {
+    "Basic": 0,
+    "Fast": 2,
+    "Tank": 3,
+    "Boss": 5,
+    "Ranged": 1,
+    "Protector": 4,
+    "Vampire": 6,
+    "ScatterMain": 8,
+    "ScatterChild": 7,
+    "Ray": null,
+    "Saboteur": 9,
+    "Commander": 10,
+    "Overcharge": 11
+  },
+  "shares": {
+    "orbitalAugment": {
+      "of": "healthLeft",
+      "share": 0.15,
+      "exceptions": {
+        "Boss": 0.0375,
+        "Saboteur": 0.0375,
+        "Commander": 0.0375,
+        "Overcharge": 0.0375
+      }
+    },
+    "blackHole": {
+      "of": "maxHealth",
+      "everySeconds": 1
+    },
+    "guardianAttack": {
+      "of": "healthLost",
+      "bossFactor": 0.5
+    }
+  },
+  "smiteHitsPerEnemy": 100,
+  "damagePerMeter": [
+    {
+      "from": 50000.0,
+      "times": 0.98
+    },
+    {
+      "from": 100000.0,
+      "times": 0.97
+    },
+    {
+      "from": 250000.0,
+      "times": 0.95
+    },
+    {
+      "from": 500000.0,
+      "times": 0.935
+    },
+    {
+      "from": 1000000.0,
+      "times": 0.92
+    },
+    {
+      "from": 5000000.0,
+      "times": 0.91
+    },
+    {
+      "from": 10000000.0,
+      "times": 0.9
+    },
+    {
+      "from": 50000000.0,
+      "times": 0.89
+    },
+    {
+      "from": 100000000.0,
+      "times": 0.88
+    },
+    {
+      "from": 500000000.0,
+      "times": 0.87
+    },
+    {
+      "from": 1000000000.0,
+      "times": 0.86
+    },
+    {
+      "from": 10000000000.0,
+      "times": 0.85
+    },
+    {
+      "from": 100000000000.0,
+      "times": 0.84
+    }
+  ]
+}

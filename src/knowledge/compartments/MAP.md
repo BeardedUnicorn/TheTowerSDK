@@ -37,6 +37,7 @@ One file per subject area; each owns its nodes and edges.
 | `ultimate-weapons.ts` | Ultimate weapons, as the game defines them. | ULTIMATE_WEAPON_TOTAL_STONE_COST, ULTIMATE_WEAPON_STATS, ULTIMATE_WEAPONS_WITHOUT_COOLDOWN, ULTIMATE_WEAPON_STAT_NAME_MAP (+9 more) |
 | `uw-plus.ts` | Ultimate Weapon Enhancements (UW+). | UW_PLUS_ABILITIES, UW_PLUS_SHORTHAND, UW_PLUS_UNLOCK_TOTAL_STONES, UW_PLUS_MAX_TIER (+3 more) |
 | `vault.ts` | The Vault and its tech trees, as the game defines them. | VAULT_POWER_TIER1_KEY_COST, VAULT_POWER_ALL_TIERS_KEY_COST, VAULT_POWER_TIER_KEY_MULTIPLE, VAULT_POWER_TIER_UNLOCK_REQUIREMENTS (+3 more) |
+| `weapon-hits.ts` | What one hit of a bullet or weapon takes off an enemy, and how repeated hits grow — as game data v30.0.2 has it, with the places the wiki and the game's own lab texts say something else. | WEAPON_HIT_KNOWLEDGE_NODES, WEAPON_HIT_KNOWLEDGE_EDGES |
 | `workshop.ts` | The workshop and its enhancements, as the game defines them. | WORKSHOP_UPGRADE_NAMES, WORKSHOP_DECREASING_UPGRADES, WORKSHOP_NON_MONOTONIC_UPGRADES, WORKSHOP_CATEGORIES (+12 more) |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)

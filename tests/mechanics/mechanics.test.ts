@@ -815,7 +815,7 @@ describe('mechanics/ultimates', () => {
     expect(r.overflow).toBe(30)
   })
 
-  it('lightning elite stack uses hitCount²', () => {
+  it('lightning on a Scatter adds the bonus of each earlier hit', () => {
     const dmg = lightningDamageWithStack({
       baseDamage: 100,
       moduleBonus: 0,
@@ -824,22 +824,22 @@ describe('mechanics/ultimates', () => {
       isEliteType: true,
       labActive: true,
     })
-    expect(dmg).toBe(300)
+    expect(dmg).toBe(200)
     expect(isLightningEliteType(7)).toBe(true)
   })
 })
 
 describe('mechanics/land-mines', () => {
-  it('caps mine damage at 100 before 0.01 scale', () => {
+  it('counts a critical chance over 100% as 100%', () => {
     const dmg = getDropLandmineDamage({
       mineDamage: 200,
-      mineDamageAux: 0,
+      mineDamageAux: 4,
       mineField: 0,
       mineScalar: 0,
       workshopMineBase: 10,
       storedCoeff: 1,
     })
-    expect(dmg).toBeCloseTo(10, 5)
+    expect(dmg).toBeCloseTo(50, 5)
   })
 })
 
@@ -1021,31 +1021,10 @@ describe('mechanics/crowd-control/titan-shock', () => {
 })
 
 describe('mechanics/poison-swamp', () => {
-  it('rend mult scales with stacks', () => {
-    const dmg1 = poisonSwampTickDamage({
-      poisonSwampDamage: 100,
-      modulePoisonMult: 1,
-      globalUwMult: 1,
-      uwScalarA: 1,
-      uwScalarB: 0,
-      uwScalarC: 0,
-      uwScalarD: 0,
-      stackCount: 2,
-      rendLabValue: 1.5,
-      rendLabActive: true,
-    })
-    const dmg0 = poisonSwampTickDamage({
-      poisonSwampDamage: 100,
-      modulePoisonMult: 1,
-      globalUwMult: 1,
-      uwScalarA: 1,
-      uwScalarB: 0,
-      uwScalarC: 0,
-      uwScalarD: 0,
-      stackCount: 0,
-      rendLabActive: false,
-    })
-    expect(dmg1).toBeGreaterThan(dmg0)
+  it('rend raises a tick, and later ticks hit harder', () => {
+    const plain = poisonSwampTickDamage({ hitDamage: 100, tick: 2 })
+    expect(plain).toBe(300)
+    expect(poisonSwampTickDamage({ hitDamage: 100, tick: 2, swampRend: 1.5 })).toBe(450)
   })
 
   it('stun debt raises full gate', () => {

@@ -658,6 +658,56 @@
       "reason": "No knowledge-oracle node names an export of this module. The oracle is anchored to game constants and catalog data (194 of its 336 implementedBy symbols live in the knowledge compartments themselves), so an unlinked module here is not evidence that the mechanic is undocumented — see tooling/coverage/oracle-links.ts."
     },
     {
+      "id": "sdk-module:combat/weapon-hits/health-shares",
+      "surface": "sdk-module",
+      "label": "combat/weapon-hits/health-shares",
+      "graphNodeIds": [],
+      "coverageStatus": "unmodeled",
+      "sources": [
+        "src/mechanics/combat/weapon-hits/health-shares.ts"
+      ],
+      "reason": "No knowledge-oracle node names an export of this module. The oracle is anchored to game constants and catalog data (194 of its 336 implementedBy symbols live in the knowledge compartments themselves), so an unlinked module here is not evidence that the mechanic is undocumented — see tooling/coverage/oracle-links.ts."
+    },
+    {
+      "id": "sdk-module:combat/weapon-hits/hit-damage",
+      "surface": "sdk-module",
+      "label": "combat/weapon-hits/hit-damage",
+      "graphNodeIds": [
+        "oracle.weaponHit",
+        "oracle.weaponHit.ultimateCritMastery"
+      ],
+      "coverageStatus": "modeled",
+      "sources": [
+        "src/mechanics/combat/weapon-hits/hit-damage.ts"
+      ],
+      "reason": "Linked to knowledge-oracle nodes via implementedBy."
+    },
+    {
+      "id": "sdk-module:combat/weapon-hits/repeated-hits",
+      "surface": "sdk-module",
+      "label": "combat/weapon-hits/repeated-hits",
+      "graphNodeIds": [
+        "oracle.weaponHit.repeats",
+        "oracle.weaponHit.swampRend"
+      ],
+      "coverageStatus": "modeled",
+      "sources": [
+        "src/mechanics/combat/weapon-hits/repeated-hits.ts"
+      ],
+      "reason": "Linked to knowledge-oracle nodes via implementedBy."
+    },
+    {
+      "id": "sdk-module:combat/weapon-hits/types",
+      "surface": "sdk-module",
+      "label": "combat/weapon-hits/types",
+      "graphNodeIds": [],
+      "coverageStatus": "unmodeled",
+      "sources": [
+        "src/mechanics/combat/weapon-hits/types.ts"
+      ],
+      "reason": "No knowledge-oracle node names an export of this module. The oracle is anchored to game constants and catalog data (194 of its 336 implementedBy symbols live in the knowledge compartments themselves), so an unlinked module here is not evidence that the mechanic is undocumented — see tooling/coverage/oracle-links.ts."
+    },
+    {
       "id": "sdk-module:combat/wildfire",
       "surface": "sdk-module",
       "label": "combat/wildfire",

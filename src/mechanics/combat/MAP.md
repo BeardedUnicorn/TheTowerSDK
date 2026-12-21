@@ -18,12 +18,12 @@ What the tower does to enemies — damage, its multipliers, and every on-hit eff
 | `damage.ts` | — | abilityDamage |
 | `distances.ts` | Enemy↔tower distance cache. | computeEnemyDistances, isEnemyInNormalFireRange, isEnemyInMultishotRange, blackHoleRangeLineDistance |
 | `golden-combo.ts` | Golden Combo (GT+) cash and coin payouts. | GOLDEN_COMBO_BENEFIT_INDEX, GOLDEN_COMBO_MIN_BENEFIT_LENGTH, goldenComboMultiplier, goldenComboPayout (+3 more) |
-| `impetus.ts` | Impetus damage multiplier — `BonusDamageFromImpetus`. | IMPETUS_STAT_MULT_BY_TIER, impetusDistanceTierBase, impetusStatTierMultiplier, bonusDamageFromImpetus (+1 more) |
+| `impetus.ts` | Damage / Meter's multiplier on a hit — `BonusDamageFromImpetus`. | DAMAGE_PER_METER_CUTS, cutDamagePerMeter, bonusDamageFromImpetus |
 | `index.ts` | Combat: | — |
 | `knockback.ts` | — | knockbackDisplacement, knockbackImpulseApplied |
 | `land-mines.ts` | Land mines: | MINE_DAMAGE_CAP, MINE_DAMAGE_SCALE, getDropLandmineDamage, dropLandMineDamage |
 | `multishot-bounce.ts` | Multishot (MST) and Bounce Shot (BST) targeting. | ENEMY_TYPE_TO_PRIORITY_BUCKET, ENEMY_TYPE_TO_SORT_BUCKET, DEFAULT_TARGET_PRIORITY_MASK, BOSS_ENEMY_TYPE (+16 more) |
-| `poison-swamp.ts` | Poison Swamp: | getSwampRendMult, poisonSwampTickDamage, poisonStackIncrement, refreshPoisonLinger (+3 more) |
+| `poison-swamp.ts` | Poison Swamp: | poisonSwampTickDamage, refreshPoisonLinger, swampStunDurations, swampStunRoll (+1 more) |
 | `projectile-damage.ts` | Projectile damage: | projectileHitDamage, projectileDamageWithImpetus, waveBaseStatRatio, applyHpPoolRatioStep (+1 more) |
 | `rend-armor.ts` | Rend Armor: | REND_WORKSHOP_SLOT_PRIMARY, REND_WORKSHOP_SLOT_SECONDARY, REND_MODULE_SLOT, rendArmorMultiplier (+2 more) |
 | `shockwave.ts` | — | SHOCKWAVE_MIN_FREQUENCY_SECONDS, SHOCKWAVE_ENHANCEMENT_BASE, SHOCKWAVE_ENHANCEMENT_STEP, SHOCKWAVE_MODULE_STAT_INDEX (+6 more) |

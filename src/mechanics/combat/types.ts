@@ -227,12 +227,19 @@ export interface KnockbackImpulseInput {
 
 // from land-mines.ts
 
+/** The names are older than what they turned out to hold; `weaponHitDamage` with `landMine` takes the plain ones. */
 export interface DropLandmineDamageInput {
+  /** Critical Chance in percent, counted up to 100. */
   mineDamage: number
+  /** Critical Factor. */
   mineDamageAux: number
+  /** Super Crit Chance in percent. */
   mineField: number
+  /** Super Crit Mult. */
   mineScalar: number
+  /** The tower's Damage. */
   workshopMineBase: number
+  /** Land Mine Damage as a multiplier: 8 for 800%. */
   storedCoeff: number
 }
 
@@ -317,17 +324,14 @@ export interface BlackHoleBounceRangeInput {
 // from poison-swamp.ts
 
 export interface SwampTickDamageInput {
-  poisonSwampDamage: number
-  modulePoisonMult: number
-  globalUwMult: number
-  uwScalarA: number
-  uwScalarB: number
-  uwScalarC: number
-  uwScalarD: number
-  enemyFactor?: number
-  stackCount: number
-  rendLabValue?: number
-  rendLabActive?: boolean
+  /** The Poison Swamp's plain hit, from `weaponHitDamage`. */
+  hitDamage: number
+  /** 0 for the hit on touching the swamp, then 1, 2, 3 ... once a second. */
+  tick: number
+  /** Death Creep's value. Left out, the 1.5 a swamp has without it. */
+  growth?: number
+  /** From `swampRendMultiplier`, on an enemy the lab reaches. */
+  swampRend?: number
 }
 
 export interface SwampStunDurationInput {

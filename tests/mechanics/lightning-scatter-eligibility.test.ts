@@ -9,12 +9,12 @@ describe('Lightning Scatter amplification eligibility', () => {
     expect(isLightningEliteType(9)).toBe(false)
   })
 
-  it('uses the prior-hit counter quadratically and starts without a free first-hit boost', () => {
+  it('adds the bonus once per earlier hit and starts without a free first-hit boost', () => {
     const multipliers = [0, 1, 2].map(hitCount => lightningDamageWithStack({
       baseDamage: 1, moduleBonus: 0, labValue: 25, hitCount,
       isEliteType: true, labActive: true,
     }))
-    expect(multipliers).toEqual([1, 26, 101])
+    expect(multipliers).toEqual([1, 26, 51])
   })
 
   it('keeps excluded native types at ordinary damage despite accumulated hit counters', () => {

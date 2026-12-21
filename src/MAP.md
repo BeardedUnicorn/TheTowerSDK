@@ -48,7 +48,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/formatting/numbers`](formatting/numbers/MAP.md) | 4 | Reading and writing numbers in the game’s notation ladder. |
 | [`src/formatting/tools`](formatting/tools/MAP.md) | 2 | Grouped and abbreviated forms for numbers shown beside each other. |
 | [`src/knowledge`](knowledge/MAP.md) | 1 | The mechanics graph: what a number MEANS, and how it is misread. |
-| [`src/knowledge/compartments`](knowledge/compartments/MAP.md) | 32 | One file per subject area; each owns its nodes and edges. |
+| [`src/knowledge/compartments`](knowledge/compartments/MAP.md) | 33 | One file per subject area; each owns its nodes and edges. |
 | [`src/knowledge/generated`](knowledge/generated/MAP.md) | 2 | Knowledge tables written by a generator — edit the generator, not these. |
 | [`src/knowledge/history`](knowledge/history/MAP.md) | 2 | When things arrived: the developers' patch notes, by version and by text. |
 | [`src/knowledge/substrate`](knowledge/substrate/MAP.md) | 7 | The graph engine — schema, queries, contradictions, maturity. |
@@ -58,6 +58,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/mechanics/cards`](mechanics/cards/MAP.md) | 5 | Card costs and the lookup from a card to the effect it applies. |
 | [`src/mechanics/coin-bonus`](mechanics/coin-bonus/MAP.md) | 4 | The account-wide coin multiplier, row by row as the game lists it under Total Coin Bonus. |
 | [`src/mechanics/combat`](mechanics/combat/MAP.md) | 29 | What the tower does to enemies — damage, its multipliers, and every on-hit effect. |
+| [`src/mechanics/combat/weapon-hits`](mechanics/combat/weapon-hits/MAP.md) | 5 | What one hit of each weapon takes off an enemy, and how repeated hits on it grow. |
 | [`src/mechanics/effective-paths`](mechanics/effective-paths/MAP.md) | 51 | Effective Paths: the cheapest route to a damage, economy or survivability target. |
 | [`src/mechanics/effective-paths/common`](mechanics/effective-paths/common/MAP.md) | 2 | The shapes every path shares — a step, an exclusion, the lab and workshop discounts it prices with. |
 | [`src/mechanics/effective-paths/edamage`](mechanics/effective-paths/edamage/MAP.md) | 2 | The types the damage paths export, re-exported by the folder above. |

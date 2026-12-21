@@ -6,6 +6,6 @@ The mechanics graph: what a number MEANS, and how it is misread.
 
 | File | Purpose | Exports |
 |---|---|---|
-| `index.ts` | tower-oracle — game knowledge for building correct tools. | GAME_KNOWLEDGE, knowledgeFor, relationsOf, neighboursOf (+346 more) |
+| `index.ts` | tower-oracle — game knowledge for building correct tools. | GAME_KNOWLEDGE, knowledgeFor, relationsOf, neighboursOf (+348 more) |
 
 [← src](../MAP.md) · [← the package](../../MAP.md)

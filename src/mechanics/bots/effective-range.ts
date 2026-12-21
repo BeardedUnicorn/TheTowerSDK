@@ -45,7 +45,8 @@
  *
  * ## Burn stack (lab 106)
  *
- * Same fractional stack family as poison: stack += 1 / tickInterval (not +1 per hit).
+ * Each Flame Bot hit adds the lab's stacks, up to ten. An enemy with n stacks takes the hit × n every
+ * 1 / n seconds: `flameBotBurn` in `mechanics/combat`.
  */
 /* ── file map ─────────────────────────────────────────────────────────────────
  * exports    botTowerFactor, botEffectiveRadius, getBotBenefit, flameBotDamageReductionMultiplier, getFlameBotDamageReduction, getThunderBotLinger, stunBotSizeTier, stunBotDuration
