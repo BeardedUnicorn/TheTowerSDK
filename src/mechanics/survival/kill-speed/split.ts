@@ -9,6 +9,8 @@
  * Checked on 22 Tier 7 runs of one account whose Damage grew 19-fold between them. Fitted to the
  * twelve oldest, this and the account's real max health predicted the ten newest 13% to 15% off the
  * wave they ended on; the Workshop Damage value alone was 27% to 29% off, all of it too low.
+ * A farming state now takes the damage part alone (`save/survival/state`): with bought Health and level
+ * skips counted, the ceiling the shares put on an enemy's life made the newest runs 28% too long.
  */
 /* ── file map ─────────────────────────────────────────────────────────────────
  * exports    SURVIVAL_HEALTH_SHARE_SOURCES, SURVIVAL_WEAPON_BY_DAMAGE_SOURCE, SURVIVAL_MIN_HEALTH_SHARE, survivalHealthShareOfDamage, survivalDamageRatio, survivalKillSpeed

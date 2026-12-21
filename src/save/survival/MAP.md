@@ -7,11 +7,12 @@ The wave survival model from a save: the account's state, what its runs measured
 | File | Purpose | Exports |
 |---|---|---|
 | `account-extras.ts` | The two things a battle adds to an account's Workshop stats: | PERK_INDEX_BY_ULTIMATE_WEAPON, dissonanceWavesFromRuns, survivalDissonantBoost, survivalPerkPlan |
+| `bought-health.ts` | How much Health a run bought with cash, read back from what its record kept. | survivalFinalHealthLevel, survivalBoughtHealthPerWave |
 | `from-save.ts` | The survival model as a caller with a save meets it: | survivalReadingForRun, survivalNearestReadingForRun, calibrateSurvivalFromHistory, simulateSurvivalRunFromSave (+1 more) |
 | `history.ts` | What the stored runs measured. | survivalRunDate, readSurvivalRunFacts, listSurvivalRunFacts, measureSurvivalProfile |
 | `index.ts` | The wave survival model, from a save: | — |
 | `reading.ts` | Reduces an account to what the survival model reads, from either source that holds one: | isSurvivalSnapshot, readSurvivalAccountFromSnapshot, readSurvivalAccountFromSaveRoot, readSurvivalAccount |
-| `state.ts` | Builds the simulator's starting state from an account. | survivalDamageStatsOnTier, survivalRunsOnTier, survivalDefaultTier, buildSurvivalState (+1 more) |
+| `state.ts` | Builds the simulator's starting state from an account. | survivalDefenseTargets, survivalDamageStatsOnTier, survivalRunsOnTier, survivalDefaultTier (+2 more) |
 | `stats.ts` | What the account's labs, cards, modules, relics, vault and enhancements make of its Workshop, for the survival model: | resolveSurvivalAccountStats |
 | `tournament-plan.ts` | "What do I need to reach wave 1000 in Platinum?", for the account in a save. | TOURNAMENT_PLAN_WORKSHOP_STATS, TOURNAMENT_PLAN_LABS, planTournamentWaveFromSave |
 | `tournament-reading.ts` | What a tournament needs from an account beyond the farming reading: | tournamentCardValue, readTournamentAccount, tournamentHealthMultiplier |

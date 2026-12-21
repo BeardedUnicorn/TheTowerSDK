@@ -2303,6 +2303,10 @@ import {
   survivalPerkPlan,
 } from '../save/survival/account-extras'
 import {
+  survivalBoughtHealthPerWave,
+  survivalFinalHealthLevel,
+} from '../save/survival/bought-health'
+import {
   survivalNearestReadingForRun,
   survivalReadingForRun,
 } from '../save/survival/from-save'
@@ -2322,6 +2326,7 @@ import {
   buildSurvivalState,
   survivalDamageStatsOnTier,
   survivalDefaultTier,
+  survivalDefenseTargets,
   survivalReadingsMatch,
   survivalRunsOnTier,
 } from '../save/survival/state'
@@ -29523,6 +29528,43 @@ const GENERATED_SAVE: readonly CalculatorSpec[] = [
     dependsOn: [],
   },
   {
+    id: 'save.survivalFinalHealthLevel',
+    title: 'survivalFinalHealthLevel',
+    entry: 'save',
+    module: 'src/save/survival/bought-health.ts',
+    symbol: 'survivalFinalHealthLevel',
+    tier: 'generated',
+    because: 'Exported from save and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'run', kind: 'object', describes: 'SurvivalRunFacts' },
+      { name: 'reading', kind: 'object', describes: 'SurvivalAccountReading' },
+    ],
+    returns: { kind: 'number', unit: 'levels', nullable: true, describes: 'number | null' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['save.survivalFinalHealthLevel'],
+    dependsOn: [],
+  },
+  {
+    id: 'save.survivalBoughtHealthPerWave',
+    title: 'survivalBoughtHealthPerWave',
+    entry: 'save',
+    module: 'src/save/survival/bought-health.ts',
+    symbol: 'survivalBoughtHealthPerWave',
+    tier: 'generated',
+    because: 'Exported from save and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'run', kind: 'object', describes: 'SurvivalRunFacts' },
+      { name: 'reading', kind: 'object', describes: 'SurvivalAccountReading' },
+      { name: 'defenseTargets', kind: 'number', describes: 'number' },
+    ],
+    returns: { kind: 'number', unit: 'levels per wave', nullable: true, describes: 'number | null' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['save.survivalBoughtHealthPerWave'],
+    dependsOn: [],
+  },
+  {
     id: 'save.survivalReadingForRun',
     title: 'survivalReadingForRun',
     entry: 'save',
@@ -29695,6 +29737,23 @@ const GENERATED_SAVE: readonly CalculatorSpec[] = [
     invariants: ['not yet checked — this entry is generated, not curated'],
     reads: [],
     produces: ['save.readSurvivalAccount'],
+    dependsOn: [],
+  },
+  {
+    id: 'save.survivalDefenseTargets',
+    title: 'survivalDefenseTargets',
+    entry: 'save',
+    module: 'src/save/survival/state.ts',
+    symbol: 'survivalDefenseTargets',
+    tier: 'generated',
+    because: 'Exported from save and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'reading', kind: 'object', describes: 'SurvivalAccountReading' },
+    ],
+    returns: { kind: 'number', describes: 'number' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['save.survivalDefenseTargets'],
     dependsOn: [],
   },
   {
@@ -33222,6 +33281,8 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'save.dissonanceWavesFromRuns': a => dissonanceWavesFromRuns(a.runs as never),
   'save.survivalDissonantBoost': a => survivalDissonantBoost(a.reading as never, a.tier as never, a.boost as never),
   'save.survivalPerkPlan': a => survivalPerkPlan(a.choices as never, a.labLevels as never, a.ultimateWeaponsUnlocked as never),
+  'save.survivalFinalHealthLevel': a => survivalFinalHealthLevel(a.run as never, a.reading as never),
+  'save.survivalBoughtHealthPerWave': a => survivalBoughtHealthPerWave(a.run as never, a.reading as never, a.defenseTargets as never),
   'save.survivalReadingForRun': a => survivalReadingForRun(a.run as never, a.readings as never),
   'save.survivalNearestReadingForRun': a => survivalNearestReadingForRun(a.run as never, a.readings as never),
   'save.survivalRunDate': a => survivalRunDate(a.record as never),
@@ -33232,6 +33293,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'save.readSurvivalAccountFromSnapshot': a => readSurvivalAccountFromSnapshot(a.snapshot as never),
   'save.readSurvivalAccountFromSaveRoot': a => readSurvivalAccountFromSaveRoot(a.root as never),
   'save.readSurvivalAccount': a => readSurvivalAccount(a.source as never),
+  'save.survivalDefenseTargets': a => survivalDefenseTargets(a.reading as never),
   'save.survivalDamageStatsOnTier': a => survivalDamageStatsOnTier(a.reading as never, a.tier as never),
   'save.survivalRunsOnTier': a => survivalRunsOnTier(a.reading as never, a.tier as never, a.minWave as never),
   'save.survivalDefaultTier': a => survivalDefaultTier(a.reading as never),

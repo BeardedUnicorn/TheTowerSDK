@@ -22,7 +22,7 @@ const SAVE = 'src/save'
 const STATE_DESCRIBES
   = 'a SurvivalState: tier, workshop `levels`, resolved `bonuses`, `spawn`, `freeUpgrades`, `deathWave`, '
   + '`packageAfterBoss`, `waveSkipChance`, `effectiveDamage`, `healthShareKillRate`, `effectiveDamageGrowthPerWave`, '
-  + '`projectileKillShare`'
+  + '`projectileKillShare`, `boughtHealthPerWave`'
 
 const CALIBRATION_DESCRIBES
   = '{ curves: { melee, ranged, bossElite: { logHits, exponent } }, healthScale, referenceRatio, referenceWave }; '
@@ -169,7 +169,7 @@ export const SURVIVAL_CALCULATORS: readonly CalculatorSpec[] = [
     symbol: 'simulateSurvivalRunFromSave',
     because:
       'Plays the run forward wave by wave on many seeds and reports the median death wave with '
-      + 'its 10th and 90th percentiles. AFK mode is workshop levels plus free upgrades; active mode '
+      + 'its 10th and 90th percentiles. AFK mode is workshop levels plus free upgrades and bought Health; active mode '
       + 'also follows a declared level schedule. Without a fitted calibration the number is a placeholder.',
     params: [
       { name: 'root', kind: 'object', describes: 'the decoded save, or a stored snapshot; calc_run fills it from savePath' },

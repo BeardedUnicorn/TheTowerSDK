@@ -77,6 +77,8 @@ interface RunSetup {
   active: boolean
   cashTargets: readonly { stat: SurvivalStat, target: number }[]
   cashByWave: number
+  /** Health levels bought a wave where no cash policy sets Health. */
+  boughtHealthPerWave: number
   /** Expected spawns by wave, filled as runs reach each wave. */
   spawnsByWave: SurvivalSpawnCounts[]
   projectileDamageByWave: number[]
@@ -131,6 +133,7 @@ function buildSetup(input: SurvivalSimulationInput): RunSetup {
     active,
     cashTargets,
     cashByWave: Math.max(1, Math.floor(input.cashPolicy?.byWave ?? 1)),
+    boughtHealthPerWave: cashTargets.some(({ stat }) => stat === 'Health') ? 0 : Math.max(0, state.boughtHealthPerWave ?? 0),
     spawnsByWave: [],
     projectileDamageByWave: [],
     targetsByTab: {
@@ -259,6 +262,11 @@ function simulateOne(setup: RunSetup, seed: number, wantRows: boolean): Survival
     if (wave > 1) {
       moved = landFreeUpgrades(setup, rng.upgrades, 'defense', rollCount(rng.upgrades, state.freeUpgrades.defenseChance * span), levels) || moved
       moved = landFreeUpgrades(setup, rng.upgrades, 'utility', rollCount(rng.upgrades, state.freeUpgrades.utilityChance * span), levels) || moved
+    }
+    const bought = Math.floor(setup.boughtHealthPerWave * wave) - Math.floor(setup.boughtHealthPerWave * (wave - span))
+    if (bought > 0 && levels.Health < WORKSHOP_NORMAL_IN_RUN_CAP) {
+      levels.Health = Math.min(WORKSHOP_NORMAL_IN_RUN_CAP, levels.Health + bought)
+      moved = true
     }
     for (const { stat, target } of setup.cashTargets) {
       const base = state.levels[stat]
@@ -459,7 +467,7 @@ export function simulateSurvivalRunOutcomes(input: SurvivalSimulationInput): Sur
  * Many seeded runs of one state: the median death wave with its 10th and 90th percentiles, how
  * the runs ended, and median totals.
  *
- * AFK mode uses workshop levels plus free upgrades. Active mode also follows the declared
+ * AFK mode uses workshop levels plus free upgrades and the Health its runs bought. Active mode also follows the declared
  * `cashPolicy`. With `rows`, the run nearest the median death wave is returned wave by wave.
  * Predictions are only as good as the calibration: the default one is a placeholder.
  */

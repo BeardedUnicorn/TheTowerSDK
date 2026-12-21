@@ -109,10 +109,18 @@ describe('kill speed from the runs', () => {
   const built = buildSurvivalState(account, 7, { measureFrom: runs })
 
   it('takes the median run\'s split', () => {
-    expect(built.state.healthShareKillRate).toBe(1)
+    /* The damage part alone: a rate for the shares would cap how long an enemy lives. */
+    expect(built.state.healthShareKillRate).toBeUndefined()
     const each = runs.map(r => (r.damageBySource?.projectiles ?? 0) / (r.damageBySource?.orbs ?? 1) * survivalEnemyBaseAtLevel(7, r.wave).hp)
     expect(built.state.effectiveDamage / [...each].sort((a, b) => a - b)[1]).toBeCloseTo(1, 9)
     expect(built.warnings.join(' ')).not.toMatch(/kill speed/)
+  })
+
+  it('measures against the health enemies had, held back by the run\'s level skips', () => {
+    const skipped = buildSurvivalState(account, 7, { measureFrom: runs.map(r => ({ ...r, healthLevelSkips: 500 })) })
+    const each = runs.map(r => (r.damageBySource?.projectiles ?? 0) / (r.damageBySource?.orbs ?? 1) * survivalEnemyBaseAtLevel(7, r.wave - 500).hp)
+    expect(skipped.state.effectiveDamage / [...each].sort((a, b) => a - b)[1]).toBeCloseTo(1, 9)
+    expect(skipped.state.effectiveDamage).toBeLessThan(built.state.effectiveDamage / 5)
   })
 
   it('scales the damage part by how much harder the account hits than it did then', () => {

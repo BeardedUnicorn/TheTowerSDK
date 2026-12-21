@@ -185,6 +185,24 @@ describe('the run itself', () => {
     expect(ignored.deathWave).toEqual(afk.deathWave)
   })
 
+  it('buys the Health its runs bought, in AFK mode too, and no further than the in-run maximum', () => {
+    const state = survivalTestState()
+    const buying = { ...state, boughtHealthPerWave: 1.5 }
+    expect(simulateSurvivalRun({ state: buying, seeds: 30 }).deathWave.median)
+      .toBeGreaterThan(simulateSurvivalRun({ state, seeds: 30 }).deathWave.median)
+    /* A tower that starts at the maximum has nothing left to buy, so buying changes no run. */
+    const full = survivalTestState({}, { Health: 6000 })
+    expect(simulateSurvivalRunOnce({ state: { ...full, boughtHealthPerWave: 1.5 }, maxWave: 300 }, 4))
+      .toEqual(simulateSurvivalRunOnce({ state: full, maxWave: 300 }, 4))
+  })
+
+  it('leaves Health to a cash policy that sets it', () => {
+    const state = survivalTestState()
+    const cashPolicy = { targetLevels: { Health: 900 }, byWave: 300 }
+    expect(simulateSurvivalRunOnce({ state: { ...state, boughtHealthPerWave: 1.5 }, mode: 'active', cashPolicy }, 4))
+      .toEqual(simulateSurvivalRunOnce({ state, mode: 'active', cashPolicy }, 4))
+  })
+
   it('does not raise current health with max health when that assumption is off', () => {
     const state = survivalTestState({ deathWave: { maxHealthFractionPerWave: 0.05, maxHealthFractionCap: 2 } })
     const heals = simulateSurvivalRunOnce({ state, maxWave: 30 }, 4)

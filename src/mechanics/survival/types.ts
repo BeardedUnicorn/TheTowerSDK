@@ -153,10 +153,7 @@ export interface SurvivalState {
   packageAfterBoss: boolean
   /** Chance a wave is skipped by the Wave Skip card, as a fraction. */
   waveSkipChance: number
-  /**
-   * The part of the tower's kill speed that follows its Damage. Only its ratio to enemy health
-   * matters, so the unit is free, but it has to be the one `healthShareKillRate` is on.
-   */
+  /** The part of the tower's kill speed that follows its Damage, in any unit `healthShareKillRate` shares. */
   effectiveDamage: number
   /** Multiplies `effectiveDamage` each wave, for in-run attack upgrades. 1 is no growth. */
   effectiveDamageGrowthPerWave: number
@@ -171,6 +168,8 @@ export interface SurvivalState {
   tournament?: SurvivalTournamentContext
   /** The perks an AFK run picks as it goes. Left out, a run has none, and a tournament never does. */
   perks?: PerkAutoPickPlan
+  /** Health levels bought with cash per wave, to the in-run maximum. A cash policy that sets Health replaces it. */
+  boughtHealthPerWave?: number
 }
 
 /** The upgrade values a state resolves to at one moment of a run. */

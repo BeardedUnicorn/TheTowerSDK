@@ -307,7 +307,13 @@ export const SURVIVAL_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'KILL SPEED IS NOT DAMAGE IN AN ORB BUILD. Orbs, thorns, electrons and Black Hole take shares of an '
       + 'enemy\'s health, so they kill a wave-4000 enemy as fast as a wave-400 one, and they dealt 70% to 99% '
       + 'of the damage in the Tier 7 farming runs checked. `survivalKillSpeed` splits the two from what a run '
-      + 'recorded; a state with `effectiveDamage` alone has enemies outlive the tower far too soon.',
+      + 'recorded, against enemy health with the run\'s level skips taken off. Do not cap an enemy\'s life at '
+      + 'what those shares give: the hits a run took before it ended rose about tenfold from wave 2,000 to 4,800.',
+      'A FARMING RUN BUYS HEALTH WITH CASH, whatever its label says. Over 22 Tier 7 runs it was up to 2,800 levels, '
+      + 'and six of them ended at the maximum of 6,000. `survivalFinalHealthLevel` reads the level back from '
+      + 'healthFromDeathWaveThisRound; without it the model fitted old runs too high and new ones 8% too low.',
+      'A COUNT OF FREE UTILITY UPGRADES STOPS NEAR 1,600: the tab is full by wave 2,500 or so. Divided by the '
+      + 'waves of a long run it is far below the rate they came at, and the level skips then rise too slowly.',
       'PERKS ARE PLAYED OUT, NOT AVERAGED. Without `state.perks` a run has none. `buildSurvivalState` fills it '
       + 'from the save\'s auto-pick order, bans and first choice; a player who picks by hand gets other perks. '
       + 'Over 10 later farming runs of one Tier 7 account, perks and boosts took the mean error from 12.7% to 9.5%.',
@@ -362,6 +368,7 @@ export const SURVIVAL_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'fitTournamentCalibration',
       'planTournamentWave',
       'calibrateSurvivalFromHistory',
+      'survivalBoughtHealthPerWave',
       'deathWaveHealthMultiplier',
       'deathWaveHealthBonusPerTaggedKill',
     ],
