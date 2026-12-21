@@ -83,7 +83,6 @@ export function survivalHitsForWave(
   const stats = resolveSurvivalStats(state, context.levels ?? state.levels, context.deathWaveFraction ?? 0)
   const attackLevel = Math.max(1, w - Math.max(0, Math.floor(context.attackSkips ?? 0)))
   const baseDamage = survivalEnemyBaseAtLevel(state.tier, attackLevel).damage
-  const ratio = survivalRatioAtWave(state, w, context.healthSkips ?? 0)
   const referenceRatio = survivalReferenceRatio(state, calibration)
   const waveSeconds = computeWaveCombatDurationSeconds(false)
 
@@ -94,7 +93,8 @@ export function survivalHitsForWave(
     const type = ENEMY_MULT_BY_TYPE_TABLE[row.type]
     const curve = calibration.curves[SURVIVAL_GROUP_BY_CLASS[row.enemyClass]]
     /* A tougher kind outlives the tower's damage by its health multiple. */
-    const perEnemy = survivalHitsPerEnemy(curve, ratio * type.hp, referenceRatio)
+    const ratio = survivalRatioAtWave(state, w, context.healthSkips ?? 0, type.hp)
+    const perEnemy = survivalHitsPerEnemy(curve, ratio, referenceRatio)
     if (row.kind === 'vampire') {
       const drain = SURVIVAL_VAMPIRE_DRAIN_PER_SECOND * stats.maxHealth
       out.push({ enemyClass: row.enemyClass, hits: spawned * Math.min(perEnemy, waveSeconds), damagePerHit: drain, rawPerHit: drain })

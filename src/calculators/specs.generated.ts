@@ -1573,6 +1573,11 @@ import {
   survivalHitsForWave,
 } from '../mechanics/survival/incoming-damage'
 import {
+  survivalDamageRatio,
+  survivalHealthShareOfDamage,
+  survivalKillSpeed,
+} from '../mechanics/survival/kill-speed/split'
+import {
   rankSurvivalUpgrades,
 } from '../mechanics/survival/rank'
 import {
@@ -2265,6 +2270,9 @@ import {
   survivalRunsOnTier,
 } from '../save/survival/state'
 import {
+  resolveSurvivalAccountStats,
+} from '../save/survival/stats'
+import {
   readCollectedThemeNamesFromSaveRoot,
   readThemesFromSaveRoot,
 } from '../save/themes/read'
@@ -2314,6 +2322,9 @@ import {
   toNumberArrayPreserveLength,
   workshopStatOrder,
 } from '../save/workshop/read'
+import {
+  buildWorkshopScreenInputs,
+} from '../save/workshop/screen-inputs'
 import {
   readWorkshopUnlocksFromSaveRoot,
 } from '../save/workshop/unlocks'
@@ -17428,6 +17439,7 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
       { name: 'state', kind: 'object', describes: 'SurvivalState' },
       { name: 'wave', kind: 'number', describes: 'number' },
       { name: 'healthSkips', kind: 'number', optional: true, describes: 'number' },
+      { name: 'healthMultiple', kind: 'number', optional: true, describes: 'number' },
     ],
     returns: { kind: 'number', unit: 'ratio: enemy health per unit of effective damage', describes: 'number' },
     invariants: ['not yet checked — this entry is generated, not curated'],
@@ -17545,6 +17557,59 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     invariants: ['not yet checked — this entry is generated, not curated'],
     reads: [],
     produces: ['mechanics.survivalHitsForWave'],
+    dependsOn: [],
+  },
+  {
+    id: 'mechanics.survivalHealthShareOfDamage',
+    title: 'survivalHealthShareOfDamage',
+    entry: 'mechanics',
+    module: 'src/mechanics/survival/kill-speed/split.ts',
+    symbol: 'survivalHealthShareOfDamage',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'bySource', kind: 'object', describes: 'Partial<Record<SurvivalDamageSource, number>>' },
+    ],
+    returns: { kind: 'number', nullable: true, describes: 'number | null' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.survivalHealthShareOfDamage'],
+    dependsOn: [],
+  },
+  {
+    id: 'mechanics.survivalDamageRatio',
+    title: 'survivalDamageRatio',
+    entry: 'mechanics',
+    module: 'src/mechanics/survival/kill-speed/split.ts',
+    symbol: 'survivalDamageRatio',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'now', kind: 'object', describes: 'SurvivalDamageStats' },
+      { name: 'then', kind: 'object', describes: 'SurvivalDamageStats' },
+      { name: 'bySource', kind: 'object', describes: 'Partial<Record<SurvivalDamageSource, number>>' },
+    ],
+    returns: { kind: 'number', describes: 'number' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.survivalDamageRatio'],
+    dependsOn: [],
+  },
+  {
+    id: 'mechanics.survivalKillSpeed',
+    title: 'survivalKillSpeed',
+    entry: 'mechanics',
+    module: 'src/mechanics/survival/kill-speed/split.ts',
+    symbol: 'survivalKillSpeed',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'input', kind: 'object', describes: 'SurvivalKillSpeedInput' },
+    ],
+    returns: { kind: 'object', nullable: true, describes: 'SurvivalKillSpeed | null' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.survivalKillSpeed'],
     dependsOn: [],
   },
   {
@@ -29105,6 +29170,24 @@ const GENERATED_SAVE: readonly CalculatorSpec[] = [
     dependsOn: [],
   },
   {
+    id: 'save.resolveSurvivalAccountStats',
+    title: 'resolveSurvivalAccountStats',
+    entry: 'save',
+    module: 'src/save/survival/stats.ts',
+    symbol: 'resolveSurvivalAccountStats',
+    tier: 'generated',
+    because: 'Exported from save and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'levels', kind: 'object', describes: 'Readonly<Record<string, number>>' },
+      { name: 'inputs', kind: 'object', describes: 'WorkshopScreenAccountInputs' },
+    ],
+    returns: { kind: 'object', nullable: true, describes: 'SurvivalAccountStats | null' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['save.resolveSurvivalAccountStats'],
+    dependsOn: [],
+  },
+  {
     id: 'save.readThemesFromSaveRoot',
     title: 'readThemesFromSaveRoot',
     entry: 'save',
@@ -29690,6 +29773,23 @@ const GENERATED_SAVE: readonly CalculatorSpec[] = [
     invariants: ['not yet checked — this entry is generated, not curated'],
     reads: [],
     produces: ['save.presetHasStoredSnapshot'],
+    dependsOn: [],
+  },
+  {
+    id: 'save.buildWorkshopScreenInputs',
+    title: 'buildWorkshopScreenInputs',
+    entry: 'save',
+    module: 'src/save/workshop/screen-inputs.ts',
+    symbol: 'buildWorkshopScreenInputs',
+    tier: 'generated',
+    because: 'Exported from save and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'readers', kind: 'object', describes: 'WorkshopScreenReaders' },
+    ],
+    returns: { kind: 'object', nullable: true, describes: 'WorkshopScreenAccountInputs | null' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['save.buildWorkshopScreenInputs'],
     dependsOn: [],
   },
   {
@@ -31594,13 +31694,16 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'mechanics.survivalHealthAfterCappedHeal': a => survivalHealthAfterCappedHeal(a.health as never, a.maxHealth as never, a.amount as never),
   'mechanics.survivalExpectedPackagesForWave': a => survivalExpectedPackagesForWave(a.state as never, a.wave as never, a.packageChance as never),
   'mechanics.survivalProjectileDamageForWave': a => survivalProjectileDamageForWave(a.state as never, a.wave as never, a.healthSkips as never),
-  'mechanics.survivalRatioAtWave': a => survivalRatioAtWave(a.state as never, a.wave as never, a.healthSkips as never),
+  'mechanics.survivalRatioAtWave': a => survivalRatioAtWave(a.state as never, a.wave as never, a.healthSkips as never, a.healthMultiple as never),
   'mechanics.survivalStateForCalibration': a => survivalStateForCalibration(a.state as never, a.calibration as never),
   'mechanics.survivalReferenceRatio': a => survivalReferenceRatio(a.state as never, a.calibration as never),
   'mechanics.survivalHitsPerEnemy': a => survivalHitsPerEnemy(a.curve as never, a.ratio as never, a.referenceRatio as never),
   'mechanics.survivalMeleeHeatUpFactor': a => survivalMeleeHeatUpFactor(a.hits as never),
   'mechanics.survivalDamageAfterMitigation': a => survivalDamageAfterMitigation(a.raw as never, a.stats as never, a.otherDamageTakenMultiplier as never),
   'mechanics.survivalHitsForWave': a => survivalHitsForWave(a.account as never, a.wave as never, a.calibration as never, a.context as never, a.spawns as never),
+  'mechanics.survivalHealthShareOfDamage': a => survivalHealthShareOfDamage(a.bySource as never),
+  'mechanics.survivalDamageRatio': a => survivalDamageRatio(a.now as never, a.then as never, a.bySource as never),
+  'mechanics.survivalKillSpeed': a => survivalKillSpeed(a.input as never),
   'mechanics.rankSurvivalUpgrades': a => rankSurvivalUpgrades(a.input as never),
   'mechanics.survivalStatLevelCap': a => survivalStatLevelCap(a.stat as never),
   'mechanics.resolveSurvivalStats': a => resolveSurvivalStats(a.state as never, a.levels as never, a.deathWaveFraction as never),
@@ -32269,6 +32372,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'save.survivalDefaultTier': a => survivalDefaultTier(a.reading as never),
   'save.buildSurvivalState': a => buildSurvivalState(a.reading as never, a.tier as never, a.options as never),
   'save.survivalReadingsMatch': a => survivalReadingsMatch(a.a as never, a.b as never),
+  'save.resolveSurvivalAccountStats': a => resolveSurvivalAccountStats(a.levels as never, a.inputs as never),
   'save.readThemesFromSaveRoot': a => readThemesFromSaveRoot(a.root as never),
   'save.readCollectedThemeNamesFromSaveRoot': a => readCollectedThemeNamesFromSaveRoot(a.root as never),
   'save.readTierRecordsFromSaveRoot': a => readTierRecordsFromSaveRoot(a.root as never),
@@ -32303,6 +32407,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'save.readWorkshopFromSaveRoot': a => readWorkshopFromSaveRoot(a.parsedRoot as never),
   'save.getPresetSnapshot': a => getPresetSnapshot(a.extract as never, a.presetIndex as never),
   'save.presetHasStoredSnapshot': a => presetHasStoredSnapshot(a.extract as never, a.presetIndex as never),
+  'save.buildWorkshopScreenInputs': a => buildWorkshopScreenInputs(a.readers as never),
   'save.readWorkshopUnlocksFromSaveRoot': a => readWorkshopUnlocksFromSaveRoot(a.root as never),
   'wiki.createCurlFetch': a => createCurlFetch(a.options as never),
   'wiki.isCurlAvailable': a => isCurlAvailable(a.curlPath as never),

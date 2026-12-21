@@ -93,6 +93,17 @@ export function survivalNearestReadingForRun(
   return best
 }
 
+/* How many of the runs nearest a run its account's rates are measured from: an account grows, and old runs stop describing it. */
+const RATES_FROM_NEAREST_RUNS = 10
+
+function nearestRuns(run: SurvivalRunFacts, runs: readonly SurvivalRunFacts[]): SurvivalRunFacts[] {
+  const at = Date.parse(run.runDate)
+  return runs
+    .filter(other => other.runDate !== run.runDate)
+    .sort((a, b) => Math.abs(Date.parse(a.runDate) - at) - Math.abs(Date.parse(b.runDate) - at))
+    .slice(0, RATES_FROM_NEAREST_RUNS)
+}
+
 function readAll(save: unknown, snapshots: readonly unknown[] | undefined): { current: SurvivalAccountReading | null, readings: SurvivalAccountReading[] } {
   const current = readSurvivalAccount(save)
   const readings: SurvivalAccountReading[] = []
@@ -134,6 +145,8 @@ export function calibrateSurvivalFromHistory(options: SurvivalHistoryOptions): S
 
   const dated = readings.some(reading => timeOf(reading) != null) && (options.snapshots?.length ?? 0) > 0
   if (!dated) warnings.push('no stored snapshots: every run is fitted against the state in this save, which may not be the state it was played with')
+  /* What each run was played with, where a pair of readings shows it, so its damage can be set against today's. */
+  if (dated) runs = runs.map(run => ({ ...run, damageStats: survivalReadingForRun(run, readings).reading?.stats?.damage ?? null }))
   if (!options.runModes && !options.unlabelledRuns) warnings.push('run records do not say AFK or active: every run is fitted as AFK')
 
   const targets: SurvivalRunTarget[] = []
@@ -160,8 +173,8 @@ export function calibrateSurvivalFromHistory(options: SurvivalHistoryOptions): S
       if (!paired.reading) warnings.push(`run ${run.runDate}: ${paired.reason}; fitted against the nearest reading instead`)
       reading = paired.reading ?? nearest ?? current
     }
-    /* Account rates from every run but this one where there are others, so a run does not predict itself. */
-    const others = runs.filter(other => other.runDate !== run.runDate)
+    /* Account rates from the runs around this one, never from itself where there are others: a run must not predict itself. */
+    const others = nearestRuns(run, runs)
     const built = buildSurvivalState(reading, tier, { measureFrom: others.length > 0 ? others : [run] })
     targets.push({
       runDate: run.runDate,

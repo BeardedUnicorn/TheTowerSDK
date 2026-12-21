@@ -11,8 +11,8 @@
  * The model uses the one driver a state has: how long an enemy outlives the tower's damage. Hits rise
  * with that survival ratio along a power curve, one curve per class group, and
  * `fitSurvivalCalibration` finds the curve's two numbers from run history. A damage upgrade lowers the
- * ratio and so lowers incoming damage too; orb kills enter the same way, through whatever kill speed
- * the state's `effectiveDamage` reports.
+ * ratio and so lowers incoming damage too, as far as damage is what kills: what orbs and other
+ * health shares do (`kill-speed/`) no enemy health outgrows.
  */
 /* ── file map ─────────────────────────────────────────────────────────────────
  * exports    SURVIVAL_MAX_HITS_PER_ENEMY, survivalRatioAtWave, survivalStateForCalibration, survivalReferenceRatio, survivalHitsPerEnemy, survivalMeleeHeatUpFactor
@@ -28,19 +28,23 @@ import type { SurvivalCalibration, SurvivalHitCurve, SurvivalState } from './typ
 export const SURVIVAL_MAX_HITS_PER_ENEMY = 500
 
 /**
- * A basic enemy's health over the tower's effective damage at a wave: how long enemies outlive the
- * tower, in whatever unit `effectiveDamage` carries.
+ * How long an enemy outlives the tower at a wave: a basic enemy's health over the tower's effective
+ * damage, in whatever unit `effectiveDamage` carries.
  *
- * `healthSkips` is the Enemy Health Level Skip count so far, which holds enemy health back.
+ * What takes a share of an enemy's health kills a tough enemy as fast as a weak one, so
+ * `healthShareKillRate` puts a ceiling on the ratio that no enemy health passes. `healthMultiple` is
+ * the kind's health over a basic enemy's, and `healthSkips` the Enemy Health Level Skip count so far,
+ * which holds enemy health back.
  *
  * @unit ratio: enemy health per unit of effective damage
  */
-export function survivalRatioAtWave(state: SurvivalState, wave: number, healthSkips = 0): number {
+export function survivalRatioAtWave(state: SurvivalState, wave: number, healthSkips = 0, healthMultiple = 1): number {
   const w = Math.max(1, Math.floor(wave))
   const level = Math.max(1, w - Math.max(0, Math.floor(healthSkips)))
-  const health = survivalEnemyBaseAtLevel(state.tier, level).hp
+  const health = survivalEnemyBaseAtLevel(state.tier, level).hp * healthMultiple
   const damage = state.effectiveDamage * Math.pow(state.effectiveDamageGrowthPerWave, w - 1)
-  return damage > 0 ? health / damage : Number.POSITIVE_INFINITY
+  const rate = (health > 0 ? damage / health : 0) + Math.max(0, state.healthShareKillRate ?? 0)
+  return rate > 0 ? 1 / rate : Number.POSITIVE_INFINITY
 }
 
 /**

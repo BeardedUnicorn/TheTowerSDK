@@ -11,6 +11,7 @@ The wave survival model from a save: the account's state, what its runs measured
 | `index.ts` | The wave survival model, from a save: | — |
 | `reading.ts` | Reduces an account to what the survival model reads, from either source that holds one: | isSurvivalSnapshot, readSurvivalAccountFromSnapshot, readSurvivalAccountFromSaveRoot, readSurvivalAccount |
 | `state.ts` | Builds the simulator's starting state from an account. | survivalRunsOnTier, survivalDefaultTier, buildSurvivalState, survivalReadingsMatch |
-| `types.ts` | The types `save/survival/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | SurvivalCardReading, SurvivalAccountReading, SurvivalRunFacts, SurvivalMeasuredProfile (+9 more) |
+| `stats.ts` | What the account's labs, cards, modules, relics, vault and enhancements make of its Workshop, for the survival model: | resolveSurvivalAccountStats |
+| `types.ts` | The types `save/survival/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | SurvivalCardReading, SurvivalAccountReading, SurvivalAccountStats, SurvivalRunFacts (+10 more) |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)

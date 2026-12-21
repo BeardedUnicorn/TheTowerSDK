@@ -293,6 +293,10 @@ export const SURVIVAL_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     traps: [
       'FITTED, NOT DERIVED. Hits landed per enemy and the max-health scale are tuned to run history; '
       + 'with a handful of runs they are loosely pinned. Quote the leave-one-out error beside any prediction.',
+      'KILL SPEED IS NOT DAMAGE IN AN ORB BUILD. Orbs, thorns, electrons and Black Hole take shares of an '
+      + 'enemy\'s health, so they kill a wave-4000 enemy as fast as a wave-400 one, and they dealt 70% to 99% '
+      + 'of the damage in the Tier 7 farming runs checked. `survivalKillSpeed` splits the two from what a run '
+      + 'recorded; a state with `effectiveDamage` alone has enemies outlive the tower far too soon.',
       'A recovery package is rolled once per wave at Package Chance; the Package After Boss lab adds '
       + 'one after each boss wave. Treating Package Chance as a rate per second overstates healing.',
       'Lifesteal heals from tower projectiles only — bounce and multishot included, orbs not — and '

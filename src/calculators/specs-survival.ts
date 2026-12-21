@@ -21,7 +21,8 @@ const SAVE = 'src/save'
 
 const STATE_DESCRIBES
   = 'a SurvivalState: tier, workshop `levels`, resolved `bonuses`, `spawn`, `freeUpgrades`, `deathWave`, '
-  + '`packageAfterBoss`, `waveSkipChance`, `effectiveDamage`, `effectiveDamageGrowthPerWave`, `projectileKillShare`'
+  + '`packageAfterBoss`, `waveSkipChance`, `effectiveDamage`, `healthShareKillRate`, `effectiveDamageGrowthPerWave`, '
+  + '`projectileKillShare`'
 
 const CALIBRATION_DESCRIBES
   = '{ curves: { melee, ranged, bossElite: { logHits, exponent } }, healthScale, referenceRatio, referenceWave }; '

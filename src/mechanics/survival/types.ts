@@ -150,12 +150,17 @@ export interface SurvivalState {
   /** Chance a wave is skipped by the Wave Skip card, as a fraction. */
   waveSkipChance: number
   /**
-   * The tower's kill speed, as the eDamage model's index. Only its ratio to enemy health matters,
-   * so the unit is free; the calibration is fitted against whatever the state supplies.
+   * The part of the tower's kill speed that follows its Damage. Only its ratio to enemy health
+   * matters, so the unit is free, but it has to be the one `healthShareKillRate` is on.
    */
   effectiveDamage: number
   /** Multiplies `effectiveDamage` each wave, for in-run attack upgrades. 1 is no growth. */
   effectiveDamageGrowthPerWave: number
+  /**
+   * The part that takes shares of enemy health — orbs above all — on the scale of `effectiveDamage`
+   * over enemy health. 0, the default, is a tower that only deals damage. `survivalKillSpeed` gives both.
+   */
+  healthShareKillRate?: number
   /** Share of kills made by tower projectiles, the only damage lifesteal reads. */
   projectileKillShare: number
 }

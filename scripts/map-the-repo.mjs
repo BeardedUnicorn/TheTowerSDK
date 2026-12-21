@@ -190,6 +190,7 @@ const DIRECTORY_PURPOSE = {
   'src/mechanics/cards': 'Card costs and the lookup from a card to the effect it applies.',
   'src/mechanics/combat': 'What the tower does to enemies — damage, its multipliers, and every on-hit effect.',
   'src/mechanics/combat/weapon-hits': 'What one hit of each weapon takes off an enemy, and how repeated hits on it grow.',
+  'src/mechanics/survival/kill-speed': 'How much of the tower\'s killing follows its Damage, and how much takes shares of enemy health.',
   'src/mechanics/effective-paths': 'Effective Paths: the cheapest route to a damage, economy or survivability target.',
   'src/mechanics/effective-paths/firing': 'Firing rates, rapid-fire uptime and frame caps used by the damage model.',
   'src/mechanics/effective-paths/common': 'The shapes every path shares — a step, an exclusion, the lab and workshop discounts it prices with.',
