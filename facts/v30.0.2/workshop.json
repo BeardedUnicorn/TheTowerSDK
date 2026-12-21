@@ -3,7 +3,7 @@
   "build": 1330,
   "dataVersion": 37,
   "checkedAt": "2026-12-17",
-  "note": "The workshop of game data v30.0.2 (build 1330), by category in the game's own order (the order a save stores levels in). upgrades[].maxLevel is the highest coin (workshop) level. unlockCosts[i] is the coin price of the category's (i+1)th unlock button, in the order the buttons appear. enhancements[].maxLevel is the enhancement's cap and baseCoinCost the coin cost of its first level. enhancementUnlockSpend[i] is the coins spent on the category's enhancements that unlocks its (i+2)th enhancement; the first is open. Names are the game's English text. Per-level prices and values are not here: the game computes them.",
+  "note": "The workshop of game data v30.0.2 (build 1330), by category in the game's own order (the order a save stores levels in). upgrades[].maxLevel is the highest coin (workshop) level. unlockCosts[i] is the coin price of the category's (i+1)th unlock button, in the order the buttons appear. enhancements[].maxLevel is the enhancement's cap and baseCoinCost the coin cost of its first level. enhancementUnlockSpend[i] is the coins spent on the category's enhancements that unlocks its (i+2)th enhancement; the first is open. Names are the game's English text. Per-level prices and values are in workshop-ladders.json.",
   "attack": {
     "upgrades": [
       {
