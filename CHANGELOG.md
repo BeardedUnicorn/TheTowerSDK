@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.5.0 (2026-12-21)
+
+
+### Features
+
+* **survival:** steadier farming fit, and upgrades ranked run by run ([0c0ef46](https://github.com/BeardedUnicorn/TheTowerSDK/commit/0c0ef462fee3429f53b0703027878875b06e1a2f))
+
 ## 6.4.1 (2026-12-21)
 
 
