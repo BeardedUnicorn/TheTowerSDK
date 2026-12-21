@@ -291,6 +291,13 @@ export const SURVIVAL_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       + 'healing, level skips, free upgrades and package luck in it.',
     units: 'waves',
     traps: [
+      'A TOURNAMENT RUN IS MOSTLY SKIPPED. From Gold up the wave speed-up goes 1, 10, 20 and on until '
+      + 'the automatic saves are spent (patch notes 1541918183001424042 and 1560299053789749419), then one wave at '
+      + 'a time. Read a death wave with where the speed-up ended: `tournamentSprintEndWave` gives it from '
+      + '`wavesSkipped`. Set `SurvivalState.tournament` to play one.',
+      'A TOURNAMENT HAS NO PERKS, so a curve fitted to farming runs does not carry over. '
+      + '`calibrateTournamentFromHistory` fits the account\'s own tournaments, and '
+      + '`planTournamentWaveFromSave` searches from there.',
       'FITTED, NOT DERIVED. Hits landed per enemy and the max-health scale are tuned to run history; '
       + 'with a handful of runs they are loosely pinned. Quote the leave-one-out error beside any prediction.',
       'KILL SPEED IS NOT DAMAGE IN AN ORB BUILD. Orbs, thorns, electrons and Black Hole take shares of an '
@@ -334,6 +341,8 @@ export const SURVIVAL_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'simulateSurvivalRun',
       'fitSurvivalCalibration',
       'rankSurvivalUpgrades',
+      'fitTournamentCalibration',
+      'planTournamentWave',
       'calibrateSurvivalFromHistory',
       'deathWaveHealthMultiplier',
       'deathWaveHealthBonusPerTaggedKill',

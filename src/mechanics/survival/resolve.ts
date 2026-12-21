@@ -80,7 +80,7 @@ export function resolveSurvivalStats(
       Math.max(0, tableValue('Defense Percent', levels['Defense Percent']) + b.defensePercentAdd),
     ),
     defenseAbsolute: tableValue('Defense Absolute', levels['Defense Absolute']) * b.defenseAbsoluteMultiplier,
-    recoveryAmount: Math.max(0, tableValue('Recovery Amount', levels['Recovery Amount']) + b.recoveryAmountAdd),
+    recoveryAmount: Math.max(0, (tableValue('Recovery Amount', levels['Recovery Amount']) + b.recoveryAmountAdd) * (b.recoveryAmountMultiplier ?? 1)),
     maxRecovery: Math.max(1, tableValue('Max Recovery', levels['Max Recovery']) + b.maxRecoveryAdd),
     packageChance: Math.max(0, tableValue('Package Chance', levels['Package Chance']) + b.packageChanceAdd),
     lifesteal: tableValue('Lifesteal', levels['Lifesteal']) * b.lifestealMultiplier,

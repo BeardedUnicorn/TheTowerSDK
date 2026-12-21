@@ -79,6 +79,12 @@ const EXPORT = {
       WavesSkippedThisRound: 80, FreeDefenseUpgradesThisRound: 400, FreeUtilityUpgradesThisRound: 400,
       TotalEnemiesDestroyedThisRound: 50000, TotalBasic: 30000, TotalFast: 8000, TotalTank: 7000, TotalRanged: 5000, TotalBoss: 80,
     },
+    {
+      /* The one finished tournament, so `tournament_wave_plan` has something to fit. */
+      Tier: 5, Wave: 450, BattleDate: '2026-11-14T10:00:00.000Z', IsTournament: true, KilledBy: 0, RealTimeThisRound: 600,
+      DamageTaken: 4e9, DefensePercentBlocked: 6e9, RecoveryPackagesThisRound: 50, RecoveryPackagesRegen: 3e9, WavesSkippedThisRound: 395,
+      TotalEnemiesDestroyedThisRound: 5000, TotalBasic: 3000, TotalFast: 800, TotalTank: 700, TotalRanged: 500, TotalBoss: 40,
+    },
   ],
   UpgradeWorkshopLevel: Array.from({ length: 20 }, (_, index) => (index === 0 ? 300 : 0)),
   UpgradeWorkshopDefenseLevel: Array.from({ length: 20 }, (_, index) => (index === 0 ? 500 : 0)),
@@ -156,6 +162,7 @@ const SUCCEEDS: Record<string, Args[]> = {
   chart_series: [{}, { family: 'lab' }, { series: 'lab:primary-module-bonus-cannon:cost', limit: 2 }],
   save_series: [{ path: LABS }, { path: SAVE }, { path: SAVE, series: 'save:battle:coins-per-hour', limit: 2 }],
   survival_rank: [{ path: SAVE, candidates: [{ stat: 'Health', toLevel: 600 }], fitRuns: 1, fitSeeds: 1, seeds: 4 }],
+  tournament_wave_plan: [{ path: SAVE, wave: 460, nearerWaves: [], coinsPerDay: 1e9 }],
   plan_spending: [{ path: SAVE, survival: false }, { path: SAVE, survival: false, timeZone: 'America/Denver', cellFloor: 10, boostPrices: { 1.5: 15, 2: 100 } }],
   form_calc: [{}, { id: 'bot.upgrade' }, { id: 'bot.upgrade', input: {} }],
   oracle_traps: [{ id: 'workshop' }, { id: 'nope' }],

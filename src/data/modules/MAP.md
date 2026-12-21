@@ -16,7 +16,7 @@ Module catalogs: levels, substats, effects, costs and pulls.
 | `info.data.ts` | Every module's identity by its save `infoIndex`: | MODULE_INFO_CATALOG |
 | `levels.ts` | — | MODULE_RARITIES, ModuleRarity, MODULE_RARITY_LEVEL_CAPS, ABSOLUTE_MAX_MODULE_LEVEL (+6 more) |
 | `merge.ts` | Module merging — what each step consumes, and what it produces. | MODULE_MERGE_RECIPES, MODULE_MAX_ANCESTRAL_STARS, MODULE_MERGE_CEILING_BY_DRAWN_RARITY, findModuleMergeRecipe (+4 more) |
-| `substats.ts` | Module substats: | MODULE_SUBSTAT_BASE_RARITIES, MODULE_SUBSTAT_CANONICAL_DATA, MODULE_SUBSTATS_MISSING_FROM_CHART, findModuleSubstatDefinition |
+| `substats.ts` | Module substats: | MODULE_SUBSTAT_BASE_RARITIES, MODULE_SUBSTAT_CANONICAL_DATA, MODULE_SUBSTATS_MISSING_FROM_CHART, findModuleSubstatDefinition (+1 more) |
 | `templates.ts` | The module templates: | MODULE_MAX_COPIES, UNIQUE_MODULE_TEMPLATES, RARE_MODULE_TEMPLATES, COMMON_MODULE_TEMPLATES (+4 more) |
 | `types.ts` | The types `data/modules/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | ModuleCalcType, ModuleCostRoundingMode, ModuleCostRow, ResolvedModuleEffect (+12 more) |
 

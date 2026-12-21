@@ -59,7 +59,7 @@ export function survivalHealthAfterCappedHeal(health: number, maxHealth: number,
  * @unit packages
  */
 export function survivalExpectedPackagesForWave(state: SurvivalState, wave: number, packageChance: number): number {
-  const afterBoss = state.packageAfterBoss && survivalIsBossWave(state.tier, wave) ? 1 : 0
+  const afterBoss = state.packageAfterBoss && survivalIsBossWave(state.tier, wave, state.tournament?.league) ? 1 : 0
   return Math.min(1, Math.max(0, packageChance)) + afterBoss
 }
 
@@ -72,7 +72,7 @@ export function survivalExpectedPackagesForWave(state: SurvivalState, wave: numb
 export function survivalProjectileDamageForWave(state: SurvivalState, wave: number, healthSkips = 0): number {
   const w = Math.max(1, Math.floor(wave))
   const level = Math.max(1, w - Math.max(0, Math.floor(healthSkips)))
-  const health = survivalEnemyBaseAtLevel(state.tier, level).hp
+  const health = survivalEnemyBaseAtLevel(state.tier, level, state.tournament?.league).hp
   const s = survivalSpawnCountsForWave(state, w)
   const m = ENEMY_MULT_BY_TYPE_TABLE
   const healthUnits = s.basic * m.Basic.hp + s.fast * m.Fast.hp + s.tank * m.Tank.hp + s.ranged * m.Ranged.hp

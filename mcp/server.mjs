@@ -3872,6 +3872,151 @@ export const TOOLS = {
     },
   },
 
+  tournament_wave_plan: {
+    checksOwnArguments: true,
+    description:
+      'What workshop and lab levels an account needs to reach a wave in a tournament league, such as wave '
+      + '1000 in Platinum. Fits the wave survival model to the account\'s own tournament runs, then searches for a '
+      + 'cheap mix that reaches the wave, with nearer waves on the way. Each list has its coins, research '
+      + 'days and the wave it reaches under other fits the runs allow. A good-value list, not a proven cheapest '
+      + 'one: quote the held-out error with it. Give `snapshotsDir` when stored readings of the account exist. '
+      + 'Takes up to a minute.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        path: { type: 'string', description: SAVE_PATH_DESCRIPTION },
+        wave: { type: 'number', description: 'The wave to reach, 20 to 5000' },
+        league: { type: 'string', enum: ['Gold', 'Platinum', 'Champion', 'Legend', 'Mythic', 'Silver', 'Copper'], description: 'The league to plan for. The account\'s current league when left out' },
+        nearerWaves: { type: 'array', items: { type: 'number' }, description: 'Waves to plan for on the way, at most 4. Two between today\'s best and `wave` when left out; [] for none' },
+        chance: { type: 'number', description: 'How often a run should reach the wave, 0.05 to 0.95 (default 0.5, the median run)' },
+        conditions: { type: 'array', items: { type: 'string' }, description: 'The battle conditions to plan against, by the game\'s names, such as "Enemy Attack Speed". Left out, every simulated run draws its own' },
+        pastConditions: { type: 'object', description: 'Conditions of past tournaments, by the UTC day each opened: { "2026-12-19": ["More Enemies"] }. The save does not hold them; naming them sharpens the fit' },
+        snapshotsDir: {
+          anyOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' } }],
+          description: 'A folder of earlier readings of the same account, one JSON file each, or a list of such folders. They hold older tournaments and the levels each was played with',
+        },
+        coinsPerDay: { type: 'number', description: 'Daily coin income to price days with. Forecast from the farm runs when left out' },
+        labSlots: { type: 'number', description: 'Labs that research at once, 1 to 5 (default 5)' },
+      },
+      required: ['wave'],
+    },
+    run: async (input = {}) => {
+      const refused = unreadArguments('tournament_wave_plan', input)
+      if (refused) return refused
+      const wave = Number(input.wave)
+      if (!Number.isInteger(wave) || wave < 20 || wave > 5000) return { error: `wave must be a whole wave from 20 to 5000, got ${JSON.stringify(input.wave)}.` }
+      const chance = input.chance === undefined ? 0.5 : Number(input.chance)
+      if (!(chance >= 0.05 && chance <= 0.95)) return { error: 'chance is a share from 0.05 to 0.95.' }
+      const labSlots = input.labSlots === undefined ? 5 : Number(input.labSlots)
+      if (!Number.isInteger(labSlots) || labSlots < 1 || labSlots > 5) return { error: 'labSlots is a whole number from 1 to 5.' }
+      if (input.coinsPerDay !== undefined && !(Number(input.coinsPerDay) > 0)) return { error: 'coinsPerDay must be more than 0.' }
+      if (input.nearerWaves !== undefined && (!Array.isArray(input.nearerWaves) || input.nearerWaves.length > 4
+        || input.nearerWaves.some(near => !Number.isInteger(near) || near < 20 || near >= wave))) {
+        return { error: `nearerWaves is a list of at most 4 whole waves from 20 up to ${wave - 1}.` }
+      }
+      /* Refused by name: a condition the game does not have would plan as no condition at all. */
+      const known = Object.keys(sdk.data.TOURNAMENT_CONDITION_LEVELS)
+      const past = input.pastConditions ?? {}
+      if (typeof past !== 'object' || Array.isArray(past) || Object.values(past).some(list => !Array.isArray(list))) {
+        return { error: 'pastConditions maps a day such as "2026-12-19" to a list of condition names.' }
+      }
+      if (input.conditions !== undefined && !Array.isArray(input.conditions)) return { error: 'conditions is a list of condition names.' }
+      const unknown = [...(input.conditions ?? []), ...Object.values(past).flat()].filter(name => !known.includes(name))
+      if (unknown.length > 0) return { error: `not a tournament battle condition: ${[...new Set(unknown)].map(name => JSON.stringify(name)).join(', ')}.`, conditions: known }
+
+      const loaded = await readSaveOrExplain(input.path)
+      if (loaded.error) return loaded
+      const { parsedRoot, savePath } = loaded
+      const league = input.league ?? sdk.save.readTournamentsFromSaveRoot(parsedRoot)?.league
+      if (!sdk.data.isTournamentLeague(league)) return { error: 'the save does not name a tournament league: give `league`.', path: savePath }
+
+      const warnings = []
+      let snapshots
+      if (input.snapshotsDir !== undefined) {
+        const given = snapshotFolders(input.snapshotsDir)
+        if (given.error) return given
+        /* Recent readings, not state changes only: the one taken right after a tournament holds the levels it gained. */
+        const read = sdk.node.readSurvivalSnapshotDirectory(given.folders, { keep: 'recent', limit: 150 })
+        if (read.snapshots.length === 0) {
+          return { error: `no usable readings in ${given.folders.join(', ')}`, ...(read.warnings.length > 0 ? { warnings: read.warnings.slice(0, WARNINGS_SHOWN) } : {}) }
+        }
+        snapshots = read.snapshots
+        warnings.push(...read.warnings)
+      }
+
+      let plan
+      try {
+        const best = Math.max(0, ...sdk.save.listTournamentRuns(parsedRoot, snapshots)
+          .filter(run => sdk.save.tournamentLeagueForTier(run.tier) === league).map(run => run.wave))
+        const between = [1, 2].map(part => Math.round((best + (wave - best) * part / 3) / 50) * 50)
+          .filter(near => near > best && near < wave)
+        plan = sdk.save.planTournamentWaveFromSave({
+          save: parsedRoot,
+          snapshots,
+          league,
+          targetWaves: [...(input.nearerWaves ?? (best > 0 ? between : [])), wave],
+          chance,
+          labSlots,
+          conditions: input.conditions,
+          conditionsByDay: past,
+          coinsPerDay: input.coinsPerDay === undefined ? undefined : Number(input.coinsPerDay),
+        })
+      }
+      catch (error) {
+        return { error: `the tournament plan could not be run: ${reasonOf(error)}` }
+      }
+      if (!plan) {
+        return {
+          error: 'nothing to plan from: it takes workshop levels, a finished tournament run past wave 100 that recorded damage taken, and farm runs to price days with (or `coinsPerDay`).',
+          path: savePath,
+        }
+      }
+      const { fit, secondOpinion } = plan
+      warnings.push(...plan.warnings)
+      const bought = purchases => purchases.map(({ name, kind, fromLevel, toLevel, coins, labDays }) => ({ name, kind, fromLevel, toLevel, coins, labDays }))
+      return {
+        path: savePath,
+        league,
+        chance,
+        conditions: input.conditions ?? null,
+        today: plan.today,
+        plans: plan.steps.map(({ purchases, ...step }, index) => {
+          const other = secondOpinion?.steps[index]
+          return {
+            ...step,
+            purchases: bought(purchases),
+            secondOpinion: other
+              ? { reachable: other.reachable, coins: other.coins, labDays: other.labDays, days: other.days, purchases: bought(other.purchases) }
+              : null,
+          }
+        }),
+        coinsPerDay: plan.coinsPerDay,
+        excluded: plan.excluded,
+        fit: {
+          heldOutError: fit.heldOutError,
+          secondHeldOutError: fit.second?.heldOutError ?? null,
+          runsUsed: fit.runsUsed,
+          anchor: fit.anchor,
+          perRun: fit.perRun.slice(-10),
+          skipped: fit.skipped.slice(0, WARNINGS_SHOWN),
+        },
+        notes: [
+          'Fitted, not derived: how many hits enemies land is tuned to this account\'s own tournaments.',
+          fit.heldOutError == null
+            ? 'All the runs are of one tournament, so there is no held-out error: treat the lists as a direction only.'
+            : `Tournaments the fit had not seen were missed by ${(fit.heldOutError * 100).toFixed(1)}% on average.`,
+          ...(input.conditions ? [] : ['No conditions were named, so every simulated run drew its own. A tournament with hard ones ends sooner: name them to plan for it.']),
+          'medianRange is where the same list ends if damage counts less or more than the best fit has it. The runs allow both.',
+          ...(secondOpinion
+            ? ['secondOpinion plans the same wave with orbs, thorns and the Death Ray killing by shares of enemy health, from a fit of its own. The runs do not say which model is right: where the two costs are far apart, the cost is not known. secondMedian is where the first list ends under it.']
+            : []),
+          'days is coins over daily income plus research over the lab slots. Coins already on hand are not taken off.',
+        ],
+        ...(warnings.length > 0 ? { warnings: [...new Set(warnings)].slice(0, WARNINGS_SHOWN) } : {}),
+      }
+    },
+  },
+
   plan_spending: {
     checksOwnArguments: true,
     description:

@@ -6,10 +6,11 @@ Effective Paths inputs recovered from a save.
 
 | File | Purpose | Exports |
 |---|---|---|
+| `damage-inputs.ts` | Fills the eDamage model from an account: | EFFECTIVE_DAMAGE_LAB_SLUG_BY_KEY, buildEffectiveDamageInputs |
 | `economy-cards.ts` | The cards an economy config reads, as VALUES in the Effective Paths sheet's units, from a save. | economyCardsFromSave |
 | `from-save.ts` | A save file to Effective Paths planner inputs. | buildEffectiveEconomyInputsFromSave |
 | `index.ts` | Effective Paths inputs taken from a save, and the settings that shape a plan. | — |
 | `settings.ts` | Effective Paths — the settings a save can answer for. | readEffectivePathsSettingsFromSaveRoot |
-| `types.ts` | The types `save/effective-paths/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | EffectivePathsUnmappedCandidate, EffectivePathsUnfilledConfigInput, EffectivePathsSaveInputs, EffectivePathsSaveSettings |
+| `types.ts` | The types `save/effective-paths/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | EffectivePathsUnmappedCandidate, EffectivePathsUnfilledConfigInput, EffectivePathsSaveInputs, EffectivePathsSaveSettings (+3 more) |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)

@@ -66,5 +66,6 @@ describe('survival calculators', () => {
     expect(runCalculator('survival.simulateRun', { root: {} }).value).toBeNull()
     expect(runCalculator('survival.rankUpgrades', { root: {}, candidates: [] }).value).toBeNull()
     expect(runCalculator('survival.calibrateFromHistory', { root: {} }).value).toBeNull()
+    expect(runCalculator('survival.planTournamentWave', { root: {}, league: 'Gold', targetWaves: [700] }).value).toBeNull()
   })
 })

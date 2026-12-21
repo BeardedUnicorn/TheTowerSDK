@@ -14,7 +14,7 @@
 import { UNIQUE_MODULE_TEMPLATES } from '../../data/modules/templates'
 import { ABSOLUTE_MAX_MODULE_LEVEL, MODULE_RARITIES } from '../../data/modules/levels'
 import { MODULE_REROLL_COSTS_BY_LOCKED_SUBSTATS } from '../../data/modules/costs'
-import { MODULE_INVENTORY_CAP } from '../../data/modules/constants'
+import { MODULE_INVENTORY_CAP, MODULE_SUBSTAT_SLOT_LEVELS } from '../../data/modules/constants'
 import type { KnowledgeEdge, KnowledgeNode } from '../substrate/types'
 
 /**
@@ -212,7 +212,7 @@ const COMMUNITY_GUIDE = {
  * one, in a list where the other five are right. A source being good is not the
  * same as a source being right about a particular number.
  */
-export const SUB_MODULE_SLOT_LEVELS = [41, 101, 141, 161, 201, 241] as const
+export const SUB_MODULE_SLOT_LEVELS = MODULE_SUBSTAT_SLOT_LEVELS.filter(level => level > 0)
 
 /**
  * Everything stones buy on ONE module type's assist, itemised.

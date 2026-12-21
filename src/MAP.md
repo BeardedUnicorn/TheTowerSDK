@@ -76,6 +76,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/mechanics/resource-drops`](mechanics/resource-drops/MAP.md) | 20 | Coin and cell income: where it comes from and how it is simulated. |
 | [`src/mechanics/survival`](mechanics/survival/MAP.md) | 13 | How many waves the tower survives, and which upgrade adds more of them. |
 | [`src/mechanics/survival/kill-speed`](mechanics/survival/kill-speed/MAP.md) | 3 | How much of the tower's killing follows its Damage, and how much takes shares of enemy health. |
+| [`src/mechanics/survival/tournament`](mechanics/survival/tournament/MAP.md) | 6 | What a tournament changes in a survival run: conditions, the wave speed-up, and the fit to real tournaments. |
 | [`src/mechanics/uptime`](mechanics/uptime/MAP.md) | 6 | How long a thing is active, and how often it comes back. |
 | [`src/mechanics/uw-stones`](mechanics/uw-stones/MAP.md) | 4 | Where an ultimate weapon's stones go next: to a permanent weapon, or Golden Tower's duration against its combo. |
 | [`src/mechanics/vault`](mechanics/vault/MAP.md) | 5 | Source-qualified v29 Power Vault effect fractions, distinct from legacy identities and costs. |
@@ -96,7 +97,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/save/currencies`](save/currencies/MAP.md) | 3 | The currencies a player holds, and this cycle's earning and spending. |
 | [`src/save/current-run`](save/current-run/MAP.md) | 5 | Saved current-run upgrade arrays and position, distinct from purchased workshop. |
 | [`src/save/dissonance`](save/dissonance/MAP.md) | 3 | What a save says about dissonance. |
-| [`src/save/effective-paths`](save/effective-paths/MAP.md) | 5 | Effective Paths inputs recovered from a save. |
+| [`src/save/effective-paths`](save/effective-paths/MAP.md) | 6 | Effective Paths inputs recovered from a save. |
 | [`src/save/events`](save/events/MAP.md) | 5 | The events a player took part in, with medals and relics. |
 | [`src/save/export-info`](save/export-info/MAP.md) | 3 | What an official export says about itself, and whether it is newer than this SDK knows. |
 | [`src/save/farming-tier`](save/farming-tier/MAP.md) | 3 | Which tier an account earns the most coins an hour on, from the coin model and its own runs. |
@@ -117,7 +118,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/save/runs`](save/runs/MAP.md) | 3 | The fields a run records, and how their text normalises. |
 | [`src/save/runtime-controls`](save/runtime-controls/MAP.md) | 4 | Saved gameplay selections and ordered life-saving effect identities. |
 | [`src/save/series`](save/series/MAP.md) | 3 | A player's history as series: runs over time, tournaments over time, records by tier. |
-| [`src/save/survival`](save/survival/MAP.md) | 7 | The wave survival model from a save: the account's state, what its runs measured, and a fit of them. |
+| [`src/save/survival`](save/survival/MAP.md) | 11 | The wave survival model from a save: the account's state, what its runs measured, and a fit of them. |
 | [`src/save/themes`](save/themes/MAP.md) | 3 | What a save says about themes. |
 | [`src/save/tier-records`](save/tier-records/MAP.md) | 3 | A player's records per tier: waves, runs started, best coins and cells. |
 | [`src/save/tournaments`](save/tournaments/MAP.md) | 3 | The player's tournament league and past tournaments. |

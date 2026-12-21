@@ -146,6 +146,7 @@ const DIRECTORY_PURPOSE = {
   'src/mechanics/uptime': 'How long a thing is active, and how often it comes back.',
   'src/mechanics/uw-stones': 'Where an ultimate weapon\'s stones go next: to a permanent weapon, or Golden Tower\'s duration against its combo.',
   'src/mechanics/survival': 'How many waves the tower survives, and which upgrade adds more of them.',
+  'src/mechanics/survival/tournament': 'What a tournament changes in a survival run: conditions, the wave speed-up, and the fit to real tournaments.',
   'src/mechanics/guardians': 'Guardian damage and the chips that shape it.',
   'src/mechanics/perks': 'What a perk is worth.',
   'src/mechanics/planning': 'Deciding what to buy next, rather than what something does.',

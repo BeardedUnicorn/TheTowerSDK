@@ -173,6 +173,7 @@ export const CALCULATOR_ORACLE_LINKS: Readonly<Record<string, readonly string[]>
   'survival.calibrateFromHistory': ['recoveryPackage', 'health', 'defensePercent'],
   'survival.simulateRun': ['recoveryPackage', 'health', 'deathPrevention'],
   'survival.rankUpgrades': ['workshop', 'recoveryPackage', 'health'],
+  'survival.planTournamentWave': ['tournament', 'workshop', 'lab', 'health'],
   // --- coin planning --------------------------------------------------------
   'planning.forecastIncome': ['coinsBonusTotal', 'currency'],
   'planning.checkCoinModel': ['coinsBonusTotal'],

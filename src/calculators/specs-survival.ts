@@ -248,4 +248,48 @@ export const SURVIVAL_CALCULATORS: readonly CalculatorSpec[] = [
     produces: ['survival.ranking'],
     dependsOn: [],
   },
+  {
+    id: 'survival.planTournamentWave',
+    title: 'The workshop and lab levels a tournament wave takes',
+    entry: 'save',
+    module: `${SAVE}/survival/tournament-plan.ts`,
+    symbol: 'planTournamentWaveFromSave',
+    because:
+      'A ranking says which upgrade is best next, not what a wave takes. This fits the model to the '
+      + 'account\'s own tournaments, which have no perks and mostly skip waves, and searches the workshop and '
+      + 'labs for a cheap mix that reaches each wave. The search is greedy: a good-value list, not a proven '
+      + 'cheapest one.',
+    params: [
+      { name: 'root', kind: 'object', describes: 'the decoded save, or a stored snapshot; calc_run fills it from savePath' },
+      { name: 'league', kind: 'string', describes: 'the league, such as "Platinum"' },
+      { name: 'targetWaves', kind: 'object', describes: 'an array of waves to plan for, such as [700, 1000]' },
+      {
+        name: 'options',
+        kind: 'object',
+        optional: true,
+        describes: 'what to plan against',
+        fields: [
+          { name: 'chance', kind: 'number', describes: 'how often a run should reach the wave; 0.5 by default' },
+          { name: 'conditions', kind: 'object', describes: 'an array of battle condition names; drawn for every simulated run by default' },
+          { name: 'coinsPerDay', kind: 'number', describes: 'daily income; forecast from the farm runs by default' },
+          { name: 'labSlots', kind: 'number', describes: 'labs that research at once; 5 by default' },
+          { name: 'searchSeeds', kind: 'number', describes: 'seeded runs per candidate while searching; 32 by default' },
+          { name: 'checkSeeds', kind: 'number', describes: 'seeded runs a finished list is checked on; 200 by default' },
+        ],
+      },
+    ],
+    returns: {
+      kind: 'object',
+      nullable: true,
+      describes: '{ today, steps: [{ targetWave, reachable, purchases, coins, labDays, days, deathWave, medianRange, chance }], fit, excluded, warnings }, or null',
+    },
+    invariants: [
+      'a reachable step\'s chance is at least the one asked for, on seeds the search did not use',
+      'every upgrade is a candidate or named in excluded',
+      'null without a finished tournament run: nothing falls back to a placeholder curve',
+    ],
+    reads: ['save.workshop', 'save.labs', 'save.battleHistory'],
+    produces: ['survival.tournamentPlan'],
+    dependsOn: [],
+  },
 ]

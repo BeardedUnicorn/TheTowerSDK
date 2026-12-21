@@ -147,7 +147,9 @@ describe('what the link is for', () => {
     //
     // Now 116 of 165: which tier to farm, and how much of a weapon's window the Golden Bot covers
     // with Galaxy Compressor drifting it — both linked.
-    expect(curated).toHaveLength(165)
-    expect(linked).toBe(116)
+    //
+    // Now 117 of 166: the levels a tournament wave takes, linked to the tournament and what it buys.
+    expect(curated).toHaveLength(166)
+    expect(linked).toBe(117)
   })
 })
