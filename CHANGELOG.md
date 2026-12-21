@@ -1,5 +1,17 @@
 # Changelog
 
+## 6.2.0 (2026-12-21)
+
+
+### Bug Fixes
+
+* **effective-paths:** Ultimate Crit's mastery raises Chain Lightning only ([ec4ae00](https://github.com/BeardedUnicorn/TheTowerSDK/commit/ec4ae0081dee3f1af6e33b8ad7425b328831724a))
+
+
+### Features
+
+* **survival:** play out auto-picked perks, and count assist modules and dissonant boosts ([d13adf5](https://github.com/BeardedUnicorn/TheTowerSDK/commit/d13adf517b33da50d82a3deef204d843d3c9ebfc))
+
 ## 6.1.0 (2026-12-21)
 
 
