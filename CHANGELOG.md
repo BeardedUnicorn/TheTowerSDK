@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.1.0 (2026-12-21)
+
+
+### Features
+
+* **survival:** plan the workshop and lab levels a tournament wave takes ([c499a0b](https://github.com/BeardedUnicorn/TheTowerSDK/commit/c499a0b874b48f1a107f65c0e1e54c953cb0f4c8))
+
 ## 6.0.0 (2026-12-21)
 
 
