@@ -6,16 +6,17 @@ The wave survival model from a save: the account's state, what its runs measured
 
 | File | Purpose | Exports |
 |---|---|---|
+| `account-extras.ts` | The two things a battle adds to an account's Workshop stats: | PERK_INDEX_BY_ULTIMATE_WEAPON, dissonanceWavesFromRuns, survivalDissonantBoost, survivalPerkPlan |
 | `from-save.ts` | The survival model as a caller with a save meets it: | survivalReadingForRun, survivalNearestReadingForRun, calibrateSurvivalFromHistory, simulateSurvivalRunFromSave (+1 more) |
 | `history.ts` | What the stored runs measured. | survivalRunDate, readSurvivalRunFacts, listSurvivalRunFacts, measureSurvivalProfile |
 | `index.ts` | The wave survival model, from a save: | — |
 | `reading.ts` | Reduces an account to what the survival model reads, from either source that holds one: | isSurvivalSnapshot, readSurvivalAccountFromSnapshot, readSurvivalAccountFromSaveRoot, readSurvivalAccount |
-| `state.ts` | Builds the simulator's starting state from an account. | survivalRunsOnTier, survivalDefaultTier, buildSurvivalState, survivalReadingsMatch |
+| `state.ts` | Builds the simulator's starting state from an account. | survivalDamageStatsOnTier, survivalRunsOnTier, survivalDefaultTier, buildSurvivalState (+1 more) |
 | `stats.ts` | What the account's labs, cards, modules, relics, vault and enhancements make of its Workshop, for the survival model: | resolveSurvivalAccountStats |
 | `tournament-plan.ts` | "What do I need to reach wave 1000 in Platinum?", for the account in a save. | TOURNAMENT_PLAN_WORKSHOP_STATS, TOURNAMENT_PLAN_LABS, planTournamentWaveFromSave |
 | `tournament-reading.ts` | What a tournament needs from an account beyond the farming reading: | tournamentCardValue, readTournamentAccount, tournamentHealthMultiplier |
 | `tournament-split.ts` | A second reading of how a tower kills in a tournament: | tournamentKillSplit |
 | `tournament.ts` | The survival model for tournaments, from a save: | tournamentLeagueForTier, tournamentEffectiveDamage, tournamentRunStrength, buildTournamentSurvivalState (+4 more) |
-| `types.ts` | The types `save/survival/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | SurvivalCardReading, SurvivalAccountReading, SurvivalAccountStats, SurvivalRunFacts (+22 more) |
+| `types.ts` | The types `save/survival/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | SurvivalCardReading, SurvivalAccountReading, SurvivalDissonanceWaves, SurvivalAccountStats (+23 more) |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)

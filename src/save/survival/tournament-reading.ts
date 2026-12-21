@@ -130,7 +130,7 @@ export function readTournamentAccount(source: unknown): TournamentAccountReading
     level: Number(row.level) || 0,
     effects: Array.isArray(row.effects) ? row.effects.filter((effect): effect is number => typeof effect === 'number') : [],
   }))
-  if (worn.some(row => row.role !== 'primary')) warnings.push('an assist module is equipped: what it adds is left out')
+  if (worn.some(row => row.role !== 'primary')) warnings.push('an assist module is equipped: what it adds to damage is left out')
   /* The cards a tournament is played with, not the ones equipped when the reading was taken. */
   const allCards = read('readCardsFromSaveRoot')
   const played = cards && isObject(allCards)

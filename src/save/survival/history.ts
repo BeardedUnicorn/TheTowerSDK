@@ -100,6 +100,8 @@ export function readSurvivalRunFacts(
   kind: 'farming' | 'tournament' = 'farming',
 ): SurvivalRunFacts | null {
   if (readSaveBoolean(field(record, 'isTournament')) !== (kind === 'tournament')) return null
+  /* A Dissonant run plays with a whole category off, so it says nothing about any other. */
+  if (num(record, 'dissonanceType') > 0) return null
   const killedBy = readKilledByEnumIndex(field(record, 'killedBy'))
   if (killedBy != null && SAVE_FILE_KILLED_BY_APATHY_INDICES.has(killedBy)) return null
   const runDate = survivalRunDate(record)

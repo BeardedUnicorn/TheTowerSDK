@@ -26,6 +26,8 @@ export interface WorkshopScreenReaders {
       rarityLabel?: string | null
       mappedName?: string | null
       effects?: readonly number[]
+      assistMainEfficiencyLevel?: number | null
+      assistSubstatEfficiencyLevel?: number | null
     }[]
   } | null
   relics?: { relics?: readonly { index: number, unlocked: boolean, state?: string | null }[] } | null

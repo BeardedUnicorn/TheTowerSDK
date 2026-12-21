@@ -1389,6 +1389,11 @@ disambiguation:
       + 'exact silent-cap shape this repo produces most.',
       'The step cost depends only on the current percentage — +3 stones per point — never on the '
       + 'module, its rarity or its level.',
+      'THE ASSIST IS A SECOND MULTIPLIER: (1 + main bonus) x (1 + assist bonus x efficiency), game data v30.0.2. '
+      + 'The Primary Module Bonus lab raises the first bonus only. An efficiency is 1% plus 1% per stone level '
+      + 'and per lab level, so an unlocked slot starts at 1%.',
+      'AN ASSIST\'S WHOLE-NUMBER SUBSTATS ROUND DOWN after its efficiency: Bounce Shot Targets, Orbs, and the '
+      + 'quantities of Chain Lightning, Death Wave and Inner Land Mines. A +3 gives nothing at 33% and +1 at 34%.',
     ],
     assertions: [
       {

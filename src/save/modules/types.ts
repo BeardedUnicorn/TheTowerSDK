@@ -114,6 +114,9 @@ export interface ModulesSaveEquippedItem {
   assistSlotUniqueRarity: AssistUniqueEffectRarity | null
   /** Assist slot rung capped by this module's own coarse rarity; primary is null. */
   effectiveUniqueRarity: AssistUniqueEffectRarity | null
+  /** Stone levels of the assist slot's two efficiencies, as stored; null on a primary module. */
+  assistMainEfficiencyLevel: number | null
+  assistSubstatEfficiencyLevel: number | null
   slotKey: ModuleEquippedSlotKey
   role: 'primary' | 'assist'
   category: ModuleCategory

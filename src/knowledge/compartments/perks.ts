@@ -56,6 +56,8 @@ const CATALOG_PERKS = {
 
 const GAME_PERKS ={ origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' } as const
 
+const GAME_PERK_AUTO_PICK = { origin: 'code', ref: 'Game data v30.0.2, build 1330: how Auto Pick Perks settles an offer', verifiedAt: '2026-12-20' } as const
+
 /**
  * One run's Perks panel, read on screen, with the labs behind it from the tool export the game
  * wrote during that run. Every value it showed was reproduced by `computePerkBenefitUp`.
@@ -363,6 +365,29 @@ disambiguation:
     sources: [{ ...WIKI_PERKS, section: 'Waves Required' }, GAME_PERKS, GAME_PERKS_PANEL],
   },
   {
+    id: 'perk.autoPick',
+    label: 'Auto Pick Perks and its ranking',
+    kind: 'rule',
+    claimType: 'objective',
+    verification: 'verified_here',
+    summary:
+      'Auto Pick Perks takes the offered perk ranked highest. Only as many perks are ranked as the Auto Pick '
+      + 'Ranking lab has levels; when none of the offered perks is ranked, it takes the first option.',
+    traps: [
+      'THE SAVE\'S ORDER IS LONGER THAN THE RANKING. `autoPickOrder` lists every perk, but the game reads only the '
+      + 'first Auto Pick Ranking levels of it. At level 7 perks 8 and later are not ranked at all: reading the whole '
+      + 'list predicts a run that almost never takes the perks at its end, and real runs do.',
+      'The first option is the First Perk Choice on the offers that lab reaches, so an unranked first choice is '
+      + 'still taken there. A ranked perk beside it wins.',
+      'Perk 9, Defense Percent, is not offered once Defense % is 98 or more, and perk 11 not once every weapon is owned.',
+    ],
+    implementedBy: ['simulatePerkAutoPicks', 'readPerkChoicesFromSaveRoot'],
+    assertions: [
+      { subject: 'perk.autoPick', predicate: 'perksRankedPerLabLevel', value: 1, provenance: GAME_PERK_AUTO_PICK, verification: 'verified_here' as const },
+    ],
+    sources: [GAME_PERK_AUTO_PICK, { ...WIKI_PERKS, section: 'Perk Choice' }],
+  },
+  {
     id: 'perk.ultimateWeapon',
     label: 'Ultimate weapon perks',
     kind: 'entity',
@@ -632,6 +657,13 @@ export const PERK_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] =[
     to: 'perk',
     note: 'The arithmetic every perk goes through, and the five ways it is routed.',
     sources: [GAME_PERKS],
+  },
+{
+    from: 'perk.autoPick',
+    kind: 'memberOf',
+    to: 'perk',
+    note: 'How an offer is settled when the player is away: the ranking, then the first option.',
+    sources: [GAME_PERK_AUTO_PICK],
   },
 {
     from: 'perk.index',

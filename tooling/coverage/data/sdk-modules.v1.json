@@ -843,12 +843,14 @@
       "id": "sdk-module:effective-paths/edamage-compute",
       "surface": "sdk-module",
       "label": "effective-paths/edamage-compute",
-      "graphNodeIds": [],
-      "coverageStatus": "unmodeled",
+      "graphNodeIds": [
+        "oracle.weaponHit.ultimateCritMastery"
+      ],
+      "coverageStatus": "modeled",
       "sources": [
         "src/mechanics/effective-paths/edamage-compute.ts"
       ],
-      "reason": "No knowledge-oracle node names an export of this module. The oracle is anchored to game constants and catalog data (194 of its 336 implementedBy symbols live in the knowledge compartments themselves), so an unlinked module here is not evidence that the mechanic is undocumented — see tooling/coverage/oracle-links.ts."
+      "reason": "Linked to knowledge-oracle nodes via implementedBy."
     },
     {
       "id": "sdk-module:effective-paths/edamage-config",
@@ -1283,12 +1285,14 @@
       "id": "sdk-module:effective-paths/ultimate-weapons",
       "surface": "sdk-module",
       "label": "effective-paths/ultimate-weapons",
-      "graphNodeIds": [],
-      "coverageStatus": "unmodeled",
+      "graphNodeIds": [
+        "oracle.weaponHit.ultimateCritMastery"
+      ],
+      "coverageStatus": "modeled",
       "sources": [
         "src/mechanics/effective-paths/ultimate-weapons.ts"
       ],
-      "reason": "No knowledge-oracle node names an export of this module. The oracle is anchored to game constants and catalog data (194 of its 336 implementedBy symbols live in the knowledge compartments themselves), so an unlinked module here is not evidence that the mechanic is undocumented — see tooling/coverage/oracle-links.ts."
+      "reason": "Linked to knowledge-oracle nodes via implementedBy."
     },
     {
       "id": "sdk-module:effective-paths/uw-dps",
@@ -1931,6 +1935,19 @@
       "reason": "No knowledge-oracle node names an export of this module. The oracle is anchored to game constants and catalog data (194 of its 336 implementedBy symbols live in the knowledge compartments themselves), so an unlinked module here is not evidence that the mechanic is undocumented — see tooling/coverage/oracle-links.ts."
     },
     {
+      "id": "sdk-module:perks/auto-picks",
+      "surface": "sdk-module",
+      "label": "perks/auto-picks",
+      "graphNodeIds": [
+        "oracle.perk.autoPick"
+      ],
+      "coverageStatus": "modeled",
+      "sources": [
+        "src/mechanics/perks/auto-picks.ts"
+      ],
+      "reason": "Linked to knowledge-oracle nodes via implementedBy."
+    },
+    {
       "id": "sdk-module:perks/benefit",
       "surface": "sdk-module",
       "label": "perks/benefit",
@@ -1943,6 +1960,17 @@
         "src/mechanics/perks/benefit.ts"
       ],
       "reason": "Linked to knowledge-oracle nodes via implementedBy."
+    },
+    {
+      "id": "sdk-module:perks/survival-effects",
+      "surface": "sdk-module",
+      "label": "perks/survival-effects",
+      "graphNodeIds": [],
+      "coverageStatus": "unmodeled",
+      "sources": [
+        "src/mechanics/perks/survival-effects.ts"
+      ],
+      "reason": "No knowledge-oracle node names an export of this module. The oracle is anchored to game constants and catalog data (194 of its 336 implementedBy symbols live in the knowledge compartments themselves), so an unlinked module here is not evidence that the mechanic is undocumented — see tooling/coverage/oracle-links.ts."
     },
     {
       "id": "sdk-module:perks/types",

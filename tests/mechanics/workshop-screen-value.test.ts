@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-import { CARD_TEMPLATES, computeLabValueAtLevel, findToolLabBySlug, WORKSHOP_DATA } from '../../src/data'
+import { CARD_TEMPLATES, computeLabValueAtLevel, computeModuleStat, findModuleEffect, findToolLabBySlug, WORKSHOP_DATA } from '../../src/data'
 import { formatGameNumber } from '../../src/formatting'
 import {
   computeWorkshopScreenValue,
@@ -193,6 +193,35 @@ describe('sources the recorded account did not have', () => {
     })!
     expect(damage.unread).toEqual(['assist Cannon module'])
     expect(damage.value).toBe(value('Damage', 805))
+  })
+
+  it('multiply by an assist module\'s own bonus, at its efficiency', () => {
+    const assist = { ...cannon, substatEffectIds: [], role: 'assist', mainEfficiency: 0.3, substatEfficiency: 0.3 }
+    const bonus = computeModuleStat({ type: 'cannon', rarityLabel: cannon.rarityLabel, level: cannon.level }) - 1
+    const damage = computeWorkshopScreenValue({ ...account, modules: [...account.modules!, assist], stat: 'Damage', level: 805 })!
+    expect(damage.unread).toEqual([])
+    expect(damage.value / value('Damage', 805)).toBeCloseTo(1 + bonus * 0.3, 9)
+  })
+
+  it('add an assist module\'s substats at their efficiency, whole numbers rounded down', () => {
+    /* The wiki's example for a quantity of 3: 33% gives nothing, 34% gives one. */
+    const threeTargets = Array.from({ length: 600 }, (_, id) => id).find((id) => {
+      const effect = findModuleEffect(id)
+      return effect?.label === 'Bounce Shot Targets' && effect.benefitValue === 3
+    })!
+    const targets = (substatEfficiency: number) => value('Bounce Shot Targets', 3, {
+      modules: [{ ...cannon, substatEffectIds: [threeTargets], role: 'assist', mainEfficiency: 0.01, substatEfficiency }],
+    })
+    const alone = value('Bounce Shot Targets', 3, { modules: [] })
+    expect(targets(0.33)).toBe(alone)
+    expect(targets(0.34)).toBe(alone + 1)
+  })
+
+  it('multiply the main module\'s bonus by its Primary Module Bonus lab', () => {
+    const bonus = computeModuleStat({ type: 'cannon', rarityLabel: cannon.rarityLabel, level: cannon.level }) - 1
+    const labs = { ...account.labLevels, primary_module_bonus_cannon: 10 }
+    const plain = value('Damage', 805, { labLevels: { ...account.labLevels, primary_module_bonus_cannon: 0 } })
+    expect(value('Damage', 805, { labLevels: labs }) / plain).toBeCloseTo((1 + bonus * 1.1) / (1 + bonus), 9)
   })
 
   it('name a lab slider that was not given, and take the researched level', () => {

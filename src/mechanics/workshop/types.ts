@@ -181,8 +181,12 @@ export interface WorkshopScreenModule {
    * must be left out: `MODULE_SUBSTAT_SLOT_LEVELS` says which, and `buildWorkshopScreenInputs` applies it.
    */
   substatEffectIds: readonly number[]
-  /** An `assist` module is not applied, only named in `unread`: its effects count at its own efficiency. */
+  /** An `assist` module counts at its two efficiencies; without them it is not applied, only named in `unread`. */
   role?: string
+  /** An assist module's share of its main stat bonus: `assistEfficiency` for the slot's main effect. */
+  mainEfficiency?: number
+  /** An assist module's share of its substats: `assistEfficiency` for the slot's substats. */
+  substatEfficiency?: number
   /** The module's name, for the few whose unique effect changes a stat: `Being Annihilator`. */
   name?: string
 }

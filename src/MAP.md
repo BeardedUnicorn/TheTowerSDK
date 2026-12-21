@@ -70,7 +70,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/mechanics/guardians`](mechanics/guardians/MAP.md) | 4 | Guardian damage and the chips that shape it. |
 | [`src/mechanics/labs`](mechanics/labs/MAP.md) | 7 | Lab research: what a level costs and what it unlocks. |
 | [`src/mechanics/modules`](mechanics/modules/MAP.md) | 11 | Module effects, cluster grouping and upgrade paths. |
-| [`src/mechanics/perks`](mechanics/perks/MAP.md) | 4 | What a perk is worth. |
+| [`src/mechanics/perks`](mechanics/perks/MAP.md) | 6 | What a perk is worth. |
 | [`src/mechanics/planning`](mechanics/planning/MAP.md) | 10 | Deciding what to buy next, rather than what something does. |
 | [`src/mechanics/primitives`](mechanics/primitives/MAP.md) | 6 | The arithmetic and fixed values every other mechanic is built on. |
 | [`src/mechanics/resource-drops`](mechanics/resource-drops/MAP.md) | 20 | Coin and cell income: where it comes from and how it is simulated. |
@@ -118,7 +118,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/save/runs`](save/runs/MAP.md) | 3 | The fields a run records, and how their text normalises. |
 | [`src/save/runtime-controls`](save/runtime-controls/MAP.md) | 4 | Saved gameplay selections and ordered life-saving effect identities. |
 | [`src/save/series`](save/series/MAP.md) | 3 | A player's history as series: runs over time, tournaments over time, records by tier. |
-| [`src/save/survival`](save/survival/MAP.md) | 11 | The wave survival model from a save: the account's state, what its runs measured, and a fit of them. |
+| [`src/save/survival`](save/survival/MAP.md) | 12 | The wave survival model from a save: the account's state, what its runs measured, and a fit of them. |
 | [`src/save/themes`](save/themes/MAP.md) | 3 | What a save says about themes. |
 | [`src/save/tier-records`](save/tier-records/MAP.md) | 3 | A player's records per tier: waves, runs started, best coins and cells. |
 | [`src/save/tournaments`](save/tournaments/MAP.md) | 3 | The player's tournament league and past tournaments. |

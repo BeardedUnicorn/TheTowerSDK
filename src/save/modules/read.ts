@@ -271,6 +271,8 @@ export function readModulesFromSaveRoot(parsedRoot: unknown): ModulesSaveExtract
         slotKey,
         role: 'primary',
         assistUniqueEffectUpgradeLevel: null,assistSlotUniqueRarity:null,effectiveUniqueRarity:null,
+        assistMainEfficiencyLevel: null,
+        assistSubstatEfficiencyLevel: null,
         category,
         infoIndex: parsed.infoIndex,
         level,
@@ -330,6 +332,8 @@ export function readModulesFromSaveRoot(parsedRoot: unknown): ModulesSaveExtract
       equipped.push({
         slotKey,
         role: 'assist',
+        assistMainEfficiencyLevel: coerceSaveNumber(slot.mainEffectEfficiencyLevel) ?? null,
+        assistSubstatEfficiencyLevel: coerceSaveNumber(slot.substatEfficiencyLevel) ?? null,
         assistUniqueEffectUpgradeLevel: decodeAssistUniqueEffectLevel(slot.uniqueEffectEfficiencyLevel)?.upgradeLevel ?? null,
         assistSlotUniqueRarity: decodeAssistUniqueEffectLevel(slot.uniqueEffectEfficiencyLevel)?.slotRarity ?? null,
         effectiveUniqueRarity: resolveAssistUniqueEffectRarity(slot.uniqueEffectEfficiencyLevel,parsed.rarityLabel),

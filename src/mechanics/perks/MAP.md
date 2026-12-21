@@ -6,9 +6,11 @@ What a perk is worth.
 
 | File | Purpose | Exports |
 |---|---|---|
+| `auto-picks.ts` | Plays out which perks an AFK run picks, and on which waves: | PERK_BASE_OPTIONS, PERK_ULTIMATE_WEAPON_ROLL, PERK_TRADE_OFF_ROLL, simulatePerkAutoPicks |
 | `benefit.ts` | `Perks.PerkBenefitUp` and `PerkBenefitDown`, as the game computes them. | PERK_LAB_RESEARCH_INDEX, PERK_INDICES_WITHOUT_LAB_SCALING, PERK_INDICES_RETURNING_COMPLEMENT, PERK_INDEX_WITH_HALF_LAB (+5 more) |
 | `index.ts` | What a perk is worth. | — |
-| `types.ts` | The types `mechanics/perks/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | PerkBenefitInput, PerkWaveScheduleInput, PerkWaveScheduleEntry, PerkWaveSchedule |
+| `survival-effects.ts` | What the perks held do to a tower's survival: | NO_PERK_SURVIVAL, perkSurvivalEffects, perkSurvivalEffectsAtWave |
+| `types.ts` | The types `mechanics/perks/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | PerkBenefitInput, PerkWaveScheduleInput, PerkWaveScheduleEntry, PerkWaveSchedule (+3 more) |
 | `wave-schedule.ts` | The wave each perk falls due in a run, so a player can tell when the 20th or 40th perk arrives and what a Perk Wave Requirement pick buys. | PERK_WAVE_REQUIREMENT_INDEX, perkWaveInterval, perkWavesDue |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)

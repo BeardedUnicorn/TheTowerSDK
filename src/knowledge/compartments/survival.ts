@@ -304,6 +304,17 @@ export const SURVIVAL_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       + 'enemy\'s health, so they kill a wave-4000 enemy as fast as a wave-400 one, and they dealt 70% to 99% '
       + 'of the damage in the Tier 7 farming runs checked. `survivalKillSpeed` splits the two from what a run '
       + 'recorded; a state with `effectiveDamage` alone has enemies outlive the tower far too soon.',
+      'PERKS ARE PLAYED OUT, NOT AVERAGED. Without `state.perks` a run has none. `buildSurvivalState` fills it '
+      + 'from the save\'s auto-pick order, bans and first choice; a player who picks by hand gets other perks. '
+      + 'Over 10 later farming runs of one Tier 7 account, perks and boosts took the mean error from 12.7% to 9.5%.',
+      'A PERK\'S DAMAGE IS LEFT OUT ON PURPOSE. Perks 1, 40 and 43 change the tower\'s Damage from the pick on '
+      + '(game data v30.0.2), but the kill speed the runs measured already holds them. Adding them left the '
+      + 'mean error on the same 10 runs at 9.2% against 9.5%, inside the spread between seeds, and taking the '
+      + 'typical perks out of the measurement first made it 10.7%. That account\'s damage was 70% to 99% shares '
+      + 'of enemy health, which Damage does not move; a build that kills by Damage has not been checked.',
+      'THE DISSONANT BOOST IS THE TIER\'S OWN. A run without Defense raises max health and one without Attack '
+      + 'raises Damage on the tier it was played on; other tiers get only the echo. A stored snapshot keeps no '
+      + 'boost waves, so they are read from its Dissonant runs, and one older than its run list is missed.',
       'A recovery package is rolled once per wave at Package Chance; the Package After Boss lab adds '
       + 'one after each boss wave. Treating Package Chance as a rate per second overstates healing.',
       'Lifesteal heals from tower projectiles only — bounce and multishot included, orbs not — and '
