@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.4.0 (2026-12-21)
+
+
+### Features
+
+* **survival:** fit the tournament planner to runs recorded wave by wave ([6008a3f](https://github.com/BeardedUnicorn/TheTowerSDK/commit/6008a3f35b55a171d607321f93870276709b1feb))
+
 ## 6.3.0 (2026-12-21)
 
 
