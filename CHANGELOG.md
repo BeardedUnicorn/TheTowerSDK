@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.4.1 (2026-12-21)
+
+
+### Bug Fixes
+
+* **survival:** stop predicting later farming runs too low ([72e1cad](https://github.com/BeardedUnicorn/TheTowerSDK/commit/72e1cad39646a0ed5baf43d12fe6445c36108c34))
+
 ## 6.4.0 (2026-12-21)
 
 
