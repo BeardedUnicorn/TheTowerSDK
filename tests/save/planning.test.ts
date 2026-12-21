@@ -240,6 +240,46 @@ describe('the coin model\'s inputs from an export', () => {
   })
 
   /*
+   * Wiki "Modules": slots open at levels 41, 101, 141, 161, 201 and 241, and a module uses its slot's
+   * level up to its rarity's cap: Epic 60, Legendary 100, Ancestral 200. Effect 169 is Coins / Kill
+   * Bonus +0.3x, and 281 is Golden Tower - Bonus +1x.
+   */
+  describe('counts a module sub-effect only once its slot is open', () => {
+    const worn = (effect: number, slot: number, row: Record<string, unknown>) => {
+      const effects = Array.from({ length: 8 }, (_, index) => index === slot - 1 ? effect : 0)
+      return readCoinModuleBonusesFromSnapshot({
+        ...snapshot, readers: { readModulesFromSaveRoot: { equipped: [{ role: 'primary', effects, ...row }] } },
+      })
+    }
+    const coins = (slot: number, row: Record<string, unknown>) => worn(169, slot, row).coinsKillBonus
+
+    it('leaves out a slot the level has not opened', () => {
+      expect([40, 41].map(level => coins(3, { level, rarityLabel: 'Ancestral' }))).toEqual([0, 0.3])
+      expect([100, 101].map(level => coins(4, { level, rarityLabel: 'Ancestral' }))).toEqual([0, 0.3])
+      expect([240, 241].map(level => coins(8, { level, rarityLabel: 'Ancestral 5' }))).toEqual([0, 0.3])
+      expect([40, 41].map(level => worn(281, 3, { level, rarityLabel: 'Epic' }).goldenTowerBonus)).toEqual([0, 1])
+      expect(coins(2, { level: 1, rarityLabel: 'Epic' })).toBe(0.3)
+    })
+
+    it('leaves out a slot past the cap of the rarity, however high the slot level', () => {
+      expect(coins(3, { level: 300, rarityLabel: 'Epic' })).toBe(0.3)
+      expect(coins(4, { level: 300, rarityLabel: 'Epic' })).toBe(0)
+      expect(coins(4, { level: 300, rarityLabel: 'Legendary' })).toBe(0)
+      expect(coins(4, { level: 300, rarityLabel: 'Legendary +' })).toBe(0.3)
+      expect(coins(7, { level: 300, rarityLabel: 'Ancestral' })).toBe(0)
+    })
+
+    it('holds a row without a level or rarity only to what it does say', () => {
+      for (const level of [undefined, null, 0]) {
+        expect(coins(8, { level })).toBe(0.3)
+        expect(coins(3, { level, rarityLabel: 'Epic' })).toBe(0.3)
+        expect(coins(4, { level, rarityLabel: 'Epic' })).toBe(0)
+      }
+      expect([140, 141].map(level => coins(5, { level, rarityLabel: null }))).toEqual([0, 0.3])
+    })
+  })
+
+  /*
    * By hand for the run to wave 2,230, of 219,819 enemies: 30,153 destroyed inside Golden Tower
    * (13.7%), 34,892 inside Spotlight (15.9%), 19,007 tagged by Death Wave (8.6%), 3,530 inside
    * the Golden Bot (1.6%); and 234.8M of 2,511.5M kill coins from Critical Coin (9.3%).
