@@ -3,7 +3,7 @@
   "build": 1330,
   "dataVersion": 37,
   "checkedAt": "2026-12-17",
-  "note": "The maximum level of every lab in game data v30.0.2 (build 1330), by research index (the index a save uses). levelMax is the game's stored cap with no modifier. Per-level cost and research time are not here: the game computes them per lab at run time.",
+  "note": "The maximum level of every lab in game data v30.0.2 (build 1330), by research index (the index a save uses). levelMax is the game's stored cap with no modifier. Per-level cost, research time and benefit are in lab-ladders.json.",
   "labCount": 257,
   "labs": [
     {
