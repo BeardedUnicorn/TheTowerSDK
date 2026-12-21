@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.2.1 (2026-12-21)
+
+
+### Bug Fixes
+
+* **planning:** count a module's coin substats only when their slot is open ([a47afa5](https://github.com/BeardedUnicorn/TheTowerSDK/commit/a47afa562324f3a14129cc5b85383095552992a0))
+* **workshop:** count a module's slot level only up to its rarity cap ([fd61ca4](https://github.com/BeardedUnicorn/TheTowerSDK/commit/fd61ca4886587df87f5cd170fba2ee8d18d94a94))
+
 ## 6.2.0 (2026-12-21)
 
 
