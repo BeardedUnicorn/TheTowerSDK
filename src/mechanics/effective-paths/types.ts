@@ -1152,8 +1152,13 @@ export interface UltimateWeaponDamageInput {
   damageBoost: number
   /** Super Tower's ultimate weapon share — see the note below. */
   superTowerUltimateMastery: number
-  /** The Ultimate Crit card. */
+  /** The Ultimate Crit card, on every weapon but Chain Lightning when that has its own. */
   ultimateCritCard: number
+  /**
+   * The Ultimate Crit card on Chain Lightning, the one weapon its mastery reaches. Left out, Chain
+   * Lightning takes `ultimateCritCard` like the rest, which is the sheet's reading.
+   */
+  chainLightningCritCard?: number
 }
 
 // from workbook.ts

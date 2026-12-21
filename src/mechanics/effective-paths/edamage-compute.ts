@@ -897,15 +897,20 @@ export function computeEffectiveDamage(
 
   /**
    * The Ultimate Crit card, which is the *only* place the mastery appears —
-   * it raises the share of the crit factor ultimate weapons receive.
+   * it raises the share of the crit factor Chain Lightning receives. The other
+   * weapons roll the card's own chance, unless the sheet's reading is asked for.
    */
-  const ultimateCritCard = shadow.frozenUltimateCritCard ?? ultimateCritCardMultiplier({
+  const critCard = (hasMastery: boolean): number => ultimateCritCardMultiplier({
     hasCard: config.cardsEquipped && card('Ultimate Crit').active,
     cardChanceFraction: card('Ultimate Crit').value,
-    hasMastery: card('Ultimate Crit Mastery').active,
+    hasMastery,
     masteryLabLevel: lab.ultimateCritMastery + levels.coin.ultimateCritMastery,
     criticalFactor: critInput.criticalFactor,
   })
+  const masteryOwned = card('Ultimate Crit Mastery').active
+  const chainLightningCritCard = shadow.frozenChainLightningCritCard ?? critCard(masteryOwned)
+  const ultimateCritCard = shadow.frozenUltimateCritCard
+    ?? critCard(masteryOwned && config.ultimateCritMasteryOnEveryWeapon === true)
 
   /** `EO5`. */
   const ultimateWeapons = ultimateWeaponTotalDamage({
@@ -945,6 +950,7 @@ export function computeEffectiveDamage(
       * vaultResponse * coreModule * ultimateDisco,
     superTowerUltimateMastery: superTowerUltimate,
     ultimateCritCard,
+    chainLightningCritCard,
   })
 
   // --- The slow, EP5 through ER5 ----------------------------------------
@@ -985,6 +991,7 @@ export function computeEffectiveDamage(
     effectiveDamage,
     columns: {
       UltimateCritCardMultiplier: ultimateCritCard,
+      ChainLightningCritCardMultiplier: chainLightningCritCard,
       AmplifyBotCoverage: amplify.coverage,
       AmplifyBotEchoHits: amplify.echoHits,
       AmplifyBotDamageBonus: amplify.bonus,

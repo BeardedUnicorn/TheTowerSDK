@@ -382,6 +382,8 @@ export function configFromSheet(source: SheetCells = cells as SheetCells): Effec
     spotlightQuantity: cell('AY8'),
     ultimateWeaponDamageRelicPct: cell('BL39'),
     ultimateWeaponDamageVaultPct: workshopVaultFraction(source, 39),
+    // The sheet's reading, where the game's mastery reaches Chain Lightning alone.
+    ultimateCritMasteryOnEveryWeapon: true,
     shockwave: {
       sizeWorkshopLevel: cell('BG23'),
       sizeLabLevel: cell('BC23'),

@@ -115,9 +115,11 @@ export const WEAPON_HIT_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     traps: [
       'THE MASTERY\'S TEXT AND THE WIKI SAY "ultimate weapon crit chance", but only Chain Lightning\'s '
       + 'roll reads it in game data v30.0.2. The Effective Paths sheet gives it to every weapon, so '
-      + 'its stone value there is too high for a build that leans on another weapon.',
+      + 'its value there is too high for a build that leans on another weapon. `computeEffectiveDamage` '
+      + 'follows the game, and does not offer the mastery\'s lab without Chain Lightning; '
+      + '`ultimateCritMasteryOnEveryWeapon` gives the sheet\'s figure.',
     ],
-    implementedBy: ['WEAPON_HIT_BONUSES'],
+    implementedBy: ['WEAPON_HIT_BONUSES', 'computeEffectiveDamage', 'ultimateWeaponTotalDamage'],
     assertions: [
       { subject: 'weaponHit.ultimateCritMastery', predicate: 'reaches', value: 'Chain Lightning', provenance: GAME_HITS },
     ],

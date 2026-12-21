@@ -413,6 +413,12 @@ export interface EffectiveDamageConfig {
   ultimateWeaponDamageVaultPct: number
 
   /**
+   * Give Ultimate Crit's mastery to every ultimate weapon, as the sheet does. Left out, it raises
+   * Chain Lightning alone, which is what the game does (data v30.0.2).
+   */
+  ultimateCritMasteryOnEveryWeapon?: boolean
+
+  /**
    * The shockwave, which spreads the Cannon module's bonus — `EPD_SHOCKWAVE_DAMAGE`.
    *
    * Its size and frequency come from two different workshop rows, and both the

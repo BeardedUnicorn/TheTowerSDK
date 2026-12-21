@@ -215,6 +215,7 @@ describe('every exposed control changes the answer', () => {
     expect(booleans.sort()).toEqual([
       'cardsEquipped', 'chronoFieldEnabled', 'hasRendArmour', 'hideNonUnlockedLabs',
       'lightSpeedShots', 'perksEquipped', 'shockMultiplierUnlocked', 'showLabsOnCoinPath',
+      'ultimateCritMasteryOnEveryWeapon',
     ])
   })
 

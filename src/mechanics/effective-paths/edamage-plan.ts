@@ -251,9 +251,11 @@ const LAB_PREREQUISITES: Readonly<Record<string, (config: EffectiveDamageConfig)
    * neighbour.
    */
   'Super Tower Bonus': config => card(config, 'Super Tower'),
-  // `NOT($AY$55)` — row alone, no master. Plus the Attack Disso blanket.
+  // `NOT($AY$55)` — row alone, no master. Plus the Attack Disso blanket. The weapon is the game's
+  // condition, not the sheet's: the mastery raises Chain Lightning's crit chance and nothing else.
   'Ultimate Crit Mastery': config =>
-    Boolean(config.cards['Ultimate Crit Mastery']?.active),
+    Boolean(config.cards['Ultimate Crit Mastery']?.active)
+    && (config.ultimateCritMasteryOnEveryWeapon === true || Boolean(config.ultimateWeapons['Chain Lightning']?.unlocked)),
 }
 
 /**
@@ -970,6 +972,9 @@ export function planEffectiveDamagePath(
   const stoneStartUltimateCrit = variant === 'stone'
     ? startColumns.UltimateCritCardMultiplier
     : undefined
+  const stoneStartChainLightningCrit = variant === 'stone'
+    ? startColumns.ChainLightningCritCardMultiplier
+    : undefined
 
   /**
    * What every candidate scored on the FIRST step.
@@ -1012,6 +1017,7 @@ export function planEffectiveDamagePath(
         return computeEffectiveDamage(config, next, {
           ...pathShadow, projectFundingBaseline, spotlightMissilesPrimarySubstatOnly: true,
           frozenUltimateCritCard: stoneStartUltimateCrit,
+          frozenChainLightningCritCard: stoneStartChainLightningCrit,
         }).effectiveDamage
       }
       /*

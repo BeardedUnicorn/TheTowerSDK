@@ -262,6 +262,10 @@ export function ultimateWeaponHeatUp(
  * boost × ((DW + SM + CL + PS + ILM) × SL × STmastery + SLM) × critCard × STmastery
  * ```
  *
+ * One departure: `chainLightningCritCard` gives CL a crit card of its own. The card's mastery raises
+ * the crit chance of Chain Lightning only (game data v30.0.2, `facts/v30.0.2/weapon-damage.json`),
+ * where the sheet's `critCard` carries it to every weapon.
+ *
  * Two things about that shape are deliberate and easy to "tidy" into being
  * wrong. Spotlight's own damage is added *after* the Spotlight bonus, because
  * a weapon does not light itself. And `superTowerUltimateMastery` genuinely
@@ -278,9 +282,16 @@ export function ultimateWeaponTotalDamage(input: UltimateWeaponDamageInput): num
     + input.chainLightning
     + input.poisonSwamp
     + input.innerLandMines
-
-  return input.damageBoost
+  const total = input.damageBoost
     * (lit * input.spotlightBonus * input.superTowerUltimateMastery + input.spotlightDamage)
     * input.ultimateCritCard
+    * input.superTowerUltimateMastery
+
+  /* What Chain Lightning's own crit card adds to the share it has of that total. */
+  const extraCrit = (input.chainLightningCritCard ?? input.ultimateCritCard) - input.ultimateCritCard
+  if (extraCrit === 0) return total
+  return total + input.damageBoost
+    * input.chainLightning * input.spotlightBonus * input.superTowerUltimateMastery
+    * extraCrit
     * input.superTowerUltimateMastery
 }

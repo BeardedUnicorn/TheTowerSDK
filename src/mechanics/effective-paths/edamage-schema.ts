@@ -166,6 +166,7 @@ export const effectiveDamageConfigSchema = z.object({
   spotlightQuantity: finite,
   ultimateWeaponDamageRelicPct: finite,
   ultimateWeaponDamageVaultPct: finite,
+  ultimateCritMasteryOnEveryWeapon: z.boolean().optional(),
 
   shockwave: z.object({
     sizeWorkshopLevel: level,

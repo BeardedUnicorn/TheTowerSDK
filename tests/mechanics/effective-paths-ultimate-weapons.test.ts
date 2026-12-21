@@ -226,6 +226,17 @@ describe('EP_UW_TOTAL_DAMAGE', () => {
     expect(ultimateWeaponTotalDamage({ ...base, spotlightDamage: 0 })).toBe(200)
   })
 
+  it('gives Chain Lightning alone a crit card of its own', () => {
+    const base = {
+      deathWave: 10, chainLightning: 40, smartMissiles: 10, poisonSwamp: 10, innerLandMines: 10, spotlightDamage: 20,
+      spotlightBonus: 2, damageBoost: 3, superTowerUltimateMastery: 1.5, ultimateCritCard: 2,
+    }
+    const alone = ultimateWeaponTotalDamage({ ...base, chainLightningCritCard: 2 })
+    expect(alone).toBe(ultimateWeaponTotalDamage(base))
+    /* boost x CL x Spotlight x Super Tower squared, times the extra crit. */
+    expect(ultimateWeaponTotalDamage({ ...base, chainLightningCritCard: 5 }) - alone).toBeCloseTo(3 * 40 * 2 * 1.5 ** 2 * 3, 9)
+  })
+
   it('applies the Super Tower share twice, as the sheet does', () => {
     // Once inside the bracket and once outside, so it is squared for every
     // weapon except Spotlight. Deliberate, and pinned so nobody tidies it.

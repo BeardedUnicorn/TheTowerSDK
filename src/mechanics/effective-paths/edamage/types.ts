@@ -100,6 +100,8 @@ export interface EffectiveDamageShadow {
   spotlightMissilesPrimarySubstatOnly?: boolean
   /** The path-start Ultimate Crit factor, where a candidate reads the absolute row 5. */
   frozenUltimateCritCard?: number
+  /** The same for Chain Lightning, whose factor holds the card's mastery. */
+  frozenChainLightningCritCard?: number
   /** `eDamage Keys!CU5` drops the assist substat — see the use site. */
   maxRendPrimarySubstatOnly?: boolean
 
