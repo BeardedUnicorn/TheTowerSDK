@@ -119,6 +119,19 @@ describe('the economy config built from a save', () => {
     expect(breakdown.effectiveEconomy).toBeGreaterThan(0)
   })
 
+  it('counts a Generator slot past the cap of its module\'s rarity as the cap, primary and assist', () => {
+    const { config, levels } = buildEffectiveEconomyInputsFromSave(saveWithAnEconomy())
+    const generator = (primary: number, assist: number) => computeEffectiveEconomy(
+      { ...config, generator: { ...config.generator, primaryRarity: 'Mythic', hasAssist: true, assistRarity: 'Epic' } },
+      { ...levels, time: { ...levels.time, primaryModuleGenerator: primary, assistModuleGenerator: assist } },
+    ).columns.CV5!
+    // Wiki "Modules", Max Level: Mythic 140, Epic 60.
+    expect(generator(140, 60)).toBeGreaterThan(generator(139, 60))
+    expect(generator(140, 60)).toBeGreaterThan(generator(140, 59))
+    expect(generator(300, 60)).toBe(generator(140, 60))
+    expect(generator(140, 300)).toBe(generator(140, 60))
+  })
+
   it('plans steps that are worth something', () => {
     const { config, levels } = buildEffectiveEconomyInputsFromSave(saveWithAnEconomy())
     const plan = planEffectiveEconomyPath({ config, levels, variant: 'time', steps: 5 })

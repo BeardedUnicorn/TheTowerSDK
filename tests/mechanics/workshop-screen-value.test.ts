@@ -240,3 +240,32 @@ describe('sources the recorded account did not have', () => {
     expect(given.value - without.value).toBeCloseTo(2.1, 9)
   })
 })
+
+/*
+ * Wiki "Modules": levels belong to the slot, and the equipped module uses the slot's level up to the
+ * maximum of its rarity ("Level Capped by Rarity"). The caps are that page's Max Level row.
+ */
+describe('a slot levelled past the cap of its module\'s rarity', () => {
+  const caps = [['Rare', 30], ['Epic', 60], ['Legendary +', 120], ['Ancestral', 200], ['Ancestral 2', 240]] as const
+  const health = (...modules: Partial<WorkshopScreenModule>[]) => computeWorkshopScreenValue({
+    stat: 'Health', level: 3700, modules: modules.map(module => ({ category: 'Armor', role: 'primary', rarityLabel: 'Epic', level: 1, substatEffectIds: [], ...module })),
+  })!.value
+
+  it.each(caps)('gives a primary %s module no more than level %i does', (rarityLabel, cap) => {
+    expect(health({ rarityLabel, level: cap })).toBeGreaterThan(health({ rarityLabel, level: cap - 1 }))
+    expect(health({ rarityLabel, level: cap + 1 })).toBe(health({ rarityLabel, level: cap }))
+    expect(health({ rarityLabel, level: 300 })).toBe(health({ rarityLabel, level: cap }))
+  })
+
+  it.each(caps)('gives an assist %s module no more than level %i does, whatever the primary', (rarityLabel, cap) => {
+    const primary = { rarityLabel: 'Ancestral 5', level: 300 }
+    const assisted = (level: number) => health(primary, { role: 'assist', rarityLabel, level, mainEfficiency: 0.5, substatEfficiency: 0.5 })
+    expect(assisted(cap)).toBeGreaterThan(assisted(cap - 1))
+    expect(assisted(cap + 1)).toBe(assisted(cap))
+    expect(assisted(300)).toBe(assisted(cap))
+  })
+
+  it('keeps every level of an Ancestral 5 module', () => {
+    expect(health({ rarityLabel: 'Ancestral 5', level: 300 })).toBeGreaterThan(health({ rarityLabel: 'Ancestral 5', level: 299 }))
+  })
+})

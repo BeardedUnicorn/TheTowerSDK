@@ -20,6 +20,7 @@
  */
 import {
   CARD_TEMPLATES,
+  clampLevelToRarity,
   computeLabValueAtLevel,
   computeModuleStat,
   findModuleEffect,
@@ -67,7 +68,8 @@ const tableValueAt = (stat: string, level: number): number | null => {
  * The main stat multiplier the modules of one kind give together (game data v30.0.2).
  *
  * The primary module's bonus grows 1% a level of its Primary Module Bonus lab. An assist module is a
- * second multiplier: its own bonus at its slot's efficiency, which that lab does not reach.
+ * second multiplier: its own bonus at its slot's efficiency, which that lab does not reach. Both use
+ * their slot's level only up to the cap of their own rarity.
  *
  * @unit multiplier
  */
@@ -78,7 +80,7 @@ export function moduleMainMultiplier(
   primaryLabLevel: number,
 ): number {
   const own = (module: WorkshopScreenModule | undefined) =>
-    (module ? computeModuleStat({ type, rarityLabel: module.rarityLabel, level: module.level }) : 1)
+    (module ? computeModuleStat({ type, rarityLabel: module.rarityLabel, level: clampLevelToRarity(module.level, module.rarityLabel) }) : 1)
   return moduleBonus({
     primaryBonus: own(primary),
     primaryLabLevel,

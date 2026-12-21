@@ -54,6 +54,20 @@ describe('the Workshop screen\'s inputs, from the save readers', () => {
     for (const module of inputs?.modules ?? []) expect(module.substatEffectIds).toHaveLength(4)
   })
 
+  it.each([['Epic', 3], ['Legendary', 3], ['Legendary +', 4], ['Mythic +', 5], ['Ancestral', 6], ['Ancestral 5', 8]])(
+    'opens no slot past the level cap of a %s module: %i at slot level 300',
+    (rarityLabel, open) => {
+      const effects = [1, 2, 3, 4, 5, 6, 7, 8]
+      const at = (level: number) => buildWorkshopScreenInputs({
+        ...screenReaders,
+        modules: { equipped: ['primary', 'assist'].map(role => ({ category: 'Cannon', role, rarityLabel, level, effects })) } as never,
+      })?.modules.map(module => module.substatEffectIds)
+      expect(at(300)).toEqual([effects.slice(0, open), effects.slice(0, open)])
+      /* Level 41 opens the third slot whatever the rarity. */
+      expect(at(40)).toEqual([[1, 2], [1, 2]])
+    },
+  )
+
   it('takes a mastery at its lab\'s level, and only once it is bought', () => {
     const mastered = buildWorkshopScreenInputs({
       ...screenReaders,

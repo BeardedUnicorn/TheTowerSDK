@@ -42,7 +42,7 @@ export interface CoinsCardState {
 export interface GeneratorModuleState {
   /** Rarity as `computeModuleStat` reads it: `Legendary`, `Mythic +`, `Ancestral 2`. */
   rarityLabel: string
-  /** The slot level the module uses. */
+  /** The slot's level. The module uses it up to the cap of its rarity. */
   level: number
   /** Primary Module Bonus - Generator research level, 0 to 30. */
   primaryLabLevel: number

@@ -174,6 +174,7 @@ export interface WorkshopScreenModule {
   category: string
   /** The rarity label `computeModuleStat` takes: `Legendary +`, `Mythic`, `Ancestral 3`. */
   rarityLabel: string
+  /** The slot's level. A slot past the cap of the module's rarity counts as that cap ("Level Capped by Rarity"). */
   level: number
   /**
    * The effect ids of the substats the module HAS IN EFFECT — the ones its screen lists. A save's

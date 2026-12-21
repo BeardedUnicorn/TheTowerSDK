@@ -168,6 +168,16 @@ describe('computeTotalCoinBonus refuses what the game cannot hold', () => {
   })
 })
 
+describe('a Generator slot levelled past the cap of its module\'s rarity', () => {
+  /* Wiki "Modules", Max Level: Epic 60, Mythic + 160. */
+  it.each([['Epic', 60], ['Mythic +', 160]])('pays an %s module at level %i', (rarityLabel, cap) => {
+    const { input } = readTotalCoinBonusFromSaveRoot(root, panels[0].tier)!
+    const modules = (level: number) => computeTotalCoinBonus({ ...input, generator: { rarityLabel, level, primaryLabLevel: 0 } }).modules
+    expect(modules(cap)).toBeGreaterThan(modules(cap - 1))
+    expect(modules(300)).toBe(modules(cap))
+  })
+})
+
 describe('the tier', () => {
   it('defaults to the tier the save has selected', () => {
     const shown = panels.find(panel => panel.tier === currentTier)!.battleTab
