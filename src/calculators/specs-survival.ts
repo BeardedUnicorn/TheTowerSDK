@@ -138,10 +138,10 @@ export const SURVIVAL_CALCULATORS: readonly CalculatorSpec[] = [
           { name: 'cashPolicies', kind: 'object', describes: '{ targetLevels, byWave } by battleDate, for active runs' },
           { name: 'minWave', kind: 'number', unit: 'waves', describes: 'leave out shorter runs; 100 by default' },
           { name: 'maxRuns', kind: 'number', describes: 'use at most this many of the most recent runs' },
-          { name: 'seeds', kind: 'number', describes: 'seeded runs per real run while fitting; 24 by default' },
+          { name: 'seeds', kind: 'number', describes: 'seeded runs per real run while fitting; 12 by default' },
           { name: 'baseSeed', kind: 'number', describes: 'first seed; 1 by default' },
           { name: 'subSteps', kind: 'number', describes: 'sub-steps per wave; 10 by default' },
-          { name: 'passes', kind: 'number', describes: 'search passes; 3 by default, 0 to predict from `start` without fitting' },
+          { name: 'passes', kind: 'number', describes: 'halvings of the search step; 3 by default, 0 to predict from `start` without fitting' },
           { name: 'start', kind: 'object', describes: 'the calibration to start from' },
           { name: 'skipLeaveOneOut', kind: 'boolean', describes: 'skip the hold-out refits' },
         ],
@@ -237,7 +237,7 @@ export const SURVIVAL_CALCULATORS: readonly CalculatorSpec[] = [
     returns: {
       kind: 'object',
       nullable: true,
-      describes: '{ baseline, ranked: [{ stat, fromLevel, toLevel, coins, medianWavesGained, wavesPerBillionCoins, deathWave }], assumptions, tier, warnings }, or null',
+      describes: '{ baseline, ranked: [{ stat, fromLevel, toLevel, coins, meanWavesGained, wavesGainedError, medianWavesGained, wavesPerBillionCoins, deathWave }], assumptions, tier, warnings }, or null',
     },
     invariants: [
       'ranked is sorted by wavesPerBillionCoins, highest first, unpriced last',

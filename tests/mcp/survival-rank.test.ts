@@ -91,8 +91,8 @@ describe('survival_rank', () => {
     expect(health.fromLevel).toBe(300)
     expect(health.toLevel).toBe(400)
     expect(health.coins).toBe(computeWorkshopUpgradePrice('Health', 300, 100)?.coins)
-    expect(health.medianWavesGained).toBeGreaterThan(0)
-    expect(health.wavesPerBillionCoins).toBeCloseTo(health.medianWavesGained / (health.coins / 1e9), 6)
+    expect(health.meanWavesGained).toBeGreaterThan(0)
+    expect(health.wavesPerBillionCoins).toBeCloseTo(health.meanWavesGained / (health.coins / 1e9), 6)
   }, 60_000)
 
   it('says how far to trust the ranking, and that runs were taken as AFK', async () => {

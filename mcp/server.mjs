@@ -3747,7 +3747,7 @@ export const TOOLS = {
     description:
       'Which workshop upgrade adds the most waves per coin, for the account in a save. Fits the '
       + 'wave survival model to the save\'s own recent runs, simulates the account with each '
-      + 'candidate bought, and ranks them by median waves gained per billion coins, priced as the '
+      + 'candidate bought, and ranks them by mean waves gained per billion coins, priced as the '
       + 'Workshop screen prices them. The fit is returned beside the ranking with its leave-one-out '
       + 'error: read the ranking by it. Give `snapshotsDir` when stored readings of the account '
       + 'exist, so each run is fitted with the state it was played with. Takes about half a minute.',
@@ -3836,7 +3836,6 @@ export const TOOLS = {
           tier: input.tier,
           maxRuns: Math.max(1, sampleSize(input.fitRuns, 6, 12)),
           seeds: Math.max(1, sampleSize(input.fitSeeds, 8, 24)),
-          passes: 2,
         })
         if (!fit) return { error: 'this save has no workshop levels to simulate from.', path: savePath }
         if (fit.runsUsed === 0) {

@@ -525,10 +525,12 @@ export const OUTPUT_SCHEMAS = {
       fromLevel: num,
       toLevel: num,
       coins: maybeNum,
+      meanWavesGained: num,
+      wavesGainedError: num,
       medianWavesGained: num,
       wavesPerBillionCoins: maybeNum,
       deathWave: obj({ p10: num, median: num, p90: num }),
-    }, ['stat', 'fromLevel', 'toLevel', 'medianWavesGained'])), 'Best waves per coin first.'),
+    }, ['stat', 'fromLevel', 'toLevel', 'meanWavesGained'])), 'Best waves per coin first, by the mean gain; wavesGainedError is its standard error.'),
     fit: said(obj({
       leaveOneOutError: maybeNum,
       runsUsed: num,

@@ -167,6 +167,7 @@ export function calibrateSurvivalFromHistory(options: SurvivalHistoryOptions): S
   if (!options.runModes && !options.unlabelledRuns) warnings.push('run records do not say AFK or active: every run is fitted as AFK')
 
   const targets: SurvivalRunTarget[] = []
+  let healthUnknown = false
   const skipped: SurvivalSkippedRun[] = []
   for (const run of runs) {
     const mode = options.runModes?.[run.runDate] ?? options.unlabelledRuns ?? 'afk'
@@ -193,6 +194,7 @@ export function calibrateSurvivalFromHistory(options: SurvivalHistoryOptions): S
     /* Account rates from the runs around this one, never from itself where there are others: a run must not predict itself. */
     const others = nearestRuns(run, runs)
     const built = buildSurvivalState(reading, tier, { measureFrom: others.length > 0 ? others : [run] })
+    if (!reading.stats) healthUnknown = true
     targets.push({
       runDate: run.runDate,
       wave: run.wave,
@@ -215,7 +217,7 @@ export function calibrateSurvivalFromHistory(options: SurvivalHistoryOptions): S
     })
   }
 
-  const fit = fitSurvivalCalibration(targets, options)
+  const fit = fitSurvivalCalibration(targets, { fitHealthScale: healthUnknown, ...options })
   return { ...fit, tier, runsUsed: targets.length, skipped, warnings }
 }
 

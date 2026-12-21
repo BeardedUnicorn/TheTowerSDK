@@ -302,8 +302,13 @@ export const SURVIVAL_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       + 'wave, hits per enemy rose with the 0.55 to 0.7 power of enemy health over the tower\'s own damage; their end '
       + 'waves alone had been fitted with about 1.1. Pass `recordings` where there are any. The split kill speed '
       + '(`second`) keeps its own steepness: with the measured one it predicted unseen tournaments worse.',
-      'FITTED, NOT DERIVED. Hits landed per enemy and the max-health scale are tuned to run history; '
-      + 'with a handful of runs they are loosely pinned. Quote the leave-one-out error beside any prediction.',
+      'FITTED, NOT DERIVED. Two numbers are tuned to run history: hits landed per enemy and how steeply they '
+      + 'rise. Quote the leave-one-out error beside any prediction. Do not free a curve per enemy class: with '
+      + 'seven numbers 22 runs fitted no better, and predictions moved three times as much with the seed. '
+      + 'Runs of one unchanged account end about 7% apart, so no fit gets closer than that.',
+      'COMPARE UPGRADES RUN BY RUN, NOT BY MEDIANS. On the same dice, 300 Health levels added 34 waves on average '
+      + 'and 12 to the median, whose difference also scattered 2 to 3 times as much. `rankSurvivalUpgrades` '
+      + 'ranks by `meanWavesGained`, with its standard error beside it.',
       'KILL SPEED IS NOT DAMAGE IN AN ORB BUILD. Orbs, thorns, electrons and Black Hole take shares of an '
       + 'enemy\'s health, so they kill a wave-4000 enemy as fast as a wave-400 one, and they dealt 70% to 99% '
       + 'of the damage in the Tier 7 farming runs checked. `survivalKillSpeed` splits the two from what a run '

@@ -1580,6 +1580,7 @@ import {
   survivalProjectileDamageForWave,
 } from '../mechanics/survival/healing'
 import {
+  survivalCalibrationAt,
   survivalHitsPerEnemy,
   survivalMeleeHeatUpFactor,
   survivalRatioAtWave,
@@ -17694,6 +17695,26 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     dependsOn: [],
   },
   {
+    id: 'mechanics.survivalCalibrationAt',
+    title: 'survivalCalibrationAt',
+    entry: 'mechanics',
+    module: 'src/mechanics/survival/hit-curves.ts',
+    symbol: 'survivalCalibrationAt',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'logHits', kind: 'number', describes: 'number' },
+      { name: 'exponent', kind: 'number', describes: 'number' },
+      { name: 'referenceRatio', kind: 'number', describes: 'number' },
+      { name: 'referenceWave', kind: 'number', describes: 'number' },
+    ],
+    returns: { kind: 'object', describes: 'SurvivalCalibration' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.survivalCalibrationAt'],
+    dependsOn: [],
+  },
+  {
     id: 'mechanics.survivalReferenceRatio',
     title: 'survivalReferenceRatio',
     entry: 'mechanics',
@@ -32598,6 +32619,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'mechanics.survivalProjectileDamageForWave': a => survivalProjectileDamageForWave(a.state as never, a.wave as never, a.healthSkips as never),
   'mechanics.survivalRatioAtWave': a => survivalRatioAtWave(a.state as never, a.wave as never, a.healthSkips as never, a.healthMultiple as never),
   'mechanics.survivalStateForCalibration': a => survivalStateForCalibration(a.state as never, a.calibration as never),
+  'mechanics.survivalCalibrationAt': a => survivalCalibrationAt(a.logHits as never, a.exponent as never, a.referenceRatio as never, a.referenceWave as never),
   'mechanics.survivalReferenceRatio': a => survivalReferenceRatio(a.state as never, a.calibration as never),
   'mechanics.survivalHitsPerEnemy': a => survivalHitsPerEnemy(a.curve as never, a.ratio as never, a.referenceRatio as never),
   'mechanics.survivalMeleeHeatUpFactor': a => survivalMeleeHeatUpFactor(a.hits as never),

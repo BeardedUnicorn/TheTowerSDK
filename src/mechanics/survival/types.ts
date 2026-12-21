@@ -56,10 +56,7 @@ export interface SurvivalBonuses {
   packageChanceAdd: number
   /** Multiplies workshop Lifesteal. */
   lifestealMultiplier: number
-  /**
-   * Share of a hit still taken after the layers that sit outside Defense % — Flame Bot, Chrono
-   * Field, the trade-off perk. 1 means none of them.
-   */
+  /** Share of a hit still taken after Flame Bot, Chrono Field and the trade-off perk, which sit outside Defense %. */
   otherDamageTakenMultiplier: number
 }
 
@@ -157,10 +154,7 @@ export interface SurvivalState {
   effectiveDamage: number
   /** Multiplies `effectiveDamage` each wave, for in-run attack upgrades. 1 is no growth. */
   effectiveDamageGrowthPerWave: number
-  /**
-   * The part that takes shares of enemy health — orbs above all — on the scale of `effectiveDamage`
-   * over enemy health. 0, the default, is a tower that only deals damage. `survivalKillSpeed` gives both.
-   */
+  /** The part that takes shares of enemy health, on the scale of `effectiveDamage` over enemy health. 0 by default. */
   healthShareKillRate?: number
   /** Share of kills made by tower projectiles, the only damage lifesteal reads. */
   projectileKillShare: number
@@ -423,15 +417,17 @@ export interface SurvivalRunTarget {
 }
 
 export interface SurvivalFitOptions {
-  /** Seeds per run while fitting. Defaults to 24. */
+  /** Seeds per run while fitting. Defaults to 12. */
   seeds?: number
   baseSeed?: number
   /** Sub-steps per wave while fitting. Defaults to 10. */
   subSteps?: number
-  /** Search passes over the parameters. Defaults to 3; 0 predicts from `start` without searching. */
+  /** Halvings of the search's step. Defaults to 3; 0 predicts from `start` without searching. */
   passes?: number
   /** Where the search starts. Defaults to the shipped default calibration. */
   start?: SurvivalCalibration
+  /** Fit a scale on max health too, for states whose Health multiplier is not known. Off by default. */
+  fitHealthScale?: boolean
   /** Skip the leave-one-out pass, which refits once per run. */
   skipLeaveOneOut?: boolean
 }
@@ -484,9 +480,12 @@ export interface SurvivalRankedUpgrade {
   toLevel: number
   /** Coins, with the tab discount, or `null` when the workshop table cannot price it. */
   coins: number | null
+  /** Waves the upgrade adds on average, each run against the same dice without it, and that average's standard error. */
+  meanWavesGained: number
+  wavesGainedError: number
   /** Median death wave with the upgrade bought, less the median without it. */
   medianWavesGained: number
-  /** `medianWavesGained` per 1e9 coins, or `null` when unpriced or free. */
+  /** `meanWavesGained` per 1e9 coins, or `null` when unpriced or free. */
   wavesPerBillionCoins: number | null
   deathWave: SurvivalPercentiles
 }

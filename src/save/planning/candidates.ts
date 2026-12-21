@@ -260,14 +260,14 @@ export function listSurvivalSpendCandidates(options: SpendRankOptions, current: 
   for (const row of rank.ranked) {
     const name = `${row.stat} ${row.fromLevel} → ${row.toLevel}`
     const price = priceWorkshopLevelsForAccount({ stat: row.stat, fromLevel: row.fromLevel, toLevel: row.toLevel, labLevels })
-    const deeper = coinsAt(wave + row.medianWavesGained)
+    const deeper = coinsAt(wave + row.meanWavesGained)
     if (!price || base == null || deeper == null || !(base > 0) || !(wave > 0)) {
       notRanked.push({ candidate: name, reason: 'its price or the coins at the deeper wave could not be worked out' })
       continue
     }
     const ratio = deeper / base
     const high = Math.max(0, ratio - 1) * coinsPerDay
-    const low = Math.max(0, ratio / ((wave + row.medianWavesGained) / wave) - 1) * coinsPerDay
+    const low = Math.max(0, ratio / ((wave + row.meanWavesGained) / wave) - 1) * coinsPerDay
     candidates.push({
       candidate: name,
       kind: 'workshop',
@@ -275,7 +275,7 @@ export function listSurvivalSpendCandidates(options: SpendRankOptions, current: 
       gainPerDay: { low, likely: (low + high) / 2, high },
       permanent: false,
       confidence: error,
-      model: `wave survival (+${Math.round(row.medianWavesGained)} waves from ${Math.round(wave)})`,
+      model: `wave survival (+${Math.round(row.meanWavesGained)} waves from ${Math.round(wave)})`,
     })
   }
   if (error != null) warnings.push(`the survival fit misses a held-out run's wave by ${(error * 100).toFixed(0)}% on average: a gain smaller than that is within the noise`)
