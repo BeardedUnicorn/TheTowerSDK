@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.3.0 (2026-12-21)
+
+
+### Features
+
+* **sdk:** add mission rewards, auto-pick, weapon reach and small damage rules ([ab0a9e3](https://github.com/BeardedUnicorn/TheTowerSDK/commit/ab0a9e39f45c235bc3901b6e8984bda5997013df))
+* **survival:** plan assist Cannon labs, and hold Cannon modules to their rarity ([41b8893](https://github.com/BeardedUnicorn/TheTowerSDK/commit/41b88932563fd961237efae8688c3867e485e11d))
+
 ## 6.2.1 (2026-12-21)
 
 
