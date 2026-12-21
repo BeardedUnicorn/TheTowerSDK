@@ -10,6 +10,7 @@ import {
   readSurvivalRunFacts,
   readTournamentAccount,
   simulateTournamentRunFromSave,
+  tournamentEffectiveDamage,
   tournamentHealthMultiplier,
   tournamentKillSplit,
   tournamentLeagueForTier,
@@ -114,6 +115,21 @@ describe('tournament state', () => {
     const at = (health: number) =>
       buildTournamentSurvivalState({ ...account, labLevels: { ...account.labLevels, health } }, 'Platinum').state.bonuses.healthMultiplier
     expect(at(48) / at(38)).toBeCloseTo((1 + 0.03 * 48) / (1 + 0.03 * 38), 10)
+  })
+
+  it('counts an assist Cannon module in the tower\'s damage, and says what it leaves out', () => {
+    const slot = { category: 'Cannon', role: 'assist', rarityLabel: 'Ancestral', level: 101, effects: [18], mappedName: null }
+    const read = (levels: object) => readTournamentAccount(snapshot({ readers: { readModulesFromSaveRoot: { equipped: [{ ...slot, ...levels }] } } }))!
+    const none = tournamentEffectiveDamage(readTournamentAccount(snapshot())!, null)
+    const at = (stones: number) => read({ assistMainEfficiencyLevel: stones, assistSubstatEfficiencyLevel: 0 })
+    expect(tournamentEffectiveDamage(at(0), null)).toBeGreaterThan(none)
+    expect(tournamentEffectiveDamage(at(30), null)).toBeGreaterThan(tournamentEffectiveDamage(at(0), null))
+    expect(at(0).warnings.join()).toContain('its unique effect is left out')
+    expect(at(0).warnings.join()).not.toContain('not recorded')
+    /* A reading stored before those levels were kept, or one that holds only one of them. */
+    expect(tournamentEffectiveDamage(read({}), null)).toBe(none)
+    expect(read({}).warnings.join()).toContain('efficiencies are not recorded')
+    expect(read({ assistMainEfficiencyLevel: 5 }).warnings.join()).toContain('efficiencies are not recorded')
   })
 
   it('carries the saves of the card preset and names what it leaves out', () => {

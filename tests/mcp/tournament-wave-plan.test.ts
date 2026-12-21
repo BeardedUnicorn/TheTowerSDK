@@ -68,6 +68,7 @@ describe('tournament_wave_plan', () => {
     expect(typeof answer.fit.heldOutError).toBe('number')
     expect(answer.fit.anchor).toMatchObject({ league: 'Gold', runs: 1 })
     expect(answer.excluded.map((row: Answer) => row.name)).toContain('Perk labs')
+    expect(answer.excluded).toContainEqual({ name: 'Assist Module Bonus - Cannon lab', reason: 'no assist Cannon module is equipped' })
     expect(answer.notes.join(' ')).toContain('No conditions were named')
   /* Fits and plans three waves; beside the rest of `pnpm verify` it has passed the default five seconds. */
   }, 60_000)

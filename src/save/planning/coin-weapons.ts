@@ -15,7 +15,7 @@
 import { BOT_UPGRADES_DATA } from '../../data/bots/data'
 import { bossWaveIntervalForTier } from '../../data/enemies/data'
 import { findModuleEffect } from '../../data/modules/effect-resolver'
-import { ABSOLUTE_MAX_MODULE_LEVEL, clampLevelToRarity } from '../../data/modules/levels'
+import { ABSOLUTE_MAX_MODULE_LEVEL } from '../../data/modules/levels'
 import { moduleOpenSubstatSlots } from '../../data/modules/substats'
 import type { ResourceDropsCoinUwLevels } from '../../mechanics/resource-drops/types'
 import type { UptimeCoreState } from '../../mechanics/uptime/types'
@@ -112,7 +112,7 @@ function openModuleEffects(module: Record<string, unknown>): unknown[] {
   if (!Array.isArray(module.effects)) return []
   const recorded = typeof module.level === 'number' && module.level > 0 ? module.level : ABSOLUTE_MAX_MODULE_LEVEL
   const rarity = typeof module.rarityLabel === 'string' ? module.rarityLabel : null
-  return module.effects.slice(0, moduleOpenSubstatSlots(clampLevelToRarity(recorded, rarity)))
+  return module.effects.slice(0, moduleOpenSubstatSlots(recorded, rarity))
 }
 
 /**

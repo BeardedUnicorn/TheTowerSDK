@@ -46,7 +46,7 @@ export const TOURNAMENT_PLAN_LABS: readonly string[] = [
   'health', 'defense', 'death_wave_health', 'recovery_package_amount', 'recovery_package_max', 'recovery_package_chance',
   'battle_condition_reduction',
   ...Object.values(EFFECTIVE_DAMAGE_LAB_SLUG_BY_KEY).filter(slug =>
-    !['range', 'shock_multiplier', 'max_rend_armor_multiplier', 'super_tower_bonus'].includes(slug) && !/^(primary|assist)_module/.test(slug)),
+    !['range', 'shock_multiplier', 'max_rend_armor_multiplier', 'super_tower_bonus'].includes(slug) && !slug.startsWith('primary_module')),
 ]
 
 /* Upgrades that matter in a tournament and that this plan cannot weigh. */
@@ -55,6 +55,7 @@ const NOT_WEIGHED: readonly TournamentPlanExclusion[] = [
   { name: 'Health Regen, Defense Absolute', reason: 'not resolved from the save, and too small to show in the runs' },
   { name: 'Ultimate weapons, bots, guardian', reason: 'their damage is not in the kill speed' },
   { name: 'Cards, modules, relics, enhancements, vault', reason: 'held as they are: the plan buys workshop and lab levels' },
+  { name: 'Assist Module labs for Armor, Generator and Core', reason: 'only the Cannon ones are weighed: the others stay at their level' },
   { name: 'Perk labs', reason: 'a tournament has no perks' },
   { name: 'Range lab', reason: 'the player sets how much of it is used, so more research changes nothing by itself' },
   { name: 'Enemy Level Skip labs', reason: 'not read into the survival state' },
@@ -98,11 +99,13 @@ function listCandidates(account: TournamentAccountReading, bests: Record<number,
     labSpeedLabLevel: labLevels.labs_speed ?? 0,
     labSpeedRelicPct: account.relicBonuses.LabSpeed ?? 0,
   }
+  const assisted = account.modules.some(module => module.category === 'Cannon' && module.role === 'assist')
   for (const slug of TOURNAMENT_PLAN_LABS) {
     const key = CATALOG_SLUG[slug] ?? slug
     const name = labCatalogName(key) ?? slug
     const fromLevel = labLevels[slug] ?? 0
     const maxLevel = labMaxCatalogLevel(key)
+    if (slug.startsWith('assist_module') && !assisted) { excluded.push({ name: `${name} lab`, reason: 'no assist Cannon module is equipped' }); continue }
     if (maxLevel <= fromLevel) { excluded.push({ name: `${name} lab`, reason: maxLevel > 0 ? `level ${fromLevel} is the last` : 'the lab catalog has no levels for it' }); continue }
     if (fromLevel === 0 && !isLabUnlockedByTierPersonalBests(name, bests)) { excluded.push({ name: `${name} lab`, reason: 'not unlocked yet' }); continue }
     candidates.push({

@@ -6,8 +6,9 @@ import { describe, expect, it } from 'vitest'
 import { moduleOpenSubstatSlots } from '../../src/data/modules/substats'
 import { computeEffectiveDamage } from '../../src/mechanics/effective-paths/edamage-compute'
 import { checkEffectiveDamageInputs } from '../../src/mechanics/effective-paths/edamage-schema'
+import { computeWorkshopScreenValue } from '../../src/mechanics/workshop/screen-value'
 import { buildEffectiveDamageInputs } from '../../src/save/effective-paths'
-import type { DamageAccountReading } from '../../src/save/effective-paths'
+import type { DamageAccountReading, DamageModuleReading } from '../../src/save/effective-paths'
 
 const ACCOUNT: DamageAccountReading = {
   workshopLevels: {
@@ -53,7 +54,9 @@ describe('buildEffectiveDamageInputs', () => {
   })
 
   it('counts only the substats whose slot the module has opened', () => {
-    expect([1, 40, 41, 100, 101, 241].map(moduleOpenSubstatSlots)).toEqual([2, 2, 3, 3, 4, 8])
+    expect([1, 40, 41, 100, 101, 241].map(level => moduleOpenSubstatSlots(level))).toEqual([2, 2, 3, 3, 4, 8])
+    /* A rarity holds its slot to its cap: Epic to level 60, Common to its first substat. */
+    expect(['Ancestral 5', 'Epic', 'Common', null].map(rarity => moduleOpenSubstatSlots(300, rarity))).toEqual([8, 3, 1, 8])
     const { substats } = buildEffectiveDamageInputs(ACCOUNT).config
     /* Slots 4 to 6 hold Critical Chance and Critical Factor rolls that do nothing at level 100. */
     expect(substats['Attack Speed'].primary).toBe(0.7)
@@ -98,5 +101,62 @@ describe('buildEffectiveDamageInputs', () => {
       expect(checkEffectiveDamageInputs(config, levels).issues).toEqual([])
       expect(unfilledConfig.length).toBeGreaterThan(0)
     }
+  })
+})
+
+describe('an assist Cannon module', () => {
+  /* Made up: no account read so far has one. Efficiencies are 1% + stones + lab, 26% and 44%. */
+  const ASSIST: DamageModuleReading = {
+    category: 'Cannon', role: 'assist', rarityLabel: 'Ancestral', level: 101, effects: [18, 58, 71, 39],
+    assistMainEfficiencyLevel: 20, assistSubstatEfficiencyLevel: 33,
+  }
+  const LABS = { ...ACCOUNT.labLevels, assist_module_bonus_cannon: 5, assist_module_substats_cannon: 10 }
+  const withAssist = (over: Partial<DamageModuleReading> = {}, labLevels: Record<string, number> = LABS): DamageAccountReading =>
+    ({ ...ACCOUNT, labLevels, modules: [...ACCOUNT.modules, { ...ASSIST, ...over }] })
+
+  it('gives every stat the value the Workshop formula gives', () => {
+    const account = { ...withAssist(), relicBonuses: {} }
+    const shown = (stat: string) => computeWorkshopScreenValue({
+      stat, level: account.workshopLevels[stat]!, labLevels: account.labLevels, selectedLabLevels: { range: 0 },
+      cards: account.equippedCards.map(card => ({ ...card, active: true })),
+      modules: account.modules.map(module => ({
+        category: module.category, role: module.role, rarityLabel: module.rarityLabel, level: module.level,
+        substatEffectIds: module.effects.slice(0, moduleOpenSubstatSlots(module.level, module.rarityLabel)),
+        ...(module.role === 'assist' ? { mainEfficiency: 0.26, substatEfficiency: 0.44 } : {}),
+      })),
+    })!.value
+    const c = columns(account)
+    expect(c.DJ5! / shown('Damage')).toBeCloseTo(1, 6)
+    expect(c.DK5! * 100).toBeCloseTo(shown('Critical Chance'), 6)
+    expect(c.DL5).toBeCloseTo(shown('Critical Factor'), 6)
+    expect(c.DN5).toBeCloseTo(shown('Super Crit Mult'), 6)
+    /* The screen's 11.76 targets are 11 shots. */
+    expect(shown('Multishot Targets')).toBeCloseTo(11.76, 6)
+    expect(c.DQ5).toBeCloseTo(1 + shown('Multishot Chance') / 100 * 10, 6)
+  })
+
+  it('rounds the Bounce Shot targets it adds down, as the game does', () => {
+    /* +4 targets alone: 24% of them is none, 25% is one. */
+    const at = (stones: number) => effective(withAssist({ effects: [58], assistSubstatEfficiencyLevel: stones }, ACCOUNT.labLevels))
+    expect(at(23)).toBe(at(0))
+    expect(at(24)).toBeGreaterThan(at(23))
+  })
+
+  it('counts a slot only up to what the module\'s rarity allows', () => {
+    expect(effective(withAssist({ rarityLabel: 'Epic', level: 300 }))).toBe(effective(withAssist({ rarityLabel: 'Epic', level: 60 })))
+    const main = (level: number) => effective({ ...ACCOUNT, modules: [{ ...ACCOUNT.modules[0]!, level }] })
+    expect(main(300)).toBe(main(120))
+    expect(main(120)).toBeGreaterThan(main(100))
+  })
+
+  it('counts the first substat of a Common module alone', () => {
+    const common = (effects: number[]) => effective(withAssist({ rarityLabel: 'Common', level: 20, effects }))
+    expect(common([13, 7])).toBe(common([13]))
+    expect(common([13])).toBeGreaterThan(common([]))
+  })
+
+  it('passes the model\'s own input check', () => {
+    const { config, levels } = buildEffectiveDamageInputs(withAssist())
+    expect(checkEffectiveDamageInputs(config, levels).issues).toEqual([])
   })
 })

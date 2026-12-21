@@ -132,7 +132,8 @@ export function readTournamentAccount(source: unknown): TournamentAccountReading
     assistMainEfficiencyLevel: typeof row.assistMainEfficiencyLevel === 'number' ? row.assistMainEfficiencyLevel : null,
     assistSubstatEfficiencyLevel: typeof row.assistSubstatEfficiencyLevel === 'number' ? row.assistSubstatEfficiencyLevel : null,
   }))
-  if (worn.some(row => row.role !== 'primary' && row.assistMainEfficiencyLevel === null)) {
+  if (worn.some(row => row.role !== 'primary')) warnings.push('an assist module is equipped: its unique effect is left out')
+  if (worn.some(row => row.role !== 'primary' && (row.assistMainEfficiencyLevel === null || row.assistSubstatEfficiencyLevel === null))) {
     warnings.push('an assist module is equipped and its slot\'s efficiencies are not recorded: what it adds is left out')
   }
   /* The cards a tournament is played with, not the ones equipped when the reading was taken. */

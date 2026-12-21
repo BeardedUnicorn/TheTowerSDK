@@ -259,6 +259,8 @@ describe('the coin model\'s inputs from an export', () => {
       expect([240, 241].map(level => coins(8, { level, rarityLabel: 'Ancestral 5' }))).toEqual([0, 0.3])
       expect([40, 41].map(level => worn(281, 3, { level, rarityLabel: 'Epic' }).goldenTowerBonus)).toEqual([0, 1])
       expect(coins(2, { level: 1, rarityLabel: 'Epic' })).toBe(0.3)
+      /* A Common module has its first substat alone. */
+      expect([1, 2].map(slot => coins(slot, { level: 20, rarityLabel: 'Common' }))).toEqual([0.3, 0])
     })
 
     it('leaves out a slot past the cap of the rarity, however high the slot level', () => {

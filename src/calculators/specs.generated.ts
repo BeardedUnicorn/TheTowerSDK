@@ -22700,6 +22700,7 @@ const GENERATED_DATA: readonly CalculatorSpec[] = [
     because: 'Exported from data and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
     params: [
       { name: 'level', kind: 'number', describes: 'number' },
+      { name: 'rarityLabel', kind: 'string', optional: true, describes: 'string | null' },
     ],
     returns: { kind: 'number', describes: 'number' },
     invariants: ['not yet checked — this entry is generated, not curated'],
@@ -32748,7 +32749,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'data.moduleMergeCostInDrawnEpics': a => moduleMergeCostInDrawnEpics(a.rarity as never, a.plus as never),
   'data.moduleAncestralStarCostInDrawnEpics': a => moduleAncestralStarCostInDrawnEpics(),
   'data.findModuleSubstatDefinition': a => findModuleSubstatDefinition(a.category as never, a.label as never),
-  'data.moduleOpenSubstatSlots': a => moduleOpenSubstatSlots(a.level as never),
+  'data.moduleOpenSubstatSlots': a => moduleOpenSubstatSlots(a.level as never, a.rarityLabel as never),
   'data.getModuleTemplate': a => getModuleTemplate(a.id as never),
   'data.getModulesByType': a => getModulesByType(a.type as never),
   'data.communityGuideRef': a => communityGuideRef(a.id as never),
