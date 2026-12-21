@@ -11,7 +11,7 @@
 import type { TournamentLeague } from '../../data/tournaments/types'
 import type { DamageModuleReading } from '../effective-paths/types'
 import type { WorkshopScreenAccountInputs } from '../workshop/types'
-import type { TournamentFitOptions, TournamentFitResult, TournamentPlan } from '../../mechanics/survival/tournament/types'
+import type { TournamentFitOptions, TournamentFitResult, TournamentPlan, TournamentRecording } from '../../mechanics/survival/tournament/types'
 import type { PerkAutoPickPlan } from '../../mechanics/perks/types'
 import type { SurvivalDamageSource, SurvivalDamageStats } from '../../mechanics/survival/kill-speed'
 import type {
@@ -302,6 +302,11 @@ export interface TournamentHistoryOptions extends TournamentFitOptions {
   secondOpinion?: boolean
   /** Conditions of past tournaments by the UTC day they opened (`2026-12-19`). Unnamed ones are drawn. */
   conditionsByDay?: Readonly<Record<string, readonly string[]>>
+  /**
+   * Tournament runs recorded wave by wave (`readTournamentRecordings`). The fit takes the hit curve's
+   * steepness from them. Conditions one names stand in for a day `conditionsByDay` leaves out.
+   */
+  recordings?: readonly TournamentRecording[]
   /** Leave out runs shorter than this. Defaults to 100 waves. */
   minWave?: number
   /** Use at most this many of the most recent runs. Defaults to all of them. */

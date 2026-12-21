@@ -76,7 +76,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/mechanics/resource-drops`](mechanics/resource-drops/MAP.md) | 20 | Coin and cell income: where it comes from and how it is simulated. |
 | [`src/mechanics/survival`](mechanics/survival/MAP.md) | 13 | How many waves the tower survives, and which upgrade adds more of them. |
 | [`src/mechanics/survival/kill-speed`](mechanics/survival/kill-speed/MAP.md) | 3 | How much of the tower's killing follows its Damage, and how much takes shares of enemy health. |
-| [`src/mechanics/survival/tournament`](mechanics/survival/tournament/MAP.md) | 6 | What a tournament changes in a survival run: conditions, the wave speed-up, and the fit to real tournaments. |
+| [`src/mechanics/survival/tournament`](mechanics/survival/tournament/MAP.md) | 7 | What a tournament changes in a survival run: conditions, the wave speed-up, and the fit to real tournaments. |
 | [`src/mechanics/uptime`](mechanics/uptime/MAP.md) | 6 | How long a thing is active, and how often it comes back. |
 | [`src/mechanics/uw-stones`](mechanics/uw-stones/MAP.md) | 4 | Where an ultimate weapon's stones go next: to a permanent weapon, or Golden Tower's duration against its combo. |
 | [`src/mechanics/vault`](mechanics/vault/MAP.md) | 5 | Source-qualified v29 Power Vault effect fractions, distinct from legacy identities and costs. |

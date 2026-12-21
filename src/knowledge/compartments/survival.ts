@@ -298,6 +298,10 @@ export const SURVIVAL_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A TOURNAMENT HAS NO PERKS, so a curve fitted to farming runs does not carry over. '
       + '`calibrateTournamentFromHistory` fits the account\'s own tournaments, and '
       + '`planTournamentWaveFromSave` searches from there.',
+      'WHERE RUNS ENDED DOES NOT SAY HOW STEEP THE HIT CURVE IS. In nine tournaments of one account recorded wave by '
+      + 'wave, hits per enemy rose with the 0.55 to 0.7 power of enemy health over the tower\'s own damage; their end '
+      + 'waves alone had been fitted with about 1.1. Pass `recordings` where there are any. The split kill speed '
+      + '(`second`) keeps its own steepness: with the measured one it predicted unseen tournaments worse.',
       'FITTED, NOT DERIVED. Hits landed per enemy and the max-health scale are tuned to run history; '
       + 'with a handful of runs they are loosely pinned. Quote the leave-one-out error beside any prediction.',
       'KILL SPEED IS NOT DAMAGE IN AN ORB BUILD. Orbs, thorns, electrons and Black Hole take shares of an '

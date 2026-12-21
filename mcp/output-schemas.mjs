@@ -507,6 +507,7 @@ export const OUTPUT_SCHEMAS = {
       secondHeldOutError: maybeNum,
       runsUsed: num,
       anchor: open,
+      recorded: said({ type: ['object', 'null'] }, 'What recorded waves gave: runs, tournaments, exponent, low, high. Null when the fit rests on where runs ended.'),
       perRun: list(open),
       skipped: list(obj({ runDate: str, wave: num, reason: str }, ['runDate', 'reason'])),
     }, ['runsUsed', 'perRun', 'skipped']), 'The calibration the lists rest on, and how well it held out.'),

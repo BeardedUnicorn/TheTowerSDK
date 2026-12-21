@@ -73,6 +73,27 @@ describe('tournament_wave_plan', () => {
   /* Fits and plans three waves; beside the rest of `pnpm verify` it has passed the default five seconds. */
   }, 60_000)
 
+  it('measures from recorded waves, and says so', async () => {
+    const recorded = (day: string, endWave: number) => ({
+      endedAt: `${day}T10:00:05.000Z`, endWave, conditions: ['Orb Resistance'],
+      /* A film every ten waves: damage thrown grows with the wave, as enemies outlive more shots. */
+      waves: Array.from({ length: endWave / 10 }, (_, i) => ({ wave: 10 * (i + 1), enemies: 180 * (i + 1), damageTaken: 1.2 ** (i + 1), damageBlocked: 2 * 1.2 ** (i + 1) })),
+    })
+    const file = path.join(directory, 'recordings.json')
+    fs.writeFileSync(file, JSON.stringify({ recordings: [recorded('2026-11-18', 450), recorded('2026-11-21', 470)] }))
+    const answer = await run({ path: savePath, wave: 500, nearerWaves: [], coinsPerDay: 1e9, recordingsPath: file })
+    expect(answer.error).toBeUndefined()
+    expect(answer.fit.recorded).toMatchObject({ runs: 2, tournaments: 2 })
+    expect(answer.notes.join(' ')).toContain('measured from 2 recorded runs')
+
+    fs.writeFileSync(file, JSON.stringify({ recordings: [{ ...recorded('2026-11-18', 450), conditions: ['Nope'] }] }))
+    expect((await run({ path: savePath, wave: 500, recordingsPath: file })).error).toContain('"Nope"')
+    expect((await run({ path: savePath, wave: 500, recordingsPath: path.join(directory, 'none.json') })).error).toContain('could not read recordings')
+    expect((await run({ path: savePath, wave: 500, recordingsPath: 5 })).error).toContain('recordingsPath')
+    fs.writeFileSync(file, '[]')
+    expect((await run({ path: savePath, wave: 500, recordingsPath: file })).error).toContain('no usable recording')
+  }, 60_000)
+
   it('says what is missing instead of planning from a placeholder', async () => {
     expect((await run({ path: emptyPath, wave: 600, coinsPerDay: 1e9 })).error).toContain('a finished tournament run')
     /* No farm run to take an income from, and none given. */

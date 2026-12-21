@@ -2562,6 +2562,17 @@
       "reason": "Linked to knowledge-oracle nodes via implementedBy."
     },
     {
+      "id": "sdk-module:survival/tournament/recorded-waves",
+      "surface": "sdk-module",
+      "label": "survival/tournament/recorded-waves",
+      "graphNodeIds": [],
+      "coverageStatus": "unmodeled",
+      "sources": [
+        "src/mechanics/survival/tournament/recorded-waves.ts"
+      ],
+      "reason": "No knowledge-oracle node names an export of this module. The oracle is anchored to game constants and catalog data (194 of its 336 implementedBy symbols live in the knowledge compartments themselves), so an unlinked module here is not evidence that the mechanic is undocumented — see tooling/coverage/oracle-links.ts."
+    },
+    {
       "id": "sdk-module:survival/tournament/sprint",
       "surface": "sdk-module",
       "label": "survival/tournament/sprint",

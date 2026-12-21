@@ -1057,6 +1057,22 @@ function snapshotFolders(given) {
   }
   return { folders: list.map(entry => /^~(?=$|[\\/])/.test(entry) ? path.join(os.homedir(), entry.slice(1)) : entry) }
 }
+
+/** `recordingsPath` of `tournament_wave_plan`: the recordings in that file, or an `error` answer. */
+function readRecordings(given) {
+  if (typeof given !== 'string' || given.trim().length === 0) return { error: 'recordingsPath must be the path of a JSON file of recorded tournament runs.' }
+  const file = /^~(?=$|[\\/])/.test(given) ? path.join(os.homedir(), given.slice(1)) : given
+  let parsed
+  try {
+    parsed = JSON.parse(fs.readFileSync(file, 'utf8'))
+  }
+  catch (error) {
+    return { error: `could not read recordings from ${file}: ${reasonOf(error)}` }
+  }
+  const read = sdk.mechanics.readTournamentRecordings(parsed)
+  return read.recordings.length > 0 ? read : { error: `no usable recording in ${file}`, warnings: read.warnings.slice(0, WARNINGS_SHOWN) }
+}
+
 function warningsOf(result) {
   const all = Array.isArray(result?.warnings) ? result.warnings : []
   return {
@@ -3879,7 +3895,8 @@ export const TOOLS = {
       + '1000 in Platinum. Fits the wave survival model to the account\'s own tournament runs, then searches for a '
       + 'cheap mix that reaches the wave, with nearer waves on the way. Each list has its coins, research '
       + 'days and the wave it reaches under other fits the runs allow. A good-value list, not a proven cheapest '
-      + 'one: quote the held-out error with it. Give `snapshotsDir` when stored readings of the account exist. '
+      + 'one: quote the held-out error with it. Give `snapshotsDir` when stored readings of the account exist, '
+      + 'and `recordingsPath` when tournaments were recorded wave by wave: they sharpen the fit. '
       + 'Takes up to a minute.',
     inputSchema: {
       type: 'object',
@@ -3895,6 +3912,7 @@ export const TOOLS = {
           anyOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' } }],
           description: 'A folder of earlier readings of the same account, one JSON file each, or a list of such folders. They hold older tournaments and the levels each was played with',
         },
+        recordingsPath: { type: 'string', description: 'A JSON file of tournament runs recorded wave by wave: { recordings: [{ endedAt, endWave, conditions, waves: [{ wave, enemies, damageTaken, damageBlocked, saveUsed }] }] }, running totals as each wave ended. TowerCollect writes one with `pnpm tournament-recordings`' },
         coinsPerDay: { type: 'number', description: 'Daily coin income to price days with. Forecast from the farm runs when left out' },
         labSlots: { type: 'number', description: 'Labs that research at once, 1 to 5 (default 5)' },
       },
@@ -3944,6 +3962,16 @@ export const TOOLS = {
         warnings.push(...read.warnings)
       }
 
+      let recordings
+      if (input.recordingsPath !== undefined) {
+        const given = readRecordings(input.recordingsPath)
+        if (given.error) return given
+        recordings = given.recordings
+        warnings.push(...given.warnings)
+        const strange = [...new Set(recordings.flatMap(recording => recording.conditions ?? []))].filter(name => !known.includes(name))
+        if (strange.length > 0) return { error: `the recordings name what is not a tournament battle condition: ${strange.map(name => JSON.stringify(name)).join(', ')}.`, conditions: known }
+      }
+
       let plan
       try {
         const best = Math.max(0, ...sdk.save.listTournamentRuns(parsedRoot, snapshots)
@@ -3959,6 +3987,7 @@ export const TOOLS = {
           labSlots,
           conditions: input.conditions,
           conditionsByDay: past,
+          recordings,
           coinsPerDay: input.coinsPerDay === undefined ? undefined : Number(input.coinsPerDay),
         })
       }
@@ -3997,6 +4026,7 @@ export const TOOLS = {
           secondHeldOutError: fit.second?.heldOutError ?? null,
           runsUsed: fit.runsUsed,
           anchor: fit.anchor,
+          recorded: fit.recorded,
           perRun: fit.perRun.slice(-10),
           skipped: fit.skipped.slice(0, WARNINGS_SHOWN),
         },
@@ -4005,6 +4035,9 @@ export const TOOLS = {
           fit.heldOutError == null
             ? 'All the runs are of one tournament, so there is no held-out error: treat the lists as a direction only.'
             : `Tournaments the fit had not seen were missed by ${(fit.heldOutError * 100).toFixed(1)}% on average.`,
+          ...(fit.recorded
+            ? [`How much faster enemies hit as they toughen was measured from ${fit.recorded.runs} recorded runs of ${fit.recorded.tournaments} tournaments. The second model does not use them.`]
+            : []),
           ...(input.conditions ? [] : ['No conditions were named, so every simulated run drew its own. A tournament with hard ones ends sooner: name them to plan for it.']),
           'medianRange is where the same list ends if damage counts less or more than the best fit has it. The runs allow both.',
           ...(secondOpinion

@@ -271,6 +271,7 @@ export const SURVIVAL_CALCULATORS: readonly CalculatorSpec[] = [
         fields: [
           { name: 'chance', kind: 'number', describes: 'how often a run should reach the wave; 0.5 by default' },
           { name: 'conditions', kind: 'object', describes: 'an array of battle condition names; drawn for every simulated run by default' },
+          { name: 'recordings', kind: 'object', describes: 'an array of tournament runs recorded wave by wave, as readTournamentRecordings gives them; the fit measures the hit curve\'s steepness from them' },
           { name: 'coinsPerDay', kind: 'number', describes: 'daily income; forecast from the farm runs by default' },
           { name: 'labSlots', kind: 'number', describes: 'labs that research at once; 5 by default' },
           { name: 'searchSeeds', kind: 'number', describes: 'seeded runs per candidate while searching; 32 by default' },

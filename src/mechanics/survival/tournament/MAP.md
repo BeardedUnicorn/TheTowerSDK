@@ -10,7 +10,8 @@ What a tournament changes in a survival run: conditions, the wave speed-up, and 
 | `conditions.ts` | What a tournament's battle conditions do to a wave of the survival model. | TOURNAMENT_ATTACK_SPEED_PER_LEVEL, TOURNAMENT_SKIP_DECAY_PER_STEP, TOURNAMENT_CONDITIONS_NOT_MODELLED, tournamentRandomConditionPool (+3 more) |
 | `index.ts` | What a tournament changes in a survival run: | — |
 | `plan.ts` | Finds a cheap mix of upgrades that reaches a tournament wave. | planTournamentWave |
+| `recorded-waves.ts` | How fast enemies land more hits as they toughen, measured from tournaments recorded wave by wave. | recordedHitWindows, steepnessFromRecordedWaves, recordingOfRun, readTournamentRecordings |
 | `sprint.ts` | The tournament wave speed-up: | TOURNAMENT_SPRINT_WAVE_STEP, tournamentLeagueSprints, nextTournamentWave, tournamentSprintEndWave |
-| `types.ts` | The types `mechanics/survival/tournament/` exports, in one place. | SurvivalTournamentContext, TournamentWaveEffects, TournamentLevelSkipInput, TournamentRunTarget (+10 more) |
+| `types.ts` | The types `mechanics/survival/tournament/` exports, in one place. | SurvivalTournamentContext, TournamentWaveEffects, TournamentLevelSkipInput, TournamentRunTarget (+15 more) |
 
 [← src](../../../MAP.md) · [← the package](../../../../MAP.md)
