@@ -25,7 +25,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/data/currency`](data/currency/MAP.md) | 3 | The game’s currencies, and what each is spent on. |
 | [`src/data/daily-missions`](data/daily-missions/MAP.md) | 3 | Daily missions and their rewards. |
 | [`src/data/enemies`](data/enemies/MAP.md) | 4 | Enemy types and the multipliers that separate them. |
-| [`src/data/events`](data/events/MAP.md) | 3 | Events: what the event shop charges for themes, songs and relics. |
+| [`src/data/events`](data/events/MAP.md) | 4 | Events: what the event shop charges for themes, songs and relics. |
 | [`src/data/generated`](data/generated/MAP.md) | 13 | Emitted catalogs. Do not hand-edit. |
 | [`src/data/glossary`](data/glossary/MAP.md) | 4 | Community shorthand and what each term expands to. |
 | [`src/data/guardians`](data/guardians/MAP.md) | 4 | Guardian definitions and their upgrade ladders. |
@@ -88,7 +88,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/save`](save/MAP.md) | 1 | Extractors over a decoded save. |
 | [`src/save-decoder`](save-decoder/MAP.md) | 2 | The same save reader with no Node imports, for the browser. |
 | [`src/save/access`](save/access/MAP.md) | 4 | How you get at a save — typed reads and where the file lives. |
-| [`src/save/battle`](save/battle/MAP.md) | 7 | Battle reports and history as the save stores them. |
+| [`src/save/battle`](save/battle/MAP.md) | 8 | Battle reports and history as the save stores them. |
 | [`src/save/bots`](save/bots/MAP.md) | 3 | What a save says about bots. |
 | [`src/save/cards`](save/cards/MAP.md) | 4 | What a save says about cards. |
 | [`src/save/catalogs`](save/catalogs/MAP.md) | 11 | The index maps that turn a save’s numbers into named things. |

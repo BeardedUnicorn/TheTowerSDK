@@ -79,6 +79,9 @@ export interface DamageModuleReading {
   level: number
   /** The save's id for the substat rolled in each slot, opened or not. */
   effects: readonly number[]
+  /** Stone levels of an assist slot's main effect and substats. Without both, an assist module is left out. */
+  assistMainEfficiencyLevel?: number | null
+  assistSubstatEfficiencyLevel?: number | null
 }
 
 /** What the eDamage builder needs of an account. */

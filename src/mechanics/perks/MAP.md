@@ -6,7 +6,7 @@ What a perk is worth.
 
 | File | Purpose | Exports |
 |---|---|---|
-| `auto-picks.ts` | Plays out which perks an AFK run picks, and on which waves: | PERK_BASE_OPTIONS, PERK_ULTIMATE_WEAPON_ROLL, PERK_TRADE_OFF_ROLL, simulatePerkAutoPicks |
+| `auto-picks.ts` | Plays out which perks an AFK run picks, and on which waves: | PERK_BASE_OPTIONS, PERK_ULTIMATE_WEAPON_ROLL, PERK_TRADE_OFF_ROLL, autoPickedPerk (+1 more) |
 | `benefit.ts` | `Perks.PerkBenefitUp` and `PerkBenefitDown`, as the game computes them. | PERK_LAB_RESEARCH_INDEX, PERK_INDICES_WITHOUT_LAB_SCALING, PERK_INDICES_RETURNING_COMPLEMENT, PERK_INDEX_WITH_HALF_LAB (+5 more) |
 | `index.ts` | What a perk is worth. | — |
 | `survival-effects.ts` | What the perks held do to a tower's survival: | NO_PERK_SURVIVAL, perkSurvivalEffects, perkSurvivalEffectsAtWave |

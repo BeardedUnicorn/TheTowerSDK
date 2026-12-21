@@ -129,8 +129,12 @@ export function readTournamentAccount(source: unknown): TournamentAccountReading
     rarityLabel: String(row.rarityLabel),
     level: Number(row.level) || 0,
     effects: Array.isArray(row.effects) ? row.effects.filter((effect): effect is number => typeof effect === 'number') : [],
+    assistMainEfficiencyLevel: typeof row.assistMainEfficiencyLevel === 'number' ? row.assistMainEfficiencyLevel : null,
+    assistSubstatEfficiencyLevel: typeof row.assistSubstatEfficiencyLevel === 'number' ? row.assistSubstatEfficiencyLevel : null,
   }))
-  if (worn.some(row => row.role !== 'primary')) warnings.push('an assist module is equipped: what it adds to damage is left out')
+  if (worn.some(row => row.role !== 'primary' && row.assistMainEfficiencyLevel === null)) {
+    warnings.push('an assist module is equipped and its slot\'s efficiencies are not recorded: what it adds is left out')
+  }
   /* The cards a tournament is played with, not the ones equipped when the reading was taken. */
   const allCards = read('readCardsFromSaveRoot')
   const played = cards && isObject(allCards)

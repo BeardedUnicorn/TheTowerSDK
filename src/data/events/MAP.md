@@ -7,6 +7,7 @@ Events: what the event shop charges for themes, songs and relics.
 | File | Purpose | Exports |
 |---|---|---|
 | `index.ts` | Events: | — |
+| `missions.ts` | What an event mission pays. | EVENT_MISSION_GOAL_MEDALS, EVENT_BOOST_MEDAL_MULTIPLIER, eventMissionMedals |
 | `shop.ts` | What the event shop charges for themes, songs and relics. | EVENT_SHOP_PRICES, findEventShopPrice |
 | `types.ts` | The types `data/events/` exports, in one place. | EventShopCurrency, EventShopItemKind, EventShopRelicRarity, EventShopPrice (+1 more) |
 

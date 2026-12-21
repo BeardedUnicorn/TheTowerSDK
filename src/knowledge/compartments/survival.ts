@@ -312,6 +312,9 @@ export const SURVIVAL_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       + 'mean error on the same 10 runs at 9.2% against 9.5%, inside the spread between seeds, and taking the '
       + 'typical perks out of the measurement first made it 10.7%. That account\'s damage was 70% to 99% shares '
       + 'of enemy health, which Damage does not move; a build that kills by Damage has not been checked.',
+      'ORBS, THORNS, THE WALL, KNOCKBACK AND LAND MINES HAVE NO TERM OF THEIR OWN. What they do is inside the fitted '
+      + 'hits and the kill speed the runs measured, so the model cannot price more of them. No history checked so far has '
+      + 'runs on both sides of such an upgrade, which is what a term would need to be tested against.',
       'THE DISSONANT BOOST IS THE TIER\'S OWN. A run without Defense raises max health and one without Attack '
       + 'raises Damage on the tier it was played on; other tiers get only the echo. A stored snapshot keeps no '
       + 'boost waves, so they are read from its Dissonant runs, and one older than its run list is missed.',

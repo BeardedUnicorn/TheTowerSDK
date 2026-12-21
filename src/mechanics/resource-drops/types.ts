@@ -98,6 +98,12 @@ export interface ResourceDropsCoinEconomyInputs extends CriticalCoinRewardInputs
   bhdCpkBonusPct: number
   gtPlusLevel: number
   goldenBotCoverageFraction: number
+  /**
+   * Gilded Sniper's chance, 0 to 1. A kill it marks counts Golden Bot's bonus from anywhere, and Black
+   * Hole's, Death Wave's and the orbs' too, which this model already gives every kill in their time.
+   * It does not count the Spotlight's. Left out, 0.
+   */
+  gildedSniperChance?: number
   goldenBotBonusLevel: number
   useGoldenBotCoinBonus: boolean
   assumeSyncedUwCoinWindows: boolean

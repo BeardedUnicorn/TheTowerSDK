@@ -1,0 +1,169 @@
+{
+  "gameVersion": "v30.0.2",
+  "build": 1330,
+  "dataVersion": 37,
+  "checkedAt": "2026-12-20",
+  "note": "What missions pay in game data v30.0.2 (build 1330). daily.byHighestTier[i] is what one daily mission pays an account whose highest tier is i + 1, in coins and module shards; a tier past the list pays the last row's coins, and the Daily Mission Shards lab adds its value to the shards, rounded down. A reroll costs rerollGems, or nothing with the vault's free reroll. weeklyBoxes are the boxes in order: coins as a multiple of one mission's coins, then gems, medals, stones and guild tokens. Medals and stones need the milestones that open them, tokens a guild. eventMedals[g] is what goal g + 1 of an event mission pays, and boosted the same with the event boost.",
+  "daily": {
+    "byHighestTier": [
+      {
+        "coins": 25,
+        "shards": 1
+      },
+      {
+        "coins": 100,
+        "shards": 3
+      },
+      {
+        "coins": 1000,
+        "shards": 5
+      },
+      {
+        "coins": 10000,
+        "shards": 8
+      },
+      {
+        "coins": 25000,
+        "shards": 12
+      },
+      {
+        "coins": 80000,
+        "shards": 15
+      },
+      {
+        "coins": 250000,
+        "shards": 20
+      },
+      {
+        "coins": 500000,
+        "shards": 25
+      },
+      {
+        "coins": 1000000,
+        "shards": 30
+      },
+      {
+        "coins": 3000000,
+        "shards": 35
+      },
+      {
+        "coins": 5000000,
+        "shards": 40
+      },
+      {
+        "coins": 8000000,
+        "shards": 45
+      },
+      {
+        "coins": 15000000,
+        "shards": 50
+      },
+      {
+        "coins": 30000000,
+        "shards": 55
+      },
+      {
+        "coins": 75000000,
+        "shards": 60
+      },
+      {
+        "coins": 150000000,
+        "shards": 65
+      },
+      {
+        "coins": 300000000,
+        "shards": 70
+      },
+      {
+        "coins": 500000000,
+        "shards": 75
+      },
+      {
+        "coins": 750000000,
+        "shards": 80
+      },
+      {
+        "coins": 1250000000,
+        "shards": 85
+      },
+      {
+        "coins": 2000000000,
+        "shards": 90
+      },
+      {
+        "coins": 10000000000,
+        "shards": 95
+      },
+      {
+        "coins": 50000000000,
+        "shards": 100
+      },
+      {
+        "coins": 100000000000,
+        "shards": 105
+      }
+    ],
+    "rerollGems": 5
+  },
+  "weeklyBoxes": [
+    {
+      "coinsTimes": 3,
+      "gems": 10,
+      "medals": 0,
+      "stones": 0,
+      "tokens": 5
+    },
+    {
+      "coinsTimes": 4,
+      "gems": 15,
+      "medals": 10,
+      "stones": 0,
+      "tokens": 5
+    },
+    {
+      "coinsTimes": 5,
+      "gems": 20,
+      "medals": 15,
+      "stones": 0,
+      "tokens": 5
+    },
+    {
+      "coinsTimes": 7,
+      "gems": 25,
+      "medals": 20,
+      "stones": 0,
+      "tokens": 5
+    },
+    {
+      "coinsTimes": 10,
+      "gems": 30,
+      "medals": 25,
+      "stones": 10,
+      "tokens": 5
+    },
+    {
+      "coinsTimes": 15,
+      "gems": 35,
+      "medals": 30,
+      "stones": 15,
+      "tokens": 5
+    },
+    {
+      "coinsTimes": 20,
+      "gems": 50,
+      "medals": 35,
+      "stones": 20,
+      "tokens": 5
+    }
+  ],
+  "eventMedals": [
+    10,
+    15,
+    20
+  ],
+  "eventMedalsBoosted": [
+    20,
+    30,
+    40
+  ]
+}

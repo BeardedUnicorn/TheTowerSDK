@@ -1,0 +1,29 @@
+{
+  "gameVersion": "v30.0.2",
+  "build": 1330,
+  "dataVersion": 37,
+  "checkedAt": "2026-12-20",
+  "note": "What a module in an assist slot adds in game data v30.0.2 (build 1330). Its main stat is a second multiplier: (1 + primary bonus) x (1 + assist bonus x efficiency). efficiency is base + perLevel for each stone level of the slot + the Assist Module Bonus lab for the main stat, or the Assist Module Substats lab for the substats, each lab 0.01 a level. A substat adds its value x that efficiency, and the effect clusters in wholeNumberClusters are rounded down after it. The Primary Module Bonus lab raises the primary bonus only, by primaryLabPerLevel of it a level. slotLevels[i] is the assist slot's level that opens the module's substat i + 1. A Common module gives its first substat only.",
+  "efficiency": {
+    "base": 0.01,
+    "perLevel": 0.01
+  },
+  "primaryLabPerLevel": 0.01,
+  "wholeNumberClusters": [
+    11,
+    26,
+    49,
+    55,
+    61
+  ],
+  "slotLevels": [
+    1,
+    1,
+    41,
+    101,
+    141,
+    161,
+    201,
+    241
+  ]
+}

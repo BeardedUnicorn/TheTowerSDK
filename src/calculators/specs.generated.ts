@@ -149,6 +149,9 @@ import {
   getCardTemplate,
 } from '../data/cards/data'
 import {
+  eventMissionMedals,
+} from '../data/events/missions'
+import {
   displayNameToLabSlug,
 } from '../data/generated/labs-research.generated'
 import {
@@ -546,12 +549,18 @@ import {
   titanShockReduction,
 } from '../mechanics/combat/crowd-control'
 import {
+  damageUnderCap,
+  nukeKills,
+} from '../mechanics/combat/damage'
+import {
   applyAbsoluteDefense,
   applyDamageReductionStats,
   applyRelativeDefense,
   computeDamageReductionResult,
   damageAfterDomeAndBastion,
   effectiveRelativeDefenseReductionPct,
+  theDomeHitMultiplier,
+  theDomeStacksAfterHit,
 } from '../mechanics/combat/damage-reduction'
 import {
   applyDamageReduxLayerStack,
@@ -1390,6 +1399,7 @@ import {
   sentryProtocolWorkshopOrbFireInterval,
 } from '../mechanics/modules/sentry-protocol'
 import {
+  autoPickedPerk,
   simulatePerkAutoPicks,
 } from '../mechanics/perks/auto-picks'
 import {
@@ -1888,6 +1898,9 @@ import {
   normalizeBattleRunDurationForDedup,
   readBattleDateFromSave,
 } from '../save/battle/reports'
+import {
+  readRunWeaponReach,
+} from '../save/battle/weapon-reach'
 import {
   clampBotPlusStatLevel,
   clampBotStatLevel,
@@ -4875,6 +4888,43 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     dependsOn: [],
   },
   {
+    id: 'mechanics.theDomeHitMultiplier',
+    title: 'theDomeHitMultiplier',
+    entry: 'mechanics',
+    module: 'src/mechanics/combat/damage-reduction.ts',
+    symbol: 'theDomeHitMultiplier',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'attackReductionPercent', kind: 'number', unit: 'percent', describes: 'number' },
+      { name: 'amplificationPercent', kind: 'number', unit: 'percent', describes: 'number' },
+      { name: 'stacks', kind: 'number', describes: 'number' },
+    ],
+    returns: { kind: 'number', unit: 'multiplier', describes: 'number' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.theDomeHitMultiplier'],
+    dependsOn: [],
+  },
+  {
+    id: 'mechanics.theDomeStacksAfterHit',
+    title: 'theDomeStacksAfterHit',
+    entry: 'mechanics',
+    module: 'src/mechanics/combat/damage-reduction.ts',
+    symbol: 'theDomeStacksAfterHit',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'stacks', kind: 'number', describes: 'number' },
+      { name: 'preservation', kind: 'number', optional: true, describes: 'number' },
+    ],
+    returns: { kind: 'number', unit: 'stacks', describes: 'number' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.theDomeStacksAfterHit'],
+    dependsOn: [],
+  },
+  {
     id: 'mechanics.computeDamageReductionResult',
     title: 'computeDamageReductionResult',
     entry: 'mechanics',
@@ -5151,6 +5201,43 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     invariants: ['not yet checked — this entry is generated, not curated'],
     reads: [],
     produces: ['mechanics.getDamageReduxBasicWaveStats'],
+    dependsOn: [],
+  },
+  {
+    id: 'mechanics.damageUnderCap',
+    title: 'damageUnderCap',
+    entry: 'mechanics',
+    module: 'src/mechanics/combat/damage.ts',
+    symbol: 'damageUnderCap',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'damage', kind: 'number', describes: 'number' },
+      { name: 'waveBaseHealth', kind: 'number', unit: 'health', describes: 'number' },
+      { name: 'setting', kind: 'number', describes: 'number' },
+    ],
+    returns: { kind: 'number', unit: 'damage', describes: 'number' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.damageUnderCap'],
+    dependsOn: [],
+  },
+  {
+    id: 'mechanics.nukeKills',
+    title: 'nukeKills',
+    entry: 'mechanics',
+    module: 'src/mechanics/combat/damage.ts',
+    symbol: 'nukeKills',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'enemiesOnScreen', kind: 'number', describes: 'number' },
+      { name: 'percent', kind: 'number', unit: 'percent', describes: 'number' },
+    ],
+    returns: { kind: 'number', unit: 'enemies', describes: 'number' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.nukeKills'],
     dependsOn: [],
   },
   {
@@ -15584,6 +15671,24 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     dependsOn: [],
   },
   {
+    id: 'mechanics.autoPickedPerk',
+    title: 'autoPickedPerk',
+    entry: 'mechanics',
+    module: 'src/mechanics/perks/auto-picks.ts',
+    symbol: 'autoPickedPerk',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'offer', kind: 'object', describes: 'readonly number[]' },
+      { name: 'rankedPerks', kind: 'object', describes: 'readonly number[]' },
+    ],
+    returns: { kind: 'number', describes: 'number' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.autoPickedPerk'],
+    dependsOn: [],
+  },
+  {
     id: 'mechanics.simulatePerkAutoPicks',
     title: 'simulatePerkAutoPicks',
     entry: 'mechanics',
@@ -21153,6 +21258,24 @@ const GENERATED_DATA: readonly CalculatorSpec[] = [
     dependsOn: [],
   },
   {
+    id: 'data.eventMissionMedals',
+    title: 'eventMissionMedals',
+    entry: 'data',
+    module: 'src/data/events/missions.ts',
+    symbol: 'eventMissionMedals',
+    tier: 'generated',
+    because: 'Exported from data and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'goalsReached', kind: 'number', describes: 'number' },
+      { name: 'boosted', kind: 'boolean', optional: true, describes: 'boolean' },
+    ],
+    returns: { kind: 'number', unit: 'medals', describes: 'number' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['data.eventMissionMedals'],
+    dependsOn: [],
+  },
+  {
     id: 'data.displayNameToLabSlug',
     title: 'displayNameToLabSlug',
     entry: 'data',
@@ -24830,6 +24953,23 @@ const GENERATED_SAVE: readonly CalculatorSpec[] = [
     invariants: ['not yet checked — this entry is generated, not curated'],
     reads: [],
     produces: ['save.buildAveragedImportRunSummary'],
+    dependsOn: [],
+  },
+  {
+    id: 'save.readRunWeaponReach',
+    title: 'readRunWeaponReach',
+    entry: 'save',
+    module: 'src/save/battle/weapon-reach.ts',
+    symbol: 'readRunWeaponReach',
+    tier: 'generated',
+    because: 'Exported from save and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'record', kind: 'object', describes: 'Record<string, unknown>' },
+    ],
+    returns: { kind: 'object', nullable: true, describes: 'RunWeaponReach | null' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['save.readRunWeaponReach'],
     dependsOn: [],
   },
   {
@@ -31593,6 +31733,8 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'mechanics.effectiveRelativeDefenseReductionPct': a => effectiveRelativeDefenseReductionPct(a.defenseRel as never),
   'mechanics.applyAbsoluteDefense': a => applyAbsoluteDefense(a.damage as never, a.defenseAbsolute as never),
   'mechanics.damageAfterDomeAndBastion': a => damageAfterDomeAndBastion(a.rawDamage as never, a.input as never),
+  'mechanics.theDomeHitMultiplier': a => theDomeHitMultiplier(a.attackReductionPercent as never, a.amplificationPercent as never, a.stacks as never),
+  'mechanics.theDomeStacksAfterHit': a => theDomeStacksAfterHit(a.stacks as never, a.preservation as never),
   'mechanics.computeDamageReductionResult': a => computeDamageReductionResult(a.input as never),
   'mechanics.applyDamageReduxLayerStack': a => applyDamageReduxLayerStack(a.rawDamage as never, a.config as never),
   'mechanics.computeSmiteDamageFraction': a => computeSmiteDamageFraction(a.clPlusLevel as never),
@@ -31609,6 +31751,8 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'mechanics.computeFlameBotDamageTakenMultiplier': a => computeFlameBotDamageTakenMultiplier(a.input as never),
   'mechanics.computeFlameBotEffectiveReductionPct': a => computeFlameBotEffectiveReductionPct(a.input as never),
   'mechanics.getDamageReduxBasicWaveStats': a => getDamageReduxBasicWaveStats(a.input as never),
+  'mechanics.damageUnderCap': a => damageUnderCap(a.damage as never, a.waveBaseHealth as never, a.setting as never),
+  'mechanics.nukeKills': a => nukeKills(a.enemiesOnScreen as never, a.percent as never),
   'mechanics.computeEnemyDistances': a => computeEnemyDistances(a.input as never),
   'mechanics.isEnemyInNormalFireRange': a => isEnemyInNormalFireRange(a.distanceFromTower as never, a.towerRangeDistance as never),
   'mechanics.isEnemyInMultishotRange': a => isEnemyInMultishotRange(a.distanceFromTower as never, a.maxDistance as never),
@@ -32204,6 +32348,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'mechanics.computeMineAgeSecondsFromWaves': a => computeMineAgeSecondsFromWaves(a.mineAgeWaves as never, a.waveTimeSeconds as never),
   'mechanics.sentryProtocolWorkshopOrbFireInterval': a => sentryProtocolWorkshopOrbFireInterval(a.orbSpeed as never),
   'mechanics.sentryProtocolCardOrbFireInterval': a => sentryProtocolCardOrbFireInterval(a.cardSpeed as never, a.extraOrbSpeedLabBonus as never),
+  'mechanics.autoPickedPerk': a => autoPickedPerk(a.offer as never, a.rankedPerks as never),
   'mechanics.simulatePerkAutoPicks': a => simulatePerkAutoPicks(a.plan as never, a.untilWave as never, a.rng as never),
   'mechanics.perkMaxLevel': a => perkMaxLevel(a.index as never),
   'mechanics.computePerkBenefitUp': a => computePerkBenefitUp(a.input as never),
@@ -32520,6 +32665,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'data.getBotCoverageFraction': a => getBotCoverageFraction(a.rangeValue as never, a.towerRange as never),
   'data.estimateBotBotOverlapFraction': a => estimateBotBotOverlapFraction(a.args as never),
   'data.getCardTemplate': a => getCardTemplate(a.id as never),
+  'data.eventMissionMedals': a => eventMissionMedals(a.goalsReached as never, a.boosted as never),
   'data.displayNameToLabSlug': a => displayNameToLabSlug(a.displayName as never),
   'data.lookupGlossary': a => lookupGlossary(a.term as never),
   'data.expandAcronym': a => expandAcronym(a.acronym as never, a.domain as never),
@@ -32734,6 +32880,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'save.buildBattleRunDedupKeyFromBattleEntry': a => buildBattleRunDedupKeyFromBattleEntry(a.entry as never),
   'save.buildRunData': a => buildRunData(a.entry as never, a.context as never),
   'save.buildAveragedImportRunSummary': a => buildAveragedImportRunSummary(a.runs as never),
+  'save.readRunWeaponReach': a => readRunWeaponReach(a.record as never),
   'save.remapBotLevelsFromGameSaveOrder': a => remapBotLevelsFromGameSaveOrder(a.saveLevels as never),
   'save.remapBotLevelsToGameSaveOrder': a => remapBotLevelsToGameSaveOrder(a.targetLevels as never),
   'save.findBotsExtractForPreset': a => findBotsExtractForPreset(a.extract as never, a.presetIndex as never),

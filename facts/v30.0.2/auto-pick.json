@@ -1,0 +1,294 @@
+{
+  "gameVersion": "v30.0.2",
+  "build": 1330,
+  "dataVersion": 37,
+  "checkedAt": "2026-12-20",
+  "note": "Which perk Auto Pick Perks takes in game data v30.0.2 (build 1330). A save lists every perk in its auto-pick order; only the first rankedPerLabLevel x the Auto Pick Ranking lab's level of them are ranked. The highest-ranked perk on offer is taken, and the first option when none is ranked. examples are sample offers: ranked is the ranked part of the order and taken the perk the game takes.",
+  "rankedPerLabLevel": 1,
+  "examples": [
+    {
+      "offer": [
+        35,
+        8
+      ],
+      "ranked": [
+        20,
+        9,
+        25,
+        41,
+        3,
+        4,
+        34
+      ],
+      "taken": 35
+    },
+    {
+      "offer": [
+        46,
+        28,
+        18
+      ],
+      "ranked": [
+        26,
+        9,
+        34,
+        7,
+        36,
+        19,
+        35,
+        11,
+        6,
+        37,
+        45,
+        12,
+        23,
+        41,
+        43,
+        4,
+        3,
+        13,
+        31,
+        21,
+        17,
+        32,
+        24,
+        10,
+        14,
+        18,
+        25,
+        42,
+        48,
+        46,
+        5,
+        20
+      ],
+      "taken": 18
+    },
+    {
+      "offer": [
+        29,
+        22
+      ],
+      "ranked": [
+        4
+      ],
+      "taken": 29
+    },
+    {
+      "offer": [
+        0,
+        9,
+        26
+      ],
+      "ranked": [
+        39,
+        7,
+        31,
+        3,
+        13,
+        18,
+        8,
+        15,
+        25,
+        41,
+        47,
+        5,
+        10,
+        28,
+        40,
+        17,
+        43,
+        27,
+        34,
+        22,
+        45,
+        11,
+        21,
+        12,
+        48,
+        4,
+        2,
+        38,
+        24,
+        35,
+        20,
+        0
+      ],
+      "taken": 0
+    },
+    {
+      "offer": [
+        1,
+        4,
+        13,
+        39
+      ],
+      "ranked": [
+        23,
+        39,
+        36,
+        20,
+        8,
+        44,
+        32,
+        48,
+        41,
+        3,
+        29,
+        35,
+        25,
+        37,
+        47,
+        38,
+        6,
+        30,
+        34,
+        1
+      ],
+      "taken": 39
+    },
+    {
+      "offer": [
+        23,
+        10,
+        22,
+        49
+      ],
+      "ranked": [
+        9
+      ],
+      "taken": 23
+    },
+    {
+      "offer": [
+        30,
+        39
+      ],
+      "ranked": [
+        34,
+        49,
+        32,
+        21,
+        40,
+        14,
+        39,
+        12,
+        15,
+        25,
+        44,
+        42,
+        33,
+        31,
+        22,
+        1,
+        48,
+        17,
+        30,
+        8,
+        6,
+        35,
+        19,
+        11,
+        43,
+        23,
+        26,
+        24,
+        2,
+        7,
+        3,
+        20
+      ],
+      "taken": 39
+    },
+    {
+      "offer": [
+        0,
+        46
+      ],
+      "ranked": [],
+      "taken": 0
+    },
+    {
+      "offer": [
+        38,
+        0
+      ],
+      "ranked": [
+        33
+      ],
+      "taken": 38
+    },
+    {
+      "offer": [
+        34,
+        30,
+        32,
+        15
+      ],
+      "ranked": [
+        11,
+        9,
+        30,
+        39,
+        7,
+        35,
+        3,
+        20,
+        33,
+        41,
+        44,
+        47,
+        6,
+        46,
+        43,
+        15,
+        12,
+        17,
+        2,
+        24,
+        36,
+        16,
+        14,
+        32,
+        0,
+        38,
+        31,
+        27,
+        10,
+        19,
+        28,
+        42
+      ],
+      "taken": 30
+    },
+    {
+      "offer": [
+        26,
+        12,
+        22
+      ],
+      "ranked": [
+        16,
+        35,
+        12,
+        28,
+        8,
+        26,
+        7
+      ],
+      "taken": 12
+    },
+    {
+      "offer": [
+        20,
+        5,
+        17,
+        3
+      ],
+      "ranked": [
+        5
+      ],
+      "taken": 5
+    }
+  ]
+}

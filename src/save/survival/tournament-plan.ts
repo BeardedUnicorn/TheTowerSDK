@@ -46,7 +46,7 @@ export const TOURNAMENT_PLAN_LABS: readonly string[] = [
   'health', 'defense', 'death_wave_health', 'recovery_package_amount', 'recovery_package_max', 'recovery_package_chance',
   'battle_condition_reduction',
   ...Object.values(EFFECTIVE_DAMAGE_LAB_SLUG_BY_KEY).filter(slug =>
-    !['range', 'shock_multiplier', 'max_rend_armor_multiplier', 'super_tower_bonus'].includes(slug) && !slug.startsWith('primary_module')),
+    !['range', 'shock_multiplier', 'max_rend_armor_multiplier', 'super_tower_bonus'].includes(slug) && !/^(primary|assist)_module/.test(slug)),
 ]
 
 /* Upgrades that matter in a tournament and that this plan cannot weigh. */

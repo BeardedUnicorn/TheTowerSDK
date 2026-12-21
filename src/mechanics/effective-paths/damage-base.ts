@@ -102,7 +102,9 @@ export function demonModeMastery(hasMastery: boolean, masteryLevel: number): num
  *
  * "Tower damage is multiplied by {value}% of the number of digits in your
  * current cash", so the term is `1 + rate × log10(cash)` and it grows with cash
- * rather than with a level.
+ * rather than with a level. The game takes `cash + 1` and works it out again every
+ * five seconds (data v30.0.2); this keeps the sheet's `cash`, less than a
+ * millionth off once cash passes a million.
  *
  * ## The rate is rarity, and nothing else
  *
@@ -143,8 +145,8 @@ export function projectFundingMultiplier(input: {
   cash: number
 }): number {
   if (input.perDigitRate === 0) return 1
-  // log10(0) is -Infinity and zeros CZ5 / NaNs DI5·ES5; no cash → no PF growth.
   if (!(input.cash > 0)) return 1
+  // log10(0) is -Infinity and zeros CZ5 / NaNs DI5·ES5; no cash → no PF growth.
   return 1 + input.perDigitRate * Math.log10(input.cash)
 }
 

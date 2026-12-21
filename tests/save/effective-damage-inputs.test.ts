@@ -60,6 +60,22 @@ describe('buildEffectiveDamageInputs', () => {
     expect(substats['Critical Factor'].primary).toBe(0)
   })
 
+  it('counts an assist Cannon at its slot\'s efficiencies, and leaves one without them out', () => {
+    const assist = { ...ACCOUNT.modules[0]!, role: 'assist' }
+    const withAssist = (levels: object, labLevels = {}) => effective({
+      ...ACCOUNT, labLevels: { ...ACCOUNT.labLevels, ...labLevels }, modules: [...ACCOUNT.modules, { ...assist, ...levels }],
+    })
+    expect(withAssist({})).toBe(effective(ACCOUNT))
+    /* An unlocked slot starts at 1% of the module's main effect. */
+    const main = (level: number) => columns({ ...ACCOUNT, modules: [...ACCOUNT.modules, { ...assist, effects: [], assistMainEfficiencyLevel: level, assistSubstatEfficiencyLevel: 0 }] }).DF5!
+    const primary = columns(ACCOUNT).DF5!
+    expect(main(0) / primary).toBeCloseTo(1 + (primary - 1) * 0.01, 9)
+    expect(main(69) / primary).toBeCloseTo(1 + (primary - 1) * 0.7, 9)
+    const both = { assistMainEfficiencyLevel: 20, assistSubstatEfficiencyLevel: 20 }
+    expect(withAssist(both, { assist_module_bonus_cannon: 10 })).toBeGreaterThan(withAssist(both))
+    expect(withAssist(both, { assist_module_substats_cannon: 10 })).toBeGreaterThan(withAssist(both))
+  })
+
   it('answers to every lab and upgrade it reads', () => {
     const base = effective(ACCOUNT)
     for (const lab of ['damage', 'attack_speed', 'critical_factor', 'damage_meter', 'super_crit_chance', 'super_crit_mult']) {

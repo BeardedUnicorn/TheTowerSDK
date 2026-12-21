@@ -1,0 +1,33 @@
+{
+  "gameVersion": "v30.0.2",
+  "build": 1330,
+  "dataVersion": 37,
+  "checkedAt": "2026-12-20",
+  "note": "Effects of single weapons, modules, cards and settings in game data v30.0.2 (build 1330). theDome: a hit is multiplied by (1 - Attack Reduction) x (1 - Amplification)^stacks, at least minMultiplier. A stack is added each time its cooldown ends, and one for each wave a skip passes. A hit it blocks sets the stacks to 0, or to at most Preservation's value with The Dome+. projectFunding: tower damage is multiplied by 1 + bonus x log10(cash + 1), at least 1, worked out again every everySeconds. damageCap: with the vault's Damage Cap Slider, tower damage is held to the wave's base enemy health x 10^(setting - off), setting 0 to off, where off is no cap; the cap comes before the dissonant boost and does not apply during Intro Sprint. gildedSniper: a marked kill counts the bonuses in counts wherever the enemy is, Golden Bot's while the bot is active and Black Hole's and Death Wave's while the weapon is; notCounts still need their own condition. nuke: kills the card's share of the enemies on screen, rounded down, chosen at random with every kind counted, and Radiation lasts radiationWaves waves.",
+  "theDome": {
+    "minMultiplier": 0.0001,
+    "stacksPerCooldown": 1
+  },
+  "projectFunding": {
+    "cashPlus": 1,
+    "everySeconds": 5
+  },
+  "damageCap": {
+    "off": 37
+  },
+  "gildedSniper": {
+    "counts": [
+      "goldenBot",
+      "blackHole",
+      "deathWave",
+      "orb"
+    ],
+    "notCounts": [
+      "goldenTower",
+      "spotlight"
+    ]
+  },
+  "nuke": {
+    "radiationWaves": 300
+  }
+}

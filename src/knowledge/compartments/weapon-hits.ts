@@ -103,6 +103,28 @@ export const WEAPON_HIT_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     sources: [GAME_HITS, WIKI_SWAMP_REND],
   },
   {
+    id: 'weaponHit.reach',
+    label: 'What the "enemies hit by" counters count',
+    kind: 'rule',
+    claimType: 'objective',
+    verification: 'verified_here',
+    summary:
+      'A run\'s "enemies hit by" counters go up the first time a weapon touches an enemy and not again. They '
+      + 'count the enemies it reached, not the hits it landed.',
+    units: 'enemies',
+    traps: [
+      'DAMAGE OVER "ENEMIES HIT" IS NOT DAMAGE PER HIT. It is what the weapon did to an enemy over its whole life. '
+      + 'No save field says how many hits landed. Chain Lightning\'s damage counter holds Smite\'s too.',
+      'In the farming runs of one Tier 7 account past wave 4,000, the median run\'s projectiles reached 85% of enemies, orbs 57%, '
+      + 'land mines 56%, Chain Lightning 47% and Smart Missiles 0.5%.',
+    ],
+    implementedBy: ['readRunWeaponReach'],
+    assertions: [
+      { subject: 'weaponHit.reach', predicate: 'countsPerEnemyAndWeapon', value: 1, provenance: GAME_HITS },
+    ],
+    sources: [GAME_HITS],
+  },
+  {
     id: 'weaponHit.ultimateCritMastery',
     label: 'What the Ultimate Crit mastery reaches',
     kind: 'rule',
@@ -147,6 +169,13 @@ export const WEAPON_HIT_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     kind: 'scales',
     to: 'weaponHit',
     note: 'On the swamp\'s hits, for the enemies the second lab has reached.',
+    sources: [GAME_HITS],
+  },
+  {
+    from: 'weaponHit.reach',
+    kind: 'independentOf',
+    to: 'weaponHit',
+    note: 'How many enemies a weapon touched says nothing of what one hit does.',
     sources: [GAME_HITS],
   },
   {

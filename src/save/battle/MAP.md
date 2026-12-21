@@ -12,6 +12,7 @@ Battle reports and history as the save stores them.
 | `index.ts` | Battle reports read from a save: | — |
 | `report-fields.ts` | Battle report fields read from a save: | buildBattleReportStatFields, readBattleReportRawSaveValue, getBattleReportSaveKeysForTest, getBattleReportExtendedSaveKeysForTest |
 | `reports.ts` | — | readBattleDateFromSave, normalizeBattleRunDateTimeForDedup, buildBattleRunDedupKeyFromTimestampMs, buildBattleRunDeduplicationKey (+7 more) |
-| `types.ts` | — | AveragedImportRunSummary |
+| `types.ts` | — | AveragedImportRunSummary, RunWeapon, RunWeaponReachRow, RunWeaponReach |
+| `weapon-reach.ts` | How many of a run's enemies each weapon reached, and what it did to them. | readRunWeaponReach |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)

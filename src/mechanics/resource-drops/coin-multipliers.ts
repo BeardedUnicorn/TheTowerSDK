@@ -343,7 +343,8 @@ export function buildResourceDropsCoinMultipliers(
   const goldenBotBase = input.useGoldenBotCoinBonus
     ? parseBotStatMultiplier('Golden Bot', 'Bonus', input.goldenBotBonusLevel)
     : 1
-  const gbRangeFraction = Math.min(1, Math.max(0, Number(input.goldenBotCoverageFraction) || 0))
+  const inGoldenBotRange = clamp(Number(input.goldenBotCoverageFraction) || 0, 0, 1)
+  const gbRangeFraction = inGoldenBotRange + (1 - inGoldenBotRange) * clamp(input.gildedSniperChance ?? 0, 0, 1)
   const goldenBotMult = gbRangeFraction > 0 && goldenBotBase > 1
     ? 1 + gbRangeFraction * (goldenBotBase - 1)
     : 1

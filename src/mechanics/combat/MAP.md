@@ -10,12 +10,12 @@ What the tower does to enemies — damage, its multipliers, and every on-hit eff
 | `bonuses.ts` | Small compounding bonuses. | goldenComboBonus, mineChargeMultiplier |
 | `chrono-field.ts` | — | CHRONO_KNOT_1, CHRONO_KNOT_2, CHRONO_KNOT_3, CHRONO_SLOW_COEFF (+7 more) |
 | `crowd-control.ts` | — | tickCcTimers, isStunned, isPoisoned, isSlowedByShockwave (+7 more) |
-| `damage-reduction.ts` | Damage reduction from relative/absolute defense and multiplicative mitigation layers. | applyDamageReductionStats, DEFENSE_PERCENT_MAX, applyRelativeDefense, effectiveRelativeDefenseReductionPct (+3 more) |
+| `damage-reduction.ts` | Damage reduction from relative/absolute defense and multiplicative mitigation layers. | applyDamageReductionStats, DEFENSE_PERCENT_MAX, applyRelativeDefense, effectiveRelativeDefenseReductionPct (+6 more) |
 | `damage-redux-calculator.ts` | Configured damage mitigation. | applyDamageReduxLayerStack, effectiveRelativeDefenseReductionPct |
 | `damage-redux-constants.ts` | — | SMITE_DAMAGE_BY_CL_PLUS_LEVEL, CHAIN_THUNDER_ACCUMULATED_HP_SCALE, CHAIN_THUNDER_LAB_MAX_PER_LEVEL |
 | `damage-redux-layers.ts` | Damage-reduction layer formulas — run-report / combat parity. | CHRONO_FIELD_REDUCTION_LAB_BASE_PCT, CHRONO_FIELD_REDUCTION_LAB_PER_LEVEL_PCT, NMP_MAX_DAMAGE_REDUCTION_PCT, FLAME_BOT_BASE_REDUCTION_PCT (+19 more) |
 | `damage-redux-wave-stats.ts` | — | getDamageReduxBasicWaveStats |
-| `damage.ts` | — | abilityDamage |
+| `damage.ts` | — | abilityDamage, DAMAGE_CAP_OFF_SETTING, damageUnderCap, NUKE_RADIATION_WAVE_COUNT (+1 more) |
 | `distances.ts` | Enemy↔tower distance cache. | computeEnemyDistances, isEnemyInNormalFireRange, isEnemyInMultishotRange, blackHoleRangeLineDistance |
 | `golden-combo.ts` | Golden Combo (GT+) cash and coin payouts. | GOLDEN_COMBO_BENEFIT_INDEX, GOLDEN_COMBO_MIN_BENEFIT_LENGTH, goldenComboMultiplier, goldenComboPayout (+3 more) |
 | `impetus.ts` | Damage / Meter's multiplier on a hit — `BonusDamageFromImpetus`. | DAMAGE_PER_METER_CUTS, cutDamagePerMeter, bonusDamageFromImpetus |

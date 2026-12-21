@@ -28,7 +28,7 @@ import type { DamageAccountReading, EffectiveDamageSaveInputs, EffectivePathsUnf
 
 type LabKey = keyof EffectiveDamageLevels['lab']
 
-/** The lab behind each lab level the model reads, by save slug. Masteries and assists are not read here. */
+/** The lab behind each lab level the model reads, by save slug. Masteries are not read here. */
 export const EFFECTIVE_DAMAGE_LAB_SLUG_BY_KEY: Readonly<Partial<Record<LabKey, string>>> = {
   damage: 'damage',
   attackSpeed: 'attack_speed',
@@ -41,6 +41,8 @@ export const EFFECTIVE_DAMAGE_LAB_SLUG_BY_KEY: Readonly<Partial<Record<LabKey, s
   maxRendArmorMultiplier: 'max_rend_armor_multiplier',
   shockMultiplier: 'shock_multiplier',
   primaryModuleBonusCannon: 'primary_module_bonus_cannon',
+  assistBonusCannon: 'assist_module_bonus_cannon',
+  assistSubstatCannon: 'assist_module_substats_cannon',
   primaryModuleBonusCore: 'primary_module_bonus_core',
 }
 
@@ -85,7 +87,7 @@ const CARD_BY_SLUG = { 'dmg': 'Damage', 'as': 'Attack Speed', 'crit-chance': 'Cr
 const UNFILLED: readonly EffectivePathsUnfilledConfigInput[] = [
   { input: 'ultimateWeapons', reason: 'ultimate weapon damage is left out: only the tower\'s own shots are counted' },
   { input: 'uniques', reason: 'the unique effects of equipped modules are not resolved here' },
-  { input: 'modules.assist', reason: 'assist modules and their efficiency are not resolved here' },
+  { input: 'modules.assist', reason: 'an assist Cannon counts when the save gives its efficiencies; the other assists do not reach the tower\'s own shots' },
   { input: 'cards.mastery', reason: 'card masteries are not read here' },
   { input: 'amplifyBot', reason: 'the Amplify Bot is left out' },
   { input: 'stats.vaultPct', reason: 'vault bonuses are not summed here' },
@@ -133,12 +135,16 @@ export function buildEffectiveDamageInputs(account: DamageAccountReading): Effec
   }
 
   const cannon = account.modules.find(module => module.category === 'Cannon' && module.role === 'primary')
+  const assist = account.modules.find(module => module.category === 'Cannon' && module.role !== 'primary'
+    && module.assistMainEfficiencyLevel != null && module.assistSubstatEfficiencyLevel != null)
   const substats = { ...base.substats }
-  for (const effect of cannon?.effects.slice(0, moduleOpenSubstatSlots(cannon.level)) ?? []) {
-    const decoded = decodeSingleModuleSaveSubstat('Cannon', effect)
-    const name = decoded && SUBSTAT_BY_LABEL[decoded.label]
-    if (!name) continue
-    substats[name] = { primary: substats[name].primary + substatValue('Cannon', decoded.label, decoded.rarity), assist: 0 }
+  for (const [module, half] of [[cannon, 'primary'], [assist, 'assist']] as const) {
+    for (const effect of module?.effects.slice(0, moduleOpenSubstatSlots(module.level)) ?? []) {
+      const decoded = decodeSingleModuleSaveSubstat('Cannon', effect)
+      const name = decoded && SUBSTAT_BY_LABEL[decoded.label]
+      if (!name) continue
+      substats[name] = { ...substats[name], [half]: substats[name][half] + substatValue('Cannon', decoded.label, decoded.rarity) }
+    }
   }
 
   const lab = { ...ZERO_EFFECTIVE_DAMAGE_LEVELS.lab }
@@ -158,6 +164,8 @@ export function buildEffectiveDamageInputs(account: DamageAccountReading): Effec
         cannon: {
           ...base.modules.cannon,
           primaryBonus: cannon ? computeModuleStat({ type: 'cannon', rarityLabel: cannon.rarityLabel, level: cannon.level }) : 1,
+          hasAssist: assist !== undefined,
+          assistBonus: assist ? computeModuleStat({ type: 'cannon', rarityLabel: assist.rarityLabel, level: assist.level }) : 1,
         },
       },
       lightSpeedShots: (account.labLevels.light_speed_shots ?? 0) > 0,
@@ -168,7 +176,15 @@ export function buildEffectiveDamageInputs(account: DamageAccountReading): Effec
       superCritMultiBase: value('Super Crit Mult'),
       hasRendArmour: level('Rend Armor Chance') > 0,
     },
-    levels: { ...ZERO_EFFECTIVE_DAMAGE_LEVELS, lab },
+    levels: {
+      ...ZERO_EFFECTIVE_DAMAGE_LEVELS,
+      lab,
+      stone: {
+        ...ZERO_EFFECTIVE_DAMAGE_LEVELS.stone,
+        assistBonusCannonStone: assist?.assistMainEfficiencyLevel ?? 0,
+        assistSubstatCannonStone: assist?.assistSubstatEfficiencyLevel ?? 0,
+      },
+    },
     unfilledConfig: [...UNFILLED],
   }
 }
