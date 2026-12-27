@@ -4,7 +4,8 @@
  *
  * Each one is built from pieces the SDK already prices — the stone chart, the lab catalog, the
  * perk benefit table, the Multiverse Nexus averaging the Effective Paths port carries — and adds
- * only the comparison the guide made: when each perk falls due, the cheapest stones to a permanent
+ * only the comparison the guide made: when each perk falls due, what a perk setup picks over many
+ * runs, the cheapest stones to a permanent
  * weapon, the cooldown Multiverse Nexus leaves each window on, Golden Tower's next stones on
  * Duration or Golden Combo, and the coins a day mastery labs eat.
  */
@@ -52,6 +53,76 @@ export const GUIDE_CALCULATORS: readonly CalculatorSpec[] = [
     reads: ['lab.level', 'perk.quantity'],
     produces: ['perk.wavesDue'],
     dependsOn: [],
+  },
+  {
+    id: 'perks.autoPickRuns',
+    title: 'What a set of perk bans, Auto Pick order and first-perk choices picks over AFK runs',
+    entry: 'save',
+    module: 'src/save/perks/simulate-choices.ts',
+    symbol: 'simulatePerkChoices',
+    because:
+      'A ban or a place in the Auto Pick order does not act on one offer: it changes what every later offer can hold, and only '
+      + 'as many perks are ranked as the Auto Pick Ranking lab has levels, so a run takes the first option of every offer with '
+      + 'none of them on it. What a setup does is therefore a distribution, and the function that plays one run takes a random '
+      + 'stream no JSON caller can build. This reads the choices, perk labs and weapons from a save (or takes them, or both for '
+      + 'a what-if), builds the plan the survival planner plays, runs it on seeds made from one number, and counts.',
+    params: [
+      { name: 'root', kind: 'object', optional: true, describes: 'the decoded save to read choices, perk labs and weapons from; calc_run fills it from savePath. Without it every field below stands alone' },
+      { name: 'untilWave', kind: 'number', unit: 'waves', describes: 'the wave every run is played to' },
+      { name: 'preset', kind: 'number', optional: true, describes: 'with a save: the Perk Preset to read first perks, bans and order from, 0 for the first; the ones in use when left out' },
+      { name: 'bannedPerks', kind: 'object', optional: true, describes: 'the banned perks as a list of perk indices, e.g. [45, 47], in place of the save\'s' },
+      { name: 'rankedPerks', kind: 'object', optional: true, describes: 'the Auto Pick order as a list of perk indices, the perk picked first in front, in place of the save\'s' },
+      { name: 'autoPickRankingLevel', kind: 'number', optional: true, unit: 'levels', describes: 'how many perks of the order count: the Auto Pick Ranking lab level. The save\'s when left out; without a save, the whole order' },
+      { name: 'firstPerks', kind: 'object', optional: true, describes: 'the first, second and third perk choice as a list of perk indices, null for an empty slot, in place of the save\'s' },
+      { name: 'firstPerkChoiceLevel', kind: 'number', optional: true, unit: 'levels', describes: 'how many first-perk choices count: the First Perk Choice lab level. The save\'s when left out; without a save, every one given, up to three' },
+      { name: 'options', kind: 'number', optional: true, describes: 'options in an offer: 2 plus the Perk Option Quantity lab level. The save\'s when left out; without a save, 2' },
+      { name: 'ultimateWeaponPerks', kind: 'object', optional: true, describes: 'the Ultimate Weapon perks (20 to 29) whose weapon the account has, as a list, in place of the save\'s weapons; none without a save' },
+      { name: 'unavailablePerks', kind: 'object', optional: true, describes: 'perks never offered for a reason that is not a ban, closed on top of the bans: e.g. [9] once Defense % is 98 or more' },
+      { name: 'wavesRequiredLabLevel', kind: 'number', optional: true, unit: 'levels', describes: 'Waves Required lab level; the save\'s when left out, 0 without a save' },
+      { name: 'standardPerksBonusLabLevel', kind: 'number', optional: true, unit: 'levels', describes: 'Standard Perks Bonus lab level; the save\'s when left out, 0 without a save' },
+      { name: 'improveTradeOffLabLevel', kind: 'number', optional: true, unit: 'levels', describes: 'Improve Trade-off Perks lab level; the save\'s when left out, 0 without a save' },
+      { name: 'seeds', kind: 'number', optional: true, describes: 'runs to play; 200 by default, 5,000 at most' },
+      { name: 'baseSeed', kind: 'number', optional: true, describes: 'the seed the runs\' seeds are made from; 1 by default. The same one gives the same answer' },
+      { name: 'effectsAtWaves', kind: 'object', optional: true, describes: 'up to six waves, none past untilWave, e.g. [1000, 3000], at which to give the survival effects of the perks held' },
+    ],
+    returns: {
+      kind: 'object',
+      describes:
+        '{ plan, autoPickOn, preset, seeds, baseSeed, untilWave, picks: { perRun: { p10, median, p90 }, rankedPerRun, firstOptionPerRun, firstPerkChoicePerRun }, '
+        + 'perks: [{ perk, name, rank, runShare, meanQuantity, firstWave: { p10, median, p90 } | null }], '
+        + 'effects: [{ wave, perksHeld: { p10, median, p90 }, effects: { maxHealth, healthRegen, defenseAbsolute, lifesteal, enemyDamage, rangedDamage, enemyHealth, bossHealth: { p10, median, p90 } } }], warnings }. '
+        + 'Throws, naming the field, for a value that is not a whole number or a preset the save does not hold',
+    },
+    invariants: [
+      'the same arguments and baseSeed give the same answer',
+      'plan is what the runs played: rankedPerks is the order cut to the Auto Pick Ranking level, closedPerks the bans plus unavailablePerks, plus perk 11 once every weapon is owned',
+      'picks.rankedPerRun + picks.firstOptionPerRun is the mean number of perks a run picked; firstPerkChoicePerRun counts the first-option picks that were a First Perk Choice',
+      'perks lists every ranked perk, taken or not, in ranking order, then each unranked perk a run took by runShare; a perk no run took has firstWave null',
+      'a perk with rank null is not ranked: every one of its picks was the first option of an offer with no ranked perk on it, so its meanQuantity is its part of firstOptionPerRun',
+      'runShare is the share of runs that took the perk at least once, and firstWave the nearest-rank percentiles of the wave of that first take',
+      'a perk in closedPerks, or a weapon\'s perk not in ultimateWeaponPerks, is never taken: ranked, it is listed with runShare 0, and warnings names it when it is ranked or a first choice',
+      'effects are perkSurvivalEffectsAtWave of each run, each multiplier\'s percentiles taken on its own: 1 where the perks held change nothing',
+      'autoPickOn is what the save says, and null without one; the runs auto-pick either way',
+    ],
+    reads: ['save.perkChoices', 'save.labs', 'save.ultimateWeapons', 'lab.level', 'perk.wavesDue'],
+    produces: ['perk.autoPickRuns'],
+    dependsOn: ['mechanics.simulatePerkAutoPickRuns', 'save.perkAutoPickPlanFromChoices'],
+    includes: [
+      'Ban Perks', 'Auto Pick Ranking, cut to its lab level', 'First Perk Choice, up to three', 'Perk Option Quantity',
+      'the roll of each option: 20% Ultimate Weapon, then 15% trade-off, else standard', 'each perk\'s maximum',
+      'Ultimate Weapon perks only for weapons owned', 'Unlock a Random Ultimate Weapon leaving the pool once every weapon is owned',
+      'Waves Required, Standard Perks Bonus and Perk Wave Requirement picks, which set the wave of every perk',
+      'Improve Trade-off Perks, in the survival effects',
+    ],
+    excludes: [
+      { input: 'Defense Percent at 98% Defense or more, Bounce Shot before it is unlocked, Land Mine Damage before Land Mines', reason: 'the game stops offering these and the save reading here does not work out whether it has: list them in unavailablePerks' },
+      { input: 'the weapon Unlock a Random Ultimate Weapon gives', reason: 'the game offers that weapon\'s perk for the rest of the run; the simulation does not add it to the pool' },
+      { input: 'perks picked by hand', reason: 'only Auto Pick Perks is played: the highest-ranked perk on offer, else the first option' },
+      { input: 'the offers of one real run', reason: 'the seeds are this model\'s, not the game\'s: the shares are odds over the runs played, not a forecast of a run' },
+      { input: 'how far the run gets', reason: 'every run is played to untilWave; whether the tower lives that long is survival.simulateRun' },
+      { input: 'coins, Damage, Defense % and free upgrades', reason: 'effects holds the survival multipliers of perkSurvivalEffectsAtWave only' },
+      { input: 'tournaments', reason: 'a tournament has no perks' },
+    ],
   },
   {
     id: 'uw.permaStonePath',

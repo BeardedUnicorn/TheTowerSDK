@@ -538,6 +538,7 @@ export const OUTPUT_SCHEMAS = {
       medianWavesGained: num,
       wavesPerBillionCoins: maybeNum,
       deathWave: obj({ p10: num, median: num, p90: num }),
+      inRunCeiling: said(obj({ level: num, reachedByWave: num, shareOfRuns: num }), 'Present when at least half the baseline runs hold this upgrade at the top of its workshop table before they end: workshop levels of it then only bring that wave forward.'),
     }, ['stat', 'fromLevel', 'toLevel', 'meanWavesGained'])), 'Best waves per coin first, by the mean gain; wavesGainedError is its standard error.'),
     fit: said(obj({
       leaveOneOutError: maybeNum,

@@ -39,7 +39,7 @@ import { SURVIVAL_STAT_TAB_BY_STAT, SURVIVAL_STATS } from '../../mechanics/survi
 import { survivalDamageRatio, survivalHealthShareOfDamage, survivalKillSpeed } from '../../mechanics/survival/kill-speed'
 import type { SurvivalDamageStats, SurvivalKillSpeed } from '../../mechanics/survival/kill-speed'
 import { survivalEnemyBaseAtLevel } from '../../mechanics/survival/spawns'
-import { survivalStatLevelCap } from '../../mechanics/survival/resolve'
+import { survivalInRunCeiling } from '../../mechanics/survival/in-run-levels'
 import { deathWaveHealthBonusPerTaggedKill, deathWaveHealthCap } from '../../mechanics/survival/death-wave'
 import type { SurvivalDeathWaveProfile, SurvivalLevels, SurvivalStat, SurvivalState } from '../../mechanics/survival/types'
 import { ordinarySpawnChancesForCoinMix } from '../../mechanics/waves/spawn-type-chances-coin-mix'
@@ -58,8 +58,11 @@ function tableValue(stat: string, level: number): number {
   return workshopStatValue(stat, Math.max(0, Math.floor(level)))?.value ?? 0
 }
 
-/* A workshop upgrade takes free upgrades once its unlock group is bought and until it is maxed. */
-function otherOpenTargets(reading: SurvivalAccountReading, tab: 'defense' | 'utility'): number {
+/*
+ * A workshop upgrade takes free upgrades once its unlock group is bought and until it is full: the
+ * levels each such upgrade outside the model can still take, one entry an upgrade.
+ */
+function otherOpenTargets(reading: SurvivalAccountReading, tab: 'defense' | 'utility'): number[] {
   const unlocked = reading.unlockedGroups?.[tab]
   const open = new Set<string>(WORKSHOP_STATS_OPEN_FROM_START)
   for (const row of WORKSHOP_UNLOCK_ROWS) {
@@ -70,14 +73,15 @@ function otherOpenTargets(reading: SurvivalAccountReading, tab: 'defense' | 'uti
       : row.order < unlocked
     if (bought) for (const stat of row.stats) open.add(stat)
   }
-  let count = 0
+  const left: number[] = []
   for (const definition of getWorkshopStatDefinitions()) {
     if (definition.category !== tab) continue
     const name = definition.label in reading.workshopLevels ? definition.label : definition.key
     if (MODELLED.has(name) || !open.has(name)) continue
-    if ((reading.workshopLevels[name] ?? 0) < definition.maxLevel) count += 1
+    const room = definition.maxLevel - (reading.workshopLevels[name] ?? 0)
+    if (room > 0) left.push(room)
   }
-  return count
+  return left
 }
 
 /*
@@ -113,8 +117,8 @@ function survivalDeathWave(
 /** How many defense upgrades share the free upgrades of a run this account starts, modelled or not. */
 export function survivalDefenseTargets(reading: SurvivalAccountReading): number {
   const modelled = SURVIVAL_STATS.filter(stat =>
-    SURVIVAL_STAT_TAB_BY_STAT[stat] === 'defense' && (reading.workshopLevels[stat] ?? 0) < survivalStatLevelCap(stat))
-  return modelled.length + otherOpenTargets(reading, 'defense')
+    SURVIVAL_STAT_TAB_BY_STAT[stat] === 'defense' && (reading.workshopLevels[stat] ?? 0) < survivalInRunCeiling(stat, reading.inRunLevelsPastCeiling))
+  return modelled.length + otherOpenTargets(reading, 'defense').length
 }
 
 /* What the runs bought: the median across those whose record says, each with the reading it was played with. */
@@ -248,6 +252,10 @@ export function buildSurvivalState(
   const deathWave = survivalDeathWave(reading, tier, measured, warnings)
   const damage = survivalDamageStatsOnTier(reading, tier)
   const killSpeed = survivalKillSpeedFromRuns(damage, runs)
+  const otherDefense = otherOpenTargets(reading, 'defense')
+  const otherUtility = otherOpenTargets(reading, 'utility')
+  /* A run that ended with Health full averaged its buying over waves it could buy nothing in: a rate read mid-run is the truer one. */
+  const boughtHealthPerWave = Math.max(boughtHealthFromRuns(reading, runs), options.boughtHealthPerWave ?? 0)
   if (!killSpeed) {
     warnings.push(
       'kill speed is the Damage value alone: no run records what orbs and other shares of enemy health dealt, or they dealt too little',
@@ -272,8 +280,10 @@ export function buildSurvivalState(
     freeUpgrades: {
       defenseChance: freeDefense,
       utilityChance: freeUtility,
-      otherDefenseTargets: otherOpenTargets(reading, 'defense'),
-      otherUtilityTargets: otherOpenTargets(reading, 'utility'),
+      otherDefenseTargets: otherDefense.length,
+      otherUtilityTargets: otherUtility.length,
+      otherDefenseLevelsLeft: otherDefense,
+      otherUtilityLevelsLeft: otherUtility,
     },
     deathWave,
     packageAfterBoss,
@@ -281,7 +291,8 @@ export function buildSurvivalState(
     effectiveDamage: Math.max(1, damage?.damage ?? workshop('Damage')),
     effectiveDamageGrowthPerWave: 1,
     projectileKillShare,
-    boughtHealthPerWave: boughtHealthFromRuns(reading, runs),
+    boughtHealthPerWave,
+    inRunLevelsPastCeiling: reading.inRunLevelsPastCeiling ?? 0,
     /*
      * The damage part alone. Shares of enemy health would put a ceiling on how long an enemy lives, and
      * the runs show none: from wave 2,000 to 4,800 the hits a run took before it ended rose about tenfold.

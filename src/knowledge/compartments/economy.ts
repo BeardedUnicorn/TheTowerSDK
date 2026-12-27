@@ -253,6 +253,24 @@ const GAME_ENEMY_COUNTS_T7 = {
   note: 'Build 1301. Enemy Balance level 7 and Wave Accelerator level 2 equipped, no mastery, no enemy labs.',
 } as const
 
+/** One account's stored exports of 2026-11-21 to 2026-12-27, taken in pairs: cells bank, cycle counter and lifetime total. */
+const SAVE_CELL_COUNTERS = {
+  origin: 'save',
+  ref: 'cells, currencyEarnedThisCycle.cells and totalCellsEarned_v2 across 111 pairs of exports of one account',
+  sourceVersion: 'v30.0.2',
+  verifiedAt: '2026-12-27',
+  note: 'Builds 1320 to 1330. In all 111 pairs the bank moved by the lifetime total\'s change less (the cycle counter\'s change less the lifetime total\'s); that remainder was a whole number of boost-hours in each of the 51 pairs that had one.',
+} as const
+
+/** One account's export of 2026-12-27 and its run records, set against the economy planner's figure for one lab. */
+const SAVE_COIN_SOURCE_SHARES = {
+  origin: 'save',
+  ref: 'run records goldenBotCoinsEarned, destroyedInGoldenBot and coinsEarned, against eEcon DJ5 to DM5 for the same account',
+  sourceVersion: 'v30.0.2',
+  verifiedAt: '2026-12-27',
+  note: 'Builds 1320 to 1330, Tier 6 and 7 farm runs. Golden Bot at x3.2 for 21 s of 120: the planner has it up for 17.5% of kills; the runs recorded 3.0% to 3.4% of enemies destroyed in its range and 4.2% to 5.2% of coins from it.',
+} as const
+
 /** Twenty stored exports of one tier-7 account, 2026-11-21 to 2026-11-26, and its run records. */
 const PLANNING_EXPORTS = {
   origin: 'save',
@@ -696,6 +714,42 @@ units: 'multiplier'},
     sources: [WIKI_KEYS, WIKI_KEYS_V29, NOTE_V29_KEYS],
   },
   {
+    id: 'currency.cell',
+    label: 'Cells',
+    kind: 'currency',
+    claimType: 'objective',
+    verification: 'verified_here',
+    summary:
+      'Earned from elite enemies in a run and spent on lab speed boosts, which are paid by the hour of '
+      + 'boost. A save holds three cells counters: the bank, a lifetime total earned and a counter for the '
+      + 'current cycle.',
+    disambiguation:
+      'The cycle counter is not cells earned. It is the save\'s `currencyEarnedThisCycle.cells`, which '
+      + '`readCurrenciesFromSaveRoot` returns as `earnedThisCycle.cells`, and it rises on a spend as well.',
+    units: 'cells',
+    traps: [
+      'THE CYCLE\'S CELLS EARNED COUNTS CELLS SPENT TOO. Buying a lab boost adds its price to '
+      + '`currencyEarnedThisCycle.cells` and takes it from the bank; the save keeps no cells entry under '
+      + '`currencySpentThisCycle`. Across 111 pairs of exports of one account the counter ran ahead of the '
+      + 'lifetime total by exactly the cells spent between them, and the bank moved by lifetime earned less '
+      + 'that. Read as income it overstates cells per day by the whole boost bill.',
+      'CELLS EARNED BETWEEN TWO EXPORTS IS THE CHANGE IN `totalCellsEarned_v2`. The change in the cycle '
+      + 'counter less that is the cells spent, as long as the cycle did not start over between them: the '
+      + 'counter fell three times in five weeks on that account.',
+      '`totalCellsSpent_v2` READ 0 on that account after hundreds of thousands of cells spent on boosts. '
+      + 'A lifetime spent figure of 0 is not evidence that nothing was spent.',
+      'ONE SAVE CANNOT SPLIT THE COUNTER: it is earned plus spent, and nothing else in the save gives '
+      + 'either part for the cycle. A cells-per-day figure needs run records or two exports.',
+    ],
+    implementedBy: ['readCurrenciesFromSaveRoot', 'CELLS_EARNED_THIS_CYCLE_INCLUDES_SPENT_WARNING'],
+    assertions: [
+      { subject: 'currency.cell', predicate: 'cycleEarnedCounterIncludesSpent', value: true, provenance: SAVE_CELL_COUNTERS },
+      { subject: 'currency.cell', predicate: 'saveKeepsCellsSpentThisCycle', value: false, provenance: SAVE_CELL_COUNTERS },
+      { subject: 'currency.cell', predicate: 'exportPairsChecked', value: 111, provenance: SAVE_CELL_COUNTERS },
+    ],
+    sources: [SAVE_CELL_COUNTERS],
+  },
+  {
     id: 'currency',
     label: 'Currency',
     kind: 'currency',
@@ -814,8 +868,21 @@ units: 'multiplier'},
       'THE SAVE COUNTS THE RUN IN PROGRESS ITSELF: real and game seconds, coins, cells and free upgrades per '
       + 'tab so far. It has no start timestamp; the export time less the real seconds is the latest the run '
       + 'can have begun, since paused time is not counted.',
+      'A LAB\'S MODELLED GAIN CAN EXCEED WHAT ITS SOURCE BRINGS. The economy planner takes every kill to land '
+      + 'inside the Golden Bot while it is up (the sheet\'s default kill share of 100%, `eEcon!AZ22`) and lays '
+      + 'a cycle out in whole seconds, so half a second of duration counts as a second or as nothing. On one '
+      + 'account Gold Bot - Duration 1 came out at +1.5% of income and first in the lab queue, while the bot '
+      + 'brought 5% of the coins: half a second on 21 can add 0.12% at most. `rankSpendsFromSave` holds a lab '
+      + 'with one coin source to that source\'s share of recorded coins times the change in what the source '
+      + 'scales with, and the row carries `sourceBound` where it was cut.',
+      'THE SOURCE BOUND IS A CEILING, NEVER AN ESTIMATE, and it covers five sources only: `coinsFromGoldenTower`, '
+      + '`coinsFromBlackHole`, `coinsFromDeathWave`, `coinsFromSpotlight` and `goldenBotCoinsEarned`. A counter '
+      + 'may hold a kill\'s whole payout and the counters overlap, so a gain under the ceiling is left as the '
+      + 'model gave it. A source that brought nothing in the runs bounds nothing: the weapon may be newer than they are.',
     ],
     implementedBy: [
+      'boundGainBySourceShare',
+      'measureCoinSourceShares',
       'forecastIncomeFromSave',
       'checkCoinModelFromSave',
       'rankSpendsFromSave',
@@ -841,8 +908,11 @@ units: 'multiplier'},
       { subject: 'coinPlanning', predicate: 'waveCoinsPerWaveSpreadAtOneCoinBonus', value: 3, provenance: PLANNING_EXPORTS },
       { subject: 'coinPlanning', predicate: 'killCoinsGrowWithTheWaveOfTheKill', value: false, provenance: PLANNING_EXPORTS },
       { subject: 'coinPlanning', predicate: 'goldenTowerUptimeShareOfKills', value: 0.137, provenance: PLANNING_EXPORTS },
+      { subject: 'coinPlanning', predicate: 'goldenBotPlannerShareOfKills', value: 0.175, provenance: SAVE_COIN_SOURCE_SHARES },
+      { subject: 'coinPlanning', predicate: 'goldenBotRecordedShareOfKills', value: 0.032, provenance: SAVE_COIN_SOURCE_SHARES },
+      { subject: 'coinPlanning', predicate: 'labGainHeldToItsCoinSource', value: true, provenance: SAVE_COIN_SOURCE_SHARES },
     ],
-    sources: [PLANNING_EXPORTS],
+    sources: [PLANNING_EXPORTS, SAVE_COIN_SOURCE_SHARES],
   },
 ]
 
@@ -1018,6 +1088,20 @@ note: "Dissonance boost and echo rewards contribute to the account-wide coin mul
       'Opinion about how to grow the multiplier. Kept next to it deliberately so the mechanic and '
       + 'the advice are never quoted as one thing.',
     sources: [COMMUNITY_ECON_GUIDES],
+  },
+{
+    from: 'currency.cell',
+    kind: 'memberOf',
+    to: 'currency',
+    note: 'One of the account currencies: earned in runs, spent on lab boosts.',
+    sources: [CATALOG_CURRENCY],
+  },
+{
+    from: 'currency.cell',
+    kind: 'caps',
+    to: 'coinPlanning',
+    note: 'Cell income is what a boost policy has to fit inside. It is read from run records, never from the cycle counter, which counts spending as earning.',
+    sources: [SAVE_CELL_COUNTERS],
   },
 {
     from: 'currency.key',

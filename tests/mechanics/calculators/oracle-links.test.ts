@@ -149,7 +149,10 @@ describe('what the link is for', () => {
     // with Galaxy Compressor drifting it — both linked.
     //
     // Now 117 of 166: the levels a tournament wave takes, linked to the tournament and what it buys.
-    expect(curated).toHaveLength(166)
-    expect(linked).toBe(117)
+    //
+    // Now 118 of 167: what a set of perk bans, Auto Pick order and first perks picks over many
+    // runs, linked to Auto Pick and the three kinds of perk it draws from.
+    expect(curated).toHaveLength(167)
+    expect(linked).toBe(118)
   })
 })

@@ -6,8 +6,8 @@ The wave survival model from a save: the account's state, what its runs measured
 
 | File | Purpose | Exports |
 |---|---|---|
-| `account-extras.ts` | The two things a battle adds to an account's Workshop stats: | PERK_INDEX_BY_ULTIMATE_WEAPON, dissonanceWavesFromRuns, survivalDissonantBoost, survivalPerkPlan |
-| `bought-health.ts` | How much Health a run bought with cash, read back from what its record kept. | survivalFinalHealthLevel, survivalBoughtHealthPerWave |
+| `account-extras.ts` | The two things a battle adds to an account's Workshop stats: | PERK_INDEX_BY_ULTIMATE_WEAPON, dissonanceWavesFromRuns, survivalDissonantBoost, perkAutoPickPlanFromChoices (+1 more) |
+| `bought-health.ts` | How much Health a run bought with cash, read back from what its record kept. | survivalFinalHealthLevel, survivalBoughtHealthPerWave, survivalHealthEndedFull, survivalBoughtHealthPerWaveFromReadings |
 | `from-save.ts` | The survival model as a caller with a save meets it: | survivalReadingForRun, survivalNearestReadingForRun, calibrateSurvivalFromHistory, simulateSurvivalRunFromSave (+1 more) |
 | `history.ts` | What the stored runs measured. | survivalRunDate, readSurvivalRunFacts, listSurvivalRunFacts, measureSurvivalProfile |
 | `index.ts` | The wave survival model, from a save: | — |
@@ -18,6 +18,6 @@ The wave survival model from a save: the account's state, what its runs measured
 | `tournament-reading.ts` | What a tournament needs from an account beyond the farming reading: | tournamentCardValue, readTournamentAccount, tournamentHealthMultiplier |
 | `tournament-split.ts` | A second reading of how a tower kills in a tournament: | tournamentKillSplit |
 | `tournament.ts` | The survival model for tournaments, from a save: | tournamentLeagueForTier, tournamentEffectiveDamage, tournamentRunStrength, buildTournamentSurvivalState (+4 more) |
-| `types.ts` | The types `save/survival/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | SurvivalCardReading, SurvivalAccountReading, SurvivalDissonanceWaves, SurvivalAccountStats (+23 more) |
+| `types.ts` | The types `save/survival/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | SurvivalCardReading, SurvivalAccountReading, SurvivalMeasuredBoughtHealth, SurvivalRunInProgress (+25 more) |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)
