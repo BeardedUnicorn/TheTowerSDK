@@ -8,6 +8,7 @@ What a save says about perks.
 |---|---|---|
 | `index.ts` | Perk picks and the presets they are saved under. | — |
 | `read.ts` | — | readSavePerkIndex, sortedUniquePerkIndices, computeUnbannedPerkIndices, readSavePerkOrderList (+3 more) |
-| `types.ts` | What a save stores about perk choices: | SavePerkChoices, SavePerkPreset, SavePerkPresets, SavePerkPick (+1 more) |
+| `simulate-choices.ts` | What a set of perk bans, Auto Pick order and first-perk choices does over a run, asked in plain values: | PERK_CHOICES_EFFECT_WAVE_LIMIT, simulatePerkChoices |
+| `types.ts` | What a save stores about perk choices: | SavePerkChoices, SavePerkPreset, SavePerkPresets, SavePerkPick (+4 more) |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)

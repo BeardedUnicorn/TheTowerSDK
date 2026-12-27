@@ -1399,6 +1399,9 @@ import {
   sentryProtocolWorkshopOrbFireInterval,
 } from '../mechanics/modules/sentry-protocol'
 import {
+  simulatePerkAutoPickRuns,
+} from '../mechanics/perks/auto-pick-runs'
+import {
   autoPickedPerk,
   simulatePerkAutoPicks,
 } from '../mechanics/perks/auto-picks'
@@ -2300,6 +2303,7 @@ import {
 } from '../save/series/read'
 import {
   dissonanceWavesFromRuns,
+  perkAutoPickPlanFromChoices,
   survivalDissonantBoost,
   survivalPerkPlan,
 } from '../save/survival/account-extras'
@@ -15680,6 +15684,23 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     invariants: ['not yet checked — this entry is generated, not curated'],
     reads: [],
     produces: ['mechanics.sentryProtocolCardOrbFireInterval'],
+    dependsOn: [],
+  },
+  {
+    id: 'mechanics.simulatePerkAutoPickRuns',
+    title: 'simulatePerkAutoPickRuns',
+    entry: 'mechanics',
+    module: 'src/mechanics/perks/auto-pick-runs.ts',
+    symbol: 'simulatePerkAutoPickRuns',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'input', kind: 'object', describes: 'PerkAutoPickRunsInput' },
+    ],
+    returns: { kind: 'object', describes: 'PerkAutoPickRuns' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.simulatePerkAutoPickRuns'],
     dependsOn: [],
   },
   {
@@ -29530,6 +29551,25 @@ const GENERATED_SAVE: readonly CalculatorSpec[] = [
     dependsOn: [],
   },
   {
+    id: 'save.perkAutoPickPlanFromChoices',
+    title: 'perkAutoPickPlanFromChoices',
+    entry: 'save',
+    module: 'src/save/survival/account-extras.ts',
+    symbol: 'perkAutoPickPlanFromChoices',
+    tier: 'generated',
+    because: 'Exported from save and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'choices', kind: 'object', describes: 'PerkChoicesLike' },
+      { name: 'labLevels', kind: 'object', describes: 'Readonly<Record<string, number>>' },
+      { name: 'ultimateWeaponsUnlocked', kind: 'object', describes: 'readonly boolean[]' },
+    ],
+    returns: { kind: 'object', describes: 'PerkAutoPickPlan' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['save.perkAutoPickPlanFromChoices'],
+    dependsOn: [],
+  },
+  {
     id: 'save.survivalPerkPlan',
     title: 'survivalPerkPlan',
     entry: 'save',
@@ -32506,6 +32546,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'mechanics.computeMineAgeSecondsFromWaves': a => computeMineAgeSecondsFromWaves(a.mineAgeWaves as never, a.waveTimeSeconds as never),
   'mechanics.sentryProtocolWorkshopOrbFireInterval': a => sentryProtocolWorkshopOrbFireInterval(a.orbSpeed as never),
   'mechanics.sentryProtocolCardOrbFireInterval': a => sentryProtocolCardOrbFireInterval(a.cardSpeed as never, a.extraOrbSpeedLabBonus as never),
+  'mechanics.simulatePerkAutoPickRuns': a => simulatePerkAutoPickRuns(a.input as never),
   'mechanics.autoPickedPerk': a => autoPickedPerk(a.offer as never, a.rankedPerks as never),
   'mechanics.simulatePerkAutoPicks': a => simulatePerkAutoPicks(a.plan as never, a.untilWave as never, a.rng as never),
   'mechanics.perkMaxLevel': a => perkMaxLevel(a.index as never),
@@ -33302,6 +33343,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'save.readSaveSeriesFromSaveRoot': a => readSaveSeriesFromSaveRoot(a.root as never),
   'save.dissonanceWavesFromRuns': a => dissonanceWavesFromRuns(a.runs as never),
   'save.survivalDissonantBoost': a => survivalDissonantBoost(a.reading as never, a.tier as never, a.boost as never),
+  'save.perkAutoPickPlanFromChoices': a => perkAutoPickPlanFromChoices(a.choices as never, a.labLevels as never, a.ultimateWeaponsUnlocked as never),
   'save.survivalPerkPlan': a => survivalPerkPlan(a.choices as never, a.labLevels as never, a.ultimateWeaponsUnlocked as never),
   'save.survivalFinalHealthLevel': a => survivalFinalHealthLevel(a.run as never, a.reading as never),
   'save.survivalBoughtHealthPerWave': a => survivalBoughtHealthPerWave(a.run as never, a.reading as never, a.defenseTargets as never),

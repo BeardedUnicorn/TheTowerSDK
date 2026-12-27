@@ -70,7 +70,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/mechanics/guardians`](mechanics/guardians/MAP.md) | 4 | Guardian damage and the chips that shape it. |
 | [`src/mechanics/labs`](mechanics/labs/MAP.md) | 7 | Lab research: what a level costs and what it unlocks. |
 | [`src/mechanics/modules`](mechanics/modules/MAP.md) | 11 | Module effects, cluster grouping and upgrade paths. |
-| [`src/mechanics/perks`](mechanics/perks/MAP.md) | 6 | What a perk is worth. |
+| [`src/mechanics/perks`](mechanics/perks/MAP.md) | 7 | What a perk is worth. |
 | [`src/mechanics/planning`](mechanics/planning/MAP.md) | 10 | Deciding what to buy next, rather than what something does. |
 | [`src/mechanics/primitives`](mechanics/primitives/MAP.md) | 6 | The arithmetic and fixed values every other mechanic is built on. |
 | [`src/mechanics/resource-drops`](mechanics/resource-drops/MAP.md) | 20 | Coin and cell income: where it comes from and how it is simulated. |
@@ -109,7 +109,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/save/lifetime`](save/lifetime/MAP.md) | 4 | What a save says about lifetime. |
 | [`src/save/milestones`](save/milestones/MAP.md) | 3 | Which milestone rewards a player has claimed, tier by tier. |
 | [`src/save/modules`](save/modules/MAP.md) | 8 | Module effects as stored, decoded and displayed. |
-| [`src/save/perks`](save/perks/MAP.md) | 3 | What a save says about perks. |
+| [`src/save/perks`](save/perks/MAP.md) | 4 | What a save says about perks. |
 | [`src/save/planning`](save/planning/MAP.md) | 13 | Spending plans from a save: the account's income from its own runs, and what to buy with it and when. |
 | [`src/save/presets`](save/presets/MAP.md) | 3 | Global Presets and which kind of battle each is assigned to. |
 | [`src/save/profile`](save/profile/MAP.md) | 3 | The player's profile: name, avatar and guild membership. |

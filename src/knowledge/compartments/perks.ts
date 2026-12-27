@@ -380,8 +380,13 @@ disambiguation:
       'The first option is the First Perk Choice on the offers that lab reaches, so an unranked first choice is '
       + 'still taken there. A ranked perk beside it wins.',
       'Perk 9, Defense Percent, is not offered once Defense % is 98 or more, and perk 11 not once every weapon is owned.',
+      'WHAT A SETUP DOES IS ODDS OVER MANY RUNS, NOT ONE RUN. A ban or a place in the ranking changes what every later offer '
+      + 'can hold, so one played run says little. `simulatePerkAutoPicks` plays one and takes a random stream, which a caller '
+      + 'holding only JSON cannot build; `simulatePerkChoices` (calculator `perks.autoPickRuns`) plays many from a save or from '
+      + 'plain values and counts them. It leaves the perk 9 rule above to the caller (`unavailablePerks`), and does not add the '
+      + 'perk of a weapon that Unlock a Random Ultimate Weapon gives.',
     ],
-    implementedBy: ['simulatePerkAutoPicks', 'readPerkChoicesFromSaveRoot'],
+    implementedBy: ['simulatePerkAutoPicks', 'simulatePerkChoices', 'readPerkChoicesFromSaveRoot'],
     assertions: [
       { subject: 'perk.autoPick', predicate: 'perksRankedPerLabLevel', value: 1, provenance: GAME_PERK_AUTO_PICK, verification: 'verified_here' as const },
     ],

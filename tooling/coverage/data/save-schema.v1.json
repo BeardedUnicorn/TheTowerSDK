@@ -981,6 +981,19 @@
       "reason": "Linked to knowledge-oracle nodes via implementedBy."
     },
     {
+      "id": "save:perks/simulate-choices",
+      "surface": "save",
+      "label": "perks/simulate-choices",
+      "graphNodeIds": [
+        "oracle.perk.autoPick"
+      ],
+      "coverageStatus": "modeled",
+      "sources": [
+        "src/save/perks/simulate-choices.ts"
+      ],
+      "reason": "Linked to knowledge-oracle nodes via implementedBy."
+    },
+    {
       "id": "save:perks/types",
       "surface": "save",
       "label": "perks/types",

@@ -163,10 +163,15 @@ the path it read. For the current event's shop and its prices, run the
 | Cards → Card Chances | `run_extractor readCardDrawOddsFromSaveRoot`; a what-if with `calc_run card.drawOdds` |
 | Event shop | `run_extractor readEventShopFromSaveRoot`; one price with `calc_run event.shopPrice` |
 | A Workshop row's number | `calc_run workshop.screenValue`, with the inputs given by hand (a save's module substats include slots not yet opened) |
+| Perks → what Ban Perks, Auto Pick Ranking and First Perk Choice pick over a run | `calc_run perks.autoPickRuns` with `savePath` and `args.untilWave`; give `bannedPerks`, `rankedPerks` or `firstPerks` for a what-if, or every field and no save |
 | Any amount, as the game writes it | `sdk_sandbox_run mode=format` (`game`), or `calc_run format.gameNumber` |
 
 `calc_run` and `plan_effective_path` take a `savePath` too: a calculator that reads a save gets the
 decoded save, and an economy path is planned from the account's real levels.
+
+A calculator that plays random runs takes a seed as a number, never a random stream. `perks.autoPickRuns`
+plays `seeds` runs from `baseSeed` and gives the same answer for the same arguments; the function
+under it, `mechanics.simulatePerkAutoPicks`, takes a `UnityRandom` and cannot be run from here.
 
 ## Compliance pipeline
 

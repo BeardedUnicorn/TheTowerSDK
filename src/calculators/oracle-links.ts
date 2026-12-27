@@ -152,6 +152,7 @@ export const CALCULATOR_ORACLE_LINKS: Readonly<Record<string, readonly string[]>
 
   // --- the player guides' questions (specs-guides) --------------------------
   'perks.wavesDue': ['perk.wavesRequired', 'perk.waveRequirement'],
+  'perks.autoPickRuns': ['perk.autoPick', 'perk', 'perk.ultimateWeapon', 'perk.tradeOff', 'perk.wavesRequired'],
   'uw.permaStonePath': ['buildTarget.perma', 'ultimateWeapon.duration', 'ultimateWeapon'],
   'uw.multiverseNexusSync': ['module.unique.MultiverseNexus', 'cooldownSync', 'ultimateWeapon.duration'],
   'uw.goldenComboVsDuration': ['ultimateWeaponPlus.goldenCombo', 'ultimateWeapon.goldenTower', 'ultimateWeapon.duration'],

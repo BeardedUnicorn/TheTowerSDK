@@ -7,6 +7,10 @@ export const GUIDE_CALCULATOR_SAMPLES: Record<string, { args: Record<string, unk
     args: { wavesRequiredLabLevel: 8, standardPerksBonusLabLevel: 9, perkWaveRequirementAt: [1, 9, 10], count: 23 },
     moved: { wavesRequiredLabLevel: 8, standardPerksBonusLabLevel: 9, count: 23 },
   },
+  'perks.autoPickRuns': {
+    args: { untilWave: 3000, seeds: 40, options: 4, bannedPerks: [45, 47], rankedPerks: [41, 10, 24, 3, 0, 9, 42], firstPerks: [10], ultimateWeaponPerks: [20, 22, 23, 24, 25, 28], wavesRequiredLabLevel: 8 },
+    moved: { untilWave: 3000, seeds: 40, options: 4, bannedPerks: [45, 47, 41], rankedPerks: [41, 10, 24, 3, 0, 9, 42], firstPerks: [10], ultimateWeaponPerks: [20, 22, 23, 24, 25, 28], wavesRequiredLabLevel: 8 },
+  },
   'uw.permaStonePath': {
     args: { weapon: 'Poison Swamp', durationLevel: 0, cooldownLevel: 0 },
     moved: { weapon: 'Poison Swamp', durationLevel: 0, cooldownLevel: 0, extraDurationSeconds: 10 },

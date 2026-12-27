@@ -6,7 +6,7 @@ The wave survival model from a save: the account's state, what its runs measured
 
 | File | Purpose | Exports |
 |---|---|---|
-| `account-extras.ts` | The two things a battle adds to an account's Workshop stats: | PERK_INDEX_BY_ULTIMATE_WEAPON, dissonanceWavesFromRuns, survivalDissonantBoost, survivalPerkPlan |
+| `account-extras.ts` | The two things a battle adds to an account's Workshop stats: | PERK_INDEX_BY_ULTIMATE_WEAPON, dissonanceWavesFromRuns, survivalDissonantBoost, perkAutoPickPlanFromChoices (+1 more) |
 | `bought-health.ts` | How much Health a run bought with cash, read back from what its record kept. | survivalFinalHealthLevel, survivalBoughtHealthPerWave |
 | `from-save.ts` | The survival model as a caller with a save meets it: | survivalReadingForRun, survivalNearestReadingForRun, calibrateSurvivalFromHistory, simulateSurvivalRunFromSave (+1 more) |
 | `history.ts` | What the stored runs measured. | survivalRunDate, readSurvivalRunFacts, listSurvivalRunFacts, measureSurvivalProfile |
