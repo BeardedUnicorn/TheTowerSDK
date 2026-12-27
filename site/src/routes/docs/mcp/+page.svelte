@@ -105,9 +105,9 @@
 	</li>
 	<li>
 		<code>whats_due</code> — what to do in the game in the next day, and when: whether a round is running
-		or how long the tower has been idle, each lab's finish with its boost counted, each boost's lapse and
-		what renewing it costs, the tournament and the event, and what the export cannot say, with every time
-		as UTC and in your time zone
+		or how long the tower has been idle, each lab's finish with its boost counted, each boost's lapse
+		and what renewing it costs, the tournament and the event, and what the export cannot say, with every
+		time as UTC and in your time zone
 	</li>
 </ul>
 
