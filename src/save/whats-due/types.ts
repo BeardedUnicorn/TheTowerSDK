@@ -58,8 +58,16 @@ export interface DueTowerRun {
   coinsSoFar: number | null
   cellsSoFar: number | null
   /**
+   * Whether the round is a Dissonant run: one upgrade category is disabled for it, so it is no
+   * farm run and earns nothing like one. `null` when the export does not say.
+   */
+  dissonant: boolean | null
+  /** The category a Dissonant round has disabled; `null` for an ordinary round. */
+  dissonanceDisables: 'attack' | 'defense' | 'utility' | 'uw' | null
+  /**
    * When the round is likely to end: its start plus the median real length of the full farm runs
-   * on its tier. `null` with no such run to measure from.
+   * on its tier. `null` with no such run to measure from, and for a Dissonant round, whose length
+   * the farm runs say nothing about.
    */
   likelyEndsAt: DueInstant | null
   /** How many full farm runs the median length was taken from. */

@@ -578,7 +578,7 @@ export const OUTPUT_SCHEMAS = {
     tower: said(obj({
       state: said({ type: 'string', enum: ['running', 'idle', 'unknown'] }, '`unknown` when the export carries no round flag: not the same as idle.'),
       roundActive: maybeBool,
-      run: said({ type: ['object', 'null'] }, 'The round in progress: tier, wave, beganAt, realHours, coinsSoFar, cellsSoFar, likelyEndsAt and the runs that end was measured from. Null unless `state` is running.'),
+      run: said({ type: ['object', 'null'] }, 'The round in progress: tier, wave, beganAt, realHours, coinsSoFar, cellsSoFar, `dissonant` with the category it disables, likelyEndsAt (null for a Dissonant round) and the runs that end was measured from. Null unless `state` is running.'),
       lastRun: said({ type: ['object', 'null'] }, 'The newest finished run of any kind.'),
       hoursSinceLastRun: said(maybeNum, 'Hours since the last run ended. Null while a round is running.'),
       recentFarmRuns: said(list(obj({ endedAt: instant, tier: num, wave: num, realHours: num, coins: num, cells: num, coinsPerHour: maybeNum }, ['endedAt', 'coins', 'cells', 'realHours'])), 'The last few full farm runs, newest first.'),

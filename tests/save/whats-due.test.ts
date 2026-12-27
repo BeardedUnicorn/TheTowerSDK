@@ -85,6 +85,34 @@ describe('the tower', () => {
     expect(due({ BattleHistory: runs }).tower.run?.likelyEndsAt?.utc).toBe('2026-11-27T03:00:00.000Z')
   })
 
+  it('reports a Dissonant round as one, and gives it no end dated from farm runs', () => {
+    const answer = due({ DissonanceActive: true, DissonanceSelected: 3, CoinsEarnedThisRound: 300, CellsEarnedThisRound: 600 })
+    expect(answer.tower.state).toBe('running')
+    expect(answer.tower.run).toMatchObject({ dissonant: true, dissonanceDisables: 'utility', likelyEndsAt: null, likelyEndRuns: 0, coinsSoFar: 300 })
+    expect(kinds(answer)).not.toContain('run-likely-ends')
+    expect(answer.warnings.join(' ')).toMatch(/round in progress is a Dissonant run with Utility disabled: it is not a farm run/)
+    // The four tabs, by the number run records give them.
+    const disabled = (selected: number) => due({ DissonanceActive: true, DissonanceSelected: selected }).tower.run?.dissonanceDisables
+    expect([1, 2, 3, 4].map(disabled)).toEqual(['attack', 'defense', 'utility', 'uw'])
+    expect(due({ DissonanceActive: true, DissonanceSelected: 0 }).tower.run).toMatchObject({ dissonant: true, dissonanceDisables: null, likelyEndsAt: null })
+  })
+
+  it('does not take the remembered Dissonance tab for a Dissonant round', () => {
+    // The fixture's ordinary round carries DissonanceSelected 3 with the flag off, as the game writes it.
+    const ordinary = due()
+    expect(ordinary.tower.run).toMatchObject({ dissonant: false, dissonanceDisables: null })
+    expect(ordinary.tower.run?.likelyEndsAt?.utc).toBe('2026-11-27T02:00:00.000Z')
+    expect(ordinary.warnings.join(' ')).not.toMatch(/Dissonant/)
+    // An export from before the flag does not say, and is dated as before.
+    const silent = due({ DissonanceActive: undefined, DissonanceSelected: undefined })
+    expect(silent.tower.run).toMatchObject({ dissonant: null, dissonanceDisables: null })
+    expect(silent.tower.run?.likelyEndsAt?.utc).toBe('2026-11-27T02:00:00.000Z')
+    // The flag stays set after a Dissonant run ends: with no round active it describes nothing.
+    const ended = due({ RoundActiveBool: false, DissonanceActive: true })
+    expect(ended.tower).toMatchObject({ state: 'idle', run: null })
+    expect(ended.warnings.join(' ')).not.toMatch(/Dissonant/)
+  })
+
   it('reports an idle tower with the hour the last run ended and the hours since', () => {
     const answer = due({ RoundActiveBool: false })
     expect(answer.tower.state).toBe('idle')

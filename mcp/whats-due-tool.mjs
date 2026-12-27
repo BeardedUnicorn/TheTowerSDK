@@ -37,7 +37,7 @@ export function createWhatsDueTool({
     description:
       'What the player has to do in the game in the next day, and when, for the account in a save: the '
       + 'answer to "just exported, anything due?". One call returns the export\'s time and age; whether a round '
-      + 'is running, with its likely end, or how long the tower has been idle, beside what the last full farm '
+      + 'is running, with its likely end and whether it is a Dissonant run, or how long the tower has been idle, beside what the last full farm '
       + 'runs earned; every lab slot, idle or with its finish time counted WITH the slot\'s boost, and what its '
       + 'next level costs; each boost, when it lapses and the cells a renewal costs against the cell balance '
       + 'and a day\'s cell income; the tournament and the event as far as the export shows them; the coins the '

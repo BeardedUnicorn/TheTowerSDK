@@ -13,6 +13,18 @@ export interface CurrentRunSaveExtract {
   upgradeUtilityLevel: (number | null)[] | null
   /** Whether a run was in progress when the save was written, or `null` when the save does not say. */
   roundActive: boolean | null
+  /**
+   * Whether the run in progress is a Dissonant one, or `null` when the save does not say. The
+   * flag stays set after a Dissonant run ends, until the next run starts: read it with
+   * `roundActive`.
+   */
+  dissonanceActive: boolean | null
+  /**
+   * The Dissonance tab last chosen, as run records number `dissonanceType`: 1 Attack, 2 Defense,
+   * 3 Utility, 4 Ultimate Weapons. The game remembers the choice, so an ordinary run carries it
+   * too: it names the disabled category only while `dissonanceActive` is true.
+   */
+  dissonanceSelected: number | null
   /** Real seconds played in this run so far. Time spent paused in the background is not in it. */
   realSeconds: number | null
   /** Game seconds this run so far: real seconds times the game speed in force. */

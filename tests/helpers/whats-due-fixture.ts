@@ -12,7 +12,7 @@
  * - slot 3 is idle.
  *
  * Three full farm runs of exactly three hours ended in the day before, the last one four hours
- * before the export. A round on the same tier has been running for one hour.
+ * before the export. An ordinary round on the same tier has been running for one hour.
  */
 import { decodePlayerInfoSaveBytes } from '../../src/node'
 
@@ -43,6 +43,9 @@ export function dueExport(overrides: Record<string, unknown> = {}): Record<strin
     CurrentTier: 7,
     CurrentWave: 850,
     RoundActiveBool: true,
+    /* An ordinary round: the game remembers the Dissonance tab last chosen, here Utility. */
+    DissonanceActive: false,
+    DissonanceSelected: 3,
     RealTimeThisRound: 3600,
     GameplayTimeThisRound: 16_200,
     CoinsEarnedThisRound: 4e8,

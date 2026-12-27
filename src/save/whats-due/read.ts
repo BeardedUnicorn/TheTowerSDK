@@ -37,6 +37,9 @@ function isObject(value: unknown): value is Json {
 
 const whole = (value: number): string => Math.round(value).toLocaleString('en-US')
 
+/** The Dissonant Run tabs as the game's menu names them. */
+const DISSONANCE_TAB_NAME_BY_KEY = { attack: 'Attack', defense: 'Defense', utility: 'Utility', uw: 'Ultimate Weapons' } as const
+
 /**
  * A reader's output for the account: read from a decoded save, or taken as stored from a reading
  * that kept it. `null` when a stored reading left the reader out, and when the reader throws.
@@ -197,6 +200,10 @@ export function readWhatIsDueFromSave(options: WhatIsDueOptions): WhatIsDue | nu
     unknown.push({ topic: 'event-end', what: 'When the present event ends. The export does not date it: the date on an event record is its last update.', ask: 'How long does the event screen say is left?' })
   }
 
+  if (tower.run?.dissonant) {
+    const disabled = tower.run.dissonanceDisables ? DISSONANCE_TAB_NAME_BY_KEY[tower.run.dissonanceDisables] : null
+    warnings.push(`the round in progress is a Dissonant run${disabled ? ` with ${disabled} disabled` : ''}: it is not a farm run, so no likely end is given and what it has earned so far says nothing about income`)
+  }
   if (workshopPreset?.switched) {
     warnings.push(`Workshop preset ${workshopPreset.inUse} is in use where the last export had preset ${workshopPreset.lastSeen}: the coin balance moved with the switch, so its change since then is not spending or income alone`)
   }

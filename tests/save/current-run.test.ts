@@ -21,6 +21,20 @@ describe('current-run save fields', () => {
     expect(readCurrentRunFromSaveRoot({ upgradeAttackLevel: [7], upgradeWorkshopLevel: [8] })?.upgradeLevel).toBeNull()
     expect(readCurrentRunFromSaveRoot(null)).toBeNull()
   })
+  /*
+   * Across 4,732 exports kept of one account (builds 1301 to 1330), `dissonanceActive` was true
+   * only in exports taken during or just after a Dissonant run, while `dissonanceSelected` held
+   * the tab last chosen in ordinary runs too. With 3 selected a round had earned no cash and no
+   * free upgrades; with 4, no ultimate weapon had hit anything.
+   */
+  it('reads whether the run is Dissonant apart from the tab the game remembers', () => {
+    const dissonant = readCurrentRunFromSaveRoot({ roundActiveBool: true, dissonanceActive: true, dissonanceSelected: 3 })
+    expect(dissonant).toMatchObject({ roundActive: true, dissonanceActive: true, dissonanceSelected: 3 })
+    const ordinary = readCurrentRunFromSaveRoot({ roundActiveBool: true, dissonanceActive: false, dissonanceSelected: 3 })
+    expect(ordinary).toMatchObject({ dissonanceActive: false, dissonanceSelected: 3 })
+    // A save from before the fields says neither, and that is not "no".
+    expect(readCurrentRunFromSaveRoot({ roundActiveBool: true })).toMatchObject({ dissonanceActive: null, dissonanceSelected: null })
+  })
 })
 
 /*
