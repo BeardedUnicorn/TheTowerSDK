@@ -236,6 +236,8 @@ export interface DueEventRelic {
   medals: number | null
   /** Medals still to earn; 0 once reached. */
   medalsShort: number | null
+  /** Whether the medals earned reach its threshold. It is not held: a held relic is not listed. */
+  reached: boolean
   needsEventPass: boolean | null
 }
 
@@ -247,6 +249,12 @@ export interface DueEvent {
   medalsThisEvent: number | null
   /** Medals on hand to spend, whichever event they came from. */
   medalsUnspent: number | null
+  /**
+   * Whether the earn track here is this event's. `false` when the event's own record lists a relic
+   * unlocked that the track does not hold: the track is then another run's of an event of the
+   * same name, and `earnTrackOpen` is left empty.
+   */
+  earnTrackKnown: boolean
   /** Earn-track relics the account does not hold yet, lowest threshold first. */
   earnTrackOpen: DueEventRelic[]
   /** Always `null`: the export does not date an event's end. */
@@ -301,6 +309,7 @@ export type DueKind =
   | 'tower-unknown'
   | 'lab-slot-idle'
   | 'tournament-joined'
+  | 'relic-reached'
   | 'run-likely-ends'
   | 'lab-finishes'
   | 'boost-lapses'

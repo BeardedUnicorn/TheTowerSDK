@@ -99,12 +99,22 @@ export function readDueTournament(reading: unknown, clock: ReturnType<typeof mak
  * `earnTrackOpen` lists the relics the event gives for medals earned in it that the account does
  * not hold, with the medals still to earn. Medals carried over from an earlier event are in
  * `medalsUnspent` and count toward no relic.
+ *
+ * `events` is the `readEventsFromSaveRoot` reading. The event's own record there lists the relics
+ * unlocked during it, and that list is the check on the track: an event that returns brings new
+ * relics, so when the record holds one the track lacks, the track is an earlier run's and is not
+ * passed on.
  */
-export function readDueEvent(shop: unknown, medalsUnspent: number | null): DueEvent | null {
+export function readDueEvent(shop: unknown, events: unknown, medalsUnspent: number | null): DueEvent | null {
   if (!isObject(shop)) return null
   const medalsThisEvent = finite(shop.medalsCurrentEvent)
-  const earnTrackOpen: DueEventRelic[] = (Array.isArray(shop.earnTrack) ? shop.earnTrack : [])
+  const track = (Array.isArray(shop.earnTrack) ? shop.earnTrack : []).filter(isObject)
+  const record = (isObject(events) && Array.isArray(events.records) ? events.records : [])
     .filter(isObject)
+    .find(entry => finite(entry.number) != null && finite(entry.number) === finite(shop.eventNumber))
+  const unlockedInEvent = (record && Array.isArray(record.relicsUnlocked) ? record.relicsUnlocked : []).filter(index => typeof index === 'number')
+  const earnTrackKnown = unlockedInEvent.every(index => track.some(relic => relic.index === index))
+  const earnTrackOpen: DueEventRelic[] = (earnTrackKnown ? track : [])
     .filter(relic => relic.owned !== true)
     .map((relic) => {
       const medals = finite(relic.medals)
@@ -113,6 +123,7 @@ export function readDueEvent(shop: unknown, medalsUnspent: number | null): DueEv
         rarity: text(relic.rarity),
         medals,
         medalsShort: medals == null || medalsThisEvent == null ? null : Math.max(0, medals - medalsThisEvent),
+        reached: medals != null && medalsThisEvent != null && medalsThisEvent >= medals,
         needsEventPass: flag(relic.needsEventPass),
       }
     })
@@ -122,6 +133,7 @@ export function readDueEvent(shop: unknown, medalsUnspent: number | null): DueEv
     number: finite(shop.eventNumber),
     medalsThisEvent,
     medalsUnspent,
+    earnTrackKnown,
     earnTrackOpen,
     endsAt: null,
   }

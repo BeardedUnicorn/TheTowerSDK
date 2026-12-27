@@ -30569,6 +30569,7 @@ const GENERATED_SAVE: readonly CalculatorSpec[] = [
     because: 'Exported from save and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
     params: [
       { name: 'shop', kind: 'unknown', describes: 'unknown' },
+      { name: 'events', kind: 'unknown', describes: 'unknown' },
       { name: 'medalsUnspent', kind: 'number', optional: true, describes: 'number | null' },
     ],
     returns: { kind: 'object', nullable: true, describes: 'DueEvent | null' },
@@ -33548,7 +33549,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'save.readDueLabs': a => readDueLabs(a.account as never, a.forecast as never, a.clock as never),
   'save.readWhatIsDueFromSave': a => readWhatIsDueFromSave(a.options as never),
   'save.readDueTournament': a => readDueTournament(a.reading as never, a.clock as never),
-  'save.readDueEvent': a => readDueEvent(a.shop as never, a.medalsUnspent as never),
+  'save.readDueEvent': a => readDueEvent(a.shop as never, a.events as never, a.medalsUnspent as never),
   'save.readDueTower': a => readDueTower(a.account as never, a.forecast as never, a.clock as never),
   'save.workshopTabOfStat': a => workshopTabOfStat(a.stat as never),
   'save.priceWorkshopLevelsForAccount': a => priceWorkshopLevelsForAccount(a.input as never),

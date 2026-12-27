@@ -298,7 +298,49 @@ describe('the tournament and the event', () => {
       ['Midnight Forest', 700, 280, false],
       ['Lycan Essence', 1100, 680, true],
     ])
+    expect(event!.earnTrackOpen.every(relic => !relic.reached)).toBe(true)
     expect(unknown.map(entry => entry.topic)).toContain('event-end')
+  })
+
+  it('puts a relic that is reached and not held on the list, as waiting to be claimed', () => {
+    // Wolf Paw takes 350 medals; 420 are earned, and here neither the relic list nor the event's record holds it.
+    const unclaimed = {
+      RelicsUnlocked: Array.from({ length: 350 }, () => 0),
+      EventRecords: [{ EventNumber: 101, Date: '2026-11-24T04:55:16.931Z', EventName: 'HOWLING_WOLF', Medals: 420, MedalsSpent: 0, RelicsUnlocked: [] }],
+    }
+    const answer = due(unclaimed)
+    expect(answer.event!.earnTrackOpen.map(relic => [relic.relic, relic.medalsShort, relic.reached])).toEqual([
+      ['Wolf Paw', 0, true], ['Fang Amulet', 130, false], ['Midnight Forest', 280, false], ['Lycan Essence', 680, false],
+    ])
+    expect(answer.due.filter(item => item.kind === 'relic-reached')).toEqual([{
+      kind: 'relic-reached',
+      at: null,
+      what: 'Wolf Paw is reached in the Howling Wolf event (350 medals earned in it) and the export does not show it as held: it is waiting to be claimed.',
+    }])
+    // Already so, hence before anything on the clock.
+    expect(kinds(answer).indexOf('relic-reached')).toBeLessThan(kinds(answer).indexOf('run-likely-ends'))
+    // Held, as in the fixture: nothing to claim.
+    expect(kinds(due())).not.toContain('relic-reached')
+  })
+
+  it('leaves a reached relic that needs the event pass off the list', () => {
+    // 600 medals reach Fang Amulet (550), which is given only with the event pass.
+    const answer = due({ TotalMedalsCurrentEvent: 600 })
+    expect(answer.event!.earnTrackOpen[0]).toMatchObject({ relic: 'Fang Amulet', reached: true, needsEventPass: true, medalsShort: 0 })
+    expect(kinds(answer)).not.toContain('relic-reached')
+  })
+
+  it('does not pass on an earn track that is another run\'s of the event', () => {
+    // The event's own record unlocked relic 342, which the Howling Wolf track on hand (330 to 333) does not hold.
+    const answer = due({
+      RelicsUnlocked: Array.from({ length: 350 }, (_, index) => (index === 342 ? 2 : 0)),
+      EventRecords: [{ EventNumber: 101, Date: '2026-11-24T04:55:16.931Z', EventName: 'HOWLING_WOLF', Medals: 420, MedalsSpent: 0, RelicsUnlocked: [342] }],
+    })
+    expect(answer.event).toMatchObject({ earnTrackKnown: false, earnTrackOpen: [], medalsThisEvent: 420 })
+    expect(kinds(answer)).not.toContain('relic-reached')
+    expect(answer.warnings.join(' ')).toMatch(/Howling Wolf event's own record lists a relic this version does not have on that event's earn track/)
+    expect(due().event!.earnTrackKnown).toBe(true)
+    expect(due().warnings.join(' ')).not.toMatch(/earn track/)
   })
 
   it('is null for a save with no tournament or event fields', () => {
