@@ -286,7 +286,7 @@ export function listSurvivalSpendCandidates(options: SpendRankOptions, current: 
     warnings.push(...fit.warnings.slice(0, 3))
   }
   const rank = rankSurvivalUpgradesFromSave({
-    save: options.save, tier, mode: 'afk', calibration,
+    save: options.save, snapshots: options.survivalFit?.snapshots ?? options.snapshots, tier, mode: 'afk', calibration,
     candidates: targets.map(target => ({ stat: target.stat as SurvivalStat, toLevel: target.toLevel })),
     seeds: options.survivalSeeds ?? 100,
   })

@@ -173,7 +173,9 @@ describe('a tournament run', () => {
   it('leaves farming runs exactly as they were before tournaments were modelled', () => {
     const outcomes = simulateSurvivalRunOutcomes({ state: survivalTestState(), seeds: 6, maxWave: 3000 })
     expect(outcomes.every(run => !('sprintEndWave' in run))).toBe(true)
-    expect(createHash('sha256').update(JSON.stringify(outcomes)).digest('hex')).toBe('8cb9e99967fecfa4675b6a051ace465be27b9bd61e594a990ce5d54f1c9fd2d0')
+    /* `ceilingWaves` was added to a run's outcome later and is left out, so the hash still says the runs themselves have not moved. */
+    const runs = outcomes.map(({ ceilingWaves: _ceilingWaves, ...run }) => run)
+    expect(createHash('sha256').update(JSON.stringify(runs)).digest('hex')).toBe('8cb9e99967fecfa4675b6a051ace465be27b9bd61e594a990ce5d54f1c9fd2d0')
   })
 })
 

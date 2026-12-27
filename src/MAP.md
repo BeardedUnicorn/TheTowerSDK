@@ -75,6 +75,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/mechanics/primitives`](mechanics/primitives/MAP.md) | 6 | The arithmetic and fixed values every other mechanic is built on. |
 | [`src/mechanics/resource-drops`](mechanics/resource-drops/MAP.md) | 20 | Coin and cell income: where it comes from and how it is simulated. |
 | [`src/mechanics/survival`](mechanics/survival/MAP.md) | 13 | How many waves the tower survives, and which upgrade adds more of them. |
+| [`src/mechanics/survival/in-run-levels`](mechanics/survival/in-run-levels/MAP.md) | 4 | How far a level can go in a run: the top of each workshop table, how free upgrades fill a tab, and when a run gets there. |
 | [`src/mechanics/survival/kill-speed`](mechanics/survival/kill-speed/MAP.md) | 3 | How much of the tower's killing follows its Damage, and how much takes shares of enemy health. |
 | [`src/mechanics/survival/tournament`](mechanics/survival/tournament/MAP.md) | 7 | What a tournament changes in a survival run: conditions, the wave speed-up, and the fit to real tournaments. |
 | [`src/mechanics/uptime`](mechanics/uptime/MAP.md) | 6 | How long a thing is active, and how often it comes back. |
