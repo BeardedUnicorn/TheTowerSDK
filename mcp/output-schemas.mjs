@@ -59,6 +59,14 @@ const paging = {
 
 const nearest = list(obj({ id: str, label: str, score: maybeNum }))
 
+/** A moment as `whats_due` writes it: UTC, local text in the answer's time zone, and hours from now. */
+const instant = obj({
+  utc: said(str, 'The moment as an ISO date, in UTC.'),
+  local: said(maybeStr, 'The same moment in the answer\'s time zone. Null for a zone the runtime does not know.'),
+  hoursFromNow: said(num, 'Hours from `now`; negative when the moment has passed.'),
+}, ['utc', 'local', 'hoursFromNow'])
+const maybeInstant = { ...instant, type: ['object', 'null'] }
+
 const oracleEntity = obj({
   id: str,
   label: str,
@@ -561,6 +569,73 @@ export const OUTPUT_SCHEMAS = {
     notes: strings,
     warnings: strings,
   }, ['path', 'now', 'forecast', 'labQueue', 'coinQueue', 'notRanked', 'notes']),
+
+  whats_due: obj({
+    path: str,
+    export: said(obj({ at: instant, ageHours: maybeNum, gameBuild: maybeNum }, ['at', 'ageHours']), 'The export every timer is measured from, and its age in hours at `now`.'),
+    now: said(instant, 'The moment the answer is read at: `asOf`, or the present.'),
+    horizon: obj({ hours: num, until: instant }, ['hours', 'until']),
+    timeZone: str,
+    tower: said(obj({
+      state: said({ type: 'string', enum: ['running', 'idle', 'unknown'] }, '`unknown` when the export carries no round flag: not the same as idle.'),
+      roundActive: maybeBool,
+      run: said({ type: ['object', 'null'] }, 'The round in progress: tier, wave, beganAt, realHours, coinsSoFar, cellsSoFar, `dissonant` with the category it disables, likelyEndsAt (null for a Dissonant round) and the runs that end was measured from. Null unless `state` is running.'),
+      lastRun: said({ type: ['object', 'null'] }, 'The newest finished run of any kind.'),
+      hoursSinceLastRun: said(maybeNum, 'Hours since the last run ended. Null while a round is running.'),
+      recentFarmRuns: said(list(obj({ endedAt: instant, tier: num, wave: num, realHours: num, coins: num, cells: num, coinsPerHour: maybeNum }, ['endedAt', 'coins', 'cells', 'realHours'])), 'The last few full farm runs, newest first.'),
+      medianFarmRunHours: maybeNum,
+      hoursPerDay: maybeNum,
+    }, ['state', 'roundActive', 'run', 'lastRun', 'recentFarmRuns']), 'Whether a round is running, and what the last runs earned.'),
+    labs: said(obj({
+      queueKnown: said(bool, 'False when the export leaves the lab queue out: then no slot is called idle.'),
+      slotsOwned: maybeNum,
+      idleSlots: said(list(num), 'Owned slots with nothing researching, numbered from 1.'),
+      slots: list(obj({
+        slot: said(num, 'The slot as the Labs screen counts it, from 1.'),
+        slotIndex: said(num, 'The same slot from 0, as plan_spending numbers it.'),
+        state: { type: 'string', enum: ['researching', 'idle'] },
+        lab: maybeStr,
+        toLevel: maybeNum,
+        finishesAt: said(maybeInstant, 'When the level finishes with the slot\'s boost counted.'),
+        finishesAtUnboosted: said(maybeInstant, 'The same finish without the boost: what the Labs screen shows.'),
+        finishesInsideHorizon: bool,
+        boost: num,
+        nextLevel: said({ type: ['object', 'null'] }, 'The level after this one and its coins after the discount. Null at the lab\'s last level.'),
+        permanent: bool,
+      }, ['slot', 'slotIndex', 'state', 'boost', 'permanent'])),
+    }, ['queueKnown', 'slotsOwned', 'idleSlots', 'slots']), 'The lab slots: which are idle and when each running lab finishes.'),
+    boosts: said(obj({
+      slots: list(obj({
+        slot: num,
+        slotIndex: num,
+        multiplier: num,
+        lapsesAt: instant,
+        lapsesInsideHorizon: bool,
+        occupied: bool,
+        renewal: said({ type: ['object', 'null'] }, 'cellsPerHour and cellsPerDay to hold the slot at the same multiplier. Null for a multiplier the price table lacks.'),
+      }, ['slot', 'slotIndex', 'multiplier', 'lapsesAt', 'lapsesInsideHorizon'])),
+      priceSource: { type: 'string', enum: ['given', 'default'] },
+      pricesVerified: said(bool, 'False for the default table: its prices are not confirmed in game.'),
+      cells: maybeNum,
+      cellsPerDay: said({ type: ['object', 'null'] }, 'Cells per day from the full farm runs, as a 25th percentile, median and 75th.'),
+      renewalsDue: said(obj({ slots: list(num), cellsForADay: num, coveredByBalance: maybeBool, coveredByDayIncome: maybeBool }, ['slots', 'cellsForADay']), 'The boosts lapsing inside the horizon, taken together.'),
+      cellsPerDayToHoldAll: num,
+    }, ['slots', 'priceSource', 'pricesVerified', 'renewalsDue']), 'The cell boosts in force, what renewing them costs, and whether the cells are there.'),
+    tournament: said({ type: ['object', 'null'] }, 'league, joined, playing, `open` (a tournament entered and not yet ended: never a result), lastResult in the present league, the ranks that promote and demote, lastOpenedAt and nextOpensAt. Null when the save has no tournament fields.'),
+    event: said({ type: ['object', 'null'] }, 'name, number, medalsThisEvent, medalsUnspent, eventPassHeld (null when the export does not say), earnTrackKnown (false when the track on hand is another run\'s of the event, and then left out), earnTrackOpen (relics not yet held, with medalsShort and reached), and startedAt and endsAt, which are counted from the event\'s number and null when its record disagrees: the export dates neither.'),
+    coins: said(obj({
+      balance: maybeNum,
+      coinsPerDay: { type: ['object', 'null'] },
+      labStarts: said(list(obj({ slot: num, slotIndex: num, lab: str, toLevel: num, startsAt: instant, coins: num, cumulativeCoins: num, coveredByBalance: maybeBool, coveredWithIncome: maybeBool }, ['slot', 'lab', 'toLevel', 'startsAt', 'coins'])), 'Lab levels that would start inside the horizon if every slot goes on with its own lab.'),
+      needed: num,
+      shortBy: maybeNum,
+      workshopPreset: said({ type: ['object', 'null'] }, 'inUse, lastSeen, lastSeenAt and switched. When switched, the coin balance moved with the preset.'),
+    }, ['balance', 'labStarts', 'needed', 'shortBy']), 'Coins on hand against what the horizon\'s lab starts need.'),
+    due: said(list(obj({ kind: str, at: maybeInstant, slot: num, what: str }, ['kind', 'at', 'what'])), 'What is already costing the account (`at` null), then what falls due inside the horizon, by the clock.'),
+    unknown: said(list(obj({ topic: str, what: str, ask: str }, ['topic', 'what', 'ask'])), 'What the export cannot say, each with the question to put to the player.'),
+    notes: strings,
+    warnings: strings,
+  }, ['path', 'export', 'now', 'horizon', 'timeZone', 'tower', 'labs', 'boosts', 'tournament', 'event', 'coins', 'due', 'unknown', 'notes', 'warnings']),
 
   form_calc: obj({
     calculators: said(list(obj({ id: str, title: str, summary: str }, ['id', 'title'])), 'No `id` given: the form calculators.'),

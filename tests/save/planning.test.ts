@@ -44,6 +44,27 @@ describe('the income forecast', () => {
     expect(forecast.coinsPerDay!.median).toBeLessThan(forecast.coinsPerDay!.p75)
   })
 
+  it('does not count a Dissonant round in progress toward the hours run', () => {
+    // The fixture is a stored reading: the round in progress is its current-run reader's output.
+    const readers = PLANNING_SAVE.readers as Record<string, Record<string, unknown>>
+    const withRound = (round: Record<string, unknown>) => forecastIncomeFromSave({
+      save: {
+        ...PLANNING_SAVE,
+        readers: { ...readers, readCurrentRunFromSaveRoot: { ...readers.readCurrentRunFromSaveRoot, currentTier: 7, currentWave: 900, realSeconds: 7200, ...round } },
+      },
+    })!
+    const ordinary = withRound({ roundActive: true, dissonanceActive: false, dissonanceSelected: 3 })
+    const dissonant = withRound({ roundActive: true, dissonanceActive: true, dissonanceSelected: 3 })
+    const idle = withRound({ roundActive: false, dissonanceActive: true, dissonanceSelected: 3 })
+    // Two hours of an ordinary round are two more hours that day; of a Dissonant one, none.
+    expect(ordinary.hoursPerDay - idle.hoursPerDay).toBeCloseTo(2, 6)
+    expect(dissonant.hoursPerDay).toBeCloseTo(idle.hoursPerDay, 9)
+    expect(dissonant.coinsPerDay?.median).toBeCloseTo(idle.coinsPerDay!.median, 0)
+    expect(dissonant.warnings).toContain('a Dissonant round is in progress: its hours are not counted toward hours per day')
+    expect(ordinary.warnings.join(' ')).not.toMatch(/Dissonant round/)
+    expect(idle.warnings.join(' ')).not.toMatch(/Dissonant round/)
+  })
+
   it('leaves the 7-second and 296-wave restarts out, and flags the 296-wave run as paused', () => {
     const restarts = forecast.runs.filter(run => run.kind === 'restart')
     expect(restarts.map(run => run.wave)).toContain(296)

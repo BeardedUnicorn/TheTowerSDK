@@ -16,5 +16,6 @@ The MCP server, so an agent can query the package instead of guessing at it.
 | `scratchpad.mjs` | — | createScratchpad |
 | `server.mjs` | MCP server for thetowersdk. | buildComplianceInstructions, TOOLS, availableTools, COMPLIANCE_INSTRUCTIONS (+2 more) |
 | `tool-traits.mjs` | What each tool does to the world, in one place. | MUTATES, REACHES_NETWORK, TITLES, annotationsFor (+1 more) |
+| `whats-due-tool.mjs` | `whats_due`: | createWhatsDueTool |
 
 [← the package](../MAP.md)

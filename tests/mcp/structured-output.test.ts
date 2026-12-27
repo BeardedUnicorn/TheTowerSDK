@@ -164,6 +164,12 @@ const SUCCEEDS: Record<string, Args[]> = {
   survival_rank: [{ path: SAVE, candidates: [{ stat: 'Health', toLevel: 600 }], fitRuns: 1, fitSeeds: 1, seeds: 4 }],
   tournament_wave_plan: [{ path: SAVE, wave: 460, nearerWaves: [], coinsPerDay: 1e9 }],
   plan_spending: [{ path: SAVE, survival: false }, { path: SAVE, survival: false, timeZone: 'America/Denver', cellFloor: 10, boostPrices: { 1.5: 15, 2: 100 } }],
+  /* Every call names `asOf`: without it the answer is read at the present moment, and no two calls agree. */
+  whats_due: [
+    { path: SAVE, asOf: '2026-11-24T12:00:00.000Z' },
+    { path: SAVE, asOf: '2026-11-25T00:00:00.000Z', horizonHours: 72 },
+    { path: SAVE, timeZone: 'America/Denver', horizonHours: 12, asOf: '2026-11-27T00:00:00.000Z', boostPrices: { 1.5: 15, 2: 100 } },
+  ],
   form_calc: [{}, { id: 'bot.upgrade' }, { id: 'bot.upgrade', input: {} }],
   oracle_traps: [{ id: 'workshop' }, { id: 'nope' }],
   oracle_get: [{ id: 'workshop' }, { id: 'nope' }],

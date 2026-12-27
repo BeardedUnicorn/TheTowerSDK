@@ -83,6 +83,7 @@ export const TITLES = {
   survival_rank: 'Rank upgrades by waves gained per coin',
   tournament_wave_plan: 'Plan the levels a tournament wave takes',
   plan_spending: 'Plan what the next coins buy',
+  whats_due: 'List what is due in the next day',
   calc_list: 'List calculators',
   calc_describe: 'Describe a calculator',
   calc_run: 'Run a calculator',

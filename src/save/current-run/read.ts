@@ -37,6 +37,8 @@ export function readCurrentRunFromSaveRoot(root: Record<string, unknown> | null)
     upgradeDefenseLevel: levels('upgradeDefenseLevel'),
     upgradeUtilityLevel: levels('upgradeUtilityLevel'),
     roundActive: root.roundActiveBool == null ? null : readSaveBoolean(root.roundActiveBool),
+    dissonanceActive: root.dissonanceActive == null ? null : readSaveBoolean(root.dissonanceActive),
+    dissonanceSelected: amount(root.dissonanceSelected),
     realSeconds: amount(root.realTimeThisRound),
     gameSeconds: amount(root.gameplayTimeThisRound),
     coinsSoFar: amount(root.coinsEarnedThisRound),
