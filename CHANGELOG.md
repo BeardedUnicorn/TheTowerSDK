@@ -1,5 +1,22 @@
 # Changelog
 
+## 6.7.0 (2026-12-27)
+
+
+### Bug Fixes
+
+* **planning:** leave Dissonant rounds out of hours per day ([f7f7ac0](https://github.com/BeardedUnicorn/TheTowerSDK/commit/f7f7ac021d12bdf398a37d322ae1ca6882ccf068))
+* **save:** the event shop gives a running event its own relics when their text names no event ([ea8cd69](https://github.com/BeardedUnicorn/TheTowerSDK/commit/ea8cd69c0505fbb86096295b8941357405e54d68))
+
+
+### Features
+
+* **save:** date an event from its number, and put its end on the whats_due clock ([14ae9f7](https://github.com/BeardedUnicorn/TheTowerSDK/commit/14ae9f7b2ebc8cfd2273574bbaefc8ee1d56958b))
+* **save:** read which events' boost was bought, and list a reached pass relic as due ([9b3b544](https://github.com/BeardedUnicorn/TheTowerSDK/commit/9b3b5441daec39d6366615c34ed31a3c3ae09081))
+* **save:** whats_due lists a relic that is reached and waiting to be claimed ([29bed8c](https://github.com/BeardedUnicorn/TheTowerSDK/commit/29bed8c56418009c521b477ea039cbce7dca88e2))
+* **save:** whats_due names a Dissonant round, and the current-run reader carries the flag ([0187f1f](https://github.com/BeardedUnicorn/TheTowerSDK/commit/0187f1f0ff61665795e7101fe81e3f90c7c8d17a))
+* **save:** whats_due, what to do in the game in the next day and when ([82f0dc3](https://github.com/BeardedUnicorn/TheTowerSDK/commit/82f0dc3dbe8d4020d06ff32042661b5388dcb8cb))
+
 ## 6.6.1 (2026-12-27)
 
 
