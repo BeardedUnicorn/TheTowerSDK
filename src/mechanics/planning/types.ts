@@ -74,7 +74,7 @@ export interface IncomeForecastInput {
   since?: string
   /** Total Coin Bonus readings from kept exports, oldest first, for finding breaks. */
   coinBonusReadings?: readonly CoinBonusReading[]
-  /** Real seconds of the run in progress at `now`, counted toward hours run. */
+  /** Real seconds of the run in progress at `now`, counted toward hours run. 0 for a Dissonant round, which is not counted. */
   currentRunRealSeconds?: number
   /** Days back that hours-per-day is measured over. 1 when omitted; longer windows are reported beside it. */
   uptimeDays?: number
@@ -82,7 +82,7 @@ export interface IncomeForecastInput {
   hoursPerDay?: number
 }
 
-/** Hours of runs per day over a window ending at the forecast's `now`. */
+/** Hours of runs per day over a window ending at the forecast's `now`. Dissonant runs are left out. */
 export interface UptimeWindow {
   days: number
   hoursPerDay: number

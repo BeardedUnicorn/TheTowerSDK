@@ -91,6 +91,10 @@ describe('the tower', () => {
     expect(answer.tower.run).toMatchObject({ dissonant: true, dissonanceDisables: 'utility', likelyEndsAt: null, likelyEndRuns: 0, coinsSoFar: 300 })
     expect(kinds(answer)).not.toContain('run-likely-ends')
     expect(answer.warnings.join(' ')).toMatch(/round in progress is a Dissonant run with Utility disabled: it is not a farm run/)
+    // Its hour is not an hour of income: nine hours of farm runs that day, where an ordinary round makes it ten.
+    expect(answer.tower.hoursPerDay).toBe(9)
+    expect(answer.boosts.cellsPerDay?.median).toBeCloseTo(9900, 6)
+    expect(due().tower.hoursPerDay).toBe(10)
     // The four tabs, by the number run records give them.
     const disabled = (selected: number) => due({ DissonanceActive: true, DissonanceSelected: selected }).tower.run?.dissonanceDisables
     expect([1, 2, 3, 4].map(disabled)).toEqual(['attack', 'defense', 'utility', 'uw'])
@@ -109,7 +113,7 @@ describe('the tower', () => {
     expect(silent.tower.run?.likelyEndsAt?.utc).toBe('2026-11-27T02:00:00.000Z')
     // The flag stays set after a Dissonant run ends: with no round active it describes nothing.
     const ended = due({ RoundActiveBool: false, DissonanceActive: true })
-    expect(ended.tower).toMatchObject({ state: 'idle', run: null })
+    expect(ended.tower).toMatchObject({ state: 'idle', run: null, hoursPerDay: 9 })
     expect(ended.warnings.join(' ')).not.toMatch(/Dissonant/)
   })
 

@@ -78,6 +78,25 @@ describe('forecastIncome', () => {
     expect(forecastIncome({ runs: [run(20), run(12), run(4)], now: NOW, uptimeDays: 2 }).hoursPerDay).toBeCloseTo(4.5, 9)
   })
 
+  it('leaves a Dissonant run out of the hours run, and says so', () => {
+    // Three 3-hour farm runs and a 5-hour Dissonant run, all inside the last day.
+    const runs = [run(20), run(12), run(4), run(7, { dissonant: true, realSeconds: 5 * 3600, coins: 300, cells: 600 })]
+    const forecast = forecastIncome({ runs, now: NOW })
+    expect(forecast.hoursPerDay).toBeCloseTo(9, 9)
+    expect(forecast.uptime[0]).toMatchObject({ days: 1, hoursPerDay: 9 })
+    expect(forecast.coinsPerDay?.median).toBeCloseTo(9e8, 0)
+    expect(forecast.warnings).toContain('1 Dissonant run (5.0 h) in the hours measured is not counted toward hours per day')
+    // A tournament run of the same length is still counted: only the Dissonant ones are left out.
+    const withTournament = [run(20), run(12), run(4), run(7, { tournament: true, realSeconds: 5 * 3600 })]
+    expect(forecastIncome({ runs: withTournament, now: NOW }).hoursPerDay).toBeCloseTo(14, 9)
+    // One outside the day measured changes nothing and is not mentioned.
+    const older = forecastIncome({ runs: [run(20), run(12), run(4), run(40, { dissonant: true, realSeconds: 5 * 3600 })], now: NOW })
+    expect(older.hoursPerDay).toBeCloseTo(9, 9)
+    expect(older.warnings.join(' ')).not.toMatch(/Dissonant/)
+    // Over two days it is in the window again, and still left out: 9 farm hours over two days.
+    expect(forecastIncome({ runs: [run(20), run(12), run(4), run(40, { dissonant: true, realSeconds: 5 * 3600 })], now: NOW, uptimeDays: 2 }).hoursPerDay).toBeCloseTo(4.5, 9)
+  })
+
   it('uses only the runs after the last break, and says when there are none', () => {
     const old = [run(100, { coins: 1e8 }), run(90, { coins: 1e8 }), run(80, { coins: 1e8 })]
     const after = forecastIncome({ runs: [...old, run(10, { coins: 6e8 })], now: NOW })

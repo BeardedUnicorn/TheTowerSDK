@@ -227,7 +227,7 @@ export function readWhatIsDueFromSave(options: WhatIsDueOptions): WhatIsDue | nu
 
   if (tower.run?.dissonant) {
     const disabled = tower.run.dissonanceDisables ? DISSONANCE_TAB_NAME_BY_KEY[tower.run.dissonanceDisables] : null
-    warnings.push(`the round in progress is a Dissonant run${disabled ? ` with ${disabled} disabled` : ''}: it is not a farm run, so no likely end is given and what it has earned so far says nothing about income`)
+    warnings.push(`the round in progress is a Dissonant run${disabled ? ` with ${disabled} disabled` : ''}: it is not a farm run, so no likely end is given, what it has earned so far says nothing about income, and its hours are not counted toward hours per day`)
   }
   if (event && !event.earnTrackKnown) {
     warnings.push(`the ${event.name ?? 'present'} event's own record lists a relic this version does not have on that event's earn track, so the track it has is an earlier run's and is left out`)
