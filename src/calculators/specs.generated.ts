@@ -2052,6 +2052,7 @@ import {
   findThemeSourceEvent,
   normalizeEventName,
   selectEventRelicEdition,
+  selectEventRelicRun,
 } from '../save/events/relic-sets'
 import {
   readEventShopFromSaveRoot,
@@ -26734,6 +26735,24 @@ const GENERATED_SAVE: readonly CalculatorSpec[] = [
     dependsOn: [],
   },
   {
+    id: 'save.selectEventRelicRun',
+    title: 'selectEventRelicRun',
+    entry: 'save',
+    module: 'src/save/events/relic-sets.ts',
+    symbol: 'selectEventRelicRun',
+    tier: 'generated',
+    because: 'Exported from save and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'set', kind: 'object', optional: true, describes: 'EventRelicSet | null' },
+      { name: 'record', kind: 'object', optional: true, describes: '{ date?: string | null, relicsUnlocked?: readonly number[] }' },
+    ],
+    returns: { kind: 'object', describes: 'EventRelicRow[]' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['save.selectEventRelicRun'],
+    dependsOn: [],
+  },
+  {
     id: 'save.readEventShopFromSaveRoot',
     title: 'readEventShopFromSaveRoot',
     entry: 'save',
@@ -33331,6 +33350,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'save.normalizeEventName': a => normalizeEventName(a.name as never),
   'save.findThemeSourceEvent': a => findThemeSourceEvent(a.name as never),
   'save.selectEventRelicEdition': a => selectEventRelicEdition(a.set as never, a.date as never),
+  'save.selectEventRelicRun': a => selectEventRelicRun(a.set as never, a.record as never),
   'save.readEventShopFromSaveRoot': a => readEventShopFromSaveRoot(a.root as never),
   'save.readExportInfoFromSaveRoot': a => readExportInfoFromSaveRoot(a.root as never),
   'save.readGuardiansFromSaveRoot': a => readGuardiansFromSaveRoot(a.root as never),

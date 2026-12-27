@@ -63,7 +63,8 @@ export interface EventRelicRow {
   rotatingShopPrice: EventShopPrice | null
   /**
    * Which run of the event awards it, counted from 1. An event that returns brings new relics: a
-   * set holds every run's, and only one run's can be earned in a given event.
+   * set holds every run's, and only one run's can be earned in a given event. 0 for a relic whose
+   * text names no event yet, so that its run cannot be counted.
    */
   edition: number
   /** The date the game's relic table gives it, ISO day. A patch date, on or before its event. */

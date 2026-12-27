@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   EVENT_RELIC_SETS, findEventRelicSet, findThemeSourceEvent, readEventShopFromSaveRoot, readEventsFromSaveRoot,
-  selectEventRelicEdition,
+  selectEventRelicEdition, selectEventRelicRun, UNNAMED_EVENT_RELIC_RUNS,
 } from '../../src/save'
 
 /*
@@ -160,7 +160,97 @@ describe('the edition an event record belongs to', () => {
   })
 })
 
+/*
+ * Game data v30.0.2 gives the relics of the event running and of those to come the text "Earn 350
+ * medals during an event", with no event named. One account's export of 2026-12-27 (build 1330)
+ * shows whose the first of them are: its NEW_YEAR record, event 103, had unlocked relic 342 at 445
+ * medals. Before this the reader answered that event with the relics of 2025 that say "New Year".
+ * Each of that export's thirty event records unlocked relics of the run picked here and no other.
+ */
+describe('the run an event record belongs to', () => {
+  const indices = (rows: { index: number }[]) => rows.map(relic => relic.index)
+  const newYear = findEventRelicSet('NEW_YEAR')
+
+  it('keeps the relics whose text names no event as runs of four, a fortnight apart', () => {
+    expect(UNNAMED_EVENT_RELIC_RUNS.length).toBeGreaterThan(0)
+    expect(indices([...UNNAMED_EVENT_RELIC_RUNS[0]!])).toEqual([342, 343, 344, 345])
+    for (const run of UNNAMED_EVENT_RELIC_RUNS) {
+      expect(run.map(relic => relic.medals).sort((a, b) => (a ?? 0) - (b ?? 0))).toEqual([350, 550, 700, 1100])
+      expect(new Set(run.map(relic => relic.releaseDate)).size).toBe(1)
+      expect(run.every(relic => relic.edition === 0)).toBe(true)
+    }
+    const days = UNNAMED_EVENT_RELIC_RUNS.map(run => Date.parse(run[0]!.releaseDate!) / 86_400_000)
+    expect(days.slice(1).map((day, at) => day - days[at]!)).toEqual(days.slice(1).map(() => 14))
+    // None of them is also filed under an event's name.
+    const named = new Set(EVENT_RELIC_SETS.flatMap(set => set.relics.map(relic => relic.index)))
+    expect(UNNAMED_EVENT_RELIC_RUNS.flat().filter(relic => named.has(relic.index))).toEqual([])
+  })
+
+  it('goes by the relics the record unlocked', () => {
+    expect(indices(selectEventRelicRun(newYear, { date: '2026-12-27T05:50:48.143Z', relicsUnlocked: [342] }))).toEqual([342, 343, 344, 345])
+    // With no date at all, what was unlocked still decides.
+    expect(indices(selectEventRelicRun(newYear, { relicsUnlocked: [342] }))).toEqual([342, 343, 344, 345])
+    // An event with no set of its own is given the run too.
+    expect(indices(selectEventRelicRun(null, { relicsUnlocked: [344] }))).toEqual([342, 343, 344, 345])
+    // One of the event's own earlier runs, by the relics it unlocked.
+    expect(indices(selectEventRelicRun(newYear, { date: '2026-12-27', relicsUnlocked: [220] }))).toEqual([220, 221, 222, 223])
+  })
+
+  it('is not moved by a relic of another event in the record', () => {
+    const fullMoon = findEventRelicSet('Full Moon')!.relics[0]!.index
+    const howlingWolf = findEventRelicSet('HOWLING_WOLF')
+    expect(indices(selectEventRelicRun(howlingWolf, { date: '2026-12-01', relicsUnlocked: [fullMoon] }))).toEqual([330, 331, 332, 333])
+    expect(indices(selectEventRelicRun(howlingWolf, { date: '2026-12-01', relicsUnlocked: [fullMoon, 331] }))).toEqual([330, 331, 332, 333])
+  })
+
+  it('goes by the date when nothing is unlocked yet', () => {
+    // Inside the fortnight from 2026-12-22, with the relics that say "New Year" a year older.
+    expect(indices(selectEventRelicRun(newYear, { date: '2026-12-22T00:05:00.000Z' }))).toEqual([342, 343, 344, 345])
+    expect(indices(selectEventRelicRun(newYear, { date: '2027-01-04T23:00:00.000Z', relicsUnlocked: [] }))).toEqual([342, 343, 344, 345])
+    // The fortnight after belongs to the next run.
+    expect(indices(selectEventRelicRun(newYear, { date: '2027-01-05T00:05:00.000Z' }))).toEqual([346, 347, 348, 349])
+    // Before any of them was released, and with no date, it is the newest that names the event.
+    expect(indices(selectEventRelicRun(newYear, { date: '2025-12-30' }))).toEqual([220, 221, 222, 223])
+    expect(indices(selectEventRelicRun(newYear))).toEqual([220, 221, 222, 223])
+  })
+
+  it('leaves an event its own relics when they were released a fortnight before', () => {
+    // Tower's Workshop closed on 2026-12-22 at 00:00:15, the day the next run's relics are dated.
+    const workshop = findEventRelicSet('TOWERS_WORKSHOP')
+    expect(indices(selectEventRelicRun(workshop, { date: '2026-12-22T00:00:15.578Z' }))).toEqual([338, 339, 340, 341])
+    expect(indices(selectEventRelicRun(workshop, { date: '2026-12-15' }))).toEqual([338, 339, 340, 341])
+  })
+
+  it('gives nothing to an event no relic names outside any run\'s fortnight', () => {
+    expect(selectEventRelicRun(null, { date: '2026-06-01' })).toEqual([])
+    expect(selectEventRelicRun(null)).toEqual([])
+    expect(indices(selectEventRelicRun(null, { date: '2027-01-06' }))).toEqual([346, 347, 348, 349])
+  })
+})
+
 describe('the current event shop', () => {
+  it('gives this New Year the relics it awards, not those of the New Year before', () => {
+    const relicsUnlocked = Array.from({ length: 364 }, (_, index) => (index === 342 ? 2 : 0))
+    const root = (unlocked: number[]) => ({
+      lastEventNumber: 103,
+      totalMedalsCurrentEvent: 445,
+      eventRecords: [{ eventNumber: 103, date: '2026-12-27T05:50:48.143Z', eventName: 'NEW_YEAR', medals: 445, medalsSpent: 0, relicsUnlocked: unlocked }],
+      relicsUnlocked,
+    })
+    for (const unlocked of [[342], []]) {
+      const shop = readEventShopFromSaveRoot(root(unlocked))!
+      expect(shop.event).toBe('New Year')
+      expect(shop.earnTrack.map(relic => [relic.label, relic.medals, relic.needsEventPass, relic.owned])).toEqual([
+        ['Rich Sapling', 350, false, true],
+        ['Best Wishes', 550, true, false],
+        ['New Plans', 700, false, false],
+        ['Golden Fortune', 1100, true, false],
+      ])
+      expect(shop.earnTrack.map(relic => relic.label)).not.toContain('Party Popper')
+      expect(shop.warnings.join(' ')).toMatch(/relic text does not name the event for the relics given here \(NEW_YEAR\)/)
+    }
+  })
+
   it('gives the Howling Wolf relic track the game shows', () => {
     const shop = readEventShopFromSaveRoot(exportRoot('HOWLING_WOLF', [330]))!
     expect(shop).toMatchObject({ event: 'Howling Wolf', saveName: 'HOWLING_WOLF', eventNumber: 101, medalsCurrentEvent: 45 })

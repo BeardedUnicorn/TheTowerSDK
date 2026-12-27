@@ -331,10 +331,11 @@ describe('the tournament and the event', () => {
   })
 
   it('does not pass on an earn track that is another run\'s of the event', () => {
-    // The event's own record unlocked relic 342, which the Howling Wolf track on hand (330 to 333) does not hold.
+    // The event's own record unlocked relic 334, which no event's earn track holds: the Howling Wolf
+    // track on hand (330 to 333) cannot be the run this record belongs to.
     const answer = due({
-      RelicsUnlocked: Array.from({ length: 350 }, (_, index) => (index === 342 ? 2 : 0)),
-      EventRecords: [{ EventNumber: 101, Date: '2026-11-24T04:55:16.931Z', EventName: 'HOWLING_WOLF', Medals: 420, MedalsSpent: 0, RelicsUnlocked: [342] }],
+      RelicsUnlocked: Array.from({ length: 350 }, (_, index) => (index === 334 ? 2 : 0)),
+      EventRecords: [{ EventNumber: 101, Date: '2026-11-24T04:55:16.931Z', EventName: 'HOWLING_WOLF', Medals: 420, MedalsSpent: 0, RelicsUnlocked: [334] }],
     })
     expect(answer.event).toMatchObject({ earnTrackKnown: false, earnTrackOpen: [], medalsThisEvent: 420 })
     expect(kinds(answer)).not.toContain('relic-reached')

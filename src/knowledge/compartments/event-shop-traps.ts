@@ -29,4 +29,11 @@ export const EVENT_SHOP_TRAPS: readonly string[] = [
   + 'runs, ten relics). Only one run\'s can be earned in a given event: a save\'s Rainfall '
   + 'record of 2026-11-24 unlocked 326 and 327, never 72 or 73. Pick the run with '
   + '`selectEventRelicEdition`, never the whole set.',
+  'THE RELICS OF THE EVENT RUNNING NOW MAY NAME NO EVENT. Game data v30.0.2 gives relics 342 to '
+  + '361 the text "Earn 350 medals during an event": five runs of four, released a fortnight '
+  + 'apart from 2026-12-22. A New Year event of 2026-12-27 (event 103) had unlocked relic 342, '
+  + 'Rich Sapling, yet matching by name alone answered with Party Popper, Champagne and Firework '
+  + 'Rocket: the relics of 2025 that say "New Year". `selectEventRelicRun` goes by what the '
+  + 'event\'s record unlocked, then by the fortnight its date falls in; these runs are in '
+  + '`UNNAMED_EVENT_RELIC_RUNS`. Seen on one account, build 1330.',
 ]

@@ -12,7 +12,7 @@ import { BACKGROUND, SONGS, THEME_CATEGORY_BONUS, TOWER } from '../../data/theme
 import type { ThemeItem } from '../../data/themes/types'
 import { readRelicsFromSaveRoot } from '../relics/read'
 import { readEventsFromSaveRoot } from './read'
-import { findEventRelicSet, findThemeSourceEvent, normalizeEventName, selectEventRelicEdition } from './relic-sets'
+import { findEventRelicSet, findThemeSourceEvent, normalizeEventName, selectEventRelicRun } from './relic-sets'
 import type {
   EventEarnTrackRow, EventShopRelicRow, EventShopSaveExtract, EventShopSongRow, EventShopThemeRow,
 } from './types'
@@ -39,7 +39,8 @@ function hasThemesOfEvent(eventKey: string): boolean {
  * The current event is the last event record. Two lists of relics, which are different relics:
  *
  * - `earnTrack` is what the event GIVES for medals earned in it: two free (350, 700) and two that
- *   also need the event boost (550, 1100).
+ *   also need the event boost (550, 1100). `selectEventRelicRun` picks the run: the one whose
+ *   relics the event's record unlocked, else the one its date falls in.
  * - `relics` is what the shop SELLS for medals: relics of a past event, at `EVENT_SHOP_PRICES`.
  *
  * Read on the game's screens for Howling Wolf (event 101, build 1296): Wolf Paw and Midnight Forest
@@ -63,18 +64,25 @@ export function readEventShopFromSaveRoot(root: Record<string, unknown> | null):
   const themeKey = hasOwnThemes ? set.key : sourceEvent ? normalizeEventName(sourceEvent) : set?.key ?? null
   const label = saveName ? ` (${saveName})` : ''
 
+  const run = current ? selectEventRelicRun(set, { date: current.date, relicsUnlocked: current.relicsUnlocked }) : []
   if (!current) warnings.push('The save lists no event, so its relics and the shop\'s themes cannot be named.')
-  else if (!set) {
+  else if (run.length === 0) {
     warnings.push(
       `No relic this package knows names the current event${label}, so the relics it awards `
       + 'cannot be named. The prices still apply.',
+    )
+  }
+  else if (run.some(relic => relic.edition === 0)) {
+    warnings.push(
+      `The game's relic text does not name the event for the relics given here${label}: they are `
+      + 'the run released for its fortnight, matched by what the event unlocked or by its date.',
     )
   }
 
   const relicSave = readRelicsFromSaveRoot(root)
   const owned = (index: number): boolean | null => relicSave ? relicSave.relics[index]?.unlocked ?? false : null
 
-  const earnTrack: EventEarnTrackRow[] = (set ? selectEventRelicEdition(set, current?.date) : [])
+  const earnTrack: EventEarnTrackRow[] = run
     .map(relic => ({
       index: relic.index,
       label: relic.label,

@@ -382,7 +382,7 @@ export const META_GAME_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
     traps: [...EVENT_SHOP_TRAPS],
     implementedBy: [
       'EVENT_SHOP_PRICES', 'findEventShopPrice', 'readEventShopFromSaveRoot', 'findEventRelicSet',
-      'selectEventRelicEdition', 'findThemeSourceEvent',
+      'selectEventRelicEdition', 'selectEventRelicRun', 'findThemeSourceEvent',
     ],
     assertions: [
       { subject: 'eventShop', predicate: 'stockIsPerEvent', value: true, provenance: { origin: 'wiki', ref: 'Events', verifiedAt: '2026-08-16' } },
