@@ -8,7 +8,8 @@ Events: what the event shop charges for themes, songs and relics.
 |---|---|---|
 | `index.ts` | Events: | — |
 | `missions.ts` | What an event mission pays. | EVENT_MISSION_GOAL_MEDALS, EVENT_BOOST_MEDAL_MULTIPLIER, eventMissionMedals |
+| `schedule.ts` | When an event runs, worked out from its number, so that a save which only numbers its event can still be told when that event ends. | EVENT_LENGTH_DAYS, EVENT_SCHEDULE_ANCHOR, eventWindowForNumber |
 | `shop.ts` | What the event shop charges for themes, songs and relics. | EVENT_SHOP_PRICES, findEventShopPrice |
-| `types.ts` | The types `data/events/` exports, in one place. | EventShopCurrency, EventShopItemKind, EventShopRelicRarity, EventShopPrice (+1 more) |
+| `types.ts` | The types `data/events/` exports, in one place. | EventShopCurrency, EventShopItemKind, EventShopRelicRarity, EventShopPrice (+3 more) |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)

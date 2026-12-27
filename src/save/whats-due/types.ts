@@ -262,8 +262,13 @@ export interface DueEvent {
   earnTrackKnown: boolean
   /** Earn-track relics the account does not hold yet, lowest threshold first. */
   earnTrackOpen: DueEventRelic[]
-  /** Always `null`: the export does not date an event's end. */
-  endsAt: null
+  /**
+   * When the event began and when it ends. The export holds neither: they are counted from the
+   * event's number and the fortnight events run for, and are `null` when the event's own record
+   * was last updated outside the fortnight its number gives.
+   */
+  startedAt: DueInstant | null
+  endsAt: DueInstant | null
 }
 
 /** A lab level that would start inside the horizon, with the coins it takes. */
@@ -319,6 +324,7 @@ export type DueKind =
   | 'lab-finishes'
   | 'boost-lapses'
   | 'tournament-opens'
+  | 'event-ends'
 
 /** One thing to attend to: already true at the export, or falling due inside the horizon. */
 export interface DueItem {

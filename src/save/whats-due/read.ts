@@ -132,6 +132,7 @@ export function readWhatIsDueFromSave(options: WhatIsDueOptions): WhatIsDue | nu
     readingOf(options.save, 'readEventShopFromSaveRoot', readEventShopFromSaveRoot, warnings),
     readingOf(options.save, 'readEventsFromSaveRoot', readEventsFromSaveRoot, warnings),
     balances.medals ?? null,
+    clock,
   )
   const workshopPreset = readWorkshopPreset(account, clock)
   const needed = starts.reduce((sum, start) => sum + start.coins, 0)
@@ -185,6 +186,13 @@ export function readWhatIsDueFromSave(options: WhatIsDueOptions): WhatIsDue | nu
   if (tournament && clock.inside(Date.parse(tournament.nextOpensAt.utc))) {
     timed.push({ kind: 'tournament-opens', at: tournament.nextOpensAt, what: 'A tournament opens: one starts every Wednesday and Saturday at 00:00 UTC.' })
   }
+  if (event?.endsAt && clock.inside(Date.parse(event.endsAt.utc))) {
+    timed.push({
+      kind: 'event-ends',
+      at: event.endsAt,
+      what: `The ${event.name ?? 'present'} event ends, going by its number (${event.number}): medals earned after that count toward the next event's relics.`,
+    })
+  }
   timed.sort((a, b) => Date.parse(a.at.utc) - Date.parse(b.at.utc))
 
   const unknown: DueUnknown[] = []
@@ -213,8 +221,8 @@ export function readWhatIsDueFromSave(options: WhatIsDueOptions): WhatIsDue | nu
       unknown.push({ topic: 'tournament-entry', what: 'Whether a tournament can be entered right now. The export gives no closing time; the last one opened at `tournament.lastOpenedAt`.', ask: 'Is a tournament open to enter right now?' })
     }
   }
-  if (event) {
-    unknown.push({ topic: 'event-end', what: 'When the present event ends. The export does not date it: the date on an event record is its last update.', ask: 'How long does the event screen say is left?' })
+  if (event && !event.endsAt) {
+    unknown.push({ topic: 'event-end', what: 'When the present event ends. The export does not date it, and its number does not agree with the date on its record, which is its last update.', ask: 'How long does the event screen say is left?' })
   }
 
   if (tower.run?.dissonant) {

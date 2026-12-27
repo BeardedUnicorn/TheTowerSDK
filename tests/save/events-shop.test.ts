@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import { EVENT_LENGTH_DAYS, eventWindowForNumber } from '../../src/data'
 import {
   EVENT_RELIC_SETS, findEventRelicSet, findThemeSourceEvent, readEventShopFromSaveRoot, readEventsFromSaveRoot,
   selectEventRelicEdition, selectEventRelicRun, UNNAMED_EVENT_RELIC_RUNS,
@@ -258,6 +259,61 @@ describe('the event boost', () => {
     expect(readEventShopFromSaveRoot(root([102], 103))!.eventBoostOwned).toBe(false)
     expect(readEventShopFromSaveRoot(root([]))!.eventBoostOwned).toBe(false)
     expect(readEventShopFromSaveRoot(root(undefined))!.eventBoostOwned).toBeNull()
+  })
+})
+
+/*
+ * One account's export of 2026-12-27: event 103 under way, and the record of each event from the
+ * one that closed 2026-07-07 to event 102 stamped at the end its number gives, to within four
+ * hours (102 at 2026-12-22T00:00:15Z, 101 at 2026-12-08T00:00:59Z, 100 at 2026-11-24T00:00:47Z).
+ * Its events before July 2026 carry a number one higher than their dates give.
+ */
+describe('the fortnight an event runs for', () => {
+  it('counts a fortnight for each event number from the event of 2026-12-22', () => {
+    expect(EVENT_LENGTH_DAYS).toBe(14)
+    expect(eventWindowForNumber(103)).toEqual({ eventNumber: 103, startsAt: '2026-12-22T00:00:00.000Z', endsAt: '2027-01-05T00:00:00.000Z' })
+    expect(eventWindowForNumber(102)).toEqual({ eventNumber: 102, startsAt: '2026-12-08T00:00:00.000Z', endsAt: '2026-12-22T00:00:00.000Z' })
+    expect(eventWindowForNumber(100)?.endsAt).toBe('2026-11-24T00:00:00.000Z')
+    expect(eventWindowForNumber(91)?.endsAt).toBe('2026-07-21T00:00:00.000Z')
+    expect(eventWindowForNumber(104)?.startsAt).toBe('2027-01-05T00:00:00.000Z')
+    expect(eventWindowForNumber(103.5)).toBeNull()
+    expect(eventWindowForNumber(Number.NaN)).toBeNull()
+  })
+
+  it('agrees with the dates the game\'s relic table gives the runs to come', () => {
+    // The relics of the run event 103 awards are dated its first day, and each later run a fortnight on.
+    UNNAMED_EVENT_RELIC_RUNS.forEach((run, at) => {
+      expect(run[0]!.releaseDate).toBe(eventWindowForNumber(103 + at)!.startsAt.slice(0, 10))
+    })
+    // Tower's Workshop was event 102, and its relics are dated the day it began.
+    expect(findEventRelicSet('TOWERS_WORKSHOP')!.relics[0]!.releaseDate).toBe(eventWindowForNumber(102)!.startsAt.slice(0, 10))
+  })
+
+  const root = (number: number, date: string) => ({
+    lastEventNumber: number,
+    totalMedalsCurrentEvent: 445,
+    eventRecords: [{ eventNumber: number, date, eventName: 'NEW_YEAR', medals: 445, medalsSpent: 0, relicsUnlocked: [] }],
+  })
+
+  it('dates the running event from its number', () => {
+    const shop = readEventShopFromSaveRoot(root(103, '2026-12-27T05:50:48.143Z'))!
+    expect(shop.startsAt).toBe('2026-12-22T00:00:00.000Z')
+    expect(shop.endsAt).toBe('2027-01-05T00:00:00.000Z')
+    expect(shop.warnings.join(' ')).not.toMatch(/is not dated/)
+    // Its first and last moments are still inside.
+    expect(readEventShopFromSaveRoot(root(103, '2026-12-22T00:00:00.000Z'))!.endsAt).toBe('2027-01-05T00:00:00.000Z')
+    expect(readEventShopFromSaveRoot(root(103, '2027-01-05T00:00:00.000Z'))!.endsAt).toBe('2027-01-05T00:00:00.000Z')
+  })
+
+  it('gives no date when the record was last updated outside the fortnight its number gives', () => {
+    // A save that numbers its events one higher: "event 103" updated a week before 103 begins.
+    const early = readEventShopFromSaveRoot(root(103, '2026-12-15T10:00:00.000Z'))!
+    expect([early.startsAt, early.endsAt]).toEqual([null, null])
+    expect(early.warnings.join(' ')).toMatch(/Event 103 \(NEW_YEAR\) is not dated: its number gives 2026-12-22 to 2027-01-05/)
+    const late = readEventShopFromSaveRoot(root(103, '2027-01-05T00:00:01.000Z'))!
+    expect([late.startsAt, late.endsAt]).toEqual([null, null])
+    // No date on the record means nothing to check the number against.
+    expect(readEventShopFromSaveRoot(root(103, ''))!.endsAt).toBeNull()
   })
 })
 

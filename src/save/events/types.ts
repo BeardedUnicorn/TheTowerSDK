@@ -161,6 +161,14 @@ export interface EventShopSaveExtract {
   /** Medals earned in the current event; not the spendable balance. */
   medalsCurrentEvent: number | null
   /**
+   * When the current event began and when it ends, as ISO dates at 00:00 UTC. The save holds
+   * neither: they are counted from the event's number (`eventWindowForNumber`), and are `null`
+   * when the event has no number or its record's own date falls outside that fortnight, which
+   * means the numbering is not the one the schedule was counted from.
+   */
+  startsAt: string | null
+  endsAt: string | null
+  /**
    * Whether the current event's boost (the event pass) is held: its number is in the save's
    * `eventBoostEventNumbers`. `null` when the save has no such list or the event no number.
    */

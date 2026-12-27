@@ -131,6 +131,7 @@ export function createWhatsDueTool({
           'A lab\'s finish counts the slot\'s boost for as long as the boost runs and assumes it is not renewed. The Labs screen shows the unboosted time, which is `finishesAtUnboosted`.',
           'Lab slots are numbered from 1 as the Labs screen shows them; `slotIndex` is the same slot from 0, as plan_spending numbers it.',
           'Research is permanent once it finishes.',
+          'An event\'s start and end are not in the export: they are counted from the event\'s number and the fortnight events run for, and are null when the event\'s own record disagrees.',
           'Prices here are what a renewal or a next level costs, not advice to buy it. Gems, stones and real-money purchases are never recommended.',
           'Ask the player what `unknown` lists once, and keep the answers: no export will carry them.',
         ],

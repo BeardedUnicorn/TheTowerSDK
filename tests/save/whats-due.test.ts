@@ -289,9 +289,9 @@ describe('the tournament and the event', () => {
     expect(answer.unknown.map(entry => entry.topic)).toEqual(expect.arrayContaining(['tournament-cutoffs', 'tournament-entry']))
   })
 
-  it('gives the event\'s medals and open relics, and no end date', () => {
-    const { event, unknown } = due()
-    expect(event).toMatchObject({ name: 'Howling Wolf', number: 101, medalsThisEvent: 420, medalsUnspent: 320, endsAt: null })
+  it('gives the event\'s medals and open relics', () => {
+    const { event } = due()
+    expect(event).toMatchObject({ name: 'Howling Wolf', number: 101, medalsThisEvent: 420, medalsUnspent: 320 })
     // Wolf Paw (350) is held. 420 medals earned leave 130, 280 and 680 to the other three.
     expect(event!.earnTrackOpen.map(relic => [relic.relic, relic.medals, relic.medalsShort, relic.needsEventPass])).toEqual([
       ['Fang Amulet', 550, 130, true],
@@ -299,7 +299,32 @@ describe('the tournament and the event', () => {
       ['Lycan Essence', 1100, 680, true],
     ])
     expect(event!.earnTrackOpen.every(relic => !relic.reached)).toBe(true)
-    expect(unknown.map(entry => entry.topic)).toContain('event-end')
+  })
+
+  it('dates the event from its number, and puts its end on the clock when the horizon reaches it', () => {
+    // Event 101 runs from 2026-11-24 to 2026-12-08: eleven days after the export, 264 hours.
+    const answer = due()
+    expect(answer.event!.startedAt).toMatchObject({ utc: '2026-11-24T00:00:00.000Z', hoursFromNow: -72 })
+    expect(answer.event!.endsAt).toEqual({ utc: '2026-12-08T00:00:00.000Z', local: 'Mon, Dec 7, 5:00 PM MST', hoursFromNow: 264 })
+    expect(kinds(answer)).not.toContain('event-ends')
+    expect(answer.unknown.map(entry => entry.topic)).not.toContain('event-end')
+    // Read eighteen hours before the end, a day's horizon reaches it.
+    const near = due({}, { asOf: '2026-12-07T06:00:00.000Z' })
+    expect(near.due.filter(item => item.kind === 'event-ends')).toEqual([{
+      kind: 'event-ends',
+      at: { utc: '2026-12-08T00:00:00.000Z', local: 'Mon, Dec 7, 5:00 PM MST', hoursFromNow: 18 },
+      what: 'The Howling Wolf event ends, going by its number (101): medals earned after that count toward the next event\'s relics.',
+    }])
+  })
+
+  it('gives the event no end, and asks, when its record does not fit its number', () => {
+    // Numbered 99, whose fortnight closed on 2026-11-10, with a record updated two weeks later.
+    const answer = due({
+      EventRecords: [{ EventNumber: 99, Date: '2026-11-24T04:55:16.931Z', EventName: 'HOWLING_WOLF', Medals: 420, MedalsSpent: 0, RelicsUnlocked: [330] }],
+    })
+    expect(answer.event).toMatchObject({ number: 99, startedAt: null, endsAt: null })
+    expect(kinds(answer)).not.toContain('event-ends')
+    expect(answer.unknown.map(entry => entry.topic)).toContain('event-end')
   })
 
   it('puts a relic that is reached and not held on the list, as waiting to be claimed', () => {

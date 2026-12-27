@@ -100,14 +100,26 @@ export function readDueTournament(reading: unknown, clock: ReturnType<typeof mak
  * not hold, with the medals still to earn. Medals carried over from an earlier event are in
  * `medalsUnspent` and count toward no relic.
  *
+ * The event's start and end are the shop reading's, counted from the event's number: the export
+ * holds no date for either.
+ *
  * `events` is the `readEventsFromSaveRoot` reading. The event's own record there lists the relics
  * unlocked during it, and that list is the check on the track: an event that returns brings new
  * relics, so when the record holds one the track lacks, the track is an earlier run's and is not
  * passed on.
  */
-export function readDueEvent(shop: unknown, events: unknown, medalsUnspent: number | null): DueEvent | null {
+export function readDueEvent(
+  shop: unknown,
+  events: unknown,
+  medalsUnspent: number | null,
+  clock: ReturnType<typeof makeDueClock>,
+): DueEvent | null {
   if (!isObject(shop)) return null
   const medalsThisEvent = finite(shop.medalsCurrentEvent)
+  const dated = (value: unknown) => {
+    const ms = Date.parse(text(value) ?? '')
+    return Number.isFinite(ms) ? clock.at(ms) : null
+  }
   const track = (Array.isArray(shop.earnTrack) ? shop.earnTrack : []).filter(isObject)
   const record = (isObject(events) && Array.isArray(events.records) ? events.records : [])
     .filter(isObject)
@@ -136,6 +148,7 @@ export function readDueEvent(shop: unknown, events: unknown, medalsUnspent: numb
     eventPassHeld: flag(shop.eventBoostOwned),
     earnTrackKnown,
     earnTrackOpen,
-    endsAt: null,
+    startedAt: dated(shop.startsAt),
+    endsAt: dated(shop.endsAt),
   }
 }

@@ -152,6 +152,9 @@ import {
   eventMissionMedals,
 } from '../data/events/missions'
 import {
+  eventWindowForNumber,
+} from '../data/events/schedule'
+import {
   displayNameToLabSlug,
 } from '../data/generated/labs-research.generated'
 import {
@@ -21401,6 +21404,23 @@ const GENERATED_DATA: readonly CalculatorSpec[] = [
     dependsOn: [],
   },
   {
+    id: 'data.eventWindowForNumber',
+    title: 'eventWindowForNumber',
+    entry: 'data',
+    module: 'src/data/events/schedule.ts',
+    symbol: 'eventWindowForNumber',
+    tier: 'generated',
+    because: 'Exported from data and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'eventNumber', kind: 'number', describes: 'number' },
+    ],
+    returns: { kind: 'object', nullable: true, describes: 'EventWindow | null' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['data.eventWindowForNumber'],
+    dependsOn: [],
+  },
+  {
     id: 'data.displayNameToLabSlug',
     title: 'displayNameToLabSlug',
     entry: 'data',
@@ -30590,6 +30610,7 @@ const GENERATED_SAVE: readonly CalculatorSpec[] = [
       { name: 'shop', kind: 'unknown', describes: 'unknown' },
       { name: 'events', kind: 'unknown', describes: 'unknown' },
       { name: 'medalsUnspent', kind: 'number', optional: true, describes: 'number | null' },
+      { name: 'clock', kind: 'object', describes: 'ReturnType<typeof makeDueClock>' },
     ],
     returns: { kind: 'object', nullable: true, describes: 'DueEvent | null' },
     invariants: ['not yet checked — this entry is generated, not curated'],
@@ -33038,6 +33059,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'data.estimateBotBotOverlapFraction': a => estimateBotBotOverlapFraction(a.args as never),
   'data.getCardTemplate': a => getCardTemplate(a.id as never),
   'data.eventMissionMedals': a => eventMissionMedals(a.goalsReached as never, a.boosted as never),
+  'data.eventWindowForNumber': a => eventWindowForNumber(a.eventNumber as never),
   'data.displayNameToLabSlug': a => displayNameToLabSlug(a.displayName as never),
   'data.lookupGlossary': a => lookupGlossary(a.term as never),
   'data.expandAcronym': a => expandAcronym(a.acronym as never, a.domain as never),
@@ -33569,7 +33591,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'save.readDueLabs': a => readDueLabs(a.account as never, a.forecast as never, a.clock as never),
   'save.readWhatIsDueFromSave': a => readWhatIsDueFromSave(a.options as never),
   'save.readDueTournament': a => readDueTournament(a.reading as never, a.clock as never),
-  'save.readDueEvent': a => readDueEvent(a.shop as never, a.events as never, a.medalsUnspent as never),
+  'save.readDueEvent': a => readDueEvent(a.shop as never, a.events as never, a.medalsUnspent as never, a.clock as never),
   'save.readDueTower': a => readDueTower(a.account as never, a.forecast as never, a.clock as never),
   'save.workshopTabOfStat': a => workshopTabOfStat(a.stat as never),
   'save.priceWorkshopLevelsForAccount': a => priceWorkshopLevelsForAccount(a.input as never),
