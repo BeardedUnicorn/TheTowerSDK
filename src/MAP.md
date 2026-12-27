@@ -71,7 +71,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/mechanics/labs`](mechanics/labs/MAP.md) | 7 | Lab research: what a level costs and what it unlocks. |
 | [`src/mechanics/modules`](mechanics/modules/MAP.md) | 11 | Module effects, cluster grouping and upgrade paths. |
 | [`src/mechanics/perks`](mechanics/perks/MAP.md) | 6 | What a perk is worth. |
-| [`src/mechanics/planning`](mechanics/planning/MAP.md) | 10 | Deciding what to buy next, rather than what something does. |
+| [`src/mechanics/planning`](mechanics/planning/MAP.md) | 11 | Deciding what to buy next, rather than what something does. |
 | [`src/mechanics/primitives`](mechanics/primitives/MAP.md) | 6 | The arithmetic and fixed values every other mechanic is built on. |
 | [`src/mechanics/resource-drops`](mechanics/resource-drops/MAP.md) | 20 | Coin and cell income: where it comes from and how it is simulated. |
 | [`src/mechanics/survival`](mechanics/survival/MAP.md) | 13 | How many waves the tower survives, and which upgrade adds more of them. |

@@ -1445,6 +1445,9 @@ import {
   formatAdaptiveRoiPct,
 } from '../mechanics/planning/roi-scaling'
 import {
+  boundGainBySourceShare,
+} from '../mechanics/planning/source-bound'
+import {
   rankSpends,
 } from '../mechanics/planning/spend-rank'
 import {
@@ -2244,6 +2247,7 @@ import {
 import {
   buildCoinSimulationInputFromSnapshot,
   measureCoinShares,
+  measureCoinSourceShares,
   measureOrdinaryCoinWeights,
   measureOrdinaryKills,
   ordinaryCoinWeightAtWave,
@@ -16145,6 +16149,27 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     dependsOn: [],
   },
   {
+    id: 'mechanics.boundGainBySourceShare',
+    title: 'boundGainBySourceShare',
+    entry: 'mechanics',
+    module: 'src/mechanics/planning/source-bound.ts',
+    symbol: 'boundGainBySourceShare',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'gainPerDay', kind: 'object', describes: 'GainBand' },
+      { name: 'coinsPerDay', kind: 'number', unit: 'coins per day', describes: 'number' },
+      { name: 'source', kind: 'string', describes: 'string' },
+      { name: 'sourceShare', kind: 'number', unit: 'fraction of recorded coins', describes: 'number' },
+      { name: 'relativeChange', kind: 'number', unit: 'fraction', describes: 'number' },
+    ],
+    returns: { kind: 'object', unit: 'coins per day', describes: '{ gainPerDay: GainBand, sourceBound: SpendSourceBound | null }' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.boundGainBySourceShare'],
+    dependsOn: [],
+  },
+  {
     id: 'mechanics.rankSpends',
     title: 'rankSpends',
     entry: 'mechanics',
@@ -28855,6 +28880,7 @@ const GENERATED_SAVE: readonly CalculatorSpec[] = [
       { name: 'current', kind: 'object', describes: 'ExportSnapshot' },
       { name: 'coinsPerDay', kind: 'number', describes: 'number' },
       { name: 'passThrough', kind: 'number', describes: 'number' },
+      { name: 'sources', kind: 'object', optional: true, describes: 'MeasuredCoinSourceShares | null' },
     ],
     returns: { kind: 'object', describes: 'SpendCandidateList' },
     invariants: ['not yet checked — this entry is generated, not curated'],
@@ -29007,6 +29033,24 @@ const GENERATED_SAVE: readonly CalculatorSpec[] = [
     invariants: ['not yet checked — this entry is generated, not curated'],
     reads: [],
     produces: ['save.measureCoinShares'],
+    dependsOn: [],
+  },
+  {
+    id: 'save.measureCoinSourceShares',
+    title: 'measureCoinSourceShares',
+    entry: 'save',
+    module: 'src/save/planning/coin-inputs.ts',
+    symbol: 'measureCoinSourceShares',
+    tier: 'generated',
+    because: 'Exported from save and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'runs', kind: 'object', describes: 'readonly Json[]' },
+      { name: 'tier', kind: 'number', describes: 'number' },
+    ],
+    returns: { kind: 'object', nullable: true, describes: 'MeasuredCoinSourceShares | null' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['save.measureCoinSourceShares'],
     dependsOn: [],
   },
   {
@@ -32532,6 +32576,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'mechanics.formatAdaptiveRoiPct': a => formatAdaptiveRoiPct(a.value as never),
   'mechanics.formatAdaptiveRoiMultiplier': a => formatAdaptiveRoiMultiplier(a.value as never),
   'mechanics.computeEconomyScaledBenefitPerCost': a => computeEconomyScaledBenefitPerCost(a.marginalBenefit as never, a.cost as never, a.referenceCost as never),
+  'mechanics.boundGainBySourceShare': a => boundGainBySourceShare(a.gainPerDay as never, a.coinsPerDay as never, a.source as never, a.sourceShare as never, a.relativeChange as never),
   'mechanics.rankSpends': a => rankSpends(a.candidates as never, a.notRanked as never),
   'mechanics.inverseLerp': a => inverseLerp(a.value as never, a.from as never, a.to as never),
   'mechanics.lerp': a => lerp(a.from as never, a.to as never, a.t as never),
@@ -33263,7 +33308,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'save.readPerkChoicesFromSaveRoot': a => readPerkChoicesFromSaveRoot(a.root as never),
   'save.readPerkPresetsFromSaveRoot': a => readPerkPresetsFromSaveRoot(a.root as never),
   'save.readPerksPickedFromSaveRoot': a => readPerksPickedFromSaveRoot(a.root as never),
-  'save.listEconomySpendCandidates': a => listEconomySpendCandidates(a.root as never, a.current as never, a.coinsPerDay as never, a.passThrough as never),
+  'save.listEconomySpendCandidates': a => listEconomySpendCandidates(a.root as never, a.current as never, a.coinsPerDay as never, a.passThrough as never, a.sources as never),
   'save.listSurvivalSpendCandidates': a => listSurvivalSpendCandidates(a.options as never, a.current as never, a.forecast as never),
   'save.isDecodedSave': a => isDecodedSave(a.source as never),
   'save.predictRunCoinsFromSnapshot': a => predictRunCoinsFromSnapshot(a.snapshot as never, a.tier as never, a.wave as never, a.averageWaveSeconds as never, a.measured as never),
@@ -33272,6 +33317,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'save.measureOrdinaryKills': a => measureOrdinaryKills(a.runs as never, a.tier as never),
   'save.ordinaryKillScaleAtWave': a => ordinaryKillScaleAtWave(a.measured as never, a.wave as never),
   'save.measureCoinShares': a => measureCoinShares(a.runs as never, a.tier as never),
+  'save.measureCoinSourceShares': a => measureCoinSourceShares(a.runs as never, a.tier as never),
   'save.buildCoinSimulationInputFromSnapshot': a => buildCoinSimulationInputFromSnapshot(a.snapshot as never, a.tier as never, a.wave as never, a.averageWaveSeconds as never, a.measured as never),
   'save.readCoinWeaponInputsFromSnapshot': a => readCoinWeaponInputsFromSnapshot(a.snapshot as never, a.tier as never),
   'save.readCoinModuleBonusesFromSnapshot': a => readCoinModuleBonusesFromSnapshot(a.snapshot as never),

@@ -14,7 +14,8 @@ Deciding what to buy next, rather than what something does.
 | `index.ts` | Prices prospective upgrades against account income using shared ROI scaling. | — |
 | `lab-schedule.ts` | Plays the lab slots forward in time: | scheduleLabs |
 | `roi-scaling.ts` | Economy-scaled ROI — normalize upgrade efficiency by the player's current spending level. | computeRoiReferenceCost, computeEconomyScaledRoiPct, formatAdaptiveRoiPct, formatAdaptiveRoiMultiplier (+1 more) |
+| `source-bound.ts` | Holds a spend's gain to what the coins its source brought can deliver. | boundGainBySourceShare |
 | `spend-rank.ts` | Ranks everything the next coins could buy on one scale: | rankSpends |
-| `types.ts` | The types `mechanics/planning/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | QuantileBand, PlanningRun, PlanningRunKind, ClassifiedRun (+37 more) |
+| `types.ts` | The types `mechanics/planning/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | QuantileBand, PlanningRun, PlanningRunKind, ClassifiedRun (+38 more) |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)

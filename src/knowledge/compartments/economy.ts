@@ -262,6 +262,15 @@ const SAVE_CELL_COUNTERS = {
   note: 'Builds 1320 to 1330. In all 111 pairs the bank moved by the lifetime total\'s change less (the cycle counter\'s change less the lifetime total\'s); that remainder was a whole number of boost-hours in each of the 51 pairs that had one.',
 } as const
 
+/** One account's export of 2026-12-27 and its run records, set against the economy planner's figure for one lab. */
+const SAVE_COIN_SOURCE_SHARES = {
+  origin: 'save',
+  ref: 'run records goldenBotCoinsEarned, destroyedInGoldenBot and coinsEarned, against eEcon DJ5 to DM5 for the same account',
+  sourceVersion: 'v30.0.2',
+  verifiedAt: '2026-12-27',
+  note: 'Builds 1320 to 1330, Tier 6 and 7 farm runs. Golden Bot at x3.2 for 21 s of 120: the planner has it up for 17.5% of kills; the runs recorded 3.0% to 3.4% of enemies destroyed in its range and 4.2% to 5.2% of coins from it.',
+} as const
+
 /** Twenty stored exports of one tier-7 account, 2026-11-21 to 2026-11-26, and its run records. */
 const PLANNING_EXPORTS = {
   origin: 'save',
@@ -859,8 +868,21 @@ units: 'multiplier'},
       'THE SAVE COUNTS THE RUN IN PROGRESS ITSELF: real and game seconds, coins, cells and free upgrades per '
       + 'tab so far. It has no start timestamp; the export time less the real seconds is the latest the run '
       + 'can have begun, since paused time is not counted.',
+      'A LAB\'S MODELLED GAIN CAN EXCEED WHAT ITS SOURCE BRINGS. The economy planner takes every kill to land '
+      + 'inside the Golden Bot while it is up (the sheet\'s default kill share of 100%, `eEcon!AZ22`) and lays '
+      + 'a cycle out in whole seconds, so half a second of duration counts as a second or as nothing. On one '
+      + 'account Gold Bot - Duration 1 came out at +1.5% of income and first in the lab queue, while the bot '
+      + 'brought 5% of the coins: half a second on 21 can add 0.12% at most. `rankSpendsFromSave` holds a lab '
+      + 'with one coin source to that source\'s share of recorded coins times the change in what the source '
+      + 'scales with, and the row carries `sourceBound` where it was cut.',
+      'THE SOURCE BOUND IS A CEILING, NEVER AN ESTIMATE, and it covers five sources only: `coinsFromGoldenTower`, '
+      + '`coinsFromBlackHole`, `coinsFromDeathWave`, `coinsFromSpotlight` and `goldenBotCoinsEarned`. A counter '
+      + 'may hold a kill\'s whole payout and the counters overlap, so a gain under the ceiling is left as the '
+      + 'model gave it. A source that brought nothing in the runs bounds nothing: the weapon may be newer than they are.',
     ],
     implementedBy: [
+      'boundGainBySourceShare',
+      'measureCoinSourceShares',
       'forecastIncomeFromSave',
       'checkCoinModelFromSave',
       'rankSpendsFromSave',
@@ -886,8 +908,11 @@ units: 'multiplier'},
       { subject: 'coinPlanning', predicate: 'waveCoinsPerWaveSpreadAtOneCoinBonus', value: 3, provenance: PLANNING_EXPORTS },
       { subject: 'coinPlanning', predicate: 'killCoinsGrowWithTheWaveOfTheKill', value: false, provenance: PLANNING_EXPORTS },
       { subject: 'coinPlanning', predicate: 'goldenTowerUptimeShareOfKills', value: 0.137, provenance: PLANNING_EXPORTS },
+      { subject: 'coinPlanning', predicate: 'goldenBotPlannerShareOfKills', value: 0.175, provenance: SAVE_COIN_SOURCE_SHARES },
+      { subject: 'coinPlanning', predicate: 'goldenBotRecordedShareOfKills', value: 0.032, provenance: SAVE_COIN_SOURCE_SHARES },
+      { subject: 'coinPlanning', predicate: 'labGainHeldToItsCoinSource', value: true, provenance: SAVE_COIN_SOURCE_SHARES },
     ],
-    sources: [PLANNING_EXPORTS],
+    sources: [PLANNING_EXPORTS, SAVE_COIN_SOURCE_SHARES],
   },
 ]
 
