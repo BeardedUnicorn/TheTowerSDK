@@ -323,11 +323,26 @@ describe('the tournament and the event', () => {
     expect(kinds(due())).not.toContain('relic-reached')
   })
 
-  it('leaves a reached relic that needs the event pass off the list', () => {
-    // 600 medals reach Fang Amulet (550), which is given only with the event pass.
-    const answer = due({ TotalMedalsCurrentEvent: 600 })
-    expect(answer.event!.earnTrackOpen[0]).toMatchObject({ relic: 'Fang Amulet', reached: true, needsEventPass: true, medalsShort: 0 })
-    expect(kinds(answer)).not.toContain('relic-reached')
+  it('lists a reached relic that needs the event pass only when the export shows the pass is held', () => {
+    // 600 medals reach Fang Amulet (550), which is given only with the event pass. The event is number 101.
+    const reached = { relic: 'Fang Amulet', reached: true, needsEventPass: true, medalsShort: 0 }
+    const held = due({ TotalMedalsCurrentEvent: 600, EventBoostEventNumbers: [101] })
+    expect(held.event).toMatchObject({ eventPassHeld: true })
+    expect(held.event!.earnTrackOpen[0]).toMatchObject(reached)
+    expect(held.due.filter(item => item.kind === 'relic-reached').map(item => item.what)).toEqual([
+      'Fang Amulet is reached in the Howling Wolf event (550 medals earned in it) and the export does not show it as held: it is waiting to be claimed.',
+    ])
+    // The boost of an earlier event is not this event's pass.
+    const earlier = due({ TotalMedalsCurrentEvent: 600, EventBoostEventNumbers: [100] })
+    expect(earlier.event).toMatchObject({ eventPassHeld: false })
+    expect(earlier.event!.earnTrackOpen[0]).toMatchObject(reached)
+    expect(kinds(earlier)).not.toContain('relic-reached')
+    // An export without the list does not say, and the relic stays off the list.
+    const silent = due({ TotalMedalsCurrentEvent: 600 })
+    expect(silent.event).toMatchObject({ eventPassHeld: null })
+    expect(kinds(silent)).not.toContain('relic-reached')
+    // With the pass, a relic not yet reached is still not due.
+    expect(kinds(due({ EventBoostEventNumbers: [101] }))).not.toContain('relic-reached')
   })
 
   it('does not pass on an earn track that is another run\'s of the event', () => {

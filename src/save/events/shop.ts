@@ -126,6 +126,9 @@ export function readEventShopFromSaveRoot(root: Record<string, unknown> | null):
     saveName,
     eventNumber: current?.number ?? null,
     medalsCurrentEvent: events.medalsCurrentEvent,
+    eventBoostOwned: events.eventBoostEventNumbers == null || current?.number == null
+      ? null
+      : events.eventBoostEventNumbers.includes(current.number),
     themes: themeKey ? [...themeRows('tower', TOWER, themeKey), ...themeRows('background', BACKGROUND, themeKey)] : [],
     earnTrack,
     relics,

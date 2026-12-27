@@ -621,7 +621,7 @@ export const OUTPUT_SCHEMAS = {
       cellsPerDayToHoldAll: num,
     }, ['slots', 'priceSource', 'pricesVerified', 'renewalsDue']), 'The cell boosts in force, what renewing them costs, and whether the cells are there.'),
     tournament: said({ type: ['object', 'null'] }, 'league, joined, playing, `open` (a tournament entered and not yet ended: never a result), lastResult in the present league, the ranks that promote and demote, lastOpenedAt and nextOpensAt. Null when the save has no tournament fields.'),
-    event: said({ type: ['object', 'null'] }, 'name, number, medalsThisEvent, medalsUnspent, earnTrackKnown (false when the track on hand is another run\'s of the event, and then left out), earnTrackOpen (relics not yet held, with medalsShort and reached) and endsAt, which is always null: the export does not date an event\'s end.'),
+    event: said({ type: ['object', 'null'] }, 'name, number, medalsThisEvent, medalsUnspent, eventPassHeld (null when the export does not say), earnTrackKnown (false when the track on hand is another run\'s of the event, and then left out), earnTrackOpen (relics not yet held, with medalsShort and reached) and endsAt, which is always null: the export does not date an event\'s end.'),
     coins: said(obj({
       balance: maybeNum,
       coinsPerDay: { type: ['object', 'null'] },

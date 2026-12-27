@@ -87,6 +87,18 @@ export interface EventsSaveExtract {
   lastEventNumber: number | null
   /** Medals earned in the current event. */
   medalsCurrentEvent: number | null
+  /**
+   * The numbers of the events whose boost was bought, as the save lists them; `null` for a save
+   * without the list. The boost is what the game's shop sells per event (the event pass): it
+   * doubles the event's medals and opens its 550 and 1100 medal relics. An entry stays after its
+   * event ends, so look for the event's own number.
+   *
+   * Seen on one account (builds 1301 to 1330, 4,733 exports): empty through event 101, which
+   * ended at 875 medals with the two free relics; `[102]` from the first export of event 102,
+   * which ended at 1,720 medals, above the 945 an event gives unboosted, with all four relics;
+   * still `[102]` in event 103.
+   */
+  eventBoostEventNumbers: number[] | null
   /** Events, oldest first. */
   records: EventRecordSaveRow[]
   warnings: string[]
@@ -148,6 +160,11 @@ export interface EventShopSaveExtract {
   eventNumber: number | null
   /** Medals earned in the current event; not the spendable balance. */
   medalsCurrentEvent: number | null
+  /**
+   * Whether the current event's boost (the event pass) is held: its number is in the save's
+   * `eventBoostEventNumbers`. `null` when the save has no such list or the event no number.
+   */
+  eventBoostOwned: boolean | null
   themes: EventShopThemeRow[]
   /** The relics this event gives for medals earned in it: two free, two with the event boost. */
   earnTrack: EventEarnTrackRow[]

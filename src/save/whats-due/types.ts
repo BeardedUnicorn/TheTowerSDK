@@ -250,6 +250,11 @@ export interface DueEvent {
   /** Medals on hand to spend, whichever event they came from. */
   medalsUnspent: number | null
   /**
+   * Whether this event's pass (its boost) is held, which its 550 and 1100 medal relics need.
+   * `null` when the export does not say.
+   */
+  eventPassHeld: boolean | null
+  /**
    * Whether the earn track here is this event's. `false` when the event's own record lists a relic
    * unlocked that the track does not hold: the track is then another run's of an event of the
    * same name, and `earnTrackOpen` is left empty.

@@ -41,6 +41,11 @@ export function readEventsFromSaveRoot(root: Record<string, unknown> | null): Ev
   return {
     lastEventNumber: coerceSaveNumber(root.lastEventNumber),
     medalsCurrentEvent: coerceSaveNumber(root.totalMedalsCurrentEvent),
+    eventBoostEventNumbers: root.eventBoostEventNumbers == null
+      ? null
+      : readSaveListItems(root.eventBoostEventNumbers)
+          .map(value => coerceSaveNumber(value))
+          .filter((value): value is number => value !== null),
     records: readSaveListItems(root.eventRecords)
       .map((raw, index) => readRecord(raw, warnings, index))
       .filter((row): row is EventRecordSaveRow => row !== null),

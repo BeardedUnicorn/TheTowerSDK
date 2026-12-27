@@ -133,6 +133,7 @@ export function readDueEvent(shop: unknown, events: unknown, medalsUnspent: numb
     number: finite(shop.eventNumber),
     medalsThisEvent,
     medalsUnspent,
+    eventPassHeld: flag(shop.eventBoostOwned),
     earnTrackKnown,
     earnTrackOpen,
     endsAt: null,

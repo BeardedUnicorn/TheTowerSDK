@@ -228,6 +228,39 @@ describe('the run an event record belongs to', () => {
   })
 })
 
+/*
+ * One account's exports, builds 1301 to 1330: `EventBoostEventNumbers` was empty through event
+ * 101, which ended at 875 medals with its two free relics; it was [102] from the first export of
+ * event 102, which ended at 1,720 medals (an event gives 945 unboosted) with all four relics; and
+ * it was still [102], and not 103, five days into event 103.
+ */
+describe('the event boost', () => {
+  const root = (boosts: number[] | undefined, current = 102) => ({
+    lastEventNumber: current,
+    totalMedalsCurrentEvent: 600,
+    eventRecords: [
+      { eventNumber: 101, date: '2026-12-08T00:00:59.702Z', eventName: 'HOWLING_WOLF', medals: 875, medalsSpent: 0, relicsUnlocked: [330, 331] },
+      { eventNumber: current, date: '2026-12-15T04:00:00.000Z', eventName: 'TOWERS_WORKSHOP', medals: 600, medalsSpent: 0, relicsUnlocked: [338] },
+    ],
+    ...(boosts ? { eventBoostEventNumbers: boosts } : {}),
+  })
+
+  it('reads the events whose boost was bought, and nothing from a save without the list', () => {
+    expect(readEventsFromSaveRoot(root([102]))!.eventBoostEventNumbers).toEqual([102])
+    expect(readEventsFromSaveRoot(root([]))!.eventBoostEventNumbers).toEqual([])
+    expect(readEventsFromSaveRoot(root([97, 102]))!.eventBoostEventNumbers).toEqual([97, 102])
+    expect(readEventsFromSaveRoot(root(undefined))!.eventBoostEventNumbers).toBeNull()
+  })
+
+  it('says whether the running event\'s boost is held by that event\'s own number', () => {
+    expect(readEventShopFromSaveRoot(root([102]))!.eventBoostOwned).toBe(true)
+    // An entry stays after its event: the boost of 102 says nothing for 103.
+    expect(readEventShopFromSaveRoot(root([102], 103))!.eventBoostOwned).toBe(false)
+    expect(readEventShopFromSaveRoot(root([]))!.eventBoostOwned).toBe(false)
+    expect(readEventShopFromSaveRoot(root(undefined))!.eventBoostOwned).toBeNull()
+  })
+})
+
 describe('the current event shop', () => {
   it('gives this New Year the relics it awards, not those of the New Year before', () => {
     const relicsUnlocked = Array.from({ length: 364 }, (_, index) => (index === 342 ? 2 : 0))

@@ -149,11 +149,11 @@ export function readWhatIsDueFromSave(options: WhatIsDueOptions): WhatIsDue | nu
     already.push({ kind: 'tournament-joined', at: null, what: `A ${tournament.open.league ?? tournament.league ?? ''} tournament is joined and has not ended, so it has no result yet.`.replace('  ', ' ') })
   }
   /*
-   * A relic that needs the event pass is left off the list: the export is not known to say
-   * whether the pass is held, and naming the relic as due would be naming a purchase.
+   * A relic that needs the event pass is listed only when the export shows the pass is held.
+   * Without it the relic cannot be claimed, and naming it as due would be naming a purchase.
    */
   for (const relic of event?.earnTrackOpen ?? []) {
-    if (!relic.reached || relic.needsEventPass !== false) continue
+    if (!relic.reached || !(relic.needsEventPass === false || (relic.needsEventPass === true && event?.eventPassHeld === true))) continue
     already.push({
       kind: 'relic-reached',
       at: null,
