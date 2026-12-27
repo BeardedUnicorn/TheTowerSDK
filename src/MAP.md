@@ -124,6 +124,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/save/tournaments`](save/tournaments/MAP.md) | 3 | The player's tournament league and past tournaments. |
 | [`src/save/ultimate-weapons`](save/ultimate-weapons/MAP.md) | 3 | What a save says about ultimate weapons. |
 | [`src/save/vault`](save/vault/MAP.md) | 4 | What a save says about vault. |
+| [`src/save/whats-due`](save/whats-due/MAP.md) | 9 | What an account has to attend to in the next day, from one export: the tower, lab slots, boosts, tournament, event and coins, each with its time. |
 | [`src/save/workshop`](save/workshop/MAP.md) | 6 | What a save says about workshop. |
 | [`src/sheets`](sheets/MAP.md) | 4 | Reading and writing Google Sheets, transport-agnostic. |
 | [`src/support`](support/MAP.md) | 2 | Utilities with no domain: framework-free, no game knowledge, not exported. |

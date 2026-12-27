@@ -75,6 +75,7 @@ Claude Code: `claude mcp add thetowersdk -- node ./node_modules/@beardedunicorn/
 | `survival_rank` | Which workshop upgrade adds the most waves per coin: fits the wave survival model to the save's own runs, simulates the account with each candidate bought, and ranks them, with the fit's leave-one-out error beside the ranking. Give `snapshotsDir` when stored readings of the account exist. |
 | `tournament_wave_plan` | What workshop and lab levels it takes to reach a wave in a tournament league: fits the wave survival model to the account's own tournaments, then searches for a cheap mix for that wave and nearer ones, with the held-out error beside the lists and a second model's list for the same wave. Give `snapshotsDir` when stored readings of the account exist, and `recordingsPath` for tournaments recorded wave by wave. |
 | `plan_spending` | What the next coins should buy, and when: coins and cells per day from the account's own full farm runs, how much of a coin bonus reaches recorded coins, labs ranked by gain per slot-hour and everything else by gain per coin, the lab slots played forward with the coins needed at each start, a boost per slot that cell income sustains, and what a Dissonant run is worth by wave. Give `snapshotsDir` for stored readings and `timeZone` for local times. |
+| `whats_due` | What the player has to do in the game in the next day, and when: the export's time and age, whether a round is running or how long the tower has been idle, each lab slot with its finish counted with the slot's boost and what its next level costs, each boost with when it lapses and what a renewal costs against cells on hand and a day's cell income, the tournament and the event as far as the export shows them, the coins the day's lab starts need, all of it in clock order, and what the export cannot say. Every time is UTC, local text in `timeZone`, and hours from now. It never recommends a purchase. |
 | `form_calc` | The site's form calculators: list them, read one's fields and defaults, run it. |
 | `plan_effective_path` | Plan an Effective Paths route, with the candidates it left out and why. The economy family can start from a save. |
 | `patch_notes` | Search the developers' patch notes, or find when something was first mentioned. |
@@ -146,7 +147,7 @@ a client with a small catalog.
 `~/Documents/TheTowerSDK/mechanics-map` instead, or to its Notes Folder setting.
 
 `decode_save`, `run_extractor`, `read_save_field`, `battle_history`, `save_series`, `next_unlocks`,
-`coin_bonus`, `survival_rank`, `tournament_wave_plan` and `plan_spending` take the export's `path`, and
+`coin_bonus`, `survival_rank`, `tournament_wave_plan`, `plan_spending` and `whats_due` take the export's `path`, and
 find it themselves when it is left out: the file `TOWER_TOOL_EXPORT` names, or on a Mac the game's
 own container, `~/Library/Containers/<id>/Data/Documents/tool_export.json`. `decode_save` reports
 the path it read. For the current event's shop and its prices, run the
