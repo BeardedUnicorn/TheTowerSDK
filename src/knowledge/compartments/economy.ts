@@ -253,6 +253,15 @@ const GAME_ENEMY_COUNTS_T7 = {
   note: 'Build 1301. Enemy Balance level 7 and Wave Accelerator level 2 equipped, no mastery, no enemy labs.',
 } as const
 
+/** One account's stored exports of 2026-11-21 to 2026-12-27, taken in pairs: cells bank, cycle counter and lifetime total. */
+const SAVE_CELL_COUNTERS = {
+  origin: 'save',
+  ref: 'cells, currencyEarnedThisCycle.cells and totalCellsEarned_v2 across 111 pairs of exports of one account',
+  sourceVersion: 'v30.0.2',
+  verifiedAt: '2026-12-27',
+  note: 'Builds 1320 to 1330. In all 111 pairs the bank moved by the lifetime total\'s change less (the cycle counter\'s change less the lifetime total\'s); that remainder was a whole number of boost-hours in each of the 51 pairs that had one.',
+} as const
+
 /** Twenty stored exports of one tier-7 account, 2026-11-21 to 2026-11-26, and its run records. */
 const PLANNING_EXPORTS = {
   origin: 'save',
@@ -696,6 +705,42 @@ units: 'multiplier'},
     sources: [WIKI_KEYS, WIKI_KEYS_V29, NOTE_V29_KEYS],
   },
   {
+    id: 'currency.cell',
+    label: 'Cells',
+    kind: 'currency',
+    claimType: 'objective',
+    verification: 'verified_here',
+    summary:
+      'Earned from elite enemies in a run and spent on lab speed boosts, which are paid by the hour of '
+      + 'boost. A save holds three cells counters: the bank, a lifetime total earned and a counter for the '
+      + 'current cycle.',
+    disambiguation:
+      'The cycle counter is not cells earned. It is the save\'s `currencyEarnedThisCycle.cells`, which '
+      + '`readCurrenciesFromSaveRoot` returns as `earnedThisCycle.cells`, and it rises on a spend as well.',
+    units: 'cells',
+    traps: [
+      'THE CYCLE\'S CELLS EARNED COUNTS CELLS SPENT TOO. Buying a lab boost adds its price to '
+      + '`currencyEarnedThisCycle.cells` and takes it from the bank; the save keeps no cells entry under '
+      + '`currencySpentThisCycle`. Across 111 pairs of exports of one account the counter ran ahead of the '
+      + 'lifetime total by exactly the cells spent between them, and the bank moved by lifetime earned less '
+      + 'that. Read as income it overstates cells per day by the whole boost bill.',
+      'CELLS EARNED BETWEEN TWO EXPORTS IS THE CHANGE IN `totalCellsEarned_v2`. The change in the cycle '
+      + 'counter less that is the cells spent, as long as the cycle did not start over between them: the '
+      + 'counter fell three times in five weeks on that account.',
+      '`totalCellsSpent_v2` READ 0 on that account after hundreds of thousands of cells spent on boosts. '
+      + 'A lifetime spent figure of 0 is not evidence that nothing was spent.',
+      'ONE SAVE CANNOT SPLIT THE COUNTER: it is earned plus spent, and nothing else in the save gives '
+      + 'either part for the cycle. A cells-per-day figure needs run records or two exports.',
+    ],
+    implementedBy: ['readCurrenciesFromSaveRoot', 'CELLS_EARNED_THIS_CYCLE_INCLUDES_SPENT_WARNING'],
+    assertions: [
+      { subject: 'currency.cell', predicate: 'cycleEarnedCounterIncludesSpent', value: true, provenance: SAVE_CELL_COUNTERS },
+      { subject: 'currency.cell', predicate: 'saveKeepsCellsSpentThisCycle', value: false, provenance: SAVE_CELL_COUNTERS },
+      { subject: 'currency.cell', predicate: 'exportPairsChecked', value: 111, provenance: SAVE_CELL_COUNTERS },
+    ],
+    sources: [SAVE_CELL_COUNTERS],
+  },
+  {
     id: 'currency',
     label: 'Currency',
     kind: 'currency',
@@ -1018,6 +1063,20 @@ note: "Dissonance boost and echo rewards contribute to the account-wide coin mul
       'Opinion about how to grow the multiplier. Kept next to it deliberately so the mechanic and '
       + 'the advice are never quoted as one thing.',
     sources: [COMMUNITY_ECON_GUIDES],
+  },
+{
+    from: 'currency.cell',
+    kind: 'memberOf',
+    to: 'currency',
+    note: 'One of the account currencies: earned in runs, spent on lab boosts.',
+    sources: [CATALOG_CURRENCY],
+  },
+{
+    from: 'currency.cell',
+    kind: 'caps',
+    to: 'coinPlanning',
+    note: 'Cell income is what a boost policy has to fit inside. It is read from run records, never from the cycle counter, which counts spending as earning.',
+    sources: [SAVE_CELL_COUNTERS],
   },
 {
     from: 'currency.key',
