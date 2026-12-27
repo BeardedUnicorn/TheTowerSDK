@@ -7,7 +7,7 @@ The currencies a player holds, and this cycle's earning and spending.
 | File | Purpose | Exports |
 |---|---|---|
 | `index.ts` | The currencies a player holds, and this cycle's earning and spending. | — |
-| `read.ts` | The currencies a player holds, and what they earned and spent this cycle. | CURRENCY_SAVE_KEY_BY_BALANCE, readCurrenciesFromSaveRoot |
+| `read.ts` | The currencies a player holds, and what they earned and spent this cycle. | CURRENCY_SAVE_KEY_BY_BALANCE, CELLS_EARNED_THIS_CYCLE_INCLUDES_SPENT_WARNING, readCurrenciesFromSaveRoot |
 | `types.ts` | The types `save/currencies/` exports, in one place. | CurrencyBalancesSaveRow, CurrenciesSaveExtract |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)

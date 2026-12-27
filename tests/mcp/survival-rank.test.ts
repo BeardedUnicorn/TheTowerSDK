@@ -176,6 +176,31 @@ describe('readSurvivalSnapshotDirectory', () => {
     fs.rmSync(copies, { recursive: true, force: true })
   })
 
+  it('keeps the reading that caught a run furthest along before its Health was full', () => {
+    /* Five made-up readings of one unchanged account: before a run, at waves 500 and 2,000, with Health full at 3,000, and after. */
+    const caughtDir = path.join(directory, 'caught')
+    fs.mkdirSync(caughtDir)
+    const stored = (wave: number, health: number) => ({
+      meta: { exportedAt: new Date(1_700_100_000_000 + wave * 1000).toISOString() },
+      readers: {
+        readWorkshopFromSaveRoot: { active: { levels: { Health: 2000 } } },
+        readCurrentRunFromSaveRoot: { currentTier: 7, currentWave: wave, roundActive: wave > 0 },
+        readInRunLevelsFromSaveRoot: { rows: [{ stat: 'Health', inRun: health }], categories: [{ category: 'defense', fromFree: wave / 2, freeCount: 'exact' }] },
+      },
+      runs: [],
+    })
+    const written = [stored(0, 2000), stored(500, 2400), stored(2000, 3600), stored(3000, 6000), stored(0, 2000)]
+    written.forEach((snapshot, index) => {
+      const file = path.join(caughtDir, `reading-${index}.json`)
+      fs.writeFileSync(file, JSON.stringify(snapshot))
+      fs.utimesSync(file, 1_700_100_000 + index, 1_700_100_000 + index)
+    })
+    const read = readSurvivalSnapshotDirectory(caughtDir, { keep: 'stateChanges' })
+    expect(read.files).toEqual(['reading-0.json', 'reading-2.json', 'reading-4.json'])
+    expect(read.warnings.join(' ')).toMatch(/5 readings; 3 kept/)
+    fs.rmSync(caughtDir, { recursive: true, force: true })
+  })
+
   it('never throws on a folder it cannot list', () => {
     const read = readSurvivalSnapshotDirectory(path.join(directory, 'absent'))
     expect(read.snapshots).toEqual([])

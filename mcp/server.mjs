@@ -3848,6 +3848,7 @@ export const TOOLS = {
         }
         ranking = sdk.save.rankSurvivalUpgradesFromSave({
           save: parsedRoot,
+          snapshots,
           tier: fit.tier,
           mode,
           calibration: fit.calibration,

@@ -28,7 +28,11 @@ export interface CurrencyBalancesSaveRow {
 
 export interface CurrenciesSaveExtract {
   balances: CurrencyBalancesSaveRow
-  /** Earned this cycle, keyed as the game names each currency (`coin`, `gem`, `module_reroll`…). */
+  /**
+   * Earned this cycle, keyed as the game names each currency (`coin`, `gem`, `module_reroll`…), as
+   * the game counts it. `cells` is cells earned plus cells spent on lab boosts: the game adds a
+   * boost's price here and keeps no cells entry under `spentThisCycle`.
+   */
   earnedThisCycle: Record<string, number>
   /** Spent this cycle, keyed the same way. */
   spentThisCycle: Record<string, number>

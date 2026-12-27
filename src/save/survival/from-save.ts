@@ -19,7 +19,7 @@ import { simulateSurvivalRun } from '../../mechanics/survival/simulate'
 import type { SurvivalRunTarget } from '../../mechanics/survival/types'
 import { readSurvivalAccount } from './reading'
 import { dissonanceWavesFromRuns } from './account-extras'
-import { survivalBoughtHealthPerWave } from './bought-health'
+import { survivalBoughtHealthPerWave, survivalBoughtHealthPerWaveFromReadings, survivalHealthEndedFull } from './bought-health'
 import { buildSurvivalState, survivalDamageStatsOnTier, survivalDefaultTier, survivalDefenseTargets, survivalReadingsMatch, survivalRunsOnTier } from './state'
 import type {
   SurvivalAccountReading,
@@ -154,10 +154,14 @@ export function calibrateSurvivalFromHistory(options: SurvivalHistoryOptions): S
   if (options.maxRuns != null) runs = runs.slice(-Math.max(0, Math.floor(options.maxRuns)))
 
   const dated = readings.some(reading => timeOf(reading) != null) && (options.snapshots?.length ?? 0) > 0
+  const bought = survivalBoughtHealthPerWaveFromReadings(readings, tier, survivalDefenseTargets)
+  /* Runs that ended with Health full: their own buying rate is an average over waves that could buy none. */
+  const endedFull = new Set<string>()
   if (!dated) warnings.push('no stored snapshots: every run is fitted against the state in this save, which may not be the state it was played with')
   /* What each run was played with, where a pair of readings shows it, so its damage can be set against today's. */
   if (dated) runs = runs.map((run) => {
     const { reading } = survivalReadingForRun(run, readings)
+    if (reading && survivalHealthEndedFull(run, reading)) endedFull.add(run.runDate)
     return {
       ...run,
       damageStats: reading ? survivalDamageStatsOnTier(reading, tier) : null,
@@ -193,7 +197,8 @@ export function calibrateSurvivalFromHistory(options: SurvivalHistoryOptions): S
     }
     /* Account rates from the runs around this one, never from itself where there are others: a run must not predict itself. */
     const others = nearestRuns(run, runs)
-    const built = buildSurvivalState(reading, tier, { measureFrom: others.length > 0 ? others : [run] })
+    const built = buildSurvivalState(reading, tier, { measureFrom: others.length > 0 ? others : [run], boughtHealthPerWave: bought?.perWave })
+    const ownBought = run.boughtHealthPerWave ?? built.state.boughtHealthPerWave
     if (!reading.stats) healthUnknown = true
     targets.push({
       runDate: run.runDate,
@@ -204,7 +209,7 @@ export function calibrateSurvivalFromHistory(options: SurvivalHistoryOptions): S
       state: {
         ...built.state,
         /* What this run itself recorded about how it was played, which no reading holds. */
-        boughtHealthPerWave: run.boughtHealthPerWave ?? built.state.boughtHealthPerWave,
+        boughtHealthPerWave: endedFull.has(run.runDate) ? Math.max(ownBought ?? 0, bought?.perWave ?? 0) : ownBought,
         bonuses: {
           ...built.state.bonuses,
           defensePercentAdd: built.state.bonuses.defensePercentAdd
@@ -221,6 +226,28 @@ export function calibrateSurvivalFromHistory(options: SurvivalHistoryOptions): S
   return { ...fit, tier, runsUsed: targets.length, skipped, warnings }
 }
 
+/*
+ * The state a run of the account starts from today, with how fast its runs buy Health read from the
+ * exports that caught one part-way, and a warning where nothing dates the wave Health fills at.
+ */
+function currentState(save: unknown, snapshots: readonly unknown[] | undefined, givenTier: number | undefined) {
+  const { current, readings } = readAll(save, snapshots)
+  const tier = current ? givenTier ?? survivalDefaultTier(current) : null
+  if (!current || tier == null) return null
+  const bought = survivalBoughtHealthPerWaveFromReadings(readings, tier, survivalDefenseTargets)
+  const built = buildSurvivalState(current, tier, { boughtHealthPerWave: bought?.perWave })
+  const warnings = [...built.warnings]
+  const runs = survivalRunsOnTier(current, tier)
+  const full = runs.filter(run => survivalHealthEndedFull(run, current)).length
+  if (!bought && full * 2 > runs.length) {
+    warnings.push(
+      `${full} of ${runs.length} farming runs on tier ${tier} ended with Health at its in-run ceiling and no export taken mid-run says when it got there: `
+      + 'Health is modelled as filling at the death wave, so the waves a workshop Health level adds are an upper bound. Give stored exports taken during runs',
+    )
+  }
+  return { tier, built, warnings }
+}
+
 /**
  * Predict the death wave of the account in a save: many seeded runs from its current state.
  *
@@ -229,12 +256,9 @@ export function calibrateSurvivalFromHistory(options: SurvivalHistoryOptions): S
  * and `warnings` says so.
  */
 export function simulateSurvivalRunFromSave(options: SurvivalSaveSimulationOptions): SurvivalSaveSimulation | null {
-  const reading = readSurvivalAccount(options.save)
-  if (!reading) return null
-  const tier = options.tier ?? survivalDefaultTier(reading)
-  if (tier == null) return null
-  const built = buildSurvivalState(reading, tier)
-  const warnings = [...built.warnings]
+  const now = currentState(options.save, options.snapshots, options.tier)
+  if (!now) return null
+  const { tier, built, warnings } = now
   if (!options.calibration) warnings.push('no calibration given: the death wave rests on a placeholder hit curve')
   const result = simulateSurvivalRun({
     state: built.state,
@@ -253,15 +277,14 @@ export function simulateSurvivalRunFromSave(options: SurvivalSaveSimulationOptio
  * Rank workshop purchases for the account in a save by waves gained per billion coins.
  *
  * Coins carry the account's Workshop Defense and Utility Discount labs, so they match the
- * Workshop screen. Returns `null` when the save has no workshop to read or no tier can be chosen.
+ * Workshop screen. A row whose upgrade most runs hold at the top of its table before they end
+ * carries `inRunCeiling`, and `warnings` names it. With `snapshots`, exports taken mid-run set how
+ * fast the runs buy Health. Returns `null` when the save has no workshop to read or no tier can be chosen.
  */
 export function rankSurvivalUpgradesFromSave(options: SurvivalSaveRankOptions): SurvivalSaveRank | null {
-  const reading = readSurvivalAccount(options.save)
-  if (!reading) return null
-  const tier = options.tier ?? survivalDefaultTier(reading)
-  if (tier == null) return null
-  const built = buildSurvivalState(reading, tier)
-  const warnings = [...built.warnings]
+  const now = currentState(options.save, options.snapshots, options.tier)
+  if (!now) return null
+  const { tier, built, warnings } = now
   if (!options.calibration) warnings.push('no calibration given: the ranking rests on a placeholder hit curve')
   const result = rankSurvivalUpgrades({
     state: built.state,
@@ -274,5 +297,13 @@ export function rankSurvivalUpgradesFromSave(options: SurvivalSaveRankOptions): 
     cashPolicy: options.cashPolicy,
     assumptions: { ...built.assumptions, ...options.assumptions },
   })
+  for (const row of result.ranked) {
+    const ceiling = row.inRunCeiling
+    if (!ceiling || row.toLevel <= row.fromLevel) continue
+    warnings.push(
+      `${row.stat} reaches its in-run ceiling of ${ceiling.level} by about wave ${ceiling.reachedByWave} in ${Math.round(ceiling.shareOfRuns * 100)}% of runs, `
+      + `before the median death wave of ${result.baseline.median}: workshop levels of it only bring that wave forward`,
+    )
+  }
   return { ...result, tier, warnings }
 }

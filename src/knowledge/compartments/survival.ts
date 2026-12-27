@@ -55,6 +55,15 @@ const GAME_DEATH_WAVE_HEALTH = {
   note: 'Build 1301, lab level 18. Gold tournaments: 31 tagged kills x1.16, 39 x1.20, 46 x1.23, 53 x1.27, 65 x1.33, 155 x1.77, 182 x1.91, 190 x1.95, 197 x1.98, 227 x2.12. Tier 7, one battle: 1,520 tagged kills x1.98 (wave 61), 4,830 x4.02 (218), 7,130 x5.42 (1081), 13,550 x9.42 (2103); 76 readings in that battle and one other, highest x9.42; a third gave x5.23 at 6,590 (wave 1142).',
 } as const
 
+/** The last row of each workshop ladder in game data, which is where an in-run level stops (`facts/v30.0.2/workshop.json`). */
+const GAME_WORKSHOP_CEILINGS = {
+  origin: 'game',
+  ref: 'workshop upgrades maxLevel: Damage, Health and Health Regen 6000, Enemy Attack and Health Level Skip 699',
+  sourceVersion: 'v30.0.2',
+  verifiedAt: '2026-12-27',
+  note: 'Build 1330. Exports of one account taken mid-run agree: Health 6000 and both skips 699 in runs that went on past them.',
+} as const
+
 /**
  * Checked against the shipped workshop table on 2026-08-17.
  *
@@ -317,6 +326,18 @@ export const SURVIVAL_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'A FARMING RUN BUYS HEALTH WITH CASH, whatever its label says. Over 22 Tier 7 runs it was up to 2,800 levels, '
       + 'and six of them ended at the maximum of 6,000. `survivalFinalHealthLevel` reads the level back from '
       + 'healthFromDeathWaveThisRound; without it the model fitted old runs too high and new ones 8% too low.',
+      'IN-RUN LEVELS STOP AT THE TOP OF THEIR WORKSHOP TABLE: 6000 for Health, Health Regen and Damage, 699 for both '
+      + 'Enemy Level Skips (game data v30.0.2). Only an Infinity Threshold lets free upgrades go past, by 1000 to '
+      + '4000 levels with its rarity. A workshop level of an upgrade a run fills before it dies only brings that '
+      + 'wave forward; `rankSurvivalUpgrades` marks such a row with `inRunCeiling` (`survivalInRunCeiling`).',
+      'A RUN THAT ENDED WITH HEALTH FULL DOES NOT SAY WHEN IT FILLED. Its buying averaged over the whole run puts '
+      + 'that at the death wave, and 80 workshop Health levels then looked worth 12 waves on an account whose '
+      + 'exports taken mid-run show Health gaining 0.7 to 1.1 levels a wave and full by about wave 3,000 of runs '
+      + 'that died past 4,500. `survivalBoughtHealthPerWaveFromReadings` takes the rate from such exports, and '
+      + 'the gain is then 0; without any, `rankSurvivalUpgradesFromSave` warns that Health\'s is an upper bound.',
+      'THE UPGRADES OUTSIDE THE MODEL FILL TOO. A free upgrade never picks a full upgrade (wiki "Free Upgrades"), '
+      + 'so once the rest of a tab is full the level skips get all of them. Give `otherUtilityLevelsLeft`: a '
+      + 'bare count of other upgrades goes on taking its share for the whole run.',
       'A COUNT OF FREE UTILITY UPGRADES STOPS NEAR 1,600: the tab is full by wave 2,500 or so. Divided by the '
       + 'waves of a long run it is far below the rate they came at, and the level skips then rise too slowly.',
       'PERKS ARE PLAYED OUT, NOT AVERAGED. Without `state.perks` a run has none. `buildSurvivalState` fills it '
@@ -374,10 +395,14 @@ export const SURVIVAL_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       'planTournamentWave',
       'calibrateSurvivalFromHistory',
       'survivalBoughtHealthPerWave',
+      'survivalBoughtHealthPerWaveFromReadings',
+      'survivalInRunCeiling',
       'deathWaveHealthMultiplier',
       'deathWaveHealthBonusPerTaggedKill',
     ],
     assertions: [
+      { subject: 'waveSurvival', predicate: 'inRunHealthCeiling', value: 6000, provenance: GAME_WORKSHOP_CEILINGS, verification: 'verified_here' as const },
+      { subject: 'waveSurvival', predicate: 'inRunEnemyLevelSkipCeiling', value: 699, provenance: GAME_WORKSHOP_CEILINGS, verification: 'verified_here' as const },
       { subject: 'waveSurvival', predicate: 'packageRollsPerWave', value: 1, provenance: WIKI_PACKAGES_2026_11 },
       { subject: 'waveSurvival', predicate: 'meleeHeatUpPerHit', value: 0.04, provenance: WIKI_ENEMIES_2026_11 },
       { subject: 'waveSurvival', predicate: 'vampireDrainPerSecondOfMaxHealth', value: 0.02, provenance: WIKI_ENEMIES_2026_11 },
@@ -391,7 +416,7 @@ export const SURVIVAL_KNOWLEDGE_NODES: readonly KnowledgeNode[] = [
       // Read from the table, which disagrees with the wiki's stated base and step.
       { subject: 'waveSurvival', predicate: 'maxRecoveryAtWorkshopLevel45', value: (WORKSHOP_DATA as unknown as Record<string, Record<string, { value: number }>>)['Max Recovery']['45'].value, provenance: CATALOG_SURVIVAL, verification: 'verified_here' as const },
     ],
-    sources: [WIKI_PACKAGES_2026_11, WIKI_ENEMIES_2026_11, WIKI_LIFESTEAL_2026_11, WIKI_DEATH_WAVE_2026_11, CATALOG_SURVIVAL, GAME_DEATH_WAVE_HEALTH],
+    sources: [WIKI_PACKAGES_2026_11, WIKI_ENEMIES_2026_11, WIKI_LIFESTEAL_2026_11, WIKI_DEATH_WAVE_2026_11, CATALOG_SURVIVAL, GAME_DEATH_WAVE_HEALTH, GAME_WORKSHOP_CEILINGS],
   },
 ]
 
