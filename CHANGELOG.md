@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.6.0 (2026-12-27)
+
+
+### Features
+
+* **perks:** simulate a perk setup over many runs from plain JSON ([071e168](https://github.com/BeardedUnicorn/TheTowerSDK/commit/071e1680ae65c58a6f6c6347438e8b4218ebd9d2))
+
 ## 6.5.0 (2026-12-21)
 
 
