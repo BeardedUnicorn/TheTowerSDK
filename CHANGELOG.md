@@ -1,5 +1,14 @@
 # Changelog
 
+## 6.6.1 (2026-12-27)
+
+
+### Bug Fixes
+
+* **currencies:** warn that the cycle's cells earned also counts cells spent on boosts ([f7fea07](https://github.com/BeardedUnicorn/TheTowerSDK/commit/f7fea07dce6c3a6d5645ae52abc3e07ee05fb6bb))
+* **planning:** hold a lab's gain to the coins its source brought in the runs ([394fae8](https://github.com/BeardedUnicorn/TheTowerSDK/commit/394fae8c80440023bbce7932a3202d7e26edadb5))
+* **survival:** stop crediting workshop levels past an in-run level's ceiling ([54b6e4b](https://github.com/BeardedUnicorn/TheTowerSDK/commit/54b6e4b101aa14a405b465fe7985b752433e2ab4))
+
 ## 6.6.0 (2026-12-27)
 
 
