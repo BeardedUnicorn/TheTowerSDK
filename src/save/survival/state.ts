@@ -305,6 +305,7 @@ export function buildSurvivalState(
   return {
     state,
     measured,
+    killSpeedMeasured: killSpeed != null,
     assumptions: measured ? { lifestealActive: measured.lifestealActiveShare >= 0.5 } : {},
     discountPercent: {
       defense: discount('workshop_defense_discount'),

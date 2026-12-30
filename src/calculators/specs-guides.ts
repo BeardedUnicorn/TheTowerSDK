@@ -77,6 +77,7 @@ export const GUIDE_CALCULATORS: readonly CalculatorSpec[] = [
       { name: 'firstPerkChoiceLevel', kind: 'number', optional: true, unit: 'levels', describes: 'how many first-perk choices count: the First Perk Choice lab level. The save\'s when left out; without a save, every one given, up to three' },
       { name: 'options', kind: 'number', optional: true, describes: 'options in an offer: 2 plus the Perk Option Quantity lab level. The save\'s when left out; without a save, 2' },
       { name: 'ultimateWeaponPerks', kind: 'object', optional: true, describes: 'the Ultimate Weapon perks (20 to 29) whose weapon the account has, as a list, in place of the save\'s weapons; none without a save' },
+      { name: 'grantRandomWeapon', kind: 'boolean', optional: true, describes: 'whether picking perk 11 gives a weapon not owned, at equal odds (an assumption), and opens its perk for the rest of the run; false by default' },
       { name: 'unavailablePerks', kind: 'object', optional: true, describes: 'perks never offered for a reason that is not a ban, closed on top of the bans: e.g. [9] once Defense % is 98 or more' },
       { name: 'wavesRequiredLabLevel', kind: 'number', optional: true, unit: 'levels', describes: 'Waves Required lab level; the save\'s when left out, 0 without a save' },
       { name: 'standardPerksBonusLabLevel', kind: 'number', optional: true, unit: 'levels', describes: 'Standard Perks Bonus lab level; the save\'s when left out, 0 without a save' },
@@ -116,7 +117,7 @@ export const GUIDE_CALCULATORS: readonly CalculatorSpec[] = [
     ],
     excludes: [
       { input: 'Defense Percent at 98% Defense or more, Bounce Shot before it is unlocked, Land Mine Damage before Land Mines', reason: 'the game stops offering these and the save reading here does not work out whether it has: list them in unavailablePerks' },
-      { input: 'the weapon Unlock a Random Ultimate Weapon gives', reason: 'the game offers that weapon\'s perk for the rest of the run; the simulation does not add it to the pool' },
+      { input: 'the weapon Unlock a Random Ultimate Weapon gives, unless grantRandomWeapon is true', reason: 'the game offers that weapon\'s perk for the rest of the run; the odds of each weapon are not known, so the draw is made only when asked for' },
       { input: 'perks picked by hand', reason: 'only Auto Pick Perks is played: the highest-ranked perk on offer, else the first option' },
       { input: 'the offers of one real run', reason: 'the seeds are this model\'s, not the game\'s: the shares are odds over the runs played, not a forecast of a run' },
       { input: 'how far the run gets', reason: 'every run is played to untilWave; whether the tower lives that long is survival.simulateRun' },

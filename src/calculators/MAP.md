@@ -6,7 +6,7 @@ Calculator specs and the registry over them.
 
 | File | Purpose | Exports |
 |---|---|---|
-| `fields.ts` | — | fieldsOf, LAB_COST_MODIFIER_FIELDS, WORKSHOP_ENHANCEMENT_DISCOUNT_FIELDS, NUMBER_OPTIONS (+5 more) |
+| `fields.ts` | — | fieldsOf, LAB_COST_MODIFIER_FIELDS, WORKSHOP_ENHANCEMENT_DISCOUNT_FIELDS, ULTIMATE_WEAPON_STAT_DESCRIPTION (+6 more) |
 | `graph.ts` | How the calculators relate, so "what feeds this number?" is a lookup. | calculatorGraph, upstreamOf, calculatorsProducing, calculatorsReading |
 | `index.ts` | The calculator registry: | — |
 | `not-calculators.ts` | — | NOT_CALCULATORS |

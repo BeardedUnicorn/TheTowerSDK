@@ -18,6 +18,6 @@ The wave survival model from a save: the account's state, what its runs measured
 | `tournament-reading.ts` | What a tournament needs from an account beyond the farming reading: | tournamentCardValue, readTournamentAccount, tournamentHealthMultiplier |
 | `tournament-split.ts` | A second reading of how a tower kills in a tournament: | tournamentKillSplit |
 | `tournament.ts` | The survival model for tournaments, from a save: | tournamentLeagueForTier, tournamentEffectiveDamage, tournamentRunStrength, buildTournamentSurvivalState (+4 more) |
-| `types.ts` | The types `save/survival/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | SurvivalCardReading, SurvivalAccountReading, SurvivalMeasuredBoughtHealth, SurvivalRunInProgress (+25 more) |
+| `types.ts` | The types `save/survival/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | SurvivalCardReading, SurvivalAccountReading, SurvivalMeasuredBoughtHealth, SurvivalRunInProgress (+26 more) |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)

@@ -152,7 +152,9 @@ describe('what the link is for', () => {
     //
     // Now 118 of 167: what a set of perk bans, Auto Pick order and first perks picks over many
     // runs, linked to Auto Pick and the three kinds of perk it draws from.
-    expect(curated).toHaveLength(167)
-    expect(linked).toBe(118)
+    //
+    // Now 119 of 168: which tier earns the most cells an hour, linked to the tier and the cell.
+    expect(curated).toHaveLength(168)
+    expect(linked).toBe(119)
   })
 })

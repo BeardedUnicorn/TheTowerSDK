@@ -78,6 +78,12 @@ export interface PerkAutoPickPlan {
   rankedPerks: readonly number[]
   /** The Ultimate Weapon perks, 20 to 29, whose weapon the account has. */
   ultimateWeaponPerks: readonly number[]
+  /**
+   * The Ultimate Weapon perks of the weapons Unlock a Random Ultimate Weapon can give: those the
+   * account does not have. With it, picking perk 11 draws one and opens its perk for the rest of the
+   * run. Left out, perk 11 gives nothing and every seeded run is what it was before this field.
+   */
+  randomWeaponPool?: readonly number[]
   wavesRequiredLabLevel: number
   standardPerksBonusLabLevel: number
   improveTradeOffLabLevel: number
@@ -86,6 +92,8 @@ export interface PerkAutoPickPlan {
 export interface PerkAutoPick {
   wave: number
   perk: number
+  /** On a pick of perk 11 with a `randomWeaponPool`: the Ultimate Weapon perk of the weapon it gave. */
+  weaponPerk?: number
 }
 
 // from auto-pick-runs.ts

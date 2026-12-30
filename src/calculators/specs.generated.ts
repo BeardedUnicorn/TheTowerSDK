@@ -1103,6 +1103,7 @@ import {
   deterministicSkipLevelsFromChance,
   enemyStatLevelFromRunWave,
   enemyStatLevelFromSkipCounts,
+  equalAttackWave,
   estimatedEnemyStatLevelFromSkip,
   expectedEnemyStatWave,
   getOutOfRoundLevelSkipChancePreview,
@@ -1434,6 +1435,9 @@ import {
   priceDissonancePayback,
 } from '../mechanics/planning/dissonance-payback'
 import {
+  farmCellsPerHour,
+} from '../mechanics/planning/farm-cells/rate'
+import {
   affordableBy,
   classifyPlanningRuns,
   findRegimeBreaks,
@@ -1559,6 +1563,7 @@ import {
 } from '../mechanics/resource-drops/simulate-wave-econ'
 import {
   computeWaveDropYield,
+  deathWaveCellsMultiplier,
 } from '../mechanics/resource-drops/wave-drop-yield'
 import {
   ordinaryCoinWeightAtTier,
@@ -2078,6 +2083,9 @@ import {
   readExportInfoFromSaveRoot,
 } from '../save/export-info/read'
 import {
+  resolveFarmTierWaves,
+} from '../save/farming-tier/waves'
+import {
   listReleasedGuardianChipCatalogRows,
   readGuardiansFromSaveRoot,
 } from '../save/guardians/read'
@@ -2242,6 +2250,10 @@ import {
   getModuleSaveEffectTier,
   isKnownModuleSaveEffectId,
 } from '../save/modules/registry'
+import {
+  findGrantedUltimateWeapon,
+  findGrantedUltimateWeaponStats,
+} from '../save/perks/granted-weapon'
 import {
   computeUnbannedPerkIndices,
   readPerkChoicesFromSaveRoot,
@@ -12189,6 +12201,23 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     dependsOn: [],
   },
   {
+    id: 'mechanics.equalAttackWave',
+    title: 'equalAttackWave',
+    entry: 'mechanics',
+    module: 'src/mechanics/enemies/level-skip.ts',
+    symbol: 'equalAttackWave',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'input', kind: 'object', describes: 'EqualAttackWaveInput' },
+    ],
+    returns: { kind: 'number', unit: 'wave', nullable: true, describes: 'number | null' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.equalAttackWave'],
+    dependsOn: [],
+  },
+  {
     id: 'mechanics.overchargeVolleyIndex',
     title: 'overchargeVolleyIndex',
     entry: 'mechanics',
@@ -16010,6 +16039,23 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     dependsOn: [],
   },
   {
+    id: 'mechanics.farmCellsPerHour',
+    title: 'farmCellsPerHour',
+    entry: 'mechanics',
+    module: 'src/mechanics/planning/farm-cells/rate.ts',
+    symbol: 'farmCellsPerHour',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'input', kind: 'object', describes: 'FarmCellsInput' },
+    ],
+    returns: { kind: 'object', nullable: true, describes: 'FarmCells | null' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.farmCellsPerHour'],
+    dependsOn: [],
+  },
+  {
     id: 'mechanics.quantileBand',
     title: 'quantileBand',
     entry: 'mechanics',
@@ -17421,6 +17467,24 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     invariants: ['not yet checked — this entry is generated, not curated'],
     reads: [],
     produces: ['mechanics.simulateWaveEconRows'],
+    dependsOn: [],
+  },
+  {
+    id: 'mechanics.deathWaveCellsMultiplier',
+    title: 'deathWaveCellsMultiplier',
+    entry: 'mechanics',
+    module: 'src/mechanics/resource-drops/wave-drop-yield.ts',
+    symbol: 'deathWaveCellsMultiplier',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'labMultiplier', kind: 'number', describes: 'number' },
+      { name: 'taggedShare', kind: 'number', describes: 'number' },
+    ],
+    returns: { kind: 'number', unit: 'multiplier', describes: 'number' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.deathWaveCellsMultiplier'],
     dependsOn: [],
   },
   {
@@ -26944,6 +27008,23 @@ const GENERATED_SAVE: readonly CalculatorSpec[] = [
     dependsOn: [],
   },
   {
+    id: 'save.resolveFarmTierWaves',
+    title: 'resolveFarmTierWaves',
+    entry: 'save',
+    module: 'src/save/farming-tier/waves.ts',
+    symbol: 'resolveFarmTierWaves',
+    tier: 'generated',
+    because: 'Exported from save and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'options', kind: 'object', describes: 'FarmTierOptions' },
+    ],
+    returns: { kind: 'object', nullable: true, describes: 'FarmTierWaves | null' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['save.resolveFarmTierWaves'],
+    dependsOn: [],
+  },
+  {
     id: 'save.readGuardiansFromSaveRoot',
     title: 'readGuardiansFromSaveRoot',
     entry: 'save',
@@ -28917,6 +28998,41 @@ const GENERATED_SAVE: readonly CalculatorSpec[] = [
     invariants: ['not yet checked — this entry is generated, not curated'],
     reads: [],
     produces: ['save.isKnownModuleSaveEffectId'],
+    dependsOn: [],
+  },
+  {
+    id: 'save.findGrantedUltimateWeapon',
+    title: 'findGrantedUltimateWeapon',
+    entry: 'save',
+    module: 'src/save/perks/granted-weapon.ts',
+    symbol: 'findGrantedUltimateWeapon',
+    tier: 'generated',
+    because: 'Exported from save and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'run', kind: 'object', describes: 'Record<string, unknown>' },
+      { name: 'ownedWeapons', kind: 'object', describes: 'readonly number[]' },
+    ],
+    returns: { kind: 'object', nullable: true, describes: 'UltimateWeaponCatalogRow | null' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['save.findGrantedUltimateWeapon'],
+    dependsOn: [],
+  },
+  {
+    id: 'save.findGrantedUltimateWeaponStats',
+    title: 'findGrantedUltimateWeaponStats',
+    entry: 'save',
+    module: 'src/save/perks/granted-weapon.ts',
+    symbol: 'findGrantedUltimateWeaponStats',
+    tier: 'generated',
+    because: 'Exported from save and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'ultimateWeaponIndex', kind: 'number', describes: 'number' },
+    ],
+    returns: { kind: 'object', nullable: true, describes: 'GrantedWeaponStats | null' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['save.findGrantedUltimateWeaponStats'],
     dependsOn: [],
   },
   {
@@ -32746,6 +32862,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'mechanics.enemyStatLevelFromRunWave': a => enemyStatLevelFromRunWave(a.runWave as never, a.totalSkips as never),
   'mechanics.estimatedEnemyStatLevelFromSkip': a => estimatedEnemyStatLevelFromSkip(a.runWave as never, a.storedSkipChance as never),
   'mechanics.expectedEnemyStatWave': a => expectedEnemyStatWave(a.targetWave as never, a.skipChance as never, a.options as never),
+  'mechanics.equalAttackWave': a => equalAttackWave(a.input as never),
   'mechanics.overchargeVolleyIndex': a => overchargeVolleyIndex(a.hitNumber as never),
   'mechanics.overchargeVolleyDamageMultiplier': a => overchargeVolleyDamageMultiplier(a.hitNumber as never),
   'mechanics.enemyHeatUpMultiplierThroughHit': a => enemyHeatUpMultiplierThroughHit(a.hitNumber as never),
@@ -32965,6 +33082,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'mechanics.killCoinScaleAtWave': a => killCoinScaleAtWave(a.calibration as never, a.wave as never),
   'mechanics.measureCoinDrift': a => measureCoinDrift(a.input as never),
   'mechanics.priceDissonancePayback': a => priceDissonancePayback(a.input as never),
+  'mechanics.farmCellsPerHour': a => farmCellsPerHour(a.input as never),
   'mechanics.quantileBand': a => quantileBand(a.values as never),
   'mechanics.classifyPlanningRuns': a => classifyPlanningRuns(a.runs as never),
   'mechanics.findRegimeBreaks': a => findRegimeBreaks(a.farmRuns as never, a.readings as never),
@@ -33045,6 +33163,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'mechanics.forEachWaveEconRow': a => forEachWaveEconRow(a.input as never, a.options as never, a.visit as never),
   'mechanics.accumulateWaveEcon': a => accumulateWaveEcon(a.input as never, a.options as never),
   'mechanics.simulateWaveEconRows': a => simulateWaveEconRows(a.input as never, a.options as never),
+  'mechanics.deathWaveCellsMultiplier': a => deathWaveCellsMultiplier(a.labMultiplier as never, a.taggedShare as never),
   'mechanics.computeWaveDropYield': a => computeWaveDropYield(a.input as never, a.wave as never, a.enemyBalanceMult as never, a.wsMult as never),
   'mechanics.ordinaryCoinWeightFromSpawnChances': a => ordinaryCoinWeightFromSpawnChances(a.chances as never, a.cardRewards as never),
   'mechanics.ordinaryCoinWeightAtTier': a => ordinaryCoinWeightAtTier(a.tier as never, a.cardRewards as never),
@@ -33594,6 +33713,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'save.selectEventRelicRun': a => selectEventRelicRun(a.set as never, a.record as never),
   'save.readEventShopFromSaveRoot': a => readEventShopFromSaveRoot(a.root as never),
   'save.readExportInfoFromSaveRoot': a => readExportInfoFromSaveRoot(a.root as never),
+  'save.resolveFarmTierWaves': a => resolveFarmTierWaves(a.options as never),
   'save.readGuardiansFromSaveRoot': a => readGuardiansFromSaveRoot(a.root as never),
   'save.listReleasedGuardianChipCatalogRows': a => listReleasedGuardianChipCatalogRows(),
   'save.snapshotTimeMs': a => snapshotTimeMs(a.snapshot as never),
@@ -33707,6 +33827,8 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'save.getModuleSaveEffectTier': a => getModuleSaveEffectTier(a.effectId as never),
   'save.findModuleSaveEffectCategory': a => findModuleSaveEffectCategory(a.effectId as never),
   'save.isKnownModuleSaveEffectId': a => isKnownModuleSaveEffectId(a.effectId as never, a.category as never),
+  'save.findGrantedUltimateWeapon': a => findGrantedUltimateWeapon(a.run as never, a.ownedWeapons as never),
+  'save.findGrantedUltimateWeaponStats': a => findGrantedUltimateWeaponStats(a.ultimateWeaponIndex as never),
   'save.readSavePerkIndex': a => readSavePerkIndex(a.value as never),
   'save.sortedUniquePerkIndices': a => sortedUniquePerkIndices(a.indices as never),
   'save.computeUnbannedPerkIndices': a => computeUnbannedPerkIndices(a.bannedIndices as never, a.activeIndices as never),

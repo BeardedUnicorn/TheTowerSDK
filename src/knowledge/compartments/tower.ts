@@ -98,6 +98,7 @@ const WIKI_THORNS = { origin: 'wiki', ref: 'Thorn Damage', verifiedAt: '2026-08-
 const WIKI_WALL = { origin: 'wiki', ref: 'Wall', verifiedAt: '2026-08-16' } as const
 const WIKI_RANGE = { origin: 'wiki', ref: 'Range/Description', verifiedAt: '2026-12-11' } as const
 const WIKI_ORBS_DISTANCE = { origin: 'wiki', ref: 'Orbs', section: 'Workshop', verifiedAt: '2026-12-11' } as const
+const WIKI_ORB_ADJUSTER = { origin: 'wiki', ref: 'Lab/Extra Orb Adjuster', verifiedAt: '2026-12-30' } as const
 const WIKI_WALL_THORNS = { origin: 'wiki', ref: 'Wall Labs/Wall Thorns', verifiedAt: '2026-12-11' } as const
 
 /**
@@ -291,16 +292,26 @@ summary: 'Rotating projectiles that instantly kill most enemies on contact. Up t
       + 'and vault sources.',
 claimType: 'objective',
 verification: 'unverified',
-sources: [{ origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, { origin: 'wiki', ref: 'Orbs', verifiedAt: '2026-08-16' }, communityGuideSource('kitchensalt-reverse-orb')],
+sources: [{ origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, { origin: 'wiki', ref: 'Orbs', verifiedAt: '2026-08-16' }, WIKI_ORB_ADJUSTER, communityGuideSource('kitchensalt-reverse-orb')],
 traps: ['Orbs do NOT kill bosses, elites, or enemies shielded by a Protector. Only the Orb Boss Hit '
       + 'lab lets them touch bosses, for at most 2% of max health per hit.', 'The workshop alone gives 4 orbs. Reaching 10 clockwise needs a perk, an Ancestral Armor '
       + 'sub-effect, a 100%-efficiency assist sub-effect and a vault node — five separate systems, '
-      + 'so an orb count is never a single-source read.', 'Extra Orbs rotate the other way and are a separate unlock via card and lab.', 'WORKSHOP ORBS SIT AT LEAST 60 m OUT. Their distance follows tower range at less than 1:1, so at long range they sit inside it, and below 60 m of range they sit outside it — the "orbs at about 60 m" the hoard guides plan around is this minimum, not a fixed distance (wiki Orbs, read 2026-12-11; not read from the game).'],
+      + 'so an orb count is never a single-source read.', 'Extra Orbs rotate the other way and are a separate unlock via card and lab.', 'WORKSHOP ORBS SIT AT LEAST 60 m OUT. Their distance follows tower range at less than 1:1, so at long range they sit inside it, and below 60 m of range they sit outside it — the "orbs at about 60 m" the hoard guides plan around is this minimum, not a fixed distance (wiki Orbs, read 2026-12-11; not read from the game).',
+'THE EXTRA ORB ADJUSTER LAB MOVES THE EXTRA ORB CARD\'S ORBS ONLY: no closer than 60 m or the tower\'s range, whichever is '
+      + 'less, no further than 1.3x the range, and not while a boss is alive (wiki, read 2026-12-30; not read from the game). The '
+      + 'vault\'s Workshop Orb Adjuster is a separate unlock for the workshop orbs, and no source read gives its limits.',
+'ORB DISTANCE AND SPAWN DISTANCE CANNOT BE PUT ON ONE SCALE YET. `ENEMY_SPAWN_RADIUS` is 4.529 game units. The workshop range '
+      + 'table holds tens of metres, and at that scale enemies would appear 45 m out, inside the 60 m orb minimum, where no workshop '
+      + 'orb could meet them. One of the three is wrong or in another unit, so no metres-per-unit figure is shipped: do not derive '
+      + 'from these numbers whether an orb line reaches the spawn ring.'],
 implementedBy: ['TOWER_HARD_CAPS'],
 assertions: [{ subject: 'orb', predicate: 'maxTotal', value: TOWER_HARD_CAPS.maxOrbsTotal, provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const },
 { subject: 'orb', predicate: 'maxClockwise', value: TOWER_HARD_CAPS.maxOrbsClockwise, provenance: { origin: 'wiki', ref: 'Orbs', verifiedAt: '2026-08-16' }, verification: 'unverified' as const },
 { subject: 'orb', predicate: 'maxCounterClockwise', value: TOWER_HARD_CAPS.maxOrbsCounterClockwise, provenance: { origin: 'wiki', ref: 'Orbs', verifiedAt: '2026-08-16' }, verification: 'unverified' as const },
 { subject: 'orb', predicate: 'workshopOrbMinimumDistanceMetres', value: 60, provenance: WIKI_ORBS_DISTANCE, verification: 'unverified' as const },
+{ subject: 'orb', predicate: 'extraOrbAdjusterMinimumMetres', value: 60, provenance: WIKI_ORB_ADJUSTER, verification: 'unverified' as const },
+{ subject: 'orb', predicate: 'extraOrbAdjusterMaximumRangeMultiple', value: 1.3, provenance: WIKI_ORB_ADJUSTER, verification: 'unverified' as const },
+{ subject: 'orb', predicate: 'extraOrbAdjusterWorksDuringBoss', value: false, provenance: WIKI_ORB_ADJUSTER, verification: 'unverified' as const },
 { subject: 'orb', predicate: 'directionsSumToTotal', value: TOWER_HARD_CAPS.maxOrbsClockwise + TOWER_HARD_CAPS.maxOrbsCounterClockwise === TOWER_HARD_CAPS.maxOrbsTotal, provenance: { origin: 'wiki', ref: 'Orbs', verifiedAt: '2026-08-16' }, verification: 'unverified' as const }]
 ,
 units: 'count'},

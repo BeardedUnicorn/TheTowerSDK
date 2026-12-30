@@ -159,6 +159,7 @@ export const CALCULATOR_ORACLE_LINKS: Readonly<Record<string, readonly string[]>
   'lab.sustainCoinsPerDay': ['lab', 'lab.slot', 'currency'],
   'uw.goldenBotWindowOverlap': ['bot.GoldenBot', 'cooldownSync', 'ultimateWeapon.goldenTower'],
   'planning.farmingTiers': ['tier', 'coinPlanning', 'jargon.coinsPerHour'],
+  'planning.farmingTierCells': ['tier', 'currency.cell'],
   'bot.statCostBetween': ['bot', 'bot.upgradeLadder'],
   'bot.statValue': ['bot', 'bot.upgradeLadder'],
   'module.coinCostBetween': ['module.upgradeCost', 'module.level'],

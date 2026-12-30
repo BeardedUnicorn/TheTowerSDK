@@ -43,7 +43,7 @@ import { SCREEN_CALCULATORS } from './specs-screens'
 import { PLANNING_CALCULATORS } from './specs-planning'
 import { SURVIVAL_CALCULATORS } from './specs-survival'
 import { GUIDE_CALCULATORS } from './specs-guides'
-import { LAB_COST_MODIFIER_FIELDS } from './fields'
+import { LAB_COST_MODIFIER_FIELDS, ULTIMATE_WEAPON_STAT_DESCRIPTION } from './fields'
 import type { CalculatorSpec } from './types'
 export type { CalculatorParam, CalculatorParamField, CalculatorSpec } from './types'
 
@@ -230,7 +230,7 @@ export const EPATHS_CALCULATORS: readonly CalculatorSpec[] = [
       + 'and used to price 24 candidates.',
     params: [
       { name: 'weapon', kind: 'string', describes: 'e.g. "Spotlight"' },
-      { name: 'stat', kind: 'string', describes: 'e.g. "Angle" — the chart\'s own name' },
+      { name: 'stat', kind: 'string', describes: ULTIMATE_WEAPON_STAT_DESCRIPTION },
       { name: 'level', kind: 'number', describes: 'stat level, 0 upwards' },
     ],
     returns: { kind: 'number', nullable: true, describes: 'the stat value, percentages as fractions' },
@@ -253,7 +253,7 @@ export const EPATHS_CALCULATORS: readonly CalculatorSpec[] = [
     because: 'The denominator of every stone ROI.',
     params: [
       { name: 'weapon', kind: 'string', describes: 'e.g. "Death Wave"' },
-      { name: 'stat', kind: 'string', describes: 'the chart\'s own stat name' },
+      { name: 'stat', kind: 'string', describes: ULTIMATE_WEAPON_STAT_DESCRIPTION },
       { name: 'level', kind: 'number', describes: 'the level being bought' },
     ],
     returns: { kind: 'number', unit: 'stones', nullable: true, describes: 'power stones' },
@@ -275,7 +275,7 @@ export const EPATHS_CALCULATORS: readonly CalculatorSpec[] = [
     because: 'The cap the stone path may not plan past.',
     params: [
       { name: 'weapon', kind: 'string', describes: 'e.g. "Spotlight"' },
-      { name: 'stat', kind: 'string', describes: 'the chart\'s own stat name' },
+      { name: 'stat', kind: 'string', describes: ULTIMATE_WEAPON_STAT_DESCRIPTION },
     ],
     returns: { kind: 'number', nullable: true, describes: 'highest priced level' },
     invariants: ['returns null for an unknown weapon or stat', 'returns a whole number when known'],

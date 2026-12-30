@@ -50,6 +50,9 @@ export const ULTIMATE_WEAPON_ABBREVIATIONS: Readonly<Record<string, string>> = {
  * it returned `null` — a cost of nothing and a value of zero on the economy
  * path's single largest coin multiplier. It surfaced only when the input range
  * catalog asked for a maximum and no data answered.
+ *
+ * Players and the wiki use these names too, so every lookup by weapon and stat
+ * accepts them, not only the resolver for the sheet's candidates.
  */
 const STAT_ALIASES: Readonly<Record<string, string>> = {
   'Spotlight/Damage': 'Multiplier',
@@ -69,8 +72,9 @@ const WEAPON_SLUGS: Readonly<Record<string, string>> = Object.fromEntries(
 )
 
 function statLevels(weapon: string, stat: string) {
-  const slug = WEAPON_SLUGS[weapon] ?? weapon
-  return uwStoneChartData[slug]?.stats?.find(entry => entry.name === stat)?.levels
+  const chart = uwStoneChartData[WEAPON_SLUGS[weapon] ?? weapon]
+  const name = STAT_ALIASES[`${chart?.name}/${stat}`] ?? stat
+  return chart?.stats?.find(entry => entry.name === name)?.levels
 }
 
 /** The stat names a weapon's stone chart prices, in chart order. */

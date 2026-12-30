@@ -43,6 +43,18 @@ const CATALOG_ENEMIES = {
   ref: '@beardedunicorn/thetowersdk/data ENEMY_TYPE_SUMMARIES',
   verifiedAt: '2026-08-17',
 } as const
+/** The page as it was in August. Its elite cap and total have changed since. */
+const WIKI_ENEMY_CAPS_AUGUST = {
+  ...WIKI_ENEMIES,
+  note: 'Superseded on the page itself: read again on 2026-12-30 it gives 8 per elite type and no total.',
+} as const
+/** The same page read again. */
+const WIKI_ENEMY_CAPS = {
+  origin: 'wiki',
+  ref: 'Enemies',
+  section: 'Different Enemies',
+  verifiedAt: '2026-12-30',
+} as const
 const WIKI_ELS = {
   origin: 'wiki',
   ref: 'Enemy Level Skip',
@@ -50,7 +62,6 @@ const WIKI_ELS = {
   verifiedAt: '2026-08-16',
 } as const
 
-/** Simultaneous spawn caps. Fleet enemies consume the normal allowance. */
 /**
  * The elite spawn-chance table is generated, not arbitrary.
  *
@@ -120,6 +131,13 @@ export const ELITE_SPAWN_CHANCE_MISSING_CELLS = [
   { row: 1, tier: 24 },
 ] as const
 
+/**
+ * How many enemies can be alive at once, as the wiki gave it on 2026-08-16.
+ *
+ * The wiki has since changed: 8 of each elite type plus up to 20 Scatter splits, not 20 elites, and fleets
+ * outside the normal 120 with caps of their own, so no single total. Neither reading has been checked in the
+ * game. The values stay as they were; the `enemy` node carries both.
+ */
 export const ENEMY_SPAWN_CAP = { total: 150, normal: 120, elite: 20, boss: 10 } as const
 
 /** Base coin value per enemy type, relative to Basic. */
@@ -240,7 +258,7 @@ export const GENERATED_ENEMY_TYPE_NODES: readonly KnowledgeNode[] =
               : [`${entry.name} has NO health multiple recorded, so its health cannot be derived `
                   + 'from Basic. Assuming parity with Basic is a guess wearing the shape of a fact.']),
             `Counted against the ${ENEMY_SPAWN_CAP.normal}-enemy normal cap, which Fleet enemies `
-              + `also consume. The caps are separate pools — ${ENEMY_SPAWN_CAP.normal} normal, `
+              + `and their escorts do not use. The caps are separate pools — ${ENEMY_SPAWN_CAP.normal} normal, `
               + `${ENEMY_SPAWN_CAP.elite} elite, ${ENEMY_SPAWN_CAP.boss} boss — so a wave can be at `
               + 'the normal cap while elites still spawn.',
           ],
@@ -601,7 +619,12 @@ traps: ['IT IS NOT RANDOM. Both Attack and Health level skip are deterministic, 
       + '0; 384 of 20,938 readings were one skip high, all on the attack track and 95% before wave '
       + '200, and none were low. The health track matched. Starting the counter at a fraction or '
       + 'firing at >= 1 does not remove it, so the cause is not settled: treat a low attack count '
-      + 'early in a battle as off by one, not as a different chance.'],
+      + 'early in a battle as off by one, not as a different chance.',
+'EQUAL ENEMY ATTACK IS NOT AN EQUAL DEATH WAVE. `equalAttackWave` finds the wave on another tier '
+      + 'where a basic enemy hits as hard, from the attack curves and the skipped share alone. Kill '
+      + 'speed, crowding and battle conditions are not in it, and it is known to miss at tier 12 from '
+      + 'a low farm tier. It is a first guess to show a person, never an input to a tier ranking.'],
+implementedBy: ['equalAttackWave', 'simulateEnemyLevelSkips', 'estimatedEnemyStatLevelFromSkip'],
 assertions: [{ subject: 'enemyLevelSkip', predicate: 'isDeterministic', value: true, provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const },
 { subject: 'enemyLevelSkip', predicate: 'workshopMaxPercent', value: 35, provenance: {
   origin: 'wiki',
@@ -818,11 +841,11 @@ disambiguation:
       { subject: 'enemy', predicate: 'typesMissingHealthMultiple', value: ENEMY_TYPES_WITHOUT_HEALTH_MULTIPLE.length, provenance: CATALOG_ENEMIES },
       { subject: 'enemy', predicate: 'baselineType', value: 'Basic', provenance: { origin: 'wiki', ref: 'Enemies', verifiedAt: '2026-08-16' } },
       { subject: 'enemy', predicate: 'coinDecayAfterThreeWaves', value: ENEMY_COIN_DECAY, provenance: { origin: 'wiki', ref: 'Enemies', verifiedAt: '2026-08-16' } },
-      { subject: 'enemy', predicate: 'spawnCapTotal', value: ENEMY_SPAWN_CAP.total, provenance: { origin: 'wiki', ref: 'Enemies', verifiedAt: '2026-08-16' } },
+      { subject: 'enemy', predicate: 'spawnCapTotal', value: ENEMY_SPAWN_CAP.total, provenance: WIKI_ENEMY_CAPS_AUGUST },
       { subject: 'enemy', predicate: 'spawnCapNormal', value: ENEMY_SPAWN_CAP.normal, provenance: { origin: 'wiki', ref: 'Enemies', verifiedAt: '2026-08-16' } },
-      { subject: 'enemy', predicate: 'spawnCapElite', value: ENEMY_SPAWN_CAP.elite, provenance: { origin: 'wiki', ref: 'Enemies', verifiedAt: '2026-08-16' } },
+      { subject: 'enemy', predicate: 'spawnCapElite', value: ENEMY_SPAWN_CAP.elite, provenance: WIKI_ENEMY_CAPS_AUGUST },
       { subject: 'enemy', predicate: 'spawnCapBoss', value: ENEMY_SPAWN_CAP.boss, provenance: { origin: 'wiki', ref: 'Enemies', verifiedAt: '2026-08-16' } },
-      { subject: 'enemy', predicate: 'spawnCapPartsSumToTotal', value: ENEMY_SPAWN_CAP.normal + ENEMY_SPAWN_CAP.elite + ENEMY_SPAWN_CAP.boss === ENEMY_SPAWN_CAP.total, provenance: { origin: 'wiki', ref: 'Enemies', verifiedAt: '2026-08-16' } },
+      { subject: 'enemy', predicate: 'spawnCapPartsSumToTotal', value: ENEMY_SPAWN_CAP.normal + ENEMY_SPAWN_CAP.elite + ENEMY_SPAWN_CAP.boss === ENEMY_SPAWN_CAP.total, provenance: WIKI_ENEMY_CAPS_AUGUST },
     ],
     sources: [CATALOG_ENEMIES, WIKI_ENEMIES],
   },
@@ -916,11 +939,20 @@ disambiguation:
     label: 'Enemy',
     kind: 'system',
     summary:
-      'One of four categories — Normal, Elite, Fleet and Boss. At most 150 are alive at once: 120 '
-      + 'normal, 20 elite, 10 boss, with Fleet consuming the normal allowance.',
+      'One of four categories — Normal, Elite, Fleet and Boss. Each has its own limit on how many are alive '
+      + 'at once: 120 normal, 10 bosses, and elite and fleet limits on which the sources disagree.',
     traps: [
       'Spawn caps bound every damage-per-second and coins-per-wave estimate. A model that spawns '
       + 'enemies without them overstates both.',
+      'THE ELITE CAP AND THE TOTAL ARE IN DISPUTE. `ENEMY_SPAWN_CAP` holds 20 elites and 150 in all, read on '
+      + 'the wiki on 2026-08-16; the same page, read again on 2026-12-30, gives 8 of each elite type plus up '
+      + 'to 20 Scatter splits, and fleets 10 of each type plus 30 escorts outside the normal 120, so no single '
+      + 'total. Neither has been checked in the game. The export is unchanged: do not build on its `elite` '
+      + 'or `total` without saying so. The new reading is asserted as `spawnCapPerEliteType`, not as a second '
+      + '`spawnCapElite`, because known contradictions may only list ones somebody has settled.',
+      'OPEN: WHAT HAPPENS TO A SPAWN PAST THE CAP is not known. No source read says whether the enemy is lost, '
+      + 'or waits and appears once there is room, so kills on a wave at the cap cannot be derived from the '
+      + 'spawn rate.',
       'Normal enemy spawn chances sum to 100% per wave, so raising one type\'s rate lowers the '
       + 'others — they are shares, not independent probabilities.',
     ],
@@ -930,6 +962,8 @@ disambiguation:
       { subject: 'enemy', predicate: 'spawnCapTotal', value: ENEMY_SPAWN_CAP.total, provenance: CATALOG_ENEMIES },
       { subject: 'enemy', predicate: 'spawnCapNormal', value: ENEMY_SPAWN_CAP.normal, provenance: CATALOG_ENEMIES },
       { subject: 'enemy', predicate: 'spawnCapElite', value: ENEMY_SPAWN_CAP.elite, provenance: CATALOG_ENEMIES },
+      { subject: 'enemy', predicate: 'spawnCapPerEliteType', value: 8, provenance: WIKI_ENEMY_CAPS, verification: 'unverified' as const },
+      { subject: 'enemy', predicate: 'fleetsUseNormalSlots', value: false, provenance: WIKI_ENEMY_CAPS, verification: 'unverified' as const },
       { subject: 'enemy', predicate: 'spawnCapBoss', value: ENEMY_SPAWN_CAP.boss, provenance: CATALOG_ENEMIES },
       // The sub-caps sum to the total, which is why they are separate pools
       // rather than a single budget. Asserted so a change to one that breaks the
@@ -940,7 +974,7 @@ disambiguation:
       { subject: 'enemy', predicate: 'typesWithoutHealthMultiple', value: ENEMY_TYPES_WITHOUT_HEALTH_MULTIPLE.length, provenance: CATALOG_ENEMIES, verification: 'verified_here' as const },
     ],
     // Listed because this node's own assertions read the enemy catalog.
-    sources: [WIKI_ENEMIES, CATALOG_ENEMIES],
+    sources: [WIKI_ENEMIES, WIKI_ENEMY_CAPS, CATALOG_ENEMIES],
   },
   {
     id: 'enemy.coinDecay',
@@ -951,6 +985,9 @@ disambiguation:
     traps: [
       'Slow-kill and crowd-control strategies quietly halve their own coin income. A coin model '
       + 'that ignores time-to-kill will over-reward exactly those builds.',
+      'OPEN: WHETHER A LIVE ENEMY AGES ACROSS A SKIPPED WAVE is not known. The wiki counts waves after the '
+      + 'spawn and does not say whether a skipped one counts; mass growth raises the same question. It also '
+      + 'words the threshold as 3 or more waves (read 2026-12-30), where this node says more than three.',
     ],
     implementedBy: ['ENEMY_COIN_DECAY'],
     assertions: [
@@ -1117,8 +1154,8 @@ export const ENEMY_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] =[
     kind: 'memberOf',
     to: 'enemy',
     note:
-      'Governs when elites appear at all. It sets the rate; the spawn cap of '
-      + `${ENEMY_SPAWN_CAP.elite} sets the ceiling, and the two are easy to confuse.`,
+      'Governs when elites appear at all. It sets the rate; the spawn cap '
+      + 'sets the ceiling, and the two are easy to confuse.',
     sources: [CHART_ELITE_SPAWN],
   },
 {
