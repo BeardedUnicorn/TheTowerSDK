@@ -383,8 +383,9 @@ disambiguation:
       'WHAT A SETUP DOES IS ODDS OVER MANY RUNS, NOT ONE RUN. A ban or a place in the ranking changes what every later offer '
       + 'can hold, so one played run says little. `simulatePerkAutoPicks` plays one and takes a random stream, which a caller '
       + 'holding only JSON cannot build; `simulatePerkChoices` (calculator `perks.autoPickRuns`) plays many from a save or from '
-      + 'plain values and counts them. It leaves the perk 9 rule above to the caller (`unavailablePerks`), and does not add the '
-      + 'perk of a weapon that Unlock a Random Ultimate Weapon gives.',
+      + 'plain values and counts them. It leaves the perk 9 rule above to the caller (`unavailablePerks`), and adds the perk '
+      + 'of a weapon that Unlock a Random Ultimate Weapon gives only when asked (`grantRandomWeapon`), at equal odds a weapon: '
+      + 'an assumption, since no source read here gives the draw.',
     ],
     implementedBy: ['simulatePerkAutoPicks', 'simulatePerkChoices', 'readPerkChoicesFromSaveRoot'],
     assertions: [
@@ -411,15 +412,22 @@ disambiguation:
       + '("Chrono Field unlocked", build 1301). Matched against catalog names it finds nothing. '
       + '`findPerkIndexByName` resolves the line to 11 and `findPerkUnlockedUltimateWeapon` names '
       + 'the weapon.',
+      'A RUN RECORD NAMES NO PERK, BUT A WEAPON THE ACCOUNT DOES NOT OWN CAN ONLY HAVE COUNTED THROUGH PERK 11. '
+      + '`findGrantedUltimateWeapon` reads it from the run\'s counters. Give it the weapons owned when the run was '
+      + 'played, not today\'s: one bought since would read as granted.',
+      'HOW FAR UPGRADED THE GRANTED WEAPON COMES IS WIKI-ONLY (`findGrantedUltimateWeaponStats`). Every figure in the '
+      + 'wiki\'s table is on the weapon\'s stone ladder and their prices add up to its stone values, so the table agrees '
+      + 'with itself; nobody has read one in the game here, and it has no row for The Dome.',
     ],
-    implementedBy: ['PERK_UW_INDICES', 'UW_PERKS'],
+    implementedBy: ['PERK_UW_INDICES', 'UW_PERKS', 'findGrantedUltimateWeapon', 'findGrantedUltimateWeaponStats'],
     assertions: [
       { subject: 'perk.ultimateWeapon', predicate: 'perkCount', value: PERK_UW_INDICES.length, provenance: CATALOG_PERKS, verification: 'verified_here' as const },
       // They ignore both perk labs, which is the fact a planner most often gets
       // wrong -- an integer count cannot take a percentage.
       { subject: 'perk.ultimateWeapon', predicate: 'scaledByPerkLabs', value: false, provenance: GAME_PERKS },
+      { subject: 'perk.ultimateWeapon', predicate: 'grantedWeaponHasPlus', value: false, provenance: { ...WIKI_PERKS, section: 'Random ultimate weapon stats', verifiedAt: '2026-12-30' }, verification: 'unverified' as const },
     ],
-    sources: [{ ...WIKI_PERKS, section: 'Ultimate Weapon Perks' }, CATALOG_PERKS, GAME_PERKS, GAME_PERKS_PANEL],
+    sources: [{ ...WIKI_PERKS, section: 'Ultimate Weapon Perks' }, { ...WIKI_PERKS, section: 'Random ultimate weapon stats', verifiedAt: '2026-12-30' }, CATALOG_PERKS, GAME_PERKS, GAME_PERKS_PANEL],
   },
   {
     id: 'perk.tradeOff',

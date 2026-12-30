@@ -2251,6 +2251,10 @@ import {
   isKnownModuleSaveEffectId,
 } from '../save/modules/registry'
 import {
+  findGrantedUltimateWeapon,
+  findGrantedUltimateWeaponStats,
+} from '../save/perks/granted-weapon'
+import {
   computeUnbannedPerkIndices,
   readPerkChoicesFromSaveRoot,
   readPerkPresetsFromSaveRoot,
@@ -28997,6 +29001,41 @@ const GENERATED_SAVE: readonly CalculatorSpec[] = [
     dependsOn: [],
   },
   {
+    id: 'save.findGrantedUltimateWeapon',
+    title: 'findGrantedUltimateWeapon',
+    entry: 'save',
+    module: 'src/save/perks/granted-weapon.ts',
+    symbol: 'findGrantedUltimateWeapon',
+    tier: 'generated',
+    because: 'Exported from save and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'run', kind: 'object', describes: 'Record<string, unknown>' },
+      { name: 'ownedWeapons', kind: 'object', describes: 'readonly number[]' },
+    ],
+    returns: { kind: 'object', nullable: true, describes: 'UltimateWeaponCatalogRow | null' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['save.findGrantedUltimateWeapon'],
+    dependsOn: [],
+  },
+  {
+    id: 'save.findGrantedUltimateWeaponStats',
+    title: 'findGrantedUltimateWeaponStats',
+    entry: 'save',
+    module: 'src/save/perks/granted-weapon.ts',
+    symbol: 'findGrantedUltimateWeaponStats',
+    tier: 'generated',
+    because: 'Exported from save and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'ultimateWeaponIndex', kind: 'number', describes: 'number' },
+    ],
+    returns: { kind: 'object', nullable: true, describes: 'GrantedWeaponStats | null' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['save.findGrantedUltimateWeaponStats'],
+    dependsOn: [],
+  },
+  {
     id: 'save.readSavePerkIndex',
     title: 'readSavePerkIndex',
     entry: 'save',
@@ -33788,6 +33827,8 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'save.getModuleSaveEffectTier': a => getModuleSaveEffectTier(a.effectId as never),
   'save.findModuleSaveEffectCategory': a => findModuleSaveEffectCategory(a.effectId as never),
   'save.isKnownModuleSaveEffectId': a => isKnownModuleSaveEffectId(a.effectId as never, a.category as never),
+  'save.findGrantedUltimateWeapon': a => findGrantedUltimateWeapon(a.run as never, a.ownedWeapons as never),
+  'save.findGrantedUltimateWeaponStats': a => findGrantedUltimateWeaponStats(a.ultimateWeaponIndex as never),
   'save.readSavePerkIndex': a => readSavePerkIndex(a.value as never),
   'save.sortedUniquePerkIndices': a => sortedUniquePerkIndices(a.indices as never),
   'save.computeUnbannedPerkIndices': a => computeUnbannedPerkIndices(a.bannedIndices as never, a.activeIndices as never),

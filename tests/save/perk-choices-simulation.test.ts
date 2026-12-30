@@ -205,3 +205,34 @@ describe('perk choices given outright', () => {
     expect(JSON.stringify(answer).length).toBeLessThan(12_000)
   })
 })
+
+describe('the weapon Unlock a Random Ultimate Weapon gives', () => {
+  const RANDOM_WEAPON = 11
+  const INPUT = { rankedPerks: [RANDOM_WEAPON, 29, 21], options: 4, ultimateWeaponPerks: [20, 22, 23, 24, 25, 26, 27, 28], untilWave: 8000, seeds: 200, baseSeed: 7 }
+  const shareOf = (answer: ReturnType<typeof simulatePerkChoices>, perk: number) => answer.perks.find(row => row.perk === perk)!.runShare
+
+  it('stays out of the pool unless asked for, and the ranking says its perk is never offered', () => {
+    const left = simulatePerkChoices(INPUT)
+    expect(simulatePerkChoices({ ...INPUT, grantRandomWeapon: false })).toEqual(left)
+    expect(left.plan).not.toHaveProperty('randomWeaponPool')
+    expect(left.warnings.filter(warning => /belongs to a weapon the account does not have/.test(warning))).toHaveLength(2)
+    expect([shareOf(left, 29), shareOf(left, 21)]).toEqual([0, 0])
+  })
+
+  it('opens the perk of one of the weapons not owned when asked for, and says the odds are assumed', () => {
+    const asked = simulatePerkChoices({ ...INPUT, grantRandomWeapon: true })
+    expect(asked.plan.randomWeaponPool).toEqual([21, 29])
+    expect(asked.warnings).toContainEqual(expect.stringMatching(/2 weapons not owned at equal odds, which is an assumption/))
+    expect(asked.warnings.some(warning => /belongs to a weapon/.test(warning))).toBe(false)
+    // A run is given one of the two, so their shares cannot pass the share that took perk 11.
+    expect(shareOf(asked, 29)).toBeGreaterThan(0.2)
+    expect(shareOf(asked, 21)).toBeGreaterThan(0.2)
+    expect(shareOf(asked, 29) + shareOf(asked, 21)).toBeLessThanOrEqual(shareOf(asked, RANDOM_WEAPON))
+  })
+
+  it('has nothing to give where perk 11 is banned or every weapon is owned', () => {
+    expect(simulatePerkChoices({ ...INPUT, grantRandomWeapon: true, bannedPerks: [RANDOM_WEAPON] }).plan).not.toHaveProperty('randomWeaponPool')
+    expect(simulatePerkChoices({ ...INPUT, grantRandomWeapon: true, ultimateWeaponPerks: [20, 21, 22, 23, 24, 25, 26, 27, 28, 29] }).plan).not.toHaveProperty('randomWeaponPool')
+    expect(() => simulatePerkChoices({ ...INPUT, grantRandomWeapon: 'yes' } as never)).toThrow(/grantRandomWeapon must be true or false/)
+  })
+})

@@ -64,8 +64,8 @@ const named = (perk: number) => `perk ${perk} (${findPerkNameByIndex(perk) ?? 'n
  * The offer rules are the game's, as `simulatePerkAutoPicks` plays them; the shares are odds over
  * the runs played, exact for the same input and `baseSeed`. It does not know which perks an account
  * is never offered for a reason other than a ban or a weapon not owned (`unavailablePerks` says),
- * does not open a weapon's perk when Unlock a Random Ultimate Weapon is picked, and plays Auto Pick
- * only: never a choice made by hand.
+ * opens a weapon's perk when Unlock a Random Ultimate Weapon is picked only with `grantRandomWeapon`,
+ * and plays Auto Pick only: never a choice made by hand.
  */
 export function simulatePerkChoices(input: PerkChoicesSimulationInput): PerkChoicesSimulation {
   const warnings: string[] = []
@@ -150,14 +150,24 @@ export function simulatePerkChoices(input: PerkChoicesSimulationInput): PerkChoi
   }
 
   const built = perkAutoPickPlanFromChoices(choices, labLevels, weapons)
-  const plan = { ...built, closedPerks: [...new Set([...built.closedPerks, ...unavailable])] }
+  const closedPerks = [...new Set([...built.closedPerks, ...unavailable])]
+  if (input.grantRandomWeapon !== undefined && typeof input.grantRandomWeapon !== 'boolean') {
+    refuse(`grantRandomWeapon must be true or false, and is ${JSON.stringify(input.grantRandomWeapon)}`)
+  }
+  const randomWeaponPool = input.grantRandomWeapon && !closedPerks.includes(RANDOM_WEAPON_PERK)
+    ? PERK_INDEX_BY_ULTIMATE_WEAPON.filter(perk => !built.ultimateWeaponPerks.includes(perk))
+    : []
+  const plan = { ...built, closedPerks, ...(randomWeaponPool.length > 0 ? { randomWeaponPool } : {}) }
+  if (randomWeaponPool.length > 0) {
+    warnings.push(`grantRandomWeapon draws among the ${randomWeaponPool.length} weapons not owned at equal odds, which is an assumption`)
+  }
 
   const neverOffered = (perk: number): string | null => {
     if ((perkMaxLevel(perk) ?? 0) <= 0) return 'is not a perk the game has'
     if (choices.bannedIndices.includes(perk)) return 'is banned'
     if (unavailable.includes(perk)) return 'is listed as unavailable'
     if (perk === RANDOM_WEAPON_PERK && plan.closedPerks.includes(perk)) return 'is not offered once every weapon is owned'
-    if (PERK_INDEX_BY_ULTIMATE_WEAPON.includes(perk) && !plan.ultimateWeaponPerks.includes(perk)) return 'belongs to a weapon the account does not have'
+    if (PERK_INDEX_BY_ULTIMATE_WEAPON.includes(perk) && ![...plan.ultimateWeaponPerks, ...randomWeaponPool].includes(perk)) return 'belongs to a weapon the account does not have'
     return null
   }
   plan.rankedPerks.forEach((perk, place) => {

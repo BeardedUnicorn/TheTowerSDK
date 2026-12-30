@@ -111,7 +111,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/save/lifetime`](save/lifetime/MAP.md) | 4 | What a save says about lifetime. |
 | [`src/save/milestones`](save/milestones/MAP.md) | 3 | Which milestone rewards a player has claimed, tier by tier. |
 | [`src/save/modules`](save/modules/MAP.md) | 8 | Module effects as stored, decoded and displayed. |
-| [`src/save/perks`](save/perks/MAP.md) | 4 | What a save says about perks. |
+| [`src/save/perks`](save/perks/MAP.md) | 5 | What a save says about perks. |
 | [`src/save/planning`](save/planning/MAP.md) | 13 | Spending plans from a save: the account's income from its own runs, and what to buy with it and when. |
 | [`src/save/presets`](save/presets/MAP.md) | 3 | Global Presets and which kind of battle each is assigned to. |
 | [`src/save/profile`](save/profile/MAP.md) | 3 | The player's profile: name, avatar and guild membership. |

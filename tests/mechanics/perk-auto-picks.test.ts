@@ -124,3 +124,61 @@ describe('perks in a tournament', () => {
     expect(waves({ ...PLAN, wavesRequiredLabLevel: 190 })).toEqual(waves())
   })
 })
+
+describe('Unlock a Random Ultimate Weapon with a pool to draw from', () => {
+  const RANDOM_WEAPON = 11
+  // Everything ranked behind perk 11, so a run takes it as soon as it is offered.
+  const OWNED = [20, 22, 23, 24, 25, 28]
+  const POOL = [21, 26, 27, 29]
+  const bare: PerkAutoPickPlan = { ...PLAN, rankedPerks: [RANDOM_WEAPON, 41, 10, ...POOL] }
+  const drawing: PerkAutoPickPlan = { ...bare, randomWeaponPool: POOL }
+
+  it('changes nothing for a plan without a pool, nor for one with an empty pool', () => {
+    // Pinned from before the option: the first ten perks of three seeds of PLAN.
+    expect([1, 2, 3].map(seed => picks(PLAN, 1500, seed).slice(0, 10).map(pick => pick.perk))).toEqual([
+      [10, 10, 7, 44, 9, 41, 1, 10, 3, 13],
+      [10, 3, 24, 42, 3, 8, 10, 2, 9, 8],
+      [10, 13, 3, 10, 3, 11, 10, 49, 14, 3],
+    ])
+    for (const seed of SEEDS.slice(0, 40)) {
+      expect(picks({ ...bare, randomWeaponPool: [] }, 5000, seed)).toEqual(picks(bare, 5000, seed))
+      expect(picks(bare, 5000, seed).some(pick => 'weaponPerk' in pick)).toBe(false)
+    }
+  })
+
+  it('makes the same picks as without it up to the wave the weapon is given', () => {
+    for (const seed of SEEDS.slice(0, 40)) {
+      const without = picks(bare, 5000, seed)
+      const at = without.findIndex(pick => pick.perk === RANDOM_WEAPON)
+      expect(at).toBeGreaterThanOrEqual(0)
+      const having = picks(drawing, 5000, seed)
+      expect(having.slice(0, at)).toEqual(without.slice(0, at))
+      expect(having[at]).toEqual({ ...without[at], weaponPerk: expect.any(Number) })
+    }
+  })
+
+  it('gives one weapon not owned, and only that weapon\'s perk is picked afterwards', () => {
+    let pickedLater = 0
+    for (const seed of SEEDS) {
+      const run = picks(drawing, 20_000, seed)
+      const at = run.findIndex(pick => pick.perk === RANDOM_WEAPON)
+      const given = run[at].weaponPerk!
+      expect(POOL).toContain(given)
+      const ofPool = run.flatMap((pick, index) => (POOL.includes(pick.perk) ? [{ perk: pick.perk, index }] : []))
+      expect(ofPool.every(pick => pick.perk === given && pick.index > at)).toBe(true)
+      pickedLater += ofPool.length
+    }
+    expect(pickedLater).toBeGreaterThan(SEEDS.length / 2)
+  })
+
+  it('gives each weapon about as often as the next, and never an owned one left in the pool', () => {
+    const counts = new Map<number, number>()
+    for (const seed of SEEDS) {
+      const given = picks({ ...drawing, randomWeaponPool: [...POOL, ...OWNED] }, 5000, seed).find(pick => pick.perk === RANDOM_WEAPON)!.weaponPerk!
+      counts.set(given, (counts.get(given) ?? 0) + 1)
+    }
+    // 200 draws over four weapons: 50 each, give or take 6.
+    expect([...counts.keys()].sort()).toEqual(POOL)
+    for (const count of counts.values()) expect(Math.abs(count - 50)).toBeLessThan(25)
+  })
+})

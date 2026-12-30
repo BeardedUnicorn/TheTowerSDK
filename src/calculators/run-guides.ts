@@ -47,6 +47,7 @@ export const GUIDE_IMPLEMENTATIONS: Record<string, (args: Bag) => unknown> = {
     firstPerkChoiceLevel: a.firstPerkChoiceLevel as number | undefined,
     options: a.options as number | undefined,
     ultimateWeaponPerks: a.ultimateWeaponPerks as number[] | undefined,
+    grantRandomWeapon: a.grantRandomWeapon as boolean | undefined,
     unavailablePerks: a.unavailablePerks as number[] | undefined,
     wavesRequiredLabLevel: a.wavesRequiredLabLevel as number | undefined,
     standardPerksBonusLabLevel: a.standardPerksBonusLabLevel as number | undefined,
