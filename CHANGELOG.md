@@ -1,5 +1,23 @@
 # Changelog
 
+## 6.8.0 (2026-12-30)
+
+
+### Bug Fixes
+
+* **knowledge:** spawn caps, orb limits and the questions nobody has answered ([4e458e8](https://github.com/BeardedUnicorn/TheTowerSDK/commit/4e458e82f1c9d02e6e7af65d345bef06b9f0059a))
+* **planning:** an Enemy Balance mastery nobody bought no longer adds elites ([8dc6a8f](https://github.com/BeardedUnicorn/TheTowerSDK/commit/8dc6a8f54d18636fa75d863e69256a06140cfbd2))
+* **resource-drops:** the Death Wave Cells lab counts only for elites Death Wave tagged ([e302e7d](https://github.com/BeardedUnicorn/TheTowerSDK/commit/e302e7d1bf6ec73cbb64597ea96ac5863747ca5e))
+* **ultimate-weapons:** look up a stat by the name players use, Golden Tower's Bonus included ([600d310](https://github.com/BeardedUnicorn/TheTowerSDK/commit/600d310a4dff6954ed9e40ddf53dcd1e3d7f4edb))
+
+
+### Features
+
+* **enemies:** equalAttackWave, a first guess at the same wave on another tier ([3d96ae8](https://github.com/BeardedUnicorn/TheTowerSDK/commit/3d96ae818e5bc97b65f67ba924d453bee38709c2))
+* **perks:** the weapon Unlock a Random Ultimate Weapon gives ([0a81642](https://github.com/BeardedUnicorn/TheTowerSDK/commit/0a8164205e13f8affd5c4a688d58ad0e58af1c3e))
+* **planning:** rank farming tiers by Elite Cells per hour ([6401e9b](https://github.com/BeardedUnicorn/TheTowerSDK/commit/6401e9bb8295288f6a928ffa04d5b4aa3473f891))
+* **survival:** say what a simulated death wave stands on ([77ca9bf](https://github.com/BeardedUnicorn/TheTowerSDK/commit/77ca9bf4b84647561b2885ec2d60056172dae254))
+
 ## 6.7.0 (2026-12-27)
 
 
