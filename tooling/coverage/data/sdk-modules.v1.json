@@ -1435,6 +1435,7 @@
       "surface": "sdk-module",
       "label": "enemies/level-skip",
       "graphNodeIds": [
+        "oracle.enemyLevelSkip",
         "oracle.enemyLevelSkip.consumer",
         "oracle.enemyLevelSkip.pipeline"
       ],

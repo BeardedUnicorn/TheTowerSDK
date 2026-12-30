@@ -601,7 +601,12 @@ traps: ['IT IS NOT RANDOM. Both Attack and Health level skip are deterministic, 
       + '0; 384 of 20,938 readings were one skip high, all on the attack track and 95% before wave '
       + '200, and none were low. The health track matched. Starting the counter at a fraction or '
       + 'firing at >= 1 does not remove it, so the cause is not settled: treat a low attack count '
-      + 'early in a battle as off by one, not as a different chance.'],
+      + 'early in a battle as off by one, not as a different chance.',
+'EQUAL ENEMY ATTACK IS NOT AN EQUAL DEATH WAVE. `equalAttackWave` finds the wave on another tier '
+      + 'where a basic enemy hits as hard, from the attack curves and the skipped share alone. Kill '
+      + 'speed, crowding and battle conditions are not in it, and it is known to miss at tier 12 from '
+      + 'a low farm tier. It is a first guess to show a person, never an input to a tier ranking.'],
+implementedBy: ['equalAttackWave', 'simulateEnemyLevelSkips', 'estimatedEnemyStatLevelFromSkip'],
 assertions: [{ subject: 'enemyLevelSkip', predicate: 'isDeterministic', value: true, provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const },
 { subject: 'enemyLevelSkip', predicate: 'workshopMaxPercent', value: 35, provenance: {
   origin: 'wiki',
