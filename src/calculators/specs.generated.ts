@@ -16912,7 +16912,7 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     params: [
       { name: 'level', kind: 'number', describes: 'number' },
     ],
-    returns: { kind: 'number', describes: 'number' },
+    returns: { kind: 'number', unit: 'multiplier', describes: 'number' },
     invariants: ['not yet checked — this entry is generated, not curated'],
     reads: [],
     produces: ['mechanics.coinBonusEnhancementMult'],

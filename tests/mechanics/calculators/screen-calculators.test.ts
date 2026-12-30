@@ -72,6 +72,13 @@ describe('what the screen calculators answer', () => {
       .toThrow(/has no field "relicBonus"/)
   })
 
+  it('takes a Coin Bonus enhancement past level 200, up to the last the game sells', () => {
+    const at = (level: number) => computeTotalCoinBonus({ ...COIN_BONUS_INPUT, coinBonusEnhancementLevel: level } as never)
+    expect(at(250).enhancement).toBeCloseTo(3.5, 10)
+    expect(at(300).enhancement).toBe(4)
+    expect(() => at(301)).toThrow(/at most 300/)
+  })
+
   it('accepts a save with no Generator equipped', () => {
     const none = runCalculator('coinBonus.total', { input: { ...COIN_BONUS_INPUT, generator: null } }).value as Record<string, number>
     expect(none.modules).toBe(1)

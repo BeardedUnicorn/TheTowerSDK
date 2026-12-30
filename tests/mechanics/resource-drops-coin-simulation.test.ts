@@ -295,10 +295,12 @@ export function baseCoinInput(overrides: Partial<ResourceDropsCoinSimulationInpu
 }
 
 describe('resource-drops-coin-simulation', () => {
-  it('coin bonus enhancement caps at 3× at level 200', () => {
+  it('coin bonus enhancement caps at 4× at level 300, the last the game sells', () => {
     expect(coinBonusEnhancementMult(0)).toBe(1)
     expect(coinBonusEnhancementMult(200)).toBe(3)
-    expect(coinBonusEnhancementMult(250)).toBe(3)
+    expect(coinBonusEnhancementMult(250)).toBeCloseTo(3.5, 10)
+    expect(coinBonusEnhancementMult(300)).toBe(4)
+    expect(coinBonusEnhancementMult(350)).toBe(4)
   })
 
   it('theme passive accepts collective bonus pct', () => {
