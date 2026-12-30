@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { buildResourceDropsCoinMultipliers } from '../../src/mechanics/resource-drops/coin-multipliers'
 import { accumulateWaveEcon } from '../../src/mechanics/resource-drops/simulate-wave-econ'
-import { buildCoinSimulationInputFromSnapshot, measureCoinShares, toExportSnapshot } from '../../src/save'
+import { buildCoinSimulationInputFromSnapshot, measureCoinShares, rankFarmingTiersByCellsFromSave, readWorkshopFromSaveRoot, toExportSnapshot } from '../../src/save'
 import type { ExportSnapshot } from '../../src/save'
 import { PLANNING_SAVE, PLANNING_SNAPSHOTS } from '../helpers/planning-fixture'
 
@@ -56,7 +56,8 @@ describe('the Enemy Balance mastery the coin model is given', () => {
 describe('the Cells / Kill Bonus the coin model is given', () => {
   function withEnhancement(level?: number): ExportSnapshot {
     const workshop = snapshot.readers.readWorkshopFromSaveRoot as { active: Record<string, unknown> }
-    const enhancementLevels = level == null ? {} : { 'Cells / Kill Bonus': level }
+    // Through the save reader, so the levels carry the names a real save's do.
+    const { enhancementLevels } = readWorkshopFromSaveRoot({ enhancementUtilityLevel: [7, 8, level ?? 0, 9, 10, 11] })!.active
     return { ...snapshot, readers: { ...snapshot.readers, readWorkshopFromSaveRoot: { ...workshop, active: { ...workshop.active, enhancementLevels } } } }
   }
 
@@ -71,6 +72,12 @@ describe('the Cells / Kill Bonus the coin model is given', () => {
     expect(run().rawKillCoins).toBeGreaterThan(0)
     expect(run(20).rawKillCoins).toBe(run().rawKillCoins)
     expect(run(20).waveCoins).toBe(run().waveCoins)
+  })
+
+  it('counts in the ranking of tiers by cells', () => {
+    const anchor = (level?: number) => rankFarmingTiersByCellsFromSave({ save: withEnhancement(level), tiers: [7] } as never)!.anchor
+    // Measured over modelled: the model gives more cells an elite, the flat ones from the card aside.
+    expect(anchor(20)).toBeLessThan(anchor())
   })
 })
 
