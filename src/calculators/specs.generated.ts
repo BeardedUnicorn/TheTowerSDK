@@ -1559,6 +1559,7 @@ import {
 } from '../mechanics/resource-drops/simulate-wave-econ'
 import {
   computeWaveDropYield,
+  deathWaveCellsMultiplier,
 } from '../mechanics/resource-drops/wave-drop-yield'
 import {
   ordinaryCoinWeightAtTier,
@@ -17424,6 +17425,24 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     dependsOn: [],
   },
   {
+    id: 'mechanics.deathWaveCellsMultiplier',
+    title: 'deathWaveCellsMultiplier',
+    entry: 'mechanics',
+    module: 'src/mechanics/resource-drops/wave-drop-yield.ts',
+    symbol: 'deathWaveCellsMultiplier',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'labMultiplier', kind: 'number', describes: 'number' },
+      { name: 'taggedShare', kind: 'number', describes: 'number' },
+    ],
+    returns: { kind: 'number', unit: 'multiplier', describes: 'number' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.deathWaveCellsMultiplier'],
+    dependsOn: [],
+  },
+  {
     id: 'mechanics.computeWaveDropYield',
     title: 'computeWaveDropYield',
     entry: 'mechanics',
@@ -33045,6 +33064,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'mechanics.forEachWaveEconRow': a => forEachWaveEconRow(a.input as never, a.options as never, a.visit as never),
   'mechanics.accumulateWaveEcon': a => accumulateWaveEcon(a.input as never, a.options as never),
   'mechanics.simulateWaveEconRows': a => simulateWaveEconRows(a.input as never, a.options as never),
+  'mechanics.deathWaveCellsMultiplier': a => deathWaveCellsMultiplier(a.labMultiplier as never, a.taggedShare as never),
   'mechanics.computeWaveDropYield': a => computeWaveDropYield(a.input as never, a.wave as never, a.enemyBalanceMult as never, a.wsMult as never),
   'mechanics.ordinaryCoinWeightFromSpawnChances': a => ordinaryCoinWeightFromSpawnChances(a.chances as never, a.cardRewards as never),
   'mechanics.ordinaryCoinWeightAtTier': a => ordinaryCoinWeightAtTier(a.tier as never, a.cardRewards as never),

@@ -297,7 +297,7 @@ export interface EnemyDropsResult extends CalculatorResultBase {
   readonly expectedRerollShardsPerBoss: number
   readonly rerollShardsTierBase: number
   readonly shatterShards: number
-  readonly deathWaveCellsBonus: number
+  readonly deathWaveCellsBonus: number // a multiplier, for elites Death Wave tagged; 0 without the lab
   readonly rerollShardsDeadLevels: number
   readonly shatterShardsDeadLevels: number
 }

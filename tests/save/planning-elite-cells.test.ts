@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { buildResourceDropsCoinMultipliers } from '../../src/mechanics/resource-drops/coin-multipliers'
 import { accumulateWaveEcon } from '../../src/mechanics/resource-drops/simulate-wave-econ'
-import { buildCoinSimulationInputFromSnapshot, toExportSnapshot } from '../../src/save'
+import { buildCoinSimulationInputFromSnapshot, measureCoinShares, toExportSnapshot } from '../../src/save'
 import type { ExportSnapshot } from '../../src/save'
-import { PLANNING_SAVE } from '../helpers/planning-fixture'
+import { PLANNING_SAVE, PLANNING_SNAPSHOTS } from '../helpers/planning-fixture'
 
 /**
  * What the coin model is told about the things that change elites and their cells.
@@ -49,5 +49,40 @@ describe('the Enemy Balance mastery the coin model is given', () => {
   it('leaves coins per kill alone', () => {
     const multiplier = (reading: ExportSnapshot) => buildResourceDropsCoinMultipliers(inputFor(reading)).baselineKillMult
     expect(multiplier(withEnemyBalance({ masteryUnlocked: true }, 9))).toBe(multiplier(withEnemyBalance({ masteryUnlocked: false })))
+  })
+})
+
+/**
+ * Every farm run past wave 1,500 the fixture recorded, against the model with that run's own Death
+ * Wave share and the Cells card the reading holds. The records do not count waves skipped, so the
+ * skips are the card's, and one run spreads about 10% either way: it is the median that means
+ * something.
+ */
+describe('modelled cells against the fixture account\'s run records', () => {
+  const CELLS_CARD_FLAT = [0, 2, 4, 6, 8, 10, 12, 14]
+  const seen = new Set<unknown>()
+  const ratios = PLANNING_SNAPSHOTS.flatMap((raw) => {
+    const reading = toExportSnapshot(raw)!
+    const cards = (reading.readers.readCardsFromSaveRoot as { equippedCards: { slug: string, level: number }[] }).equippedCards
+    const flat = CELLS_CARD_FLAT[cards.find(card => card.slug === 'cells')?.level ?? 0]
+    return reading.runs.flatMap((run) => {
+      if (seen.has(run.battleDate)) return []
+      seen.add(run.battleDate)
+      if (run.tier !== 7 || run.isTournament || run.dissonanceType || !(Number(run.wave) > 1500)) return []
+      const windowShares = measureCoinShares([run], 7)?.windowShares
+      const { input } = buildCoinSimulationInputFromSnapshot(reading, 7, Number(run.wave), 26, { windowShares })!
+      return [accumulateWaveEcon({ ...input, cellsCardFlatBonus: flat }).cells / Number(run.cellsEarned)]
+    })
+  }).sort((a, b) => a - b)
+
+  it('is within 5% at the median run', () => {
+    expect(ratios).toHaveLength(27)
+    expect(ratios[13]).toBeGreaterThan(0.95)
+    expect(ratios[13]).toBeLessThan(1.05)
+  })
+
+  it('leaves four runs in five within 15%', () => {
+    expect(ratios[3]).toBeGreaterThan(0.85)
+    expect(ratios[23]).toBeLessThan(1.15)
   })
 })

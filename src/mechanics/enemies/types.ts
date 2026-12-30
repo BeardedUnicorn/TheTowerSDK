@@ -24,6 +24,7 @@ export interface ResolvedEnemyDropsLabs {
   rareDropChance: number
   rerollShardsBenefit: number
   shatterBenefit: number
+  /** The lab's multiplier on the cells of an elite Death Wave tagged, 0 without the lab. Not cells to add. */
   deathWaveCellsBonus: number
 }
 

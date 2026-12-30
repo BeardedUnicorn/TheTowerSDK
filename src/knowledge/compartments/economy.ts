@@ -99,6 +99,15 @@ const NOTE_V29_KEYS = {
   verifiedAt: '2026-11-18',
 } as const
 
+const NOTE_DEATH_WAVE_CELLS = {
+  origin: 'game',
+  ref: 'patch note 1437906750866067550 (v24.3): the cell bonus is for an elite an Effect Wave or the Death Wave hit',
+  sourceVersion: 'v24.3',
+  verifiedAt: '2026-12-30',
+} as const
+const WIKI_DEATH_WAVE_CELLS = { origin: 'wiki', ref: 'Lab/Death Wave Cell Bonus', verifiedAt: '2026-12-30' } as const
+const WIKI_ELITE_CELLS = { origin: 'wiki', ref: 'Currency/Elite Cells', verifiedAt: '2026-12-30' } as const
+
 /** The coins-per-kill formula, verbatim. */
 export const COINS_PER_KILL_FORMULA =
   '(Workshop × CPK lab + CPK mod effect) × (1 + coin bonus enhancement) '
@@ -740,14 +749,23 @@ units: 'multiplier'},
       + 'A lifetime spent figure of 0 is not evidence that nothing was spent.',
       'ONE SAVE CANNOT SPLIT THE COUNTER: it is earned plus spent, and nothing else in the save gives '
       + 'either part for the cycle. A cells-per-day figure needs run records or two exports.',
+      'THE DEATH WAVE CELLS BONUS LAB IS NOT CELLS ON EVERY ELITE. It counts only for an elite an Effect Wave '
+      + 'or the Death Wave hit, and the wiki lists it as a multiplier, x1.1 to x3. The SDK added the '
+      + 'lab\'s value as flat cells to every elite until 2026-12-30, which put modelled cells about 8% high on the '
+      + 'public planning fixture at level 1.',
+      'ITS EXACT FORM IS UNPROVEN. The SDK multiplies the elite\'s cells for the tagged share, before the Cells '
+      + 'card\'s flat bonus, and takes the share of all enemies tagged as the elites\'. No game table read here '
+      + 'gives the order or the share, and at lab level 1 the fixture cannot tell this from no bonus at all.',
     ],
-    implementedBy: ['readCurrenciesFromSaveRoot', 'CELLS_EARNED_THIS_CYCLE_INCLUDES_SPENT_WARNING'],
+    implementedBy: ['readCurrenciesFromSaveRoot', 'CELLS_EARNED_THIS_CYCLE_INCLUDES_SPENT_WARNING', 'deathWaveCellsMultiplier'],
     assertions: [
       { subject: 'currency.cell', predicate: 'cycleEarnedCounterIncludesSpent', value: true, provenance: SAVE_CELL_COUNTERS },
       { subject: 'currency.cell', predicate: 'saveKeepsCellsSpentThisCycle', value: false, provenance: SAVE_CELL_COUNTERS },
       { subject: 'currency.cell', predicate: 'exportPairsChecked', value: 111, provenance: SAVE_CELL_COUNTERS },
+      { subject: 'currency.cell', predicate: 'deathWaveLabCountsForEveryElite', value: false, provenance: NOTE_DEATH_WAVE_CELLS },
+      { subject: 'currency.cell', predicate: 'deathWaveLabMaxMultiplier', value: 3, provenance: WIKI_DEATH_WAVE_CELLS, verification: 'unverified' as const },
     ],
-    sources: [SAVE_CELL_COUNTERS],
+    sources: [SAVE_CELL_COUNTERS, NOTE_DEATH_WAVE_CELLS, WIKI_DEATH_WAVE_CELLS, WIKI_ELITE_CELLS],
   },
   {
     id: 'currency',
