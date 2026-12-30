@@ -44,6 +44,8 @@ export function resolveFarmTierWaves(options: FarmTierOptions): FarmTierWaves | 
 
   const waves: FarmTierWave[] = []
   const notRanked: { tier: number, reason: string }[] = []
+  /* What the survival model warned of, with the tiers it said it on. */
+  const simulatedOn = new Map<string, number[]>()
   for (const tier of tiers) {
     let wave: number | null = null
     let waveSource: FarmTierWaveSource | null = null
@@ -64,6 +66,7 @@ export function resolveFarmTierWaves(options: FarmTierOptions): FarmTierWaves | 
     else if (options.simulateMissing) {
       const simulated = simulateSurvivalRunFromSave({ save: options.save, tier, calibration: options.survivalCalibration as never })
       wave = simulated?.deathWave.median ?? null
+      for (const warning of simulated?.warnings ?? []) simulatedOn.set(warning, [...(simulatedOn.get(warning) ?? []), tier])
       waveSource = 'simulated'
     }
     if (wave == null || waveSource == null || !(wave > 0)) {
@@ -77,6 +80,7 @@ export function resolveFarmTierWaves(options: FarmTierOptions): FarmTierWaves | 
   if (waves.some(row => row.waveSource === 'simulated') && !options.survivalCalibration) {
     warnings.push('simulated waves ran without a survival calibration, so they rest on a placeholder: pass survivalCalibration from survival.calibrateFromHistory')
   }
+  for (const [warning, on] of simulatedOn) warnings.push(`simulated wave on tier ${on.join(', ')}: ${warning}`)
   if (waves.some(row => row.waveSource === 'runs' && row.tier !== farmTier)) {
     warnings.push('a tier\'s wave from its own farm runs is the account as it was when those runs were played')
   }

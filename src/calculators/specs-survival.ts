@@ -193,13 +193,14 @@ export const SURVIVAL_CALCULATORS: readonly CalculatorSpec[] = [
     returns: {
       kind: 'object',
       nullable: true,
-      describes: '{ deathWave: { p10, median, p90 }, endedBy: { attrition, burst, survived }, damageTaken, packageHeal, packages, seeds, assumptions, tier, warnings, rows? }, or null',
+      describes: '{ deathWave: { p10, median, p90 }, endedBy: { attrition, burst, survived }, damageTaken, packageHeal, packages, seeds, assumptions, tier, basis: { calibrated, tierMeasured, killSpeedMeasured, reliable }, warnings, rows? }, or null',
     },
     invariants: [
       'deathWave.p10 <= deathWave.median <= deathWave.p90',
       'endedBy shares sum to 1',
       'the same save, options and seeds give the same result',
       'rows is present only when asked for',
+      'basis.reliable is true only with a calibration given, the tier\'s own farm runs, and a kill speed those runs measured',
     ],
     reads: ['save.workshop', 'save.battleHistory', 'survival.calibration'],
     produces: ['survival.deathWave'],
@@ -237,7 +238,7 @@ export const SURVIVAL_CALCULATORS: readonly CalculatorSpec[] = [
     returns: {
       kind: 'object',
       nullable: true,
-      describes: '{ baseline, ranked: [{ stat, fromLevel, toLevel, coins, meanWavesGained, wavesGainedError, medianWavesGained, wavesPerBillionCoins, deathWave }], assumptions, tier, warnings }, or null',
+      describes: '{ baseline, ranked: [{ stat, fromLevel, toLevel, coins, meanWavesGained, wavesGainedError, medianWavesGained, wavesPerBillionCoins, deathWave }], assumptions, tier, basis: { calibrated, tierMeasured, killSpeedMeasured, reliable }, warnings }, or null',
     },
     invariants: [
       'ranked is sorted by wavesPerBillionCoins, highest first, unpriced last',
