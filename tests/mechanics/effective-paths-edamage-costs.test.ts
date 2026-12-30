@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   KEYS_CANDIDATE_NODES,
+  ULTIMATE_WEAPON_ABBREVIATIONS,
   keysCandidateCost,
   keysCandidateMaxLevel,
   resolveUltimateWeaponStat,
@@ -11,6 +12,7 @@ import {
   vaultNodeKeysCost,
   vaultNodeMaxLevel,
 } from '../../src/mechanics/effective-paths/edamage-costs'
+import { calculatorSpec } from '../../src/calculators/registry'
 import { EFFECTIVE_DAMAGE_CANDIDATES_BY_PATH } from '../../src/mechanics/effective-paths/edamage-candidates'
 import { DEFAULT_HARMONY_VAULT_NODES, DEFAULT_POWER_VAULT_NODES } from '../../src/data/vault/tree'
 
@@ -155,5 +157,35 @@ describe('the stat aliases', () => {
     expect(stat.stat).toBe('Multiplier')
     expect(ultimateWeaponStatValue(stat.weapon, stat.stat, 10)).toBe(13)
     expect(ultimateWeaponStoneCost(stat.weapon, stat.stat, 10)).toBe(116)
+  })
+
+  it('answers a player\'s name for a stat with the chart\'s own row, by weapon name or slug', () => {
+    const aliases = [['Golden Tower', 'Bonus', 'Multiplier'], ['Spotlight', 'Damage', 'Multiplier'], ['Chrono Field', 'Slow', 'Speed']]
+    for (const [weapon, alias, chartName] of aliases) {
+      for (const name of [weapon, weapon.toLowerCase().replaceAll(' ', '_')]) {
+        const max = ultimateWeaponMaxLevel(name, chartName)
+        expect(max, `${name} ${chartName}`).toBeGreaterThan(0)
+        expect(ultimateWeaponMaxLevel(name, alias)).toBe(max)
+        for (const level of [0, 1, max!]) {
+          expect(ultimateWeaponStatValue(name, alias, level)).toBe(ultimateWeaponStatValue(name, chartName, level))
+          expect(ultimateWeaponStoneCost(name, alias, level)).toBe(ultimateWeaponStoneCost(name, chartName, level))
+        }
+      }
+    }
+    expect(ultimateWeaponStatValue('Golden Tower', 'Bonus', 10)).toBe(13)
+  })
+
+  it('gives an alias to its own weapon only, and still refuses an unknown stat', () => {
+    expect(ultimateWeaponStatValue('Black Hole', 'Bonus', 1)).toBeNull()
+    expect(ultimateWeaponStatValue('Golden Tower', 'Slow', 1)).toBeNull()
+    expect(ultimateWeaponStatValue('Golden Tower', 'Coin Bonus', 1)).toBeNull()
+  })
+
+  it('names every stat of every weapon in the calculators that take one', () => {
+    for (const id of ['uw.statValue', 'uw.stoneCost', 'uw.maxLevel']) {
+      const text = calculatorSpec(id)!.params.find(param => param.name === 'stat')!.describes
+      for (const weapon of [...Object.values(ULTIMATE_WEAPON_ABBREVIATIONS), 'The Dome'])
+        expect(text, id).toContain(`${weapon}: ${ultimateWeaponStats(weapon).join(', ')}`)
+    }
   })
 })
