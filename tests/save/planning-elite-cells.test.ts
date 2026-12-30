@@ -52,6 +52,28 @@ describe('the Enemy Balance mastery the coin model is given', () => {
   })
 })
 
+/** It is a Workshop enhancement. It was looked up as a lab, which the game has not got, and so was always 0. */
+describe('the Cells / Kill Bonus the coin model is given', () => {
+  function withEnhancement(level?: number): ExportSnapshot {
+    const workshop = snapshot.readers.readWorkshopFromSaveRoot as { active: Record<string, unknown> }
+    const enhancementLevels = level == null ? {} : { 'Cells / Kill Bonus': level }
+    return { ...snapshot, readers: { ...snapshot.readers, readWorkshopFromSaveRoot: { ...workshop, active: { ...workshop.active, enhancementLevels } } } }
+  }
+
+  it('is the level of the enhancement, and 0 for an account without it', () => {
+    expect(inputFor(withEnhancement(20)).cellsPerKillBonusLevel).toBe(20)
+    expect(inputFor(withEnhancement()).cellsPerKillBonusLevel).toBe(0)
+  })
+
+  it('brings 1% more cells a level, and no coins', () => {
+    const run = (level?: number) => accumulateWaveEcon(inputFor(withEnhancement(level)))
+    expect(run(20).cells / run().cells).toBeCloseTo(1.2, 10)
+    expect(run().rawKillCoins).toBeGreaterThan(0)
+    expect(run(20).rawKillCoins).toBe(run().rawKillCoins)
+    expect(run(20).waveCoins).toBe(run().waveCoins)
+  })
+})
+
 /**
  * Every farm run past wave 1,500 the fixture recorded, against the model with that run's own Death
  * Wave share and the Cells card the reading holds. The records do not count waves skipped, so the
