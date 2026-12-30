@@ -201,12 +201,13 @@ export function measureCoinSourceShares(runs: readonly Json[], tier: number): Me
   return { shares, runs: counted }
 }
 
-function card(cards: unknown, slug: string): { level: number, equipped: boolean } {
+function card(cards: unknown, slug: string): { level: number, equipped: boolean, mastered: boolean } {
   const equipped = isObject(cards) && Array.isArray(cards.equippedCards) ? cards.equippedCards : []
   for (const entry of equipped) {
-    if (isObject(entry) && entry.slug === slug) return { level: Math.max(1, Number(entry.level) || 1), equipped: true }
+    if (isObject(entry) && entry.slug === slug)
+      return { level: Math.max(1, Number(entry.level) || 1), equipped: true, mastered: entry.masteryUnlocked === true }
   }
-  return { level: 1, equipped: false }
+  return { level: 1, equipped: false, mastered: false }
 }
 
 /**
@@ -267,7 +268,8 @@ export function buildCoinSimulationInputFromSnapshot(
       targetWave: Math.max(1, Math.floor(wave)),
       enemyBalanceActive: enemyBalance.equipped,
       enemyBalanceCardLevel: enemyBalance.level,
-      enemyBalanceMasteryLevel: 0,
+      /* Level 0 is a mastery bought and not researched, which already adds 6% more elites: -1 is none. */
+      enemyBalanceMasteryLevel: enemyBalance.mastered ? lab('enemy_balance_mastery') : -1,
       waveSkipActive: waveSkip.equipped,
       waveSkipCardLevel: waveSkip.level,
       waveSkipMasteryLevel: 0,

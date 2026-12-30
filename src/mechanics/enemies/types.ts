@@ -40,6 +40,7 @@ export interface EnemyDropsSimulationInput {
   fetchActive?: boolean
   /** Game card levels 1–7. */
   enemyBalanceCardLevel: number
+  /** Mastery research 0 to 9, or -1 when the mastery is not owned: at 0 it already adds elites. */
   enemyBalanceMasteryLevel: number
   waveSkipCardLevel: number
   waveSkipMasteryLevel: number
