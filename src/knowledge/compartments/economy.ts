@@ -235,7 +235,7 @@ export const KILL_VOLUME_INPUTS: readonly string[] = [
   'Wave Accelerator card level, which shortens the gap between waves',
   'Wave Accelerator mastery, which reaches each spawn cap at an earlier wave',
   'Enemy Balance card level and mastery, which trade enemy health for count',
-  'the separate spawn caps: 150 total, 120 normal, 20 elite, 10 boss',
+  'the separate spawn caps: 120 normal, 10 boss, and an elite cap the sources disagree on (see `enemy`)',
   'per-enemy-type spawn chance at that wave, which sets the coin VALUE mix',
   'wave skip, which pays a skipped wave immediately and spawns nothing',
   'boss and fleet waves, which are composed differently from ordinary ones',
@@ -874,6 +874,11 @@ units: 'multiplier'},
       + 'lab at 16 give a window open 13.7% of the time; the run recorded 30,153 of 219,819 enemies destroyed '
       + 'inside Golden Tower, 13.7%. Weapon levels come from the export by slot and position, and a weapon '
       + 'not owned must get none.',
+      'A KILL INSIDE GOLDEN TOWER HAS NO FIXED VALUE. What one more point of kills inside it adds depends on the '
+      + 'share already there, because the bonus applies to those kills only and the total it is measured '
+      + 'against grows with them. On the public tier 7 fixture at wave 2,000 the coin model adds 5.1% to kill '
+      + 'coins for the point after a 13% share and 2.7% for the point after 30%. Run the model at both shares '
+      + '(`windowShares`); never carry a per-point figure from one account to another.',
       'RUN COIN COUNTERS OVERLAP: a Golden Tower coin is also a kill coin. Compare each source with itself '
       + 'across two runs and never add them up.',
       'LABS ARE LIMITED BY SLOT TIME, NOT COINS. A lab that costs a million coins can take two hundred hours '
