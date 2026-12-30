@@ -150,6 +150,7 @@ const DIRECTORY_PURPOSE = {
   'src/mechanics/guardians': 'Guardian damage and the chips that shape it.',
   'src/mechanics/perks': 'What a perk is worth.',
   'src/mechanics/planning': 'Deciding what to buy next, rather than what something does.',
+  'src/mechanics/planning/farm-cells': 'What a farm run is worth in Elite Cells, by tier and wave.',
   'src/data/bots': 'The five bots: unlock costs, upgrade stats, and the levels each stat reaches.',
   'src/data/relics': 'Relics, their tiers, and the bonuses each grants.',
   'src/data/cards': 'Cards, their level values and their mastery values.',

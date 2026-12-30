@@ -6,8 +6,10 @@ Which tier an account earns the most coins an hour on, from the coin model and i
 
 | File | Purpose | Exports |
 |---|---|---|
-| `index.ts` | Which tier an account earns the most coins an hour on: | — |
+| `cells.ts` | Ranks the tiers an account could farm by Elite Cells per real hour, beside the coin ranking. | rankFarmingTiersByCellsFromSave |
+| `index.ts` | Which tier an account earns the most coins an hour on, and which the most cells: | — |
 | `rank.ts` | Ranks the tiers an account could farm by coins per real hour — the "which tier should I farm" question the community answers with a calculator of its own. | rankFarmingTiersFromSave |
-| `types.ts` | The types `save/farming-tier/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | FarmTierOptions, FarmTierWaveSource, FarmTierRow, FarmTierRanking |
+| `types.ts` | The types `save/farming-tier/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | FarmTierOptions, FarmTierWaveSource, FarmTierRow, FarmTierRanking (+4 more) |
+| `waves.ts` | The wave a farm run reaches on each tier, and where that figure came from: | resolveFarmTierWaves |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)

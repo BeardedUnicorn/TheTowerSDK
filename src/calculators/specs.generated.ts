@@ -1434,6 +1434,9 @@ import {
   priceDissonancePayback,
 } from '../mechanics/planning/dissonance-payback'
 import {
+  farmCellsPerHour,
+} from '../mechanics/planning/farm-cells/rate'
+import {
   affordableBy,
   classifyPlanningRuns,
   findRegimeBreaks,
@@ -2078,6 +2081,9 @@ import {
 import {
   readExportInfoFromSaveRoot,
 } from '../save/export-info/read'
+import {
+  resolveFarmTierWaves,
+} from '../save/farming-tier/waves'
 import {
   listReleasedGuardianChipCatalogRows,
   readGuardiansFromSaveRoot,
@@ -16011,6 +16017,23 @@ const GENERATED_MECHANICS: readonly CalculatorSpec[] = [
     dependsOn: [],
   },
   {
+    id: 'mechanics.farmCellsPerHour',
+    title: 'farmCellsPerHour',
+    entry: 'mechanics',
+    module: 'src/mechanics/planning/farm-cells/rate.ts',
+    symbol: 'farmCellsPerHour',
+    tier: 'generated',
+    because: 'Exported from mechanics and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'input', kind: 'object', describes: 'FarmCellsInput' },
+    ],
+    returns: { kind: 'object', nullable: true, describes: 'FarmCells | null' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['mechanics.farmCellsPerHour'],
+    dependsOn: [],
+  },
+  {
     id: 'mechanics.quantileBand',
     title: 'quantileBand',
     entry: 'mechanics',
@@ -26963,6 +26986,23 @@ const GENERATED_SAVE: readonly CalculatorSpec[] = [
     dependsOn: [],
   },
   {
+    id: 'save.resolveFarmTierWaves',
+    title: 'resolveFarmTierWaves',
+    entry: 'save',
+    module: 'src/save/farming-tier/waves.ts',
+    symbol: 'resolveFarmTierWaves',
+    tier: 'generated',
+    because: 'Exported from save and reachable by agents. Declared for coverage: the signature is derived from the source, the reason it matters is not yet written.',
+    params: [
+      { name: 'options', kind: 'object', describes: 'FarmTierOptions' },
+    ],
+    returns: { kind: 'object', nullable: true, describes: 'FarmTierWaves | null' },
+    invariants: ['not yet checked — this entry is generated, not curated'],
+    reads: [],
+    produces: ['save.resolveFarmTierWaves'],
+    dependsOn: [],
+  },
+  {
     id: 'save.readGuardiansFromSaveRoot',
     title: 'readGuardiansFromSaveRoot',
     entry: 'save',
@@ -32984,6 +33024,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'mechanics.killCoinScaleAtWave': a => killCoinScaleAtWave(a.calibration as never, a.wave as never),
   'mechanics.measureCoinDrift': a => measureCoinDrift(a.input as never),
   'mechanics.priceDissonancePayback': a => priceDissonancePayback(a.input as never),
+  'mechanics.farmCellsPerHour': a => farmCellsPerHour(a.input as never),
   'mechanics.quantileBand': a => quantileBand(a.values as never),
   'mechanics.classifyPlanningRuns': a => classifyPlanningRuns(a.runs as never),
   'mechanics.findRegimeBreaks': a => findRegimeBreaks(a.farmRuns as never, a.readings as never),
@@ -33614,6 +33655,7 @@ export const GENERATED_IMPLEMENTATIONS: Record<string, (args: Record<string, unk
   'save.selectEventRelicRun': a => selectEventRelicRun(a.set as never, a.record as never),
   'save.readEventShopFromSaveRoot': a => readEventShopFromSaveRoot(a.root as never),
   'save.readExportInfoFromSaveRoot': a => readExportInfoFromSaveRoot(a.root as never),
+  'save.resolveFarmTierWaves': a => resolveFarmTierWaves(a.options as never),
   'save.readGuardiansFromSaveRoot': a => readGuardiansFromSaveRoot(a.root as never),
   'save.listReleasedGuardianChipCatalogRows': a => listReleasedGuardianChipCatalogRows(),
   'save.snapshotTimeMs': a => snapshotTimeMs(a.snapshot as never),

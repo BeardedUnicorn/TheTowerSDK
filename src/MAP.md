@@ -72,6 +72,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/mechanics/modules`](mechanics/modules/MAP.md) | 11 | Module effects, cluster grouping and upgrade paths. |
 | [`src/mechanics/perks`](mechanics/perks/MAP.md) | 7 | What a perk is worth. |
 | [`src/mechanics/planning`](mechanics/planning/MAP.md) | 11 | Deciding what to buy next, rather than what something does. |
+| [`src/mechanics/planning/farm-cells`](mechanics/planning/farm-cells/MAP.md) | 3 | What a farm run is worth in Elite Cells, by tier and wave. |
 | [`src/mechanics/primitives`](mechanics/primitives/MAP.md) | 6 | The arithmetic and fixed values every other mechanic is built on. |
 | [`src/mechanics/resource-drops`](mechanics/resource-drops/MAP.md) | 20 | Coin and cell income: where it comes from and how it is simulated. |
 | [`src/mechanics/survival`](mechanics/survival/MAP.md) | 13 | How many waves the tower survives, and which upgrade adds more of them. |
@@ -101,7 +102,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/save/effective-paths`](save/effective-paths/MAP.md) | 6 | Effective Paths inputs recovered from a save. |
 | [`src/save/events`](save/events/MAP.md) | 5 | The events a player took part in, with medals and relics. |
 | [`src/save/export-info`](save/export-info/MAP.md) | 3 | What an official export says about itself, and whether it is newer than this SDK knows. |
-| [`src/save/farming-tier`](save/farming-tier/MAP.md) | 3 | Which tier an account earns the most coins an hour on, from the coin model and its own runs. |
+| [`src/save/farming-tier`](save/farming-tier/MAP.md) | 5 | Which tier an account earns the most coins an hour on, from the coin model and its own runs. |
 | [`src/save/guardians`](save/guardians/MAP.md) | 3 | What a save says about guardians. |
 | [`src/save/history`](save/history/MAP.md) | 7 | An account's history from the exports kept of it: snapshots, differences, events and the state at a moment. |
 | [`src/save/ids`](save/ids/MAP.md) | 9 | The IDS block: the grid and every domain read out of it. |

@@ -37,6 +37,14 @@ function options(describes: string, fields: readonly CalculatorParamField[]): Ca
   return { name: 'options', kind: 'object', optional: true, describes, fields: [...fields] }
 }
 
+const FARM_TIER_OPTIONS = options('the tiers and their waves', [
+  SNAPSHOTS, FORECAST,
+  { name: 'tiers', kind: 'object', describes: 'the tiers to rank; every tier with a farm run or a given wave by default' },
+  { name: 'deathWaves', kind: 'object', describes: '{ [tier]: wave } a farm run reaches there, in place of what the runs show' },
+  { name: 'simulateMissing', kind: 'boolean', describes: 'run the survival model on a tier with no farm run and no given wave; seconds a tier' },
+  { name: 'survivalCalibration', kind: 'object', describes: 'a fitted calibration from survival.calibrateFromHistory, for simulateMissing' },
+])
+
 export const PLANNING_CALCULATORS: readonly CalculatorSpec[] = [
   {
     id: 'planning.forecastIncome',
@@ -208,13 +216,7 @@ export const PLANNING_CALCULATORS: readonly CalculatorSpec[] = [
       'A higher tier multiplies every coin and is reached to a lower wave, so which tier earns most an hour depends on both, '
       + 'for this account. This prices a run to each tier\'s wave with the coin model the planning tools check against the '
       + 'account\'s records, at its measured seconds per wave, and sets the farm tier equal to its measured coins per hour.',
-    params: [ROOT, options('the tiers and their waves', [
-      SNAPSHOTS, FORECAST,
-      { name: 'tiers', kind: 'object', describes: 'the tiers to rank; every tier with a farm run or a given wave by default' },
-      { name: 'deathWaves', kind: 'object', describes: '{ [tier]: wave } a farm run reaches there, in place of what the runs show' },
-      { name: 'simulateMissing', kind: 'boolean', describes: 'run the survival model on a tier with no farm run and no given wave; seconds a tier' },
-      { name: 'survivalCalibration', kind: 'object', describes: 'a fitted calibration from survival.calibrateFromHistory, for simulateMissing' },
-    ])],
+    params: [ROOT, FARM_TIER_OPTIONS],
     returns: { kind: 'object', nullable: true, describes: '{ farmTier, best, rows: [{ tier, wave, waveSource, farmRunsOnTier, coinsPerRun, hoursPerRun, coinsPerHour, relativeToFarmTier }], notRanked: [{ tier, reason }], secondsPerWave, measuredCoinsPerHour, anchor, warnings }, or null without a farm run' },
     invariants: [
       'the farm tier\'s coinsPerHour equals the account\'s measured coins per hour when its wave comes from its runs',
@@ -225,6 +227,27 @@ export const PLANNING_CALCULATORS: readonly CalculatorSpec[] = [
     reads: ['planning.incomeForecast', 'save.battleHistory', 'save.totalCoinBonus', 'survival.calibration'],
     produces: ['planning.farmingTiers'],
     dependsOn: ['planning.forecastIncome', 'planning.checkCoinModel', 'survival.simulateRun'],
+  },
+  {
+    id: 'planning.farmingTierCells',
+    title: 'Elite Cells per real hour on each tier the account could farm, best first',
+    entry: 'save',
+    module: `${SAVE}/farming-tier/cells.ts`,
+    symbol: 'rankFarmingTiersByCellsFromSave',
+    because:
+      'The best tier for coins is often not the best for cells: the Cells card adds the same flat cells to every elite on any tier, '
+      + 'which favours the tier that reaches more waves. Same waves, clock and options as planning.farmingTiers, priced in cells.',
+    params: [ROOT, FARM_TIER_OPTIONS],
+    returns: { kind: 'object', nullable: true, describes: '{ farmTier, best, rows: [{ tier, wave, waveSource, farmRunsOnTier, eliteKillsPerRun, cellsPerRun, hoursPerRun, cellsPerHour, relativeToFarmTier }], notRanked, secondsPerWave, skippedWaveShare, skippedWaveShareSource, measuredCellsPerHour, anchor, warnings }, or null without a farm run' },
+    invariants: [
+      'the farm tier\'s cellsPerHour equals the account\'s measured cells per hour when its wave comes from its runs',
+      'a tier with no farm run, no given wave and no simulation is in notRanked with the reason, never given a wave',
+      'one anchor factor, measured over modelled cells per hour on the farm tier, scales every tier alike',
+      'the Death Wave Cells Bonus lab counts for the measured share of enemies Death Wave tagged; its exact form is unproven',
+    ],
+    reads: ['planning.incomeForecast', 'save.battleHistory', 'save.totalCoinBonus', 'survival.calibration'],
+    produces: ['planning.farmingTierCells'],
+    dependsOn: ['planning.forecastIncome', 'survival.simulateRun'],
   },
   {
     id: 'planning.planSpending',
