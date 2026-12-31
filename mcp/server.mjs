@@ -730,6 +730,9 @@ function summariseExtractor(extractor, parsedRoot) {
  */
 const PREVIEW_CHARS = WIKI_PAGE_CHARS
 
+/** The Dome's levels on a new unlock: optional on the health model, so its zero levels do not name them. */
+const LOCKED_DOME_LEVELS = { domeBlock: 0, domeAmplification: 0, domeCooldown: 0, domePreservation: -1 }
+
 /** Column names shown for a value that is described rather than returned. */
 const SHAPE_KEYS = 12
 
@@ -2555,7 +2558,9 @@ export const TOOLS = {
           type: 'object',
           description:
             'Starting levels, merged over all-zero. Shape matches the family\'s levels type — use '
-            + 'get_export on ZERO_EFFECTIVE_DAMAGE_LEVELS or ZERO_EFFECTIVE_ECONOMY_LEVELS to see it',
+            + 'get_export on ZERO_EFFECTIVE_DAMAGE_LEVELS or ZERO_EFFECTIVE_ECONOMY_LEVELS to see it. '
+            + 'health also takes domeBlock, domeAmplification, domeCooldown and domePreservation (-1 is locked); '
+            + 'naming any of them plans for an account that owns The Dome',
         },
         scenarios: {
           type: 'array',
@@ -2650,12 +2655,24 @@ export const TOOLS = {
           ...(fromSave ? { enhancementLevels: fromSave.enhancementLevels, labModifiers: fromSave.labModifiers } : {}),
           ...(fromSave?.coinsPerHour ? { coinsPerHour: fromSave.coinsPerHour } : {}),
         }),
-        health: () => m.planEffectiveHealthPath({
-          config: m.zeroEffectiveHealthConfig(),
-          levels: merge(m.ZERO_EFFECTIVE_HEALTH_LEVELS),
-          variant,
-          steps: count,
-        }),
+        health: () => {
+          const zero = m.zeroEffectiveHealthConfig()
+          const given = merge({ ...m.ZERO_EFFECTIVE_HEALTH_LEVELS, ...LOCKED_DOME_LEVELS })
+          /* Nobody has a level in a weapon they do not own, so naming a Dome level is also the ownership. */
+          const ownsDome = [levels, scenarioLevels].some(layer =>
+            layer && Object.keys(LOCKED_DOME_LEVELS).some(key => Object.hasOwn(layer, key)))
+          return m.planEffectiveHealthPath({
+            /* The zero config has no health at all, and against 0 eHP every upgrade is worth 0: start from the level 0 tower. */
+            config: {
+              ...zero,
+              health: { ...zero.health, workshopValue: m.workshopStatValue('Health', 0)?.value ?? 1 },
+              ...(ownsDome ? { dome: { owned: true } } : {}),
+            },
+            levels: given,
+            variant,
+            steps: count,
+          })
+        },
         regen: () => {
           const regen = m.zeroEffectiveRegenConfigSource()
           return m.planEffectiveRegenPath({

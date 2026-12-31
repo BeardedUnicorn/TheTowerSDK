@@ -181,6 +181,16 @@ describeServer('mcp server', () => {
       expect(plan.steps.length).toBeGreaterThan(0)
       expect(plan.error).toBeUndefined()
     })
+
+    it('plans The Dome only for an account that names a Dome level', async () => {
+      const without = await call('plan_effective_path', { family: 'health', variant: 'stone', steps: 1 })
+      expect(without.excluded).toContainEqual(expect.objectContaining({ id: 'domeBlock', reason: 'The Dome is unowned' }))
+
+      // Block at its start is a Dome that has just been unlocked, and still an owned one.
+      const owned = await call('plan_effective_path', { family: 'health', variant: 'stone', steps: 3, levels: { domeBlock: 0 } })
+      expect(owned.unknownLevelKeys).toBeUndefined()
+      expect(owned.steps[0]).toMatchObject({ name: 'Dome Block', level: 1, cost: 10 })
+    })
   })
 
   it('defines terms and refuses to guess at unknown ones', async () => {
