@@ -1,5 +1,21 @@
 # Changelog
 
+## 6.9.0 (2026-12-31)
+
+
+### Bug Fixes
+
+* **effective-paths:** stop reading a locked Golden Combo as owned ([41e7144](https://github.com/BeardedUnicorn/TheTowerSDK/commit/41e7144b58923df6a1ecfb493456099a5eb33894))
+* **mcp:** plan eHP from a tower that has health, and take Dome levels ([c9097a8](https://github.com/BeardedUnicorn/TheTowerSDK/commit/c9097a8c497d0b83674f3465a9c541bc64d30145))
+* **save:** count the last level of every bot stat in medals spent ([e6b6e08](https://github.com/BeardedUnicorn/TheTowerSDK/commit/e6b6e08d2bf9b8a94ec2b6f7de2b5f31425274ce))
+
+
+### Features
+
+* **charts:** add Ultimate Weapon Max Costs, and The Dome to the UW+ chart ([0233b4a](https://github.com/BeardedUnicorn/TheTowerSDK/commit/0233b4ae86b227314bb08ad444d47baf548ad1b6))
+* **effective-paths:** follow workbook v5.13.02.04, with The Dome and Kill Wall ([54b20c6](https://github.com/BeardedUnicorn/TheTowerSDK/commit/54b20c6e9c5cda4f38b78fb01630572ed09e41c8))
+* **save:** keep Smite damage and The Dome's blocked damage from v30 battle reports ([e38c4f4](https://github.com/BeardedUnicorn/TheTowerSDK/commit/e38c4f4d034b6c615256f2f1d32b8f36153b4e7e))
+
 ## 6.8.1 (2026-12-31)
 
 
