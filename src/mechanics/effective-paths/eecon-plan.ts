@@ -51,6 +51,7 @@ import {
 import {
   ultimateWeaponMaxLevel,
   ultimateWeaponStoneCost,
+  uwPlusUnlockStoneCost,
 } from './edamage-costs'
 import {
   MODULE_COIN_PATH_MAX_LEVEL,
@@ -439,6 +440,10 @@ function costOf(
       const prior = applyUwCdPurchases(options.config, options.levels.stone, nextLevel - 1)
       return uwCdStoneCost(options.config, prior)
     }
+    // Level -1 is a locked ability, so the step to 0 is the unlock and not an upgrade.
+    if (upgrade.key === 'goldenComboStone' && nextLevel === 0) {
+      return uwPlusUnlockStoneCost(options.config.ownedUwPlusCount ?? -1)
+    }
     const weaponStat = STONE_WEAPON_STATS[upgrade.sheetName]
     if (weaponStat) {
       return ultimateWeaponStoneCost(weaponStat.weapon, weaponStat.stat, nextLevel)
@@ -824,6 +829,15 @@ export function planEffectiveEconomyPath(
 
     const level = isUwCdUpgrade(upgrade) ? 0 : levelOf(levels, upgrade)
 
+    if (upgrade.key === 'goldenComboStone' && level === -1
+      && uwPlusUnlockStoneCost(config.ownedUwPlusCount ?? -1) === null) {
+      excluded.push({
+        sheetName: upgrade.sheetName,
+        reason: 'requires a known next UW+ unlock price',
+      })
+      continue
+    }
+
     if (MODULE_CANDIDATES.has(upgrade.sheetName) && level < MODULE_COIN_PATH_MIN_LEVEL) {
       excluded.push({
         sheetName: upgrade.sheetName,
@@ -971,6 +985,25 @@ export function planEffectiveEconomyPath(
     }
   }
 
+  /**
+   * The config a stone step is scored against.
+   *
+   * The model reads Golden Combo from the config, where the path moves the level, so a purchase has
+   * to be written back or it scores as no change and is never recommended.
+   */
+  function withStonePurchases(nextLevels: EffectiveEconomyLevels): EffectiveEconomyConfig {
+    const purchases = withStoneMasteriesActivated(config, levels, nextLevels)
+    const rank = nextLevels.stone.goldenComboStone
+    if (rank === levels.stone.goldenComboStone) return purchases
+    return {
+      ...purchases,
+      weapons: {
+        ...purchases.weapons,
+        goldenTower: { ...purchases.weapons.goldenTower, goldenCombo: rank },
+      },
+    }
+  }
+
   const skips: PathSkip[] = []
   const planned = planPath({
     upgrades,
@@ -978,7 +1011,7 @@ export function planEffectiveEconomyPath(
     evaluate: (current, candidate) => {
       const nextLevels = withLevels(levels, current, config)
       const scored = variant === 'stone'
-        ? withStoneMasteriesActivated(config, levels, nextLevels)
+        ? withStonePurchases(nextLevels)
         : config
       return computeEffectiveEconomy(scored, nextLevels, shadowFor(candidate)).effectiveEconomy
     },

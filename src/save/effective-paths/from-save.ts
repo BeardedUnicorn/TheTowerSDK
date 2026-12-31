@@ -155,6 +155,14 @@ export function buildEffectiveEconomyInputsFromSave(parsedRoot: unknown): Effect
   const bots = readBotsFromSaveRoot(root)
   const uwExtract = readUltimateWeaponsFromSaveRoot(parsedRoot)
   const weaponPreviews = uwExtract ? buildUltimateWeaponSaveRows(uwExtract) : []
+  /*
+   * The save writes plus level 0 for an ability that is locked and for one just bought, and level 0
+   * already pays. The model takes -1 for "not owned", so the unlock flag has to travel with the
+   * level. Only an explicit false counts: a save with no plus list has not said it is locked.
+   */
+  const goldenTowerSlotIndex = weaponPreviews.find(weapon => weapon.name === 'Golden Tower')?.slotIndex
+  const goldenComboLocked = uwExtract?.slots
+    .find(slot => slot.slotIndex === goldenTowerSlotIndex)?.plusUnlocked === false
 
   // --- lookups, all keyed by folded name -----------------------------------
 
@@ -261,6 +269,7 @@ export function buildEffectiveEconomyInputsFromSave(parsedRoot: unknown): Effect
     const weaponSource = WEAPON_STAT_SOURCES[key]
     if (weaponSource) {
       const [weapon, stat] = weaponSource
+      if (key === 'goldenComboStone' && goldenComboLocked) return { level: -1, reason: '' }
       const stats = weaponStats.get(matchKey(weapon))
       if (!stats) return { level: null, reason: `this save has no ${weapon} slot` }
       const level = stats.get(matchKey(stat))
@@ -381,7 +390,7 @@ export function buildEffectiveEconomyInputsFromSave(parsedRoot: unknown): Effect
       bonus: weaponLevel('Golden Tower', 'Multiplier'),
       duration: weaponLevel('Golden Tower', 'Duration'),
       cooldown: weaponLevel('Golden Tower', 'Cooldown'),
-      goldenCombo: weaponLevel('Golden Tower', 'Golden Combo'),
+      goldenCombo: goldenComboLocked ? -1 : weaponLevel('Golden Tower', 'Golden Combo'),
     },
     blackHole: {
       unlocked: isUnlocked('Black Hole'),
@@ -436,6 +445,7 @@ export function buildEffectiveEconomyInputsFromSave(parsedRoot: unknown): Effect
    * assuming zero is what puts the stat back on the table for a full account.
    */
   config.unlockedUltimateWeaponCount = weaponPreviews.filter(preview => preview.unlocked).length
+  config.ownedUwPlusCount = uwExtract?.plusOwnedCount ?? undefined
 
   /*
    * `CV5` — the Generator pair.

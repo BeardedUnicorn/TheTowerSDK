@@ -167,6 +167,14 @@ export interface EffectiveEconomyConfig {
    */
   unlockedUltimateWeaponCount: number
 
+  /**
+   * How many Ultimate Weapon Plus abilities are owned, which sets the price of the next one.
+   *
+   * Only read when Golden Combo is locked (level -1). Leave it out when unknown: the planner then
+   * says it cannot price the unlock, where a guess would quote the cheapest one.
+   */
+  ownedUwPlusCount?: number
+
   /** `AZ43` gates every perk, as `AY61` does on the damage tab. */
   perksEquipped: boolean
   perks: {
