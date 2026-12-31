@@ -91,7 +91,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/save-decoder`](save-decoder/MAP.md) | 2 | The same save reader with no Node imports, for the browser. |
 | [`src/save/access`](save/access/MAP.md) | 4 | How you get at a save — typed reads and where the file lives. |
 | [`src/save/battle`](save/battle/MAP.md) | 8 | Battle reports and history as the save stores them. |
-| [`src/save/bots`](save/bots/MAP.md) | 3 | What a save says about bots. |
+| [`src/save/bots`](save/bots/MAP.md) | 4 | What a save says about bots. |
 | [`src/save/cards`](save/cards/MAP.md) | 4 | What a save says about cards. |
 | [`src/save/catalogs`](save/catalogs/MAP.md) | 11 | The index maps that turn a save’s numbers into named things. |
 | [`src/save/catalogs/vault`](save/catalogs/vault/MAP.md) | 4 | Which save slot each vault node reads, the corrections to that order, and how a mapping is chosen. |
