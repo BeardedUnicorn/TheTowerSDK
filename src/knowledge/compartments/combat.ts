@@ -222,6 +222,14 @@ export const ROUND_DAMAGE_SOURCE_FIELDS: readonly string[] = [
 ]
 
 
+/** Build 1320 added a damage number for Smite alone; before it a save had none. */
+const GAME_V30_SMITE_FIELD = {
+  origin: 'game',
+  ref: 'facts/v30.0.0/export-fields.json: TotalDamageBySmiteThisRound and BattleHistory[].SmiteDamage are new in build 1320',
+  sourceVersion: 'v30.0.0',
+  verifiedAt: '2026-12-30',
+} as const
+
 const GAME_LIGHTNING_SPLIT = { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' } as const
 
 /** Counters both lightning methods write, so neither can be isolated. */
@@ -246,10 +254,14 @@ summary: "Chain Lightning and its Smite enhancement contribute to Chain Lightnin
 claimType: 'objective',
 verification: 'unverified',
 sources: [{ origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }],
-traps: ['THE LARGEST DAMAGE COUNTER IS A BLEND OF TWO MECHANICS AND CANNOT BE SPLIT. Chain Lightning '
-      + 'was 55% of a measured round, and an unknown share of that is Smite. The save carries no '
-      + 'Smite counter of any kind — not damage, not hits, not kills — so no number of saves '
-      + 'separates them. Fitting a Chain Lightning coefficient to this counter fits a sum.', 'THE HIT COUNTER EXCLUDES SMITE WHILE THE DAMAGE COUNTER INCLUDES IT. '
+traps: ['BEFORE GAME V30 THE LARGEST DAMAGE COUNTER IS A BLEND OF TWO MECHANICS AND CANNOT BE SPLIT. '
+      + 'Chain Lightning was 55% of a measured round, and an unknown share of that is Smite. A save '
+      + 'from before v30 carries no Smite counter of any kind — not damage, not hits, not kills — '
+      + 'so no number of them separates the two. Fitting a Chain Lightning coefficient to that '
+      + 'counter fits a sum.', 'SINCE V30 (BUILD 1320) SMITE HAS ITS OWN DAMAGE NUMBER: `totalDamageBySmiteThisRound` in the '
+      + 'save and `smiteDamage` on each battle-history row. It is damage only; there is still no '
+      + 'Smite hit or kill count. Whether Chain Lightning\'s own counter still includes Smite in v30 '
+      + 'has not been checked, so do not subtract one from the other.', 'THE HIT COUNTER EXCLUDES SMITE WHILE THE DAMAGE COUNTER INCLUDES IT. '
       + '`enemiesHitByChainLightningThisRound` is written only by the base method, so '
       + `damage-divided-by-hits is a ratio of two different populations. Only `
       + `${CHAIN_LIGHTNING_ONLY_COUNTERS.length} counters are base-Chain-Lightning-only, and both are hit counters. It is computable, it `
@@ -263,7 +275,8 @@ assertions: [{ subject: 'combat.chainLightningAndSmite', predicate: 'sharedCount
 { subject: 'combat.chainLightningAndSmite', predicate: 'chainLightningOnlyCounterCount', value: CHAIN_LIGHTNING_ONLY_COUNTERS.length, provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const },
 { subject: 'combat.chainLightningAndSmite', predicate: 'smiteWritesTheChainLightningHitCounter', value: false, provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const },
 { subject: 'combat.chainLightningAndSmite', predicate: 'smiteDamageScalesWithWaveHealth', value: true, provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const },
-{ subject: 'combat.chainLightningAndSmite', predicate: 'saveCanSeparateTheTwo', value: false, provenance: { origin: 'code', ref: 'SDK reference model; independent validation not recorded', verifiedAt: '2026-10-15' }, verification: 'unverified' as const }]
+{ subject: 'combat.chainLightningAndSmite', predicate: 'saveCanSeparateTheTwoBeforeV30', value: false, provenance: GAME_V30_SMITE_FIELD },
+{ subject: 'combat.chainLightningAndSmite', predicate: 'smiteDamageFieldSinceBuild', value: 1320, provenance: GAME_V30_SMITE_FIELD }]
 ,
 units: 'damage',
 disambiguation:
