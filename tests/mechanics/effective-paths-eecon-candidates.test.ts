@@ -18,7 +18,7 @@ import {
 
 const ALL = [
   ['time', EFFECTIVE_ECONOMY_TIME_CANDIDATES, 24] as const,
-  ['stone', EFFECTIVE_ECONOMY_STONE_CANDIDATES, 19] as const,
+  ['stone', EFFECTIVE_ECONOMY_STONE_CANDIDATES, 22] as const,
   ['discount', EFFECTIVE_ECONOMY_DISCOUNT_CANDIDATES, 6] as const,
 ]
 
@@ -59,6 +59,16 @@ describe('what the three paths actually optimise', () => {
     expect(EFFECTIVE_ECONOMY_OUTPUT_CELL_BY_PATH.time.metric)
       .toBe(EFFECTIVE_ECONOMY_OUTPUT_CELL_BY_PATH.stone.metric)
     expect(EFFECTIVE_ECONOMY_OUTPUT_CELL_BY_PATH.discount.metric).toBe('coins saved')
+  })
+
+  it('pins the current economy totals and the rarity positions in the matrix', () => {
+    expect(EFFECTIVE_ECONOMY_OUTPUT_CELL_BY_PATH.time.cell).toBe('DV5')
+    expect(EFFECTIVE_ECONOMY_OUTPUT_CELL_BY_PATH.stone.cell).toBe('DO5')
+    expect(EFFECTIVE_ECONOMY_STONE_CANDIDATES.slice(14, 17)).toEqual([
+      { column: 'FC', sheetName: 'Black Hole Digestor' },
+      { column: 'FD', sheetName: 'Galaxy Compressor' },
+      { column: 'FE', sheetName: 'Multiverse Nexus' },
+    ])
   })
 
   it('records where each tab writes its answer', () => {

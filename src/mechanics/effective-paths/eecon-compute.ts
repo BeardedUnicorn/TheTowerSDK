@@ -1,7 +1,7 @@
 /**
  * Effective Paths — effective economy, end to end.
  *
- * `eEcon!DS5` is four factors: a base, the coin weapons' synchronisation,
+ * Current `eEcon!DV5` and `eEcon Stones!DO5` have four factors: a base, the coin weapons' synchronisation,
  * Spotlight's coverage and what wave skipping does to the clock. All four
  * multiply, so unlike the damage side there is no added half here.
  *
@@ -89,10 +89,12 @@ export function compareMasteriesAtDigit(ax29: number): number {
  */
 export function compareMasteriesAtFromLabLevels(
   masteryLabLevels: readonly number[],
+  unlockedMasteryCount?: number,
 ): number {
   const levels = masteryLabLevels.filter(level => Number.isFinite(level) && level >= 0)
-  if (levels.length === 0) return COMPARE_MASTERIES_AT_DEFAULT
-  const ax29 = Math.round(levels.reduce((sum, level) => sum + level, 0) / levels.length)
+  const count = unlockedMasteryCount ?? levels.length
+  if (!Number.isSafeInteger(count) || count <= 0) return COMPARE_MASTERIES_AT_DEFAULT
+  const ax29 = Math.round(levels.reduce((sum, level) => sum + level, 0) / count)
   return compareMasteriesAtDigit(ax29)
 }
 

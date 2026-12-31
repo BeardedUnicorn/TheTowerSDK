@@ -6,7 +6,7 @@ Firing rates, rapid-fire uptime and frame caps used by the damage model.
 
 | File | Purpose | Exports |
 |---|---|---|
-| `compute.ts` | Effective Paths firing rates, rapid-fire uptime and displayed game-speed scaling. | realGameSpeed, bulletsPerSecond, rapidFireMultiplier |
+| `compute.ts` | Effective Paths firing rates, rapid-fire uptime and displayed game-speed scaling. | realGameSpeed, bulletsPerSecond, effectivePathsBulletsPerSecond, rapidFireMultiplier |
 | `index.ts` | The shared Effective Paths firing model: | — |
 | `types.ts` | — | RapidFireInput |
 

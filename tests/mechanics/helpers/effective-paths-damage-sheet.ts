@@ -300,7 +300,6 @@ export function configFromSheet(source: SheetCells = cells as SheetCells): Effec
   const ultimateWeapons = { ...zero.ultimateWeapons }
   for (const [name, row] of Object.entries(WEAPON_ROW)) {
     const plus = source[`BL${row}`]
-    const vaultLevels = Number(source[`BM${row}`])
     ultimateWeapons[name as DamageUltimateWeapon] = {
       unlocked: flag(`BH${row}`),
       damage: cell(`BI${row}`),
@@ -327,6 +326,7 @@ export function configFromSheet(source: SheetCells = cells as SheetCells): Effec
 
   return {
     ...zero,
+    workbookVersion: '5.11.08.10',
     runType: text('AX19') as DamageRunType,
     simulatedTier: text('AX20'),
     gameSpeed: cell('AY21'),

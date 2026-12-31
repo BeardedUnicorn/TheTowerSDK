@@ -42,7 +42,44 @@ describe('mechanics coverage + trust', () => {
     // 154 -> 155: verified current v5.11.01.03 eDamage Stone!FG5 CF candidate.
     // 155 -> 157: current eDamage!IG4 and eEcon!EX4 update-matrix anchors.
     // 157 -> 158: current eDamage Stone!ER5 UW+ roster gate.
-    expect(inv.entries.length).toBe(158)
+    expect(new Set(inv.entries.map(entry => entry.id)).size).toBe(inv.entries.length)
+  })
+
+  it('accounts for every reviewed v5.13.02.01 cell added to the v29 inventory', () => {
+    const { entries } = CoverageInventorySchema.parse(sheetsRaw)
+    // Pinned revision 88427. A supported input may still lack a graph node.
+    const currentCells = entries.filter(entry => entry.reviewedAt === '2026-12-07')
+    expect(Object.fromEntries(currentCells.map(entry => [entry.id, entry.coverageStatus]))).toEqual({
+      '_IDS!AD5': 'unmodeled',
+      'eDamage Stone!GK5': 'modeled',
+      'eDamage!AX23': 'modeled',
+      'eDamage!AX46': 'modeled',
+      'eDamage!BG34': 'modeled',
+      'eHP!BE16': 'unmodeled',
+      'eHP!BE17': 'unmodeled',
+      'eHP!BE44': 'unmodeled',
+      'eEcon Stones!CC5': 'modeled',
+      'eEcon Stones!EB2': 'modeled',
+      'eEcon Stones!EB5': 'modeled',
+      'eEcon Stones!DO5': 'modeled',
+      'eEcon!DV5': 'modeled',
+      'eEcon Stones!EO4': 'out_of_scope',
+    })
+    const revision88789Cells = entries.filter(entry => entry.reviewedAt === '2026-12-10')
+    expect(Object.fromEntries(revision88789Cells.map(entry => [entry.id, entry.coverageStatus]))).toEqual({
+      'DVT_UWs!E6': 'unmodeled',
+      '_IDS!AA2': 'unmodeled',
+      'eEcon Stones!DU2': 'unmodeled',
+    })
+    for (const entry of revision88789Cells) {
+      expect(entry.sources, entry.id).toContain('Effective Paths v5.13.02.04 revision 88789 workbook capture')
+      expect(entry.reason, entry.id).toMatch(/\S/)
+    }
+    expect(entries.length - currentCells.length - revision88789Cells.length).toBe(158)
+    for (const entry of currentCells) {
+      expect(entry.coverageStatus === 'modeled' ? entry.graphNodeIds : [entry.reason], entry.id)
+        .toEqual(expect.arrayContaining([expect.stringMatching(/\S/)]))
+    }
   })
 
   it('every planner citation is modeled or explicitly unmodeled', () => {

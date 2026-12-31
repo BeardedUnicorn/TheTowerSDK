@@ -57,10 +57,10 @@ export const EFFECTIVE_PATHS_CONTRIBUTORS: readonly EffectivePathsCredit[] = [
 ] as const
 
 /**
- * The current formula ingestion and its captured workbook revision.
+ * The latest source extraction and its captured workbook revision.
  *
- * Historical cost tables and fixtures retain their own source stamps. This
- * receipt identifies the current formulas without relabeling those artifacts.
+ * The applied planner baseline, historical cost tables and fixtures retain
+ * their own source stamps until their consumers are validated against this revision.
  */
 export const EFFECTIVE_PATHS_SOURCE = {
   ...workbook,
@@ -83,12 +83,12 @@ export const EFFECTIVE_PATHS_SUPPORT = {
  * Compose the one-line credit for a given sheet version.
  *
  * Pass the version the calling surface actually evaluates; it defaults to the
- * package's own ported-from version in {@link EFFECTIVE_PATHS_SOURCE}. Either
+ * package's applied planner version in {@link EFFECTIVE_PATHS_SOURCE}. Either
  * way the version is data, never a hand-typed literal — so the credit stays
  * correct as the sheet moves on.
  */
 export function effectivePathsAttribution(
-  sheetVersion: string = EFFECTIVE_PATHS_SOURCE.version,
+  sheetVersion: string = EFFECTIVE_PATHS_SOURCE.appliedVersion,
 ): string {
   return 'Effective Paths formulas by Mattew, QuietFanta, Bisse and the Effective Paths maintainers. '
     + `Ported from the community spreadsheet (${sheetVersion}).`
@@ -103,11 +103,11 @@ export const EFFECTIVE_PATHS_ATTRIBUTION = effectivePathsAttribution()
  * is only room for one.
  */
 export function effectivePathsAttributionWithSupport(
-  sheetVersion: string = EFFECTIVE_PATHS_SOURCE.version,
+  sheetVersion: string = EFFECTIVE_PATHS_SOURCE.appliedVersion,
 ): string {
   return `${effectivePathsAttribution(sheetVersion)} Support the Effective Paths team with creator code `
     + `${EFFECTIVE_PATHS_SUPPORT.creatorCode} in The Tower webstore.`
 }
 
-/** The credit line plus the ask, at the package's own ported-from version. */
+/** The credit line plus the ask, at the package's applied planner version. */
 export const EFFECTIVE_PATHS_ATTRIBUTION_WITH_SUPPORT = effectivePathsAttributionWithSupport()

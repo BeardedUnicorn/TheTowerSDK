@@ -59,7 +59,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/mechanics/coin-bonus`](mechanics/coin-bonus/MAP.md) | 4 | The account-wide coin multiplier, row by row as the game lists it under Total Coin Bonus. |
 | [`src/mechanics/combat`](mechanics/combat/MAP.md) | 29 | What the tower does to enemies — damage, its multipliers, and every on-hit effect. |
 | [`src/mechanics/combat/weapon-hits`](mechanics/combat/weapon-hits/MAP.md) | 5 | What one hit of each weapon takes off an enemy, and how repeated hits on it grow. |
-| [`src/mechanics/effective-paths`](mechanics/effective-paths/MAP.md) | 51 | Effective Paths: the cheapest route to a damage, economy or survivability target. |
+| [`src/mechanics/effective-paths`](mechanics/effective-paths/MAP.md) | 60 | Effective Paths: the cheapest route to a damage, economy or survivability target. |
 | [`src/mechanics/effective-paths/common`](mechanics/effective-paths/common/MAP.md) | 2 | The shapes every path shares — a step, an exclusion, the lab and workshop discounts it prices with. |
 | [`src/mechanics/effective-paths/edamage`](mechanics/effective-paths/edamage/MAP.md) | 2 | The types the damage paths export, re-exported by the folder above. |
 | [`src/mechanics/effective-paths/eecon`](mechanics/effective-paths/eecon/MAP.md) | 2 | The types the economy paths export, re-exported by the folder above. |

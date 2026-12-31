@@ -40,11 +40,14 @@ export function deathWaveDps(input: {
   quantity: number
   cooldownSeconds: number
   damageAmplifierLabLevel: number
+  /** Workbook Kill Wall damage factor; null represents the locked sheet value. */
+  killWallFactor?: number | null
 }): number {
   if (!input.unlocked) return 0
   return (input.damage / input.cooldownSeconds)
     * input.quantity
     * (5 + input.damageAmplifierLabLevel * 1.5)
+    * (input.killWallFactor ?? 1)
 }
 
 /**

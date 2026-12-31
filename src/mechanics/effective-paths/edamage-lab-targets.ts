@@ -114,6 +114,16 @@ export function edamageLabTargetLevelsFromSheet(
   source: Readonly<Record<string, unknown>>,
 ): Record<string, number> {
   const out: Record<string, number> = {}
+  if (source.BA5 === 'Cash Bonus') {
+    for (const [cell, name] of Object.entries(source)) {
+      const row = /^BA([0-9]+)$/.exec(cell)?.[1]
+      if (!row || Number(row) < LAB_TABLE_FIRST_ROW || typeof name !== 'string') continue
+      const id = LAB_UPGRADE_ID_BY_NORMALIZED.get(normalize(name))
+      const target = readTarget(source[`BC${row}`])
+      if (id && target !== null) out[id] = target
+    }
+    return out
+  }
   for (let i = 0; i < EDAMAGE_LAB_LEVEL_TABLE_NAMES.length; i += 1) {
     const row = LAB_TABLE_FIRST_ROW + i
     const target = readTarget(source[`BD${row}`])

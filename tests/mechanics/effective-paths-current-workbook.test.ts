@@ -1,24 +1,66 @@
 import { describe, expect, it } from 'vitest'
 import fixture from '../../fixtures/mechanics/effective-paths-v5.11.08.10.json'
+import uwReference from '../../fixtures/data/effective-paths-ultimate-weapons.json'
+import { ULTIMATE_WEAPON_UNLOCK_STONE_COSTS_BY_OWNED, UW_PLUS_UNLOCK_STONE_COSTS_BY_OWNED } from '../../src/data/ultimate-weapons/unlocks'
 import {
   amplifiedChainLightningDps, amplifyBotDamageFactors, bulletsPerSecond,
   chainLightningDps, composeEffectiveHealth, computeEffectiveDamage,
   rapidFireMultiplier, zeroEffectiveDamageConfig, ZERO_EFFECTIVE_DAMAGE_LEVELS,
-  EFFECTIVE_PATHS_SOURCE,
+  EFFECTIVE_PATHS_SOURCE, effectivePathsAttribution,
   moduleBonus, planEffectiveDamagePath, EFFECTIVE_DAMAGE_UPGRADES,
+  planEffectiveEconomyPath, ZERO_EFFECTIVE_ECONOMY_LEVELS, zeroEffectiveEconomyConfig,
+  uwPlusUnlockStoneCost,
 } from '../../src/mechanics/effective-paths'
 
 /** These expected numbers were evaluated by Google Sheets, not by this port. */
-describe('current canonical Effective Paths workbook', () => {
+describe('applied Effective Paths workbook baseline', () => {
   it('pins the captured revision independently of historical fixtures', () => {
     expect(fixture.source.version).toBe('v5.11.08.10')
     expect(fixture.source.driveVersion).toBe('82842')
     expect(fixture.source.lambdaCount).toBe(267)
     expect(fixture.source.namedRangeCount).toBe(218)
-    expect(EFFECTIVE_PATHS_SOURCE.version).toBe(fixture.source.version)
-    expect(EFFECTIVE_PATHS_SOURCE.driveVersion).toBe(fixture.source.driveVersion)
-    expect(EFFECTIVE_PATHS_SOURCE.sha256).toBe(fixture.source.xlsxSha256)
+    expect(EFFECTIVE_PATHS_SOURCE.appliedVersion).toBe('v5.13.02.04')
+    expect(effectivePathsAttribution()).toContain('v5.13.02.04')
+    expect(effectivePathsAttribution(fixture.source.version)).toContain(fixture.source.version)
+    expect(EFFECTIVE_PATHS_SOURCE).toMatchObject({
+      title: 'Effective Paths v5.13.02',
+      version: 'v5.13.02.04',
+      driveVersion: '88789',
+      sha256: '2cb193af91e76db87f02cebb04b9405adf92681e32e43c89725ed3e856ca1954',
+      lambdaCount: 277,
+      namedRangeCount: 64,
+      namedRangeCoverage: { xlsx: 64, liveRecords: 72, live: 71, shared: 9, union: 126 },
+    })
   })
+  it('matches the captured Damage rank 1 and Wave Skip Mastery rank 0 prices', () => {
+    // Cached revision 88789 workbook rows eDamage!E6:I6 and eEcon Stones!C6:E6.
+    // Compare the SDK's quote for the same purchase without assuming whole-path parity.
+    const coin = planEffectiveDamagePath({
+      config: zeroEffectiveDamageConfig(), levels: ZERO_EFFECTIVE_DAMAGE_LEVELS,
+      variant: 'lab-coins', steps: 1,
+      excludeIds: EFFECTIVE_DAMAGE_UPGRADES.filter(upgrade => upgrade.id !== 'lab.damage').map(upgrade => upgrade.id),
+    })
+    expect(coin.steps[0]).toMatchObject({ name: 'Damage', level: 1, cost: 30 })
+    const economy = zeroEffectiveEconomyConfig()
+    economy.cards.waveSkip = { active: true, value: 0.13 }
+    const stone = planEffectiveEconomyPath({
+      config: economy, levels: ZERO_EFFECTIVE_ECONOMY_LEVELS,
+      variant: 'stone', steps: 1, available: (_, id) => id === 'stone:time.waveSkipMastery',
+    })
+    // The workbook displays lvl 0 for the unlock. The planner reports the
+    // purchase as level 1 (the first level from its unowned time-band state).
+    expect(stone.steps[0]).toMatchObject({ name: 'Wave Skip Mastery', level: 1, cost: 1000 })
+  })
+
+  it('matches ten workbook purchase prices against each native unlock schedule', () => {
+    // The raw DVT_UWs!B6:E15 ladders match native prices, including the new row.
+    expect(uwReference.unlockCosts.ultimateWeapon).toEqual(ULTIMATE_WEAPON_UNLOCK_STONE_COSTS_BY_OWNED)
+    expect(uwReference.unlockCosts.ultimateWeaponPlus).toEqual(UW_PLUS_UNLOCK_STONE_COSTS_BY_OWNED)
+    expect(uwReference.unlockCosts.ultimateWeapon.at(-1)).toBe(3650)
+    expect([uwPlusUnlockStoneCost(8), uwPlusUnlockStoneCost(9), uwPlusUnlockStoneCost(10)])
+      .toEqual([3800, 4800, null])
+  })
+
   for (const row of fixture.bulletsPerSecond) {
     it(`uses the current firing curve at ${row.attackSpeed}`, () => {
       expect(bulletsPerSecond(row.attackSpeed)).toBeCloseTo(row.sheet, 10)

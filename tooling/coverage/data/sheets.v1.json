@@ -2,8 +2,56 @@
   "version": 1,
   "surface": "sheet",
   "generatedAt": "2026-08-30T22:11:25.944Z",
-  "notes": "Seeded from EP planner Tab!Cell citations. modeled = in graph byCell; unmodeled = allowlisted unknown.",
+  "notes": "Seeded from EP planner Tab!Cell citations. modeled = linked in graph byCell; unmodeled = no graph link (reason documents SDK coverage or the gap).",
   "entries": [
+    {
+      "id": "DVT_UWs!E6",
+      "surface": "sheet",
+      "label": "DVT_UWs!E6",
+      "graphNodeIds": [],
+      "coverageStatus": "unmodeled",
+      "reason": "The UW+ unlock cost ladder starts at E6; the current workbook extends its data to E15. Comparing the fixture to the native price table verifies the prices. No graph link is recorded.",
+      "sources": [
+        "Effective Paths v5.13.02.04 revision 88789 workbook capture"
+      ],
+      "reviewedAt": "2026-12-10"
+    },
+    {
+      "id": "_IDS!AA2",
+      "surface": "sheet",
+      "label": "_IDS!AA2",
+      "graphNodeIds": [],
+      "coverageStatus": "unmodeled",
+      "reason": "The current Golden Combo hide formula counts AA2:AA100, which includes the Dome ownership status at AA40. No graph link is recorded.",
+      "sources": [
+        "Effective Paths v5.13.02.04 revision 88789 workbook capture"
+      ],
+      "reviewedAt": "2026-12-10"
+    },
+    {
+      "id": "eEcon Stones!DU2",
+      "surface": "sheet",
+      "label": "eEcon Stones!DU2",
+      "graphNodeIds": [],
+      "coverageStatus": "unmodeled",
+      "reason": "Current Golden Combo hide gate, including the ten-slot count from _IDS. The SDK planner still requires Golden Tower ownership. No graph link is recorded.",
+      "sources": [
+        "Effective Paths v5.13.02.04 revision 88789 workbook capture"
+      ],
+      "reviewedAt": "2026-12-10"
+    },
+    {
+      "id": "_IDS!AD5",
+      "surface": "sheet",
+      "label": "_IDS!AD5",
+      "graphNodeIds": [],
+      "coverageStatus": "unmodeled",
+      "reason": "SDK reads the first status cell in the ten-weapon UW+ range for unlock pricing. No graph link is recorded.",
+      "sources": [
+        "Effective Paths v5.13.02.01 revision 88427 workbook capture"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
     {
       "id": "All UWs!E6",
       "surface": "sheet",
@@ -510,6 +558,19 @@
       "reviewedAt": "2026-08-30"
     },
     {
+      "id": "eDamage Stone!GK5",
+      "surface": "sheet",
+      "label": "eDamage Stone!GK5",
+      "graphNodeIds": [
+        "candidate.eDamage.deathWaveKillWall"
+      ],
+      "coverageStatus": "modeled",
+      "sources": [
+        "graph byCell eDamage Stone!GK5"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
       "id": "eDamage Stone!GQ4",
       "surface": "sheet",
       "label": "eDamage Stone!GQ4",
@@ -595,6 +656,32 @@
         "graph byCell eDamage!AX19"
       ],
       "reviewedAt": "2026-08-30"
+    },
+    {
+      "id": "eDamage!AX23",
+      "surface": "sheet",
+      "label": "eDamage!AX23",
+      "graphNodeIds": [
+        "control.eDamage.cashBonusLabHorizon"
+      ],
+      "coverageStatus": "modeled",
+      "sources": [
+        "graph byCell eDamage!AX23"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "eDamage!AX46",
+      "surface": "sheet",
+      "label": "eDamage!AX46",
+      "graphNodeIds": [
+        "control.eDamage.targetModeCurrent"
+      ],
+      "coverageStatus": "modeled",
+      "sources": [
+        "graph byCell eDamage!AX46"
+      ],
+      "reviewedAt": "2026-12-07"
     },
     {
       "id": "eDamage!AY10",
@@ -697,6 +784,19 @@
         "ep planner citation scan"
       ],
       "reviewedAt": "2026-08-30"
+    },
+    {
+      "id": "eDamage!BG34",
+      "surface": "sheet",
+      "label": "eDamage!BG34",
+      "graphNodeIds": [
+        "gate.eDamage.spotlightCoverageCurrent"
+      ],
+      "coverageStatus": "modeled",
+      "sources": [
+        "graph byCell eDamage!BG34"
+      ],
+      "reviewedAt": "2026-12-07"
     },
     {
       "id": "eDamage!BH33",
@@ -1816,6 +1916,42 @@
       "reviewedAt": "2026-08-30"
     },
     {
+      "id": "eHP!BE16",
+      "surface": "sheet",
+      "label": "eHP!BE16",
+      "graphNodeIds": [],
+      "coverageStatus": "unmodeled",
+      "reason": "SDK uses this locked Preservation purchase lookahead control. No graph link is recorded.",
+      "sources": [
+        "Effective Paths v5.13.02.01 revision 88427 workbook capture"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "eHP!BE17",
+      "surface": "sheet",
+      "label": "eHP!BE17",
+      "graphNodeIds": [],
+      "coverageStatus": "unmodeled",
+      "reason": "SDK uses this hit-interval control for expected Dome stacks. No graph link is recorded.",
+      "sources": [
+        "Effective Paths v5.13.02.01 revision 88427 workbook capture"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "eHP!BE44",
+      "surface": "sheet",
+      "label": "eHP!BE44",
+      "graphNodeIds": [],
+      "coverageStatus": "unmodeled",
+      "reason": "SDK uses this Dome cooldown perk control when general perks are enabled. No graph link is recorded.",
+      "sources": [
+        "Effective Paths v5.13.02.01 revision 88427 workbook capture"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
       "id": "eHP!CP5",
       "surface": "sheet",
       "label": "eHP!CP5",
@@ -1962,6 +2098,84 @@
         "canonical v5.11.08.10 eEcon!EX4:FU4 consumed by G6"
       ],
       "reviewedAt": "2026-11-05"
+    },
+    {
+      "id": "eEcon Stones!CC5",
+      "surface": "sheet",
+      "label": "eEcon Stones!CC5",
+      "graphNodeIds": [
+        "display.eEconStones.syncedUwCooldown"
+      ],
+      "coverageStatus": "modeled",
+      "sources": [
+        "Effective Paths v5.13.02.01 revision 88427 verified workbook cell"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "eEcon Stones!EB2",
+      "surface": "sheet",
+      "label": "eEcon Stones!EB2",
+      "graphNodeIds": [
+        "hide.eEconStones.DW2.uwCd"
+      ],
+      "coverageStatus": "modeled",
+      "sources": [
+        "Effective Paths v5.13.02.01 revision 88427 verified workbook cell"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "eEcon Stones!EB5",
+      "surface": "sheet",
+      "label": "eEcon Stones!EB5",
+      "graphNodeIds": [
+        "candidate.eEcon.stone.UwCdComposite",
+        "stat.eEconStones.uwCooldownBundle"
+      ],
+      "coverageStatus": "modeled",
+      "sources": [
+        "Effective Paths v5.13.02.01 revision 88427 verified workbook cell"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "eEcon Stones!DO5",
+      "surface": "sheet",
+      "label": "eEcon Stones!DO5",
+      "graphNodeIds": [
+        "stat.eEcon.currentTotal"
+      ],
+      "coverageStatus": "modeled",
+      "sources": [
+        "Effective Paths v5.13.02.01 revision 88427 verified workbook cell"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "eEcon!DV5",
+      "surface": "sheet",
+      "label": "eEcon!DV5",
+      "graphNodeIds": [
+        "stat.eEcon.currentTotal"
+      ],
+      "coverageStatus": "modeled",
+      "sources": [
+        "Effective Paths v5.13.02.01 revision 88427 verified workbook cell"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "eEcon Stones!EO4",
+      "surface": "sheet",
+      "label": "eEcon Stones!EO4",
+      "graphNodeIds": [],
+      "coverageStatus": "out_of_scope",
+      "sources": [
+        "Effective Paths v5.13.02.01 revision 88427 verified workbook cell"
+      ],
+      "reviewedAt": "2026-12-07",
+      "reason": "Matrix header location, rather than a mechanic or formula."
     }
   ]
 }

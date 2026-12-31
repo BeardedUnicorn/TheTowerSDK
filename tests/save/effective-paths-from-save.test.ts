@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { buildEffectiveEconomyInputsFromSave } from '../../src/save/effective-paths/from-save'
 import { decodePlayerInfoSaveBytes } from '../../src/node/decode-save'
-import { EFFECTIVE_ECONOMY_UPGRADES } from '../../src/mechanics/effective-paths/eecon-plan'
+import { EFFECTIVE_ECONOMY_UPGRADES, planEffectiveEconomyPath } from '../../src/mechanics/effective-paths/eecon-plan'
 
 /**
  * A save file to Effective Paths planner inputs.
@@ -74,6 +74,48 @@ describe('building planner inputs from something that is not a save', () => {
 
     expect(config.unlockedUltimateWeaponCount).toBe(0)
     expect(config.weapons.goldenTower.unlocked).toBe(false)
+  })
+})
+
+describe('current Golden Combo ownership and pricing', () => {
+  const originalNine = [true, true, true, true, true, true, true, true, false]
+  const opts = {
+    variant: 'stone' as const,
+    steps: 1,
+    available: (_: number, id: string) => id === 'stone:stone.goldenComboStone',
+  }
+
+  it('counts Dome as the ninth weapon, while rejecting unknown extra slots', () => {
+    const inputs = (domeOwned: boolean) => buildEffectiveEconomyInputsFromSave({
+      ultimateWeaponUnlocked: [...originalNine, domeOwned, true],
+      ultimateWeaponPlusUnlocked: [...originalNine.slice(0, 5), false, true, true, false, domeOwned, true],
+    })
+    const eight = inputs(false)
+    expect(eight.config.unlockedUltimateWeaponCount).toBe(8)
+    expect(planEffectiveEconomyPath({ ...opts, ...eight }).excluded)
+      .toContainEqual({ sheetName: 'GT Golden Combo', reason: 'needs 9 ultimate weapons unlocked' })
+    const nine = inputs(true)
+    expect(nine.config.unlockedUltimateWeaponCount).toBe(9)
+    expect(planEffectiveEconomyPath({ ...opts, ...nine }).steps[0])
+      .toMatchObject({ name: 'GT Golden Combo', level: 0, cost: 3800 })
+  })
+
+  it('quotes the tenth plus price and settles the newly activated Golden Combo', () => {
+    const input = buildEffectiveEconomyInputsFromSave({
+      ultimateWeaponUnlocked: Array(10).fill(true),
+      ultimateWeaponPlusUnlocked: [true, true, true, true, true, false, true, true, true, true],
+    })
+    input.config.estimates.killsPerSecond = 10
+    input.config.coinsPerKill.value = 1
+    expect(input.config.ownedUwPlusCount).toBe(9)
+    expect(input.config.weapons.goldenTower.goldenCombo).toBe(-1)
+    const plan = planEffectiveEconomyPath({ ...opts, ...input })
+    expect(plan.steps[0]).toMatchObject({ name: 'GT Golden Combo', level: 0, cost: 4800 })
+    expect(plan.finalEffectiveEconomy).toBeGreaterThan(plan.startingEffectiveEconomy)
+
+    const unknown = { ...input.config, ownedUwPlusCount: undefined }
+    expect(planEffectiveEconomyPath({ ...opts, ...input, config: unknown }).excluded)
+      .toContainEqual({ sheetName: 'GT Golden Combo', reason: 'requires a known next UW+ unlock price' })
   })
 })
 

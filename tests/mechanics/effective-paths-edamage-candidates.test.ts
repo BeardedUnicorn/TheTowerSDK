@@ -30,13 +30,15 @@ describe('the eDamage candidate lists', () => {
         .filter(entry => entry.sheetName !== null)
         .map(entry => ({ column: entry.column, sheetName: entry.sheetName as string }))
 
+      if (variant === 'lab') fromSheet.splice(7, 0, { column: 'GZ', sheetName: 'Cash Bonus' })
+      if (variant === 'stone') fromSheet.splice(3, 0, { column: 'GK', sheetName: 'DW Kill Wall' })
       expect(EFFECTIVE_DAMAGE_CANDIDATES_BY_PATH[variant]).toEqual(fromSheet)
     })
   }
 
-  it('offers the current 34 lab candidates and unchanged 29, 25 and 11 other candidates', () => {
-    expect(EFFECTIVE_DAMAGE_CANDIDATES_BY_PATH.lab).toHaveLength(34)
-    expect(EFFECTIVE_DAMAGE_CANDIDATES_BY_PATH.stone).toHaveLength(29)
+  it('offers 35 lab, 30 stone, 25 coin and 11 key candidates', () => {
+    expect(EFFECTIVE_DAMAGE_CANDIDATES_BY_PATH.lab).toHaveLength(35)
+    expect(EFFECTIVE_DAMAGE_CANDIDATES_BY_PATH.stone).toHaveLength(30)
     expect(EFFECTIVE_DAMAGE_CANDIDATES_BY_PATH.coin).toHaveLength(25)
     expect(EFFECTIVE_DAMAGE_CANDIDATES_BY_PATH.keys).toHaveLength(11)
     // Keep the historical capture intact: 33 columns, one deliberately blank.

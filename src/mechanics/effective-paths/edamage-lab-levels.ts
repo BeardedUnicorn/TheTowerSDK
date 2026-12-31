@@ -36,6 +36,7 @@ export const LAB_BAND_HEADERS: ReadonlyArray<
   ['SCrit Chance', 'superCritChance'],
   ['SCrit Mult.', 'superCritMulti'],
   ['Starting Cash', 'startingCash'],
+  ['Cash Bonus', 'cashBonus'],
   ['Atk Speed', 'attackSpeed'],
   ['Attack Speed Mastery', 'attackSpeedMastery'],
   ['Range', 'range'],
@@ -66,6 +67,7 @@ export const LAB_BAND_HEADERS: ReadonlyArray<
  */
 export const LAB_BAND_NON_LEVELS: ReadonlySet<string> = new Set([
   'AssM Substat - Generator',
+  'Cash Bonus +',
 ])
 
 /**
@@ -122,6 +124,23 @@ function columnIndex(letters: string): number {
   return n
 }
 
+const CURRENT_HEADER_TO_FIELD = new Map<string, keyof EffectiveDamageLabLevels>([
+  ['Standard Perks Bonus', 'standardPerksBonus'],
+  ['Improve Trade-off Perks', 'improveTradeOffPerks'],
+  ['Critical Factor', 'criticalFactor'],
+  ['Super Crit Chance', 'superCritChance'],
+  ['Super Crit Multi', 'superCritMulti'],
+  ['Attack Speed', 'attackSpeed'],
+  ['Super Tower Bonus', 'superTowerBonus'],
+  ['Max Rend Armor Multiplier', 'maxRendArmorMultiplier'],
+  ['Spotlight Missiles', 'spotlightMissiles'],
+  ['Assist Module Bonus - Cannon', 'assistBonusCannon'],
+  ['Assist Module Substats - Cannon', 'assistSubstatCannon'],
+  ['Assist Module Substats - Armor', 'assistSubstatArmor'],
+  ['Assist Module Bonus - Core', 'assistBonusCore'],
+  ['Assist Module Substats - Core', 'assistSubstatCore'],
+])
+
 const LAB_BAND_COL_MIN = columnIndex('BO')
 const LAB_BAND_COL_MAX = columnIndex('CV')
 
@@ -147,6 +166,8 @@ export function effectiveDamageLabLevelsFromSheet(
   const dropped: string[] = []
   const unknown: string[] = []
   const seenHeaders = new Set<string>()
+  const currentLayout = source.BA5 === 'Cash Bonus' || source.BX4 === 'Cash Bonus'
+  const upperColumn = currentLayout ? columnIndex('DI') : LAB_BAND_COL_MAX
 
   for (const [addr, value] of Object.entries(source)) {
     const match = /^([A-Z]+)4$/.exec(addr)
@@ -155,17 +176,18 @@ export function effectiveDamageLabLevelsFromSheet(
     const colIdx = columnIndex(col)
     const currentPrimaryLab = (col === 'CZ' && value === 'Primary Module Bonus - Cannon')
       || (col === 'DA' && value === 'Primary Module Bonus - Core')
-    if (!currentPrimaryLab && (colIdx < LAB_BAND_COL_MIN || colIdx > LAB_BAND_COL_MAX)) continue
+    if (!currentPrimaryLab && (colIdx < LAB_BAND_COL_MIN || colIdx > upperColumn)) continue
 
     const header = value.trim()
     if (header === '') continue
     seenHeaders.add(header)
 
-    if (LAB_BAND_NON_LEVELS.has(header)) {
+    if (LAB_BAND_NON_LEVELS.has(header) || (currentLayout
+      && (header.endsWith(' +') || /^(Primary|Assist) Module - /.test(header)))) {
       dropped.push(header)
       continue
     }
-    const field = HEADER_TO_FIELD.get(header)
+    const field = HEADER_TO_FIELD.get(header) ?? (currentLayout ? CURRENT_HEADER_TO_FIELD.get(header) : undefined)
     if (!field) {
       unknown.push(header)
       continue
@@ -175,7 +197,11 @@ export function effectiveDamageLabLevelsFromSheet(
   }
 
   const headerFieldCount = Object.keys(fromHeaders).length
-  if (headerFieldCount > 0) {
+  if (source.BA5 === 'Cash Bonus' && fromHeaders.cashBonus === undefined) {
+    const cashBonus = readNumber(source.BB5)
+    if (cashBonus !== null) fromHeaders.cashBonus = cashBonus
+  }
+  if (headerFieldCount > 0 || currentLayout) {
     const levels = { ...ZERO_EFFECTIVE_DAMAGE_LEVELS.lab, ...fromHeaders }
     const missing = LAB_BAND_HEADERS
       .map(([, field]) => field)
@@ -195,6 +221,6 @@ export function effectiveDamageLabLevelsFromSheet(
   }
   // The historical fixed layout predates these labs. CZ/DA without their
   // current headers are old computation columns, never research levels.
-  missing.push('primaryModuleBonusCannon', 'primaryModuleBonusCore')
+  missing.push('primaryModuleBonusCannon', 'primaryModuleBonusCore', 'cashBonus')
   return { levels, binding: 'fixed', dropped, unknown, missing }
 }

@@ -32,8 +32,8 @@ describe('the stone path resolves every ultimate weapon candidate', () => {
   const stoneCandidates = EFFECTIVE_DAMAGE_CANDIDATES_BY_PATH.stone
     .filter(entry => !entry.sheetName.startsWith('Assist Module'))
 
-  it('covers all 24 weapon stats, leaving only the assist capacities', () => {
-    expect(stoneCandidates).toHaveLength(24)
+  it('covers all 25 weapon stats, leaving only the assist capacities', () => {
+    expect(stoneCandidates).toHaveLength(25)
     expect(EFFECTIVE_DAMAGE_CANDIDATES_BY_PATH.stone.length - stoneCandidates.length).toBe(5)
   })
 

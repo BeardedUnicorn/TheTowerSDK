@@ -1,6 +1,5 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { SRC } from '../helpers/paths'
 
@@ -139,16 +138,19 @@ describe('the sheet cells the port cites', () => {
      */
     // 2026-10-09: current v5.11.01.03 FG5 capped CF candidate verified in the audit receipt.
     // 2026-11-05: current v5.11.08.10 ER5 UW+ gate verified in the workbook capture.
+    // 2026-12-07: revision 88427 Dome controls BE16/BE17/BE44 and the IDS UW+ status range anchor AD5.
+    // Revision 88789 replaces the old gate with DU2 and its AA2:AA100
+    // input, and pins the renamed DVT_UWs unlock cost table.
     expect(
       distinct.size,
       'a cell reference was added or removed — verify it against the sheet, then update this',
-    ).toBe(156)
+    ).toBe(167)
   })
 
   it('maps cited eEcon control/hide cells through the EP graph index when present', async () => {
     const { buildEpGraphIndex, loadEpGraph } = await import('../../src/mechanics/ep-graph')
     const index = buildEpGraphIndex(loadEpGraph())
-    const must = ['eEcon!AZ13', 'eEcon!EO2', 'eEcon!EP2', 'eEcon!AZ17', 'eEcon Stones!DW2']
+    const must = ['eEcon!AZ13', 'eEcon!EO2', 'eEcon!EP2', 'eEcon!AZ17', 'eEcon Stones!DW2', 'eEcon Stones!EB2']
     for (const key of must) {
       expect(index.byCell[key], key).toBeTruthy()
     }

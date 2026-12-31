@@ -6,7 +6,7 @@ import {
 
 describe('effectiveDamageLabLevelsFromSheet', () => {
   it('maps live headers and drops Generator', () => {
-    expect(LAB_BAND_HEADERS).toHaveLength(34)
+    expect(LAB_BAND_HEADERS).toHaveLength(35)
     const source: Record<string, unknown> = {
       BO4: '',
       BP4: 'Damage',
