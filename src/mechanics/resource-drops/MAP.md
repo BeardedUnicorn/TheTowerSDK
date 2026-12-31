@@ -13,7 +13,7 @@ Coin and cell income: where it comes from and how it is simulated.
 | `coin-iap.ts` | — | RESOURCE_DROPS_COIN_IAP_MULTIPLIERS, computePackCoinMultFromIapToggles, iapTogglesFromLegacyMults |
 | `coin-intro-sprint.ts` | — | introSprintZeroCoinWaveCap, introSprintZeroCoinFraction |
 | `coin-module-cpk.ts` | — | GENERATOR_CPK_SUBSTAT_LABEL, parseModuleSubstatMultiplierAdd, generatorCpkSubstatAddForRarity, moduleCoinsKillBonusFromSubstats |
-| `coin-multipliers.ts` | Coin multiplier model. | COINS_KILL_WORKSHOP_KEY, COINS_WAVE_WORKSHOP_KEY, RESOURCE_DROPS_COIN_LAB_SLUGS, coinBonusEnhancementMult (+11 more) |
+| `coin-multipliers.ts` | Coin multiplier model. | COINS_KILL_WORKSHOP_KEY, COINS_WAVE_WORKSHOP_KEY, RESOURCE_DROPS_COIN_LAB_SLUGS, COIN_BONUS_ENHANCEMENT_MAX_LEVEL (+12 more) |
 | `coin-perks.ts` | — | ALL_COIN_BONUS_PERK_BASE, ALL_COIN_BONUS_PERK_MAX_LEVEL, allCoinBonusesPerkMult |
 | `coin-simulation-types.ts` | Coin-simulation input/breakdown type cluster. | — |
 | `coin-simulation.ts` | — | RESOURCE_DROPS_AVG_ENEMY_COIN_WEIGHT, RESOURCE_DROPS_ENEMIES_PER_SPAWN_TICK, COIN_BONUS_ENHANCEMENT_KEY, emptyResourceDropsCoinSimulationResult (+18 more) |

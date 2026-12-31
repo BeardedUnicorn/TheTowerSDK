@@ -27,7 +27,7 @@ import {
 import { coinsCard } from '../effective-paths/eecon-stats'
 import { dissonantBoostOfType } from '../effective-paths/ehp-model'
 import { RESOURCE_DROPS_COIN_IAP_MULTIPLIERS } from '../resource-drops/coin-iap'
-import { coinBonusEnhancementMult } from '../resource-drops/coin-multipliers'
+import { COIN_BONUS_ENHANCEMENT_MAX_LEVEL, coinBonusEnhancementMult } from '../resource-drops/coin-multipliers'
 import type {
   CoinsCardState,
   GeneratorModuleState,
@@ -35,8 +35,6 @@ import type {
   TotalCoinBonusBreakdown,
   TotalCoinBonusInput,
 } from './types'
-
-const COIN_BONUS_ENHANCEMENT_MAX_LEVEL = 200
 
 function requireCount(value: number, what: string): number {
   if (!Number.isInteger(value) || value < 0) throw new RangeError(`${what} must be a whole number of at least 0`)

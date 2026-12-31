@@ -12,7 +12,7 @@ import { computeEnemyDropsNormalizedRoiPct, simulateFetchDrops, fetchUpgradeAtLe
 import { type EnemyDropsRoiRow, type EnemyDropsSimulationResult, type EnemyDropsRoiBuildContext } from '../enemies/types'
 import { clampCardGameLevel, clampCardMasteryLevel } from '../enemies/drops-shared'
 import { type EnemyDropsSimulationInput, type EnemyDropsYieldBreakdown } from '../enemies/types'
-import { buildWaveContext } from '../enemies/drops-wave-context'
+import { buildWaveContext, CELLS_PER_KILL_BONUS_MAX_LEVEL } from '../enemies/drops-wave-context'
 import {
   getExpectedBossRerollShardsPerKill,
   getEnemyDropsLabBenefits,
@@ -134,7 +134,7 @@ export function simulateEnemyDrops(input: EnemyDropsSimulationInput): EnemyDrops
 export function buildCellsPerKillBonusRoiRows(
   input: EnemyDropsSimulationInput,
   context: EnemyDropsRoiBuildContext = {},
-  maxLevel = 200,
+  maxLevel = CELLS_PER_KILL_BONUS_MAX_LEVEL,
 ): EnemyDropsRoiRow[] {
   const drafts: EnemyDropsRoiDraft[] = []
   const start = clamp(Math.floor(input.cellsPerKillBonusLevel), 0, maxLevel - 1)

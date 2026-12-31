@@ -1,5 +1,15 @@
 # Changelog
 
+## 6.8.1 (2026-12-31)
+
+
+### Bug Fixes
+
+* **coin-bonus:** count the Coin Bonus enhancement to level 300, the game's cap ([1ff401f](https://github.com/BeardedUnicorn/TheTowerSDK/commit/1ff401ff7276f323b263c8e042587bfa18bb05e7))
+* **enemies:** count Cells / Kill Bonus to level 300, the game's cap ([241a73b](https://github.com/BeardedUnicorn/TheTowerSDK/commit/241a73b4f034dd5da883eb948ef565a83e9c7cb0))
+* **planning:** find the Cells / Kill Bonus under the name a save gives it ([097d057](https://github.com/BeardedUnicorn/TheTowerSDK/commit/097d057b1dfe18ad1faebe809d9347f3b9cd0ab9))
+* **planning:** read the Cells / Kill Bonus level from the Workshop, not a lab ([9e965fe](https://github.com/BeardedUnicorn/TheTowerSDK/commit/9e965fe871f4bc8c8abe0e6fc16ddd98aeed70b2))
+
 ## 6.8.0 (2026-12-30)
 
 
