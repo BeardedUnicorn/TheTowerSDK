@@ -118,6 +118,8 @@ const weaponSourceSchema = z.object({
 
 export const effectiveDamageConfigSchema = z.object({
   runType: z.enum(['Regular', 'Tourney', 'Attack Disso', 'UW Disso', 'Util Disso']),
+  targetMode: z.enum(['All', 'Single']).optional(),
+  workbookVersion: z.enum(['5.11.08.10', '5.13.02.04']).optional(),
   simulatedTier: z.string(),
 
   gameSpeed: finite.positive(),
@@ -141,6 +143,8 @@ export const effectiveDamageConfigSchema = z.object({
   superCritMultiBase: finite,
   waveAcceleratorRecovery: finite,
   cash: finite,
+  cashBonusLabLevel: level.optional(),
+  cashBonusLabHorizon: z.string().optional(),
 
   stats: exactRecord(DAMAGE_WORKSHOP_STATS, statSourceSchema),
   modules: exactRecord(MODULE_SLOTS, moduleSourceSchema),
@@ -204,11 +208,13 @@ export const effectiveDamageLevelsSchema = z.object({
   lab: exactRecord(
     Object.keys(ZERO_EFFECTIVE_DAMAGE_LEVELS.lab) as Array<keyof EffectiveDamageLevels['lab']>,
     level,
+    { cashBonus: level.optional() },
   ),
   stone: exactRecord(
     Object.keys(ZERO_EFFECTIVE_DAMAGE_LEVELS.stone) as Array<keyof EffectiveDamageLevels['stone']>,
     level,
     {
+      deathWaveKillWall: plusStoneLevel.optional(),
       smartMissileCoverFire: plusStoneLevel,
       spotlightLightRange: plusStoneLevel,
       poisonSwampDeathCreep: plusStoneLevel,

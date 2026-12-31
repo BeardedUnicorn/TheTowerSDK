@@ -6,6 +6,7 @@ import {
   ECONOMY_TIME_LEVEL_KEYS,
   ZERO_EFFECTIVE_ECONOMY_LEVELS,
 } from '../../src/mechanics/effective-paths/eecon-levels'
+import { economyAssistRarity } from '../../src/mechanics/effective-paths/eecon-assist-rarity'
 import { EFFECTIVE_ECONOMY_CANDIDATES_BY_PATH } from '../../src/mechanics/effective-paths/eecon-candidates'
 
 /**
@@ -25,9 +26,14 @@ describe('every candidate has a level, and every level a candidate', () => {
 
   it('pairs the stone path', () => {
     expect(ECONOMY_STONE_LEVEL_REFS).toHaveLength(EFFECTIVE_ECONOMY_CANDIDATES_BY_PATH.stone.length)
-    for (const ref of ECONOMY_STONE_LEVEL_REFS)
+    for (const ref of ECONOMY_STONE_LEVEL_REFS) {
+      if (economyAssistRarity(ref.key)) {
+        expect(ref.band).toBe('stone')
+        continue
+      }
       expect(ZERO_EFFECTIVE_ECONOMY_LEVELS[ref.band], `${ref.band}.${ref.key}`)
         .toHaveProperty(ref.key)
+    }
   })
 
   it('pairs the discount path', () => {

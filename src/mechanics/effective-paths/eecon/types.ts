@@ -160,12 +160,18 @@ export interface EffectiveEconomyConfig {
   /**
    * How many ultimate weapons the player has unlocked.
    *
-   * `eEcon Stones!DP2` gates Golden Combo on
-   * `COUNTIF('_IDS'!$AA$2:$AA$37, "UW Unlocked") <= 8` — the stat does not
-   * exist below nine weapons, so offering it is a recommendation the player
-   * cannot act on.
+   * The current Golden Combo gate counts all ten starting ownership slots,
+   * including Dome. The minimum to offer the purchase is nine.
    */
   unlockedUltimateWeaponCount: number
+
+  /**
+   * How many Ultimate Weapon Plus abilities are owned, which sets the price of the next one.
+   *
+   * Only read when Golden Combo is locked (level -1). Leave it out when unknown: the planner then
+   * says it cannot price the unlock, where a guess would quote the cheapest one.
+   */
+  ownedUwPlusCount?: number
 
   /** `AZ43` gates every perk, as `AY61` does on the damage tab. */
   perksEquipped: boolean
@@ -322,8 +328,8 @@ export interface EffectiveEconomyShadow {
 /** A discount candidate, keyed as `EffectiveEconomyLevels['discount']` is. */
 export type EffectiveEconomyDiscountKey = keyof EffectiveEconomyLevels['discount']
 
-/** Cost population only; neither basis promises primary-module benefit support. */
-export type LabCoinsRemainingBasis = 'ep-port-baseline' | 'current-catalog'
+/** Historical EP port, native catalog prices, or v5.13.02 All Labs sheet costs. */
+export type LabCoinsRemainingBasis = 'ep-port-baseline' | 'current-catalog' | 'ep-current-all-labs'
 
 export interface LabCoinsRemainingOptions {
   /** Required: there is no implicit population for the detailed report. */
@@ -361,7 +367,7 @@ export interface LabCoinsRemainingReport {
  * {@link effectiveEconomyDiscountValue} rather than baked in here.
  */
 export interface EffectiveEconomyDiscountTotals {
-  /** `EPC_LAB_DISCOUNT`'s base — see the note above; not reproduced. */
+  /** Undiscounted `EPC_LAB_DISCOUNT` base, typically from the current All Labs basis. */
   labCoins: number
   /** `WSPATTACK_TOTAL_COINS_INVESTED`. */
   enhancementAttackCoins: number
@@ -610,7 +616,7 @@ export interface EffectiveEconomyPlanOptions {
 }
 
 export interface EffectiveEconomyPlan {
-  steps: PathStep[]
+  steps: Array<PathStep & { rankingScore?: number }>
   /** Coins per kill before any of it. */
   startingEffectiveEconomy: number
   finalEffectiveEconomy: number

@@ -26,7 +26,7 @@ error in our tables, and both are worth looking at deliberately.
 | `effective-paths-module-base-stats.json` | Module Base Stat | 15 rarities x 4 module types | `module-reference.test.ts` |
 | `effective-paths-bots.json` | DVT_Bot | 5 bots, 25 upgrades | `bot-reference.test.ts` |
 | `effective-paths-guardians.json` | DVT_Guardians | 5 groups, 414 levels | `guardian-reference.test.ts` |
-| `effective-paths-ultimate-weapons.json` | DVT_UWs | 9 weapons, 36 stats | `ultimate-weapon-reference.test.ts` |
+| `effective-paths-ultimate-weapons.json` | DVT_UWs, pinned v5.13.02.04 (revision 88789) | 10 weapons, 40 stats | `ultimate-weapon-reference.test.ts` |
 | `effective-paths-workshop.json` | DVT_Workshop | 6 stats, 23286 values | `workshop-reference.test.ts` |
 
 ## Things that bit, so they do not bite again

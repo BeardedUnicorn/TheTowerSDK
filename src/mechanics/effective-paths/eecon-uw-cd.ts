@@ -1,15 +1,15 @@
 /**
  * Effective Paths — `UW CD`, the synced cooldown composite on the stone tab.
  *
- * `eEcon Stones!DW5` buys a Cooldown stone level on every unlocked GT / BH / DW
- * that currently sits at the longest cooldown (`CA5`), and prices the step as
- * the sum of those purchases. Hide row `DW2` is
- * `OR(NOT(AZ17), CA5<110)` — only when Keep CD Synced is on and the longest
+ * `eEcon Stones!EB5` buys a Cooldown stone level on every unlocked GT / BH / DW
+ * that currently sits at the longest cooldown (`CC5`), and prices the step as
+ * the sum of those purchases. Hide row `EB2` is
+ * `OR(NOT(AZ17), CC5<110)` — only when Keep CD Synced is on and the longest
  * cooldown is still at least 110 seconds.
  *
- * `CA5` itself is the sheet's simple chart form (`300-10*level` / `200-10*level`),
+ * `CC5` itself is the sheet's simple chart form (`300-10*level` / `200-10*level`),
  * not the full econ cooldown with labs and substats — matching
- * `FORMULATEXT('eEcon Stones'!CA5)`.
+ * `FORMULATEXT('eEcon Stones'!CC5)`.
  */
 /* ── file map ─────────────────────────────────────────────────────────────────
  * exports    UW_CD_MIN_MAX_COOLDOWN_SECONDS, uwCooldownSecondsAt, uwCdMaxCooldownSeconds, isUwCdCandidateVisible, uwCdWeaponsBuyingNext, applyOneUwCdPurchase, applyUwCdPurchases, uwCdStoneCost (+1 more)
@@ -26,7 +26,7 @@ import {
   ultimateWeaponStoneCost,
 } from './edamage-costs'
 
-/** Sheet hide threshold — `CA5<110` drops the candidate. */
+/** Sheet hide threshold — `CC5<110` drops the candidate. */
 export const UW_CD_MIN_MAX_COOLDOWN_SECONDS = 110
 
 type CooldownStoneKey =
@@ -65,7 +65,7 @@ export function uwCooldownSecondsAt(weapon: string, stoneLevel: number): number 
 }
 
 /**
- * `eEcon Stones!CA5` — max of the three weapon chart cooldowns among unlocked.
+ * `eEcon Stones!CC5` — max of the three weapon chart cooldowns among unlocked.
  */
 export function uwCdMaxCooldownSeconds(
   config: EffectiveEconomyConfig,
@@ -79,7 +79,7 @@ export function uwCdMaxCooldownSeconds(
   return max
 }
 
-/** Whether `DW2` would leave UW CD visible. */
+/** Whether `EB2` would leave UW CD visible. */
 export function isUwCdCandidateVisible(
   config: EffectiveEconomyConfig,
   stone: Pick<EffectiveEconomyStoneLevels, CooldownStoneKey>,
@@ -92,18 +92,18 @@ export function isUwCdCandidateVisible(
 /**
  * Which weapons get +1 on this composite purchase — `GTcdNext` / friends.
  *
- * `IF(CA5 > DVT_UW_STAT(..., level), 0, 1)` → buy when the weapon is still at
+ * `IF(CC5 > DVT_UW_STAT(..., level), 0, 1)` → buy when the weapon is still at
  * the shared maximum (or alone).
  */
 export function uwCdWeaponsBuyingNext(
   config: EffectiveEconomyConfig,
   stone: Pick<EffectiveEconomyStoneLevels, CooldownStoneKey>,
 ): readonly UwCdWeapon[] {
-  const ca5 = uwCdMaxCooldownSeconds(config, stone)
-  if (ca5 <= 0) return []
+  const longestCooldown = uwCdMaxCooldownSeconds(config, stone)
+  if (longestCooldown <= 0) return []
   return UW_CD_WEAPONS.filter(entry => {
     if (!entry.unlocked(config)) return false
-    return ca5 <= uwCooldownSecondsAt(entry.weapon, stone[entry.key])
+    return longestCooldown <= uwCooldownSecondsAt(entry.weapon, stone[entry.key])
   })
 }
 

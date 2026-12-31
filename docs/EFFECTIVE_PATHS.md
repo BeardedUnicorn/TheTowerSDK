@@ -10,7 +10,42 @@ plan, or change a formula without guessing.
 
 ## Current formula inputs (0.14)
 
-The current ingestion is v5.11.08.10. Historical captures retain their original versions.
+The current workbook extraction and applied planner baseline are **v5.13.02.04**,
+Drive revision **88789**. The XLSX SHA-256 is
+`2cb193af91e76db87f02cebb04b9405adf92681e32e43c89725ed3e856ca1954`.
+The revision has 277 XLSX named functions and 64 XLSX named ranges. The earlier
+live Sheets metadata capture contributes 71 distinct names across 72 records, with
+nine names shared with the XLSX. That coverage union is 126 distinct names. The
+local evaluator consumes the XLSX references. Coverage of all live-only bindings
+and whole-workbook recalculation against a controlled current profile remain open.
+
+`EFFECTIVE_PATHS_SOURCE.version` identifies the extraction, and
+`EFFECTIVE_PATHS_SOURCE.appliedVersion` identifies the default planner attribution.
+Historical fixtures retain their original versions. For an explicit v5.11.08.10
+planner replay, set `workbookVersion: '5.11.08.10'` on the damage config; the health and
+economy planners follow the current workbook only.
+The Ultimate Weapon fixture compares all ten workbook ladders with
+the SDK and includes 93 raw Dome value and cost rows. The game data in `facts/v30.0.2` is the
+authority for how The Dome behaves and for weapon and UW+ prices.
+
+The workbook port was brought over from [TmRxJD/TheTowerSDK](https://github.com/TmRxJD/TheTowerSDK)
+0.14.4. Where the workbook and the game disagree, these follow the game:
+
+- Ultimate Crit's mastery raises Chain Lightning's crit chance only. Set
+  `ultimateCritMasteryOnEveryWeapon` for the workbook's figure.
+- Lab prices and times come from the game's own ladders. The workbook has older values for the first
+  levels of some labs, Cash Bonus among them.
+- The Death Wave health bonus starts at x1 and its lab raises only the cap.
+
+One follows the workbook instead: locked Preservation (see Current eDamage and Dome inputs).
+
+`labCoinsRemainingDetailed` takes the workbook's own prices with the basis `ep-current-all-labs`. Over
+its 230 labs the total is within 0.001% of the game's.
+
+A save fills none of the module unique effects, so the three assist rarity upgrades of the economy
+stone path (Black Hole Digestor, Galaxy Compressor, Multiverse Nexus) are left out, with the reason,
+until `config.uniques` is set. No save reader builds the health config.
+
 The damage config now requires `framesPerSecond`, `lightSpeedShots`, and `amplifyBot`;
 start with `zeroEffectiveDamageConfig()` and replace them with the player's actual inputs.
 Light Speed Shots is the tracked lab unlock. FPS is a player estimate (the sheet starts at 120).
@@ -107,6 +142,39 @@ each tab its own grid. Fourteen keys appear in both `lab` and `coin`, and there 
 at two prices**: the compute reads `lab.X + coin.X`, so `coin` is an increment and not a level.
 Filling both from the same source doubles every one of those terms.
 
+### Current eDamage and Dome inputs
+
+The default eDamage firing interpolation follows the current workbook. Use
+`bulletsPerSecond` for the stepped game firing helper. The `targetMode` setting
+reads eDamage AX46 and defaults to `All`. `Single` sets projectile and area target
+multipliers to one. The current `eDamage Keys!DB5` formula includes the weighted
+assist Max Rend substat. The v5.11.08.10 eDamage replay preserves its primary-only
+behavior.
+
+The eHP planner uses the workbook's `EPH_UW_DOME_BLOCK` continuous expected-hit model
+for owned Dome. The workbook's Stone baseline uses `MAX(CF5, 0)`, which reads the
+rank-zero Preservation row while UW+ is locked and contributes one retained stack
+to the planner. Native combat retains zero stacks while Preservation is locked and
+allows up to one stack at the first Preservation rank.
+
+Dome's eHP cooldown perk uses membership in the selected modeled preset for
+`eHP!BE44`. `BE34` independently controls whether the model applies perks.
+Auto-pick ranking, bans and starting ownership are separate from the perks actually
+applied during a run.
+
+Dome in the tenth slot can count as the ninth owned weapon for the workbook's
+`eEcon Stones!DU2` eligibility gate. Native tables and `DVT_UWs!B6:E15` agree
+on ten standard weapon and UW+ purchase prices. The historical
+`EP_NEXT_UWP_COST_OFFSET` formula counts the nine original plus-status cells.
+Supply the complete native `ownedUwPlusCount` when available. An unknown complete
+count leaves the initial native UW+ purchase unpriced.
+
+The four Dome Stone candidates are Block, Amplification, Cooldown and Preservation.
+A locked Preservation candidate can rank using a later level within the configured
+lookahead. `rankingScore` reflects the forecast while the selected step charges
+only the unlock at the native price for the current UW+ count. That step has zero
+immediate eHP gain and ROI. A later purchase uses the updated rank and price.
+
 ## Reading a plan
 
 ```ts
@@ -199,7 +267,7 @@ If you ship anything built on the `effectivePaths*` exports, please carry that a
 ```ts
 import { EFFECTIVE_PATHS_ATTRIBUTION_WITH_SUPPORT } from '@beardedunicorn/thetowersdk/mechanics'
 // "Effective Paths formulas by Mattew, QuietFanta, Bisse and the Effective Paths maintainers.
-//  Ported from the community spreadsheet (v5.11.08.10). Support the Effective Paths team with
+//  Ported from the community spreadsheet (v5.13.02.04). Support the Effective Paths team with
 //  creator code SHEETLORD in The Tower webstore."
 ```
 
@@ -212,8 +280,7 @@ link yourself.
 Pass the researched `primaryLabLevel` (0–30) on `config.armor`, each damage
 `config.modules` entry, or `config.generator`. The models retain it when they
 recompute primary bonuses at candidate module levels. Assist bonuses are unaffected.
-This includes the currently researched benefit; it does not add primary-module
-research candidates to the planner.
+The buyable research inputs are listed above in Current formula inputs.
 
 `inRunWorkshopStatValue(stat, level)` accepts actual in-run Damage, Health, or
 Health Regen levels through 10000. Health and Regen use the capped base and one

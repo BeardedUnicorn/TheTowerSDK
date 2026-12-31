@@ -13,7 +13,6 @@ import type {
   LabCostModifiers,
   PathExclusion,
   PathStep,
-  SubstatPair,
   WorkshopEnhancementDiscounts,
 } from '../common/types'
 
@@ -96,13 +95,18 @@ export interface EffectiveDamageShadow {
   spotlightVaultPct?: number
   /** `CY5` held whole at the base row — see the use site. */
   frozenSpotlightBonus?: number
+  /** Current Keys Ultimate Damage prices a Spotlight level only on the UW term. */
+  keysUltimateDamageSpotlight?: {
+    weaponVaultPctIncrease: number
+    baselineMissilesDamage: number
+  }
   /** The eDamage Stone!EV Light Range candidate uses only the primary SM damage substat for Spotlight Missiles. */
   spotlightMissilesPrimarySubstatOnly?: boolean
   /** The path-start Ultimate Crit factor, where a candidate reads the absolute row 5. */
   frozenUltimateCritCard?: number
   /** The same for Chain Lightning, whose factor holds the card's mastery. */
   frozenChainLightningCritCard?: number
-  /** `eDamage Keys!CU5` drops the assist substat — see the use site. */
+  /** Archived Keys drops the assist substat. Current Keys!DB5 includes it. */
   maxRendPrimarySubstatOnly?: boolean
 
   /**
@@ -431,6 +435,7 @@ export interface EffectiveDamageLabLevels {
   dissonantEchoUltimateWeapons: number
   primaryModuleBonusCannon: number
   primaryModuleBonusCore: number
+  cashBonus?: number
 }
 
 /**
@@ -442,6 +447,7 @@ export interface EffectiveDamageStoneLevels {
   deathWaveDamage: number
   deathWaveQuantity: number
   deathWaveCooldown: number
+  deathWaveKillWall?: number
   chainLightningDamage: number
   chainLightningQuantity: number
   chainLightningChance: number
@@ -646,6 +652,8 @@ export interface EffectiveDamagePlanOptions {
    * levels only, which undercharges unlocks on accounts that own GT/BH pluses.
    */
   uwPlusOwnedCount?: number
+  /** eDamage AX37, number of Kill Wall states to compare while locked. */
+  deathWaveKillWallLookahead?: number
   /** Whether the full roster of nine base ultimate weapons is unlocked, when known. */
   allUltimateWeaponsOwned?: boolean
   /**
@@ -679,7 +687,11 @@ export interface EffectiveDamagePlanOptions {
    * cannot express that; this can. See `PathPlanOptions.available`.
    */
   available?: (step: number, id: string, levels: ReadonlyMap<string, number>) => boolean
-  /** Every candidate the loop prices, at every step. */
+  /**
+   * Every candidate the loop prices. For Stone breakpoint forecasts, gain,
+   * ROI and price describe the immediate purchase, and rankingScore describes
+   * how the forecast ranks against the other candidates.
+   */
   onCandidateRoi?: (entry: {
     step: number
     id: string
@@ -700,15 +712,13 @@ export interface EffectiveDamagePlanOptions {
 }
 
 export interface EffectiveDamagePlan {
-  steps: PathStep[]
+  steps: Array<PathStep & { rankingScore?: number }>
   /**
-   * What every candidate scored on the first step — the port's own version of
-   * the sheet's per-candidate ROI row.
-   *
-   * Diagnostic, not a result: it exists so a disagreement about a pick names
-   * the candidate instead of requiring 29 numbers to be re-derived by hand.
+   * Diagnostics for every candidate priced on the first step. For Stone
+   * breakpoint forecasts, gain, ROI and cost describe the immediate purchase.
+   * The separate ranking score explains the forecast's position on the board.
    */
-  firstStepRoi: Array<{ name: string, roi: number, gain: number, cost: number }>
+  firstStepRoi: Array<{ name: string, roi: number, gain: number, cost: number, rankingScore?: number }>
   /** Effective damage before any of it. */
   startingEffectiveDamage: number
   /** Effective damage after the last step. */

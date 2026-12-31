@@ -24,7 +24,7 @@ import type { SharedChartRendererKey } from '../registry/types'
 import { findBotByName, normalizeBotStats } from '../../data'
 import { computeGoldBotDeathWaveRows } from '../datasets/gold-bot-vs-death-wave'
 import { uwPlusUpgradeSections } from '../datasets/uw-plus.data'
-import { buildLabRushGemsDataset, buildModuleUpgradeCostsDataset, buildUltimateWeaponUnlockLadderDataset } from '../datasets/cost-ladders'
+import { buildLabRushGemsDataset, buildModuleUpgradeCostsDataset, buildUltimateWeaponMaxCostsDataset, buildUltimateWeaponUnlockLadderDataset } from '../datasets/cost-ladders'
 import { buildEnemyBaseStatsDataset } from '../datasets/enemy-scaling'
 import { buildGuardianUpgradesDataset } from '../datasets/guardian-upgrades'
 import { buildTournamentRewardsDataset, eliteCellsByTierData, tierCoinMultipliersData } from '../datasets/tier-tables'
@@ -369,6 +369,7 @@ const dynamicRendererDatasetResolvers: Partial<Record<
   'vault-v29-harmony': () => buildVaultV29Dataset('harmony', 'Vault Harmony Upgrades & Key Costs (v29)'),
   'vault-v29-power': () => buildVaultV29Dataset('power', 'Vault Power Upgrades & Key Costs (v29)'),
   'vault-v29-enemy': () => buildVaultV29Dataset('enemy', 'Vault Enemy Upgrades & Key Costs (v29)'),
+  'uw-max-costs': () => buildUltimateWeaponMaxCostsDataset(),
   'uw-plus-upgrades': () => buildUwPlusDataset(),
   'uw-stone-costs': args => buildUwStoneCostsDataset(args),
   'elite-spawn-chance': () => buildEliteSpawnChanceDataset(),

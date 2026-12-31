@@ -140,7 +140,11 @@ describe('the sheet extraction denominator', () => {
      * 131 -> 133 on 2026-08-30: the v29 EP work wired the UW+ cost horizon —
      * EP_NEXT_UWP_COST_OFFSET (and EP_NEXT_UWP_COST) are now named in edamage-plan.
      */
-    expect(inventory.counts.modelledFunctions).toBe(133)
+    // 133 -> 134 on 2026-12-30: `modulePresetCoinsInvested` is the eight-slot total eEcon AO29 and AP29 read.
+    expect(inventory.functions.find(entry => entry.name === 'MOD_TOTAL_COINS_INVESTED'))
+      .toEqual({ name: 'MOD_TOTAL_COINS_INVESTED', uses: 2, modelled: true })
+    expect(inventory.counts.modelledFunctions).toBe(134)
+    expect(inventory.counts.unmodelledInert).toBe(1)
   })
 
   it('has an exact list of what it does NOT model', () => {

@@ -236,11 +236,16 @@ describe('the candidate list against the sheet', () => {
     expect(offered('lab-coins')).toEqual(offered('lab-time'))
   })
 
-  it('offers the stone path its three', () => {
+  it('registers all four assist and four Dome stone candidates in sheet order', () => {
     expect(offered('stone')).toEqual([
       'Assist Module Substats - Armor',
       'Assist Module Substats - Generator',
+      'Assist Module Substats - Core',
       'Assist Module Bonus - Armor',
+      'Dome Block',
+      'Dome Amplification',
+      'Dome Cooldown',
+      'Dome Preservation',
     ])
   })
 

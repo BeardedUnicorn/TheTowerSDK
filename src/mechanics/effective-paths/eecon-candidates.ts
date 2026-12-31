@@ -61,37 +61,30 @@ export const EFFECTIVE_ECONOMY_TIME_CANDIDATES: readonly EffectiveEconomyCandida
   { column: 'FU', sheetName: 'Assist Module - Generator' },
 ]
 
-/**
- * `eEcon Stones!EG4:EY4` — the stone path's 19.
- *
- * Eleven ultimate weapon stats and three assist capacities, which is what a
- * stone actually buys — and then five card masteries, which it does not.
- *
- * Those five are not an error. Their ROI column reads a single cell, `$AX$32`,
- * rather than computing anything: the sheet lets a player say what a mastery is
- * worth so it can be weighed against a stone purchase in the same ranking. A
- * port has to carry that as an input, not derive it.
- */
+/** `eEcon Stones!EO4:FJ4` in revision 88427 matrix order. */
 export const EFFECTIVE_ECONOMY_STONE_CANDIDATES: readonly EffectiveEconomyCandidate[] = [
-  { column: 'EG', sheetName: 'GT Bonus' },
-  { column: 'EH', sheetName: 'GT Duration' },
-  { column: 'EI', sheetName: 'GT Cooldown' },
-  { column: 'EJ', sheetName: 'GT Golden Combo' },
-  { column: 'EK', sheetName: 'BH Duration' },
-  { column: 'EL', sheetName: 'BH Cooldown' },
-  { column: 'EM', sheetName: 'DW Quantity' },
-  { column: 'EN', sheetName: 'DW Cooldown' },
-  { column: 'EO', sheetName: 'SL Angle' },
-  { column: 'EP', sheetName: 'SL Quantity' },
-  { column: 'EQ', sheetName: 'UW CD' },
-  { column: 'ER', sheetName: 'Assist Module Bonus - Generator' },
-  { column: 'ES', sheetName: 'Assist Module Substats - Generator' },
-  { column: 'ET', sheetName: 'Assist Module Substats - Core' },
-  { column: 'EU', sheetName: 'Coins Mastery' },
-  { column: 'EV', sheetName: 'Extra Orb Mastery' },
-  { column: 'EW', sheetName: 'Wave Skip Mastery' },
-  { column: 'EX', sheetName: 'Intro Sprint Mastery' },
-  { column: 'EY', sheetName: 'Wave Accelerator Mastery' },
+  { column: 'EO', sheetName: 'GT Bonus' },
+  { column: 'EP', sheetName: 'GT Duration' },
+  { column: 'EQ', sheetName: 'GT Cooldown' },
+  { column: 'ER', sheetName: 'GT Golden Combo' },
+  { column: 'ES', sheetName: 'BH Duration' },
+  { column: 'ET', sheetName: 'BH Cooldown' },
+  { column: 'EU', sheetName: 'DW Quantity' },
+  { column: 'EV', sheetName: 'DW Cooldown' },
+  { column: 'EW', sheetName: 'SL Angle' },
+  { column: 'EX', sheetName: 'SL Quantity' },
+  { column: 'EY', sheetName: 'UW CD' },
+  { column: 'EZ', sheetName: 'Assist Module Bonus - Generator' },
+  { column: 'FA', sheetName: 'Assist Module Substats - Generator' },
+  { column: 'FB', sheetName: 'Assist Module Substats - Core' },
+  { column: 'FC', sheetName: 'Black Hole Digestor' },
+  { column: 'FD', sheetName: 'Galaxy Compressor' },
+  { column: 'FE', sheetName: 'Multiverse Nexus' },
+  { column: 'FF', sheetName: 'Coins Mastery' },
+  { column: 'FG', sheetName: 'Extra Orb Mastery' },
+  { column: 'FH', sheetName: 'Wave Skip Mastery' },
+  { column: 'FI', sheetName: 'Intro Sprint Mastery' },
+  { column: 'FJ', sheetName: 'Wave Accelerator Mastery' },
 ]
 
 /**
@@ -127,7 +120,7 @@ export const EFFECTIVE_ECONOMY_CANDIDATES_BY_PATH: Readonly<
 export const EFFECTIVE_ECONOMY_OUTPUT_CELL_BY_PATH: Readonly<
   Record<EffectiveEconomyPathVariant, { tab: string, cell: string, metric: string }>
 > = {
-  time: { tab: 'eEcon', cell: 'DS5', metric: 'eEcon (average coins per kill)' },
-  stone: { tab: 'eEcon Stones', cell: 'DJ5', metric: 'eEcon (average coins per kill)' },
+  time: { tab: 'eEcon', cell: 'DV5', metric: 'eEcon (average coins per kill)' },
+  stone: { tab: 'eEcon Stones', cell: 'DO5', metric: 'eEcon (average coins per kill)' },
   discount: { tab: 'eEcon Discount', cell: 'CD5', metric: 'coins saved' },
 }

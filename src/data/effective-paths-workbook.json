@@ -1,9 +1,18 @@
 {
-  "version": "v5.11.08.10",
+  "version": "v5.13.02.04",
+  "title": "Effective Paths v5.13.02",
   "spreadsheetId": "1YwZtKP6B4WYhRba5T6APJ1YxKNdfnIGQnprgnxmO7zc",
-  "driveVersion": "82842",
-  "modifiedTime": "2026-11-03T15:59:00.508Z",
-  "sha256": "78f4eda768d1b81db7f0fdda92a41ab8b95bbca2eb4e63360b04879e73b2a41a",
-  "lambdaCount": 267,
-  "namedRangeCount": 218
+  "driveVersion": "88789",
+  "modifiedTime": "2026-12-09T10:24:12.522Z",
+  "sha256": "2cb193af91e76db87f02cebb04b9405adf92681e32e43c89725ed3e856ca1954",
+  "lambdaCount": 277,
+  "namedRangeCount": 64,
+  "namedRangeCoverage": {
+    "xlsx": 64,
+    "liveRecords": 72,
+    "live": 71,
+    "shared": 9,
+    "union": 126
+  },
+  "appliedVersion": "v5.13.02.04"
 }

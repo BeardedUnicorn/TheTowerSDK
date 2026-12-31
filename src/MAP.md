@@ -59,7 +59,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/mechanics/coin-bonus`](mechanics/coin-bonus/MAP.md) | 4 | The account-wide coin multiplier, row by row as the game lists it under Total Coin Bonus. |
 | [`src/mechanics/combat`](mechanics/combat/MAP.md) | 29 | What the tower does to enemies — damage, its multipliers, and every on-hit effect. |
 | [`src/mechanics/combat/weapon-hits`](mechanics/combat/weapon-hits/MAP.md) | 5 | What one hit of each weapon takes off an enemy, and how repeated hits on it grow. |
-| [`src/mechanics/effective-paths`](mechanics/effective-paths/MAP.md) | 51 | Effective Paths: the cheapest route to a damage, economy or survivability target. |
+| [`src/mechanics/effective-paths`](mechanics/effective-paths/MAP.md) | 60 | Effective Paths: the cheapest route to a damage, economy or survivability target. |
 | [`src/mechanics/effective-paths/common`](mechanics/effective-paths/common/MAP.md) | 2 | The shapes every path shares — a step, an exclusion, the lab and workshop discounts it prices with. |
 | [`src/mechanics/effective-paths/edamage`](mechanics/effective-paths/edamage/MAP.md) | 2 | The types the damage paths export, re-exported by the folder above. |
 | [`src/mechanics/effective-paths/eecon`](mechanics/effective-paths/eecon/MAP.md) | 2 | The types the economy paths export, re-exported by the folder above. |
@@ -91,7 +91,7 @@ The package itself — everything that ships, and nothing that does not.
 | [`src/save-decoder`](save-decoder/MAP.md) | 2 | The same save reader with no Node imports, for the browser. |
 | [`src/save/access`](save/access/MAP.md) | 4 | How you get at a save — typed reads and where the file lives. |
 | [`src/save/battle`](save/battle/MAP.md) | 8 | Battle reports and history as the save stores them. |
-| [`src/save/bots`](save/bots/MAP.md) | 3 | What a save says about bots. |
+| [`src/save/bots`](save/bots/MAP.md) | 4 | What a save says about bots. |
 | [`src/save/cards`](save/cards/MAP.md) | 4 | What a save says about cards. |
 | [`src/save/catalogs`](save/catalogs/MAP.md) | 11 | The index maps that turn a save’s numbers into named things. |
 | [`src/save/catalogs/vault`](save/catalogs/vault/MAP.md) | 4 | Which save slot each vault node reads, the corrections to that order, and how a mapping is chosen. |

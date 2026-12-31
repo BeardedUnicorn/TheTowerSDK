@@ -5,6 +5,7 @@ import { readExportInfoFromSaveRoot, NEWEST_CHECKED_EXPORT } from '../../src/sav
 import { readPerkChoicesFromSaveRoot, readPerkPresetsFromSaveRoot } from '../../src/save/perks/read'
 import { readGlobalPresetsFromSaveRoot } from '../../src/save/presets/read'
 import { buildUltimateWeaponSaveRows, readUltimateWeaponsFromSaveRoot } from '../../src/save/ultimate-weapons/read'
+import { buildBattleReportStatFields } from '../../src/save/battle/report-fields'
 import { listImportableBattleRuns } from '../../src/save/battle/history'
 
 /*
@@ -100,6 +101,24 @@ describe('a game v30 official export', () => {
     expect(rows.map(row => row.name)).toContain('The Dome')
   })
 
+  it('reads the nine slots of a save from before v30 without a warning', () => {
+    const older = {
+      ...root,
+      ...Object.fromEntries(
+        ['ultimateWeaponUnlocked', 'ultimateWeaponOn', 'ultimateWeaponPlusUnlocked', 'ultimateWeaponPlusOn', 'ultimateWeaponPlusLevel']
+          .map(key => [key, (root[key] as unknown[]).slice(0, 9)]),
+      ),
+      ultimateWeaponLevel: (root.ultimateWeaponLevel as unknown[]).slice(0, 27),
+    }
+    const weapons = readUltimateWeaponsFromSaveRoot(older)!
+    expect(weapons.warnings).toEqual([])
+    expect(weapons.slots).toHaveLength(9)
+    expect(weapons.slots[5].baseStatLevels).toEqual([10, 6, 3])
+    // Eight is neither game's count, so it still warns.
+    const short = { ...older, ultimateWeaponUnlocked: (root.ultimateWeaponUnlocked as unknown[]).slice(0, 8), ultimateWeaponOn: undefined, ultimateWeaponPlusUnlocked: undefined, ultimateWeaponPlusOn: undefined, ultimateWeaponPlusLevel: undefined }
+    expect(readUltimateWeaponsFromSaveRoot(short)!.warnings.join(' ')).toMatch(/save has 8/)
+  })
+
   it('reads the three first-perk slots and the ninth ban slot', () => {
     const choices = readPerkChoicesFromSaveRoot(root)!
     expect(choices.firstPerkIndex).toBe(10)
@@ -143,5 +162,7 @@ describe('a game v30 official export', () => {
       BattleHistory: [{ BattleDate: '2026-12-07T20:00:00.000Z', Tier: 7, Wave: 2230, CoinsEarned: 1e9, RealTime: 3600, SmiteDamage: 5e12, TheDomeBlocked: 7e9 }],
     })))!
     expect(listImportableBattleRuns(withHistory)[0]).toMatchObject({ smiteDamage: 5e12, theDomeBlocked: 7e9 })
+    expect(buildBattleReportStatFields(listImportableBattleRuns(withHistory)[0] as unknown as Record<string, unknown>))
+      .toMatchObject({ smiteDamage: '5T', theDomeBlocked: '7B' })
   })
 })

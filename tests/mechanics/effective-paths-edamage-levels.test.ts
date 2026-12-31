@@ -27,10 +27,10 @@ describe('the level shapes', () => {
     expect(counts.keys).toBe(EFFECTIVE_DAMAGE_CANDIDATES_BY_PATH.keys.length)
   })
 
-  it('starts every one of them at zero', () => {
+  it('starts at zero except for the explicitly locked Kill Wall rank', () => {
     for (const group of Object.values(ZERO_EFFECTIVE_DAMAGE_LEVELS)) {
       for (const [key, value] of Object.entries(group)) {
-        expect(value, key).toBe(0)
+        expect(value, key).toBe(key === 'deathWaveKillWall' ? -1 : 0)
       }
     }
   })

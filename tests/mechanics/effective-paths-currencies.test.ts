@@ -54,7 +54,7 @@ describe('the candidate counts match the ported lists', () => {
   it('matches eDamage on every path', () => {
     expect(countFor('edamage', 'research-time')).toBe(EFFECTIVE_DAMAGE_CANDIDATES_BY_PATH.lab.length)
     expect(EFFECTIVE_PATHS.filter(path => path.domain === 'edamage' && path.currency === 'coins'))
-      .toEqual([{ domain: 'edamage', tab: 'eDamage', currency: 'coins', candidates: 45 }])
+      .toEqual([{ domain: 'edamage', tab: 'eDamage', currency: 'coins', candidates: 46 }])
     expect(countFor('edamage', 'power-stones')).toBe(EFFECTIVE_DAMAGE_CANDIDATES_BY_PATH.stone.length)
     expect(countFor('edamage', 'keys')).toBe(EFFECTIVE_DAMAGE_CANDIDATES_BY_PATH.keys.length)
   })

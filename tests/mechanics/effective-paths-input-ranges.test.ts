@@ -96,7 +96,9 @@ describe('the not-a-lab exceptions', () => {
     const claimed = Object.keys(NOT_LABS).sort()
 
     const onPaths = new Set<string>()
-    for (const upgrade of EFFECTIVE_HEALTH_UPGRADES) onPaths.add(upgrade.sheetName)
+    for (const upgrade of EFFECTIVE_HEALTH_UPGRADES) {
+      if (upgrade.currency !== 'stone') onPaths.add(upgrade.sheetName)
+    }
     for (const upgrade of EFFECTIVE_DAMAGE_UPGRADES) {
       if (isDamageLabUpgrade(upgrade.id)) onPaths.add(upgrade.sheetName)
     }
@@ -144,6 +146,16 @@ describe('the per-entry domains', () => {
 
     expect(idsFor('guardian.')).toHaveLength(columns)
     expect(columns).toBeGreaterThan(9)
+  })
+
+  it('classifies all four Dome ranks as weapons with their released caps', () => {
+    const domeRanges = idsFor('uw.The Dome.').map(({ id, min, max }) => [id, min, max])
+    expect(domeRanges).toEqual([
+      ['uw.The Dome.Block %', 0, 35],
+      ['uw.The Dome.Amplification', 0, 19],
+      ['uw.The Dome.Cooldown', 0, 25],
+      ['uw.The Dome.Preservation', -1, 10],
+    ])
   })
 
   it('caps a bot stat by its own table, not the shared one', () => {

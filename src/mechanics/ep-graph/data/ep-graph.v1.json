@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 76,
+  "contentVersion": 80,
   "sheetVersion": "v5.09.03.07",
-  "updatedAt": "2026-11-05",
+  "updatedAt": "2026-12-07",
   "historicalAllowlist": [],
   "nodes": {
     "control.eEcon.showLabs": {
@@ -219,6 +219,11 @@
           "sheet": "eEcon Stones",
           "cell": "DW2",
           "kind": "hide"
+        },
+        {
+          "sheet": "eEcon Stones",
+          "cell": "EB2",
+          "kind": "hide"
         }
       ],
       "formula": "=OR(\n  NOT(AZ17),\n  CA5<110)",
@@ -273,6 +278,11 @@
         {
           "sheet": "eEcon Stones",
           "cell": "DW5",
+          "kind": "candidate"
+        },
+        {
+          "sheet": "eEcon Stones",
+          "cell": "EB5",
           "kind": "candidate"
         }
       ],
@@ -3922,6 +3932,11 @@
           "sheet": "eEcon Stones",
           "cell": "CA5",
           "kind": "formula"
+        },
+        {
+          "sheet": "eEcon Stones",
+          "cell": "CC5",
+          "kind": "formula"
         }
       ],
       "formula": "=LET(GTCD, IF($BK$15, 300-10*$BN$15, 0), BHCD, IF($BK$16, 200-10*$BN$16, 0), DWCD, IF($BK$17, 300-10*$BN$17, 0), MAX(GTCD, BHCD, DWCD))",
@@ -3944,6 +3959,11 @@
         {
           "sheet": "eEcon Stones",
           "cell": "DW5",
+          "kind": "formula"
+        },
+        {
+          "sheet": "eEcon Stones",
+          "cell": "EB5",
           "kind": "formula"
         }
       ],
@@ -4991,6 +5011,344 @@
       ],
       "formula": "=BA8",
       "formulaSource": "formulatext",
+      "traps": [],
+      "status": "verified",
+      "wikiTitles": []
+    },
+    "control.eDamage.targetModeCurrent": {
+      "id": "control.eDamage.targetModeCurrent",
+      "family": "eDamage",
+      "type": "control",
+      "label": "Current target mode",
+      "sourceCells": [
+        {
+          "sheet": "eDamage",
+          "cell": "AX46",
+          "kind": "control"
+        }
+      ],
+      "traps": [],
+      "status": "verified",
+      "wikiTitles": []
+    },
+    "control.eDamage.cashBonusLabHorizon": {
+      "id": "control.eDamage.cashBonusLabHorizon",
+      "family": "eDamage",
+      "type": "control",
+      "label": "Cash Bonus research horizon",
+      "sourceCells": [
+        {
+          "sheet": "eDamage",
+          "cell": "AX23",
+          "kind": "control"
+        }
+      ],
+      "formula": "=EPG_MODULE_LEVEL_LIMIT($AX$23)",
+      "formulaSource": "formulatext",
+      "traps": [],
+      "status": "verified",
+      "wikiTitles": []
+    },
+    "candidate.eDamage.cashBonusLab": {
+      "id": "candidate.eDamage.cashBonusLab",
+      "family": "eDamage",
+      "type": "candidate",
+      "label": "Cash Bonus research",
+      "sourceCells": [
+        {
+          "sheet": "eDamage",
+          "cell": "GZ5",
+          "kind": "candidate"
+        },
+        {
+          "sheet": "eDamage",
+          "cell": "BB5",
+          "kind": "ids"
+        },
+        {
+          "sheet": "eDamage",
+          "cell": "BC5",
+          "kind": "control"
+        },
+        {
+          "sheet": "eDamage",
+          "cell": "BD5",
+          "kind": "display"
+        },
+        {
+          "sheet": "eDamage",
+          "cell": "BX5",
+          "kind": "formula"
+        },
+        {
+          "sheet": "eDamage",
+          "cell": "DU5",
+          "kind": "formula"
+        }
+      ],
+      "traps": [
+        {
+          "kind": "other",
+          "note": "Independent research ratio feeds Project Funding. GY5 and BW5 are separate workshop enhancement cells."
+        }
+      ],
+      "status": "verified",
+      "wikiTitles": []
+    },
+    "gate.eDamage.spotlightCoverageCurrent": {
+      "id": "gate.eDamage.spotlightCoverageCurrent",
+      "family": "eDamage",
+      "type": "gate",
+      "label": "Current effective Spotlight coverage",
+      "sourceCells": [
+        {
+          "sheet": "eDamage",
+          "cell": "BG34",
+          "kind": "formula"
+        },
+        {
+          "sheet": "eDamage",
+          "cell": "EL5",
+          "kind": "formula"
+        }
+      ],
+      "formula": "=AND(IDS_UW_OWN(\"Spotlight\"), AW19<>\"UW Disso\")",
+      "formulaSource": "formulatext",
+      "traps": [
+        {
+          "kind": "other",
+          "note": "Super Tower main formula reads this ownership and run-type gate."
+        }
+      ],
+      "status": "verified",
+      "wikiTitles": []
+    },
+    "candidate.eDamage.deathWaveKillWall": {
+      "id": "candidate.eDamage.deathWaveKillWall",
+      "family": "eDamage",
+      "type": "candidate",
+      "label": "Death Wave Kill Wall",
+      "sourceCells": [
+        {
+          "sheet": "eDamage Stone",
+          "cell": "GK5",
+          "kind": "candidate"
+        },
+        {
+          "sheet": "eDamage Stone",
+          "cell": "BR5",
+          "kind": "ids"
+        },
+        {
+          "sheet": "eDamage",
+          "cell": "ES5",
+          "kind": "formula"
+        },
+        {
+          "sheet": "eDamage",
+          "cell": "AX37",
+          "kind": "control"
+        }
+      ],
+      "traps": [
+        {
+          "kind": "other",
+          "note": "Death Wave Stone evaluates the locked unlock across the lookahead and buys only the next rank. The main eDamage calculation treats a Locked Kill Wall factor as neutral."
+        }
+      ],
+      "status": "verified",
+      "wikiTitles": []
+    },
+    "stat.eDamage.currentBulletRates": {
+      "id": "stat.eDamage.currentBulletRates",
+      "family": "eDamage",
+      "type": "stat",
+      "label": "Current workbook firing rates",
+      "sourceCells": [
+        {
+          "sheet": "eDamage",
+          "cell": "EH5",
+          "kind": "formula"
+        },
+        {
+          "sheet": "eDamage",
+          "cell": "EG5",
+          "kind": "formula"
+        }
+      ],
+      "traps": [
+        {
+          "kind": "other",
+          "note": "BULLET_PER_SECOND is the current interpolated planner calculation. BULLET_PER_SECOND_ORIGINAL is the separate stepped curve."
+        }
+      ],
+      "status": "verified",
+      "wikiTitles": []
+    },
+    "stat.eDamage.currentInnerLandMineRate": {
+      "id": "stat.eDamage.currentInnerLandMineRate",
+      "family": "eDamage",
+      "type": "stat",
+      "label": "Current Inner Land Mines rate",
+      "sourceCells": [
+        {
+          "sheet": "eDamage",
+          "cell": "FC5",
+          "kind": "formula"
+        },
+        {
+          "sheet": "eDamage",
+          "cell": "DL77",
+          "kind": "display"
+        },
+        {
+          "sheet": "eDamage",
+          "cell": "DL81",
+          "kind": "formula"
+        },
+        {
+          "sheet": "eDamage Stone",
+          "cell": "EP5",
+          "kind": "formula"
+        }
+      ],
+      "traps": [
+        {
+          "kind": "other",
+          "note": "Clamp raw cooldown plus substats to 37 seconds, then add the independent Space Displacer spawn term."
+        }
+      ],
+      "status": "verified",
+      "wikiTitles": []
+    },
+    "stat.eDamage.currentBulletDamageMultiplier": {
+      "id": "stat.eDamage.currentBulletDamageMultiplier",
+      "family": "eDamage",
+      "type": "stat",
+      "label": "Current bullet damage multiplier",
+      "sourceCells": [
+        {
+          "sheet": "eDamage",
+          "cell": "EO5",
+          "kind": "formula"
+        }
+      ],
+      "traps": [],
+      "status": "verified",
+      "wikiTitles": []
+    },
+    "stat.eDamage.currentUltimateWeaponDamage": {
+      "id": "stat.eDamage.currentUltimateWeaponDamage",
+      "family": "eDamage",
+      "type": "stat",
+      "label": "Current ultimate weapon damage",
+      "sourceCells": [
+        {
+          "sheet": "eDamage",
+          "cell": "FF5",
+          "kind": "formula"
+        }
+      ],
+      "traps": [],
+      "status": "verified",
+      "wikiTitles": []
+    },
+    "stat.eDamage.currentEffectiveDamage": {
+      "id": "stat.eDamage.currentEffectiveDamage",
+      "family": "eDamage",
+      "type": "stat",
+      "label": "Current effective damage",
+      "sourceCells": [
+        {
+          "sheet": "eDamage",
+          "cell": "FJ5",
+          "kind": "formula"
+        }
+      ],
+      "traps": [],
+      "status": "verified",
+      "wikiTitles": []
+    },
+    "path.eDamage.currentStoneRoi": {
+      "id": "path.eDamage.currentStoneRoi",
+      "family": "eDamage",
+      "type": "path",
+      "label": "Current Stone path ROI",
+      "sourceCells": [
+        {
+          "sheet": "eDamage Stone",
+          "cell": "F6",
+          "kind": "formula"
+        }
+      ],
+      "traps": [],
+      "status": "verified",
+      "wikiTitles": []
+    },
+    "stat.eDamage.currentAreaTargetCounts": {
+      "id": "stat.eDamage.currentAreaTargetCounts",
+      "family": "eDamage",
+      "type": "stat",
+      "label": "Current area target counts",
+      "sourceCells": [
+        {
+          "sheet": "eDamage",
+          "cell": "DL79",
+          "kind": "formula"
+        },
+        {
+          "sheet": "eDamage",
+          "cell": "DL80",
+          "kind": "formula"
+        },
+        {
+          "sheet": "eDamage",
+          "cell": "DL81",
+          "kind": "formula"
+        }
+      ],
+      "traps": [],
+      "status": "verified",
+      "wikiTitles": []
+    },
+    "stat.eEcon.currentTotal": {
+      "id": "stat.eEcon.currentTotal",
+      "family": "eEcon",
+      "type": "stat",
+      "label": "Effective Economy revision 88427",
+      "sourceCells": [
+        {
+          "sheet": "eEcon",
+          "cell": "DV5",
+          "kind": "formula"
+        },
+        {
+          "sheet": "eEcon Stones",
+          "cell": "DO5",
+          "kind": "formula"
+        }
+      ],
+      "traps": [],
+      "status": "verified",
+      "wikiTitles": []
+    },
+    "display.eEcon.currentTotals": {
+      "id": "display.eEcon.currentTotals",
+      "family": "eEcon",
+      "type": "display",
+      "label": "Current economy output display",
+      "sourceCells": [
+        {
+          "sheet": "eEcon",
+          "cell": "R6",
+          "kind": "display"
+        },
+        {
+          "sheet": "eEcon",
+          "cell": "AA6",
+          "kind": "display"
+        }
+      ],
       "traps": [],
       "status": "verified",
       "wikiTitles": []
@@ -10593,6 +10951,243 @@
           }
         ],
         "formulaExcerpt": "=IF(BN$5+EPG_MODULE_LEVEL_LIMIT($AW$29)<=BN5, ,\nIFS(\n  OR($FG5, GL$2), ,\n  EPG_LEVEL_CHECK(BN5+1, BB$8, BC$8), ,\n  TRUE, LET(\n    Now, 1+(2%*BN5),\n    Next, 1+(2%*(BN5+1)),\n    Factor, Next/Now-1,\n    Cost, LET(\n    Dur, LABDURATION_SINGLE_ADJUSTED($GL$4, BN5+1)/$D$5,\n    CostD, IFERROR(LABCOST_SINGLE_ADJUSTED($GL$4, BN5)/(UNFORMAT_NUMBER(IDS_PS_PLAYERDATA(\"Coin / Hour\"))*23), 0),\n\n    IF(CostD<=0, Dur, SWITCH(UPPER($P$3),\n      \"FTO\", CostD,\n      \"DO\", Dur,\n      \"MAX(D,FT)\", MAX(Dur, CostD),\n      Dur+CostD))),\n  Factor/Cost)\n))"
+      }
+    },
+    {
+      "id": "e.feeds.control.eDamage.cashBonusLabHorizon.candidate.eDamage.cashBonusLab",
+      "from": "control.eDamage.cashBonusLabHorizon",
+      "to": "candidate.eDamage.cashBonusLab",
+      "kind": "feeds",
+      "evidence": {
+        "sourceCells": [
+          {
+            "sheet": "eDamage",
+            "cell": "DL67",
+            "kind": "formula"
+          },
+          {
+            "sheet": "eDamage",
+            "cell": "GZ5",
+            "kind": "candidate"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e.feeds.control.eDamage.targetModeCurrent.stat.eDamage.currentInnerLandMineRate",
+      "from": "control.eDamage.targetModeCurrent",
+      "to": "stat.eDamage.currentInnerLandMineRate",
+      "kind": "feeds",
+      "evidence": {
+        "sourceCells": [
+          {
+            "sheet": "eDamage",
+            "cell": "DL81",
+            "kind": "formula"
+          },
+          {
+            "sheet": "eDamage",
+            "cell": "FC5",
+            "kind": "formula"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e.affectsPath.control.eDamage.targetModeCurrent.path.eDamage.itemName",
+      "from": "control.eDamage.targetModeCurrent",
+      "to": "path.eDamage.itemName",
+      "kind": "affectsPath",
+      "evidence": {
+        "sourceCells": [
+          {
+            "sheet": "eDamage",
+            "cell": "AX46",
+            "kind": "control"
+          },
+          {
+            "sheet": "eDamage",
+            "cell": "DL81",
+            "kind": "formula"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e.feeds.stat.eDamage.currentBulletRates.stat.eDamage.currentBulletDamageMultiplier",
+      "from": "stat.eDamage.currentBulletRates",
+      "to": "stat.eDamage.currentBulletDamageMultiplier",
+      "kind": "feeds",
+      "evidence": {
+        "sourceCells": [
+          {
+            "sheet": "eDamage",
+            "cell": "EO5",
+            "kind": "formula"
+          }
+        ],
+        "formulaExcerpt": "ASPD, $EH5, RF, EG5,"
+      }
+    },
+    {
+      "id": "e.feeds.gate.eDamage.spotlightCoverageCurrent.stat.eDamage.currentBulletDamageMultiplier",
+      "from": "gate.eDamage.spotlightCoverageCurrent",
+      "to": "stat.eDamage.currentBulletDamageMultiplier",
+      "kind": "feeds",
+      "evidence": {
+        "sourceCells": [
+          {
+            "sheet": "eDamage",
+            "cell": "EL5",
+            "kind": "formula"
+          },
+          {
+            "sheet": "eDamage",
+            "cell": "EO5",
+            "kind": "formula"
+          }
+        ],
+        "formulaExcerpt": "CardST, $EL5,"
+      }
+    },
+    {
+      "id": "e.feeds.stat.eDamage.currentInnerLandMineRate.stat.eDamage.currentUltimateWeaponDamage",
+      "from": "stat.eDamage.currentInnerLandMineRate",
+      "to": "stat.eDamage.currentUltimateWeaponDamage",
+      "kind": "feeds",
+      "evidence": {
+        "sourceCells": [
+          {
+            "sheet": "eDamage",
+            "cell": "FF5",
+            "kind": "formula"
+          }
+        ],
+        "formulaExcerpt": "ILM, FC5,"
+      }
+    },
+    {
+      "id": "e.feeds.stat.eDamage.currentBulletDamageMultiplier.stat.eDamage.currentEffectiveDamage",
+      "from": "stat.eDamage.currentBulletDamageMultiplier",
+      "to": "stat.eDamage.currentEffectiveDamage",
+      "kind": "feeds",
+      "evidence": {
+        "sourceCells": [
+          {
+            "sheet": "eDamage",
+            "cell": "FJ5",
+            "kind": "formula"
+          }
+        ],
+        "formulaExcerpt": "=DW5*(EB5*EO5*$ER5+FF5*EC5)*FI$5"
+      }
+    },
+    {
+      "id": "e.feeds.stat.eDamage.currentUltimateWeaponDamage.stat.eDamage.currentEffectiveDamage",
+      "from": "stat.eDamage.currentUltimateWeaponDamage",
+      "to": "stat.eDamage.currentEffectiveDamage",
+      "kind": "feeds",
+      "evidence": {
+        "sourceCells": [
+          {
+            "sheet": "eDamage",
+            "cell": "FJ5",
+            "kind": "formula"
+          }
+        ],
+        "formulaExcerpt": "=DW5*(EB5*EO5*$ER5+FF5*EC5)*FI$5"
+      }
+    },
+    {
+      "id": "e.feeds.candidate.eDamage.deathWaveKillWall.path.eDamage.currentStoneRoi",
+      "from": "candidate.eDamage.deathWaveKillWall",
+      "to": "path.eDamage.currentStoneRoi",
+      "kind": "feeds",
+      "evidence": {
+        "sourceCells": [
+          {
+            "sheet": "eDamage Stone",
+            "cell": "F6",
+            "kind": "formula"
+          }
+        ],
+        "formulaExcerpt": "EPP_ITEM_ROI(IC4:JV149, GH4:IA149, AG21, 1)"
+      }
+    },
+    {
+      "id": "e.affectsPath.control.eDamage.cashBonusLabHorizon.path.eDamage.itemName",
+      "from": "control.eDamage.cashBonusLabHorizon",
+      "to": "path.eDamage.itemName",
+      "kind": "affectsPath",
+      "evidence": {
+        "sourceCells": [
+          {
+            "sheet": "eDamage",
+            "cell": "AX23",
+            "kind": "control"
+          },
+          {
+            "sheet": "eDamage",
+            "cell": "GZ5",
+            "kind": "candidate"
+          }
+        ]
+      },
+      "pathVariants": [
+        "lab-time",
+        "lab-coins",
+        "farm-time"
+      ]
+    },
+    {
+      "id": "e.feeds.control.eDamage.targetModeCurrent.stat.eDamage.currentAreaTargetCounts",
+      "from": "control.eDamage.targetModeCurrent",
+      "to": "stat.eDamage.currentAreaTargetCounts",
+      "kind": "feeds",
+      "evidence": {
+        "sourceCells": [
+          {
+            "sheet": "eDamage",
+            "cell": "AX46",
+            "kind": "control"
+          },
+          {
+            "sheet": "eDamage",
+            "cell": "DL79",
+            "kind": "formula"
+          },
+          {
+            "sheet": "eDamage",
+            "cell": "DL80",
+            "kind": "formula"
+          },
+          {
+            "sheet": "eDamage",
+            "cell": "DL81",
+            "kind": "formula"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e.eEcon.currentTotals.reads.currentTotal",
+      "from": "display.eEcon.currentTotals",
+      "to": "stat.eEcon.currentTotal",
+      "kind": "reads",
+      "evidence": {
+        "sourceCells": [
+          {
+            "sheet": "eEcon",
+            "cell": "R6",
+            "kind": "display"
+          },
+          {
+            "sheet": "eEcon",
+            "cell": "AA6",
+            "kind": "display"
+          }
+        ],
+        "formulaExcerpt": "R6: =FORMAT_NUMBER(DV5); AA6: =FORMAT_NUMBER(IF(Y3=\"Stones\", 'eEcon Stones'!DO5, 'eEcon Keys'!DA5))"
       }
     }
   ]

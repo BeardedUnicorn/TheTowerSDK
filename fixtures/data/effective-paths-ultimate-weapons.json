@@ -1,14 +1,45 @@
 {
  "source": "Effective Paths spreadsheet, DVT_UWs tab",
  "url": "https://docs.google.com/spreadsheets/d/1YwZtKP6B4WYhRba5T6APJ1YxKNdfnIGQnprgnxmO7zc/edit?gid=1162053972",
- "note": "The tab misspells Chain Lightning as \"Chain Ligtning\".",
- "weaponCount": 9,
+ "capture": {
+  "version": "v5.13.02.04",
+  "driveVersion": "88789",
+  "sha256": "2cb193af91e76db87f02cebb04b9405adf92681e32e43c89725ed3e856ca1954"
+ },
+ "note": "Costs are purchases into the displayed level. The separate Locked row has zero stat cost and does not represent the profile-dependent UW+ unlock price.",
+ "unlockCosts": {
+  "ultimateWeapon": [
+   5,
+   50,
+   150,
+   300,
+   800,
+   1250,
+   1750,
+   2400,
+   3000,
+   3650
+  ],
+  "ultimateWeaponPlus": [
+   500,
+   625,
+   750,
+   975,
+   1250,
+   1650,
+   2200,
+   2900,
+   3800,
+   4800
+  ]
+ },
+ "weaponCount": 10,
  "weapons": [
   {
-   "name": "Chain Ligtning",
+   "name": "Chain Lightning",
    "stats": [
     {
-     "stat": "Chain Lightning Damage",
+     "stat": "Damage",
      "levels": [
       {
        "level": 0,
@@ -288,7 +319,7 @@
      ]
     },
     {
-     "stat": "Chain Lightning + Smite",
+     "stat": "Smite",
      "levels": [
       {
        "level": 0,
@@ -358,7 +389,7 @@
    "name": "Smart Missiles",
    "stats": [
     {
-     "stat": "Smart Missiles Damage",
+     "stat": "Damage",
      "levels": [
       {
        "level": 0,
@@ -718,7 +749,7 @@
      ]
     },
     {
-     "stat": "Smart Missiles + Cover Fire",
+     "stat": "Cover Fire",
      "levels": [
       {
        "level": 0,
@@ -785,10 +816,10 @@
    ]
   },
   {
-   "name": "DEATH WAVE",
+   "name": "Death Wave",
    "stats": [
     {
-     "stat": "Death Wave Damage",
+     "stat": "Damage",
      "levels": [
       {
        "level": 0,
@@ -1113,7 +1144,7 @@
      ]
     },
     {
-     "stat": "Death Wave + Kill Wall",
+     "stat": "Kill Wall",
      "levels": [
       {
        "level": 0,
@@ -1198,7 +1229,7 @@
    "name": "Chrono Field",
    "stats": [
     {
-     "stat": "Chrono Field Duration",
+     "stat": "Duration",
      "levels": [
       {
        "level": 0,
@@ -1518,7 +1549,7 @@
      ]
     },
     {
-     "stat": "Chrono Field + Chrono Loop",
+     "stat": "Chrono Loop",
      "levels": [
       {
        "level": 0,
@@ -1595,10 +1626,10 @@
    ]
   },
   {
-   "name": "INNER LAND MINES",
+   "name": "Inner Land Mines",
    "stats": [
     {
-     "stat": "Inner Land Mines Damage",
+     "stat": "Damage",
      "levels": [
       {
        "level": 0,
@@ -1893,7 +1924,7 @@
      ]
     },
     {
-     "stat": "Inner Land Mines + Charged Mines",
+     "stat": "Charged Mines",
      "levels": [
       {
        "level": 0,
@@ -1975,10 +2006,10 @@
    ]
   },
   {
-   "name": "GOLDEN TOWER",
+   "name": "Golden Tower",
    "stats": [
     {
-     "stat": "Golden Tower Multiplier",
+     "stat": "Multiplier",
      "levels": [
       {
        "level": 0,
@@ -2398,7 +2429,7 @@
      ]
     },
     {
-     "stat": "Golden Tower + Golden Combo",
+     "stat": "Golden Combo",
      "levels": [
       {
        "level": 0,
@@ -2480,10 +2511,10 @@
    ]
   },
   {
-   "name": "POISON SWAMP",
+   "name": "Poison Swamp",
    "stats": [
     {
-     "stat": "Poison Swamp Damage",
+     "stat": "Damage",
      "levels": [
       {
        "level": 0,
@@ -2833,7 +2864,7 @@
      ]
     },
     {
-     "stat": "Poison Swamp + Death Creep",
+     "stat": "Death Creep",
      "levels": [
       {
        "level": 0,
@@ -2915,10 +2946,10 @@
    ]
   },
   {
-   "name": "BLACK HOLE",
+   "name": "Black Hole",
    "stats": [
     {
-     "stat": "Black Hole Size",
+     "stat": "Size",
      "levels": [
       {
        "level": 0,
@@ -3238,7 +3269,7 @@
      ]
     },
     {
-     "stat": "Black Hole + Consume",
+     "stat": "Consume",
      "levels": [
       {
        "level": 0,
@@ -3323,7 +3354,7 @@
    "name": "Spotlight",
    "stats": [
     {
-     "stat": "Spotlight Multiplier",
+     "stat": "Multiplier",
      "levels": [
       {
        "level": 0,
@@ -3487,307 +3518,307 @@
      "levels": [
       {
        "level": 0,
-       "display": "30°",
+       "display": "30",
        "cost": 0
       },
       {
        "level": 1,
-       "display": "31°",
+       "display": "31",
        "cost": 5
       },
       {
        "level": 2,
-       "display": "32°",
+       "display": "32",
        "cost": 16
       },
       {
        "level": 3,
-       "display": "33°",
+       "display": "33",
        "cost": 27
       },
       {
        "level": 4,
-       "display": "34°",
+       "display": "34",
        "cost": 38
       },
       {
        "level": 5,
-       "display": "35°",
+       "display": "35",
        "cost": 49
       },
       {
        "level": 6,
-       "display": "36°",
+       "display": "36",
        "cost": 60
       },
       {
        "level": 7,
-       "display": "37°",
+       "display": "37",
        "cost": 71
       },
       {
        "level": 8,
-       "display": "38°",
+       "display": "38",
        "cost": 82
       },
       {
        "level": 9,
-       "display": "39°",
+       "display": "39",
        "cost": 93
       },
       {
        "level": 10,
-       "display": "40°",
+       "display": "40",
        "cost": 104
       },
       {
        "level": 11,
-       "display": "41°",
+       "display": "41",
        "cost": 115
       },
       {
        "level": 12,
-       "display": "42°",
+       "display": "42",
        "cost": 126
       },
       {
        "level": 13,
-       "display": "43°",
+       "display": "43",
        "cost": 137
       },
       {
        "level": 14,
-       "display": "44°",
+       "display": "44",
        "cost": 148
       },
       {
        "level": 15,
-       "display": "45°",
+       "display": "45",
        "cost": 159
       },
       {
        "level": 16,
-       "display": "46°",
+       "display": "46",
        "cost": 170
       },
       {
        "level": 17,
-       "display": "47°",
+       "display": "47",
        "cost": 181
       },
       {
        "level": 18,
-       "display": "48°",
+       "display": "48",
        "cost": 192
       },
       {
        "level": 19,
-       "display": "49°",
+       "display": "49",
        "cost": 203
       },
       {
        "level": 20,
-       "display": "50°",
+       "display": "50",
        "cost": 214
       },
       {
        "level": 21,
-       "display": "51°",
+       "display": "51",
        "cost": 225
       },
       {
        "level": 22,
-       "display": "52°",
+       "display": "52",
        "cost": 236
       },
       {
        "level": 23,
-       "display": "53°",
+       "display": "53",
        "cost": 247
       },
       {
        "level": 24,
-       "display": "54°",
+       "display": "54",
        "cost": 258
       },
       {
        "level": 25,
-       "display": "55°",
+       "display": "55",
        "cost": 269
       },
       {
        "level": 26,
-       "display": "56°",
+       "display": "56",
        "cost": 280
       },
       {
        "level": 27,
-       "display": "57°",
+       "display": "57",
        "cost": 291
       },
       {
        "level": 28,
-       "display": "58°",
+       "display": "58",
        "cost": 302
       },
       {
        "level": 29,
-       "display": "59°",
+       "display": "59",
        "cost": 313
       },
       {
        "level": 30,
-       "display": "60°",
+       "display": "60",
        "cost": 324
       },
       {
        "level": 31,
-       "display": "61°",
+       "display": "61",
        "cost": 337
       },
       {
        "level": 32,
-       "display": "62°",
+       "display": "62",
        "cost": 352
       },
       {
        "level": 33,
-       "display": "63°",
+       "display": "63",
        "cost": 369
       },
       {
        "level": 34,
-       "display": "64°",
+       "display": "64",
        "cost": 388
       },
       {
        "level": 35,
-       "display": "65°",
+       "display": "65",
        "cost": 409
       },
       {
        "level": 36,
-       "display": "66°",
+       "display": "66",
        "cost": 432
       },
       {
        "level": 37,
-       "display": "67°",
+       "display": "67",
        "cost": 457
       },
       {
        "level": 38,
-       "display": "68°",
+       "display": "68",
        "cost": 484
       },
       {
        "level": 39,
-       "display": "69°",
+       "display": "69",
        "cost": 513
       },
       {
        "level": 40,
-       "display": "70°",
+       "display": "70",
        "cost": 544
       },
       {
        "level": 41,
-       "display": "71°",
+       "display": "71",
        "cost": 577
       },
       {
        "level": 42,
-       "display": "72°",
+       "display": "72",
        "cost": 612
       },
       {
        "level": 43,
-       "display": "73°",
+       "display": "73",
        "cost": 649
       },
       {
        "level": 44,
-       "display": "74°",
+       "display": "74",
        "cost": 688
       },
       {
        "level": 45,
-       "display": "75°",
+       "display": "75",
        "cost": 729
       },
       {
        "level": 46,
-       "display": "76°",
+       "display": "76",
        "cost": 772
       },
       {
        "level": 47,
-       "display": "77°",
+       "display": "77",
        "cost": 817
       },
       {
        "level": 48,
-       "display": "78°",
+       "display": "78",
        "cost": 864
       },
       {
        "level": 49,
-       "display": "79°",
+       "display": "79",
        "cost": 913
       },
       {
        "level": 50,
-       "display": "80°",
+       "display": "80",
        "cost": 964
       },
       {
        "level": 51,
-       "display": "81°",
+       "display": "81",
        "cost": 1017
       },
       {
        "level": 52,
-       "display": "82°",
+       "display": "82",
        "cost": 1072
       },
       {
        "level": 53,
-       "display": "83°",
+       "display": "83",
        "cost": 1129
       },
       {
        "level": 54,
-       "display": "84°",
+       "display": "84",
        "cost": 1188
       },
       {
        "level": 55,
-       "display": "85°",
+       "display": "85",
        "cost": 1249
       },
       {
        "level": 56,
-       "display": "86°",
+       "display": "86",
        "cost": 1312
       },
       {
        "level": 57,
-       "display": "87°",
+       "display": "87",
        "cost": 1377
       },
       {
        "level": 58,
-       "display": "88°",
+       "display": "88",
        "cost": 1444
       },
       {
        "level": 59,
-       "display": "89°",
+       "display": "89",
        "cost": 1513
       },
       {
        "level": 60,
-       "display": "90°",
+       "display": "90",
        "cost": 1584
       }
      ]
@@ -3818,7 +3849,7 @@
      ]
     },
     {
-     "stat": "Spotlight + Light Range",
+     "stat": "Light Range",
      "levels": [
       {
        "level": 0,
@@ -3919,6 +3950,589 @@
        "level": 19,
        "display": "x0.20",
        "cost": 4200
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "The Dome",
+   "stats": [
+    {
+     "stat": "Block",
+     "levels": [
+      {
+       "level": 0,
+       "value": 0.25,
+       "display": "25%",
+       "cost": 0
+      },
+      {
+       "level": 1,
+       "value": 0.28,
+       "display": "28%",
+       "cost": 10
+      },
+      {
+       "level": 2,
+       "value": 0.31,
+       "display": "31%",
+       "cost": 20
+      },
+      {
+       "level": 3,
+       "value": 0.34,
+       "display": "34%",
+       "cost": 30
+      },
+      {
+       "level": 4,
+       "value": 0.37,
+       "display": "37%",
+       "cost": 40
+      },
+      {
+       "level": 5,
+       "value": 0.4,
+       "display": "40%",
+       "cost": 50
+      },
+      {
+       "level": 6,
+       "value": 0.42,
+       "display": "42%",
+       "cost": 60
+      },
+      {
+       "level": 7,
+       "value": 0.44,
+       "display": "44%",
+       "cost": 70
+      },
+      {
+       "level": 8,
+       "value": 0.46,
+       "display": "46%",
+       "cost": 80
+      },
+      {
+       "level": 9,
+       "value": 0.48,
+       "display": "48%",
+       "cost": 90
+      },
+      {
+       "level": 10,
+       "value": 0.5,
+       "display": "50%",
+       "cost": 100
+      },
+      {
+       "level": 11,
+       "value": 0.52,
+       "display": "52%",
+       "cost": 110
+      },
+      {
+       "level": 12,
+       "value": 0.54,
+       "display": "54%",
+       "cost": 120
+      },
+      {
+       "level": 13,
+       "value": 0.56,
+       "display": "56%",
+       "cost": 130
+      },
+      {
+       "level": 14,
+       "value": 0.58,
+       "display": "58%",
+       "cost": 140
+      },
+      {
+       "level": 15,
+       "value": 0.6,
+       "display": "60%",
+       "cost": 150
+      },
+      {
+       "level": 16,
+       "value": 0.61,
+       "display": "61%",
+       "cost": 160
+      },
+      {
+       "level": 17,
+       "value": 0.62,
+       "display": "62%",
+       "cost": 170
+      },
+      {
+       "level": 18,
+       "value": 0.63,
+       "display": "63%",
+       "cost": 180
+      },
+      {
+       "level": 19,
+       "value": 0.64,
+       "display": "64%",
+       "cost": 190
+      },
+      {
+       "level": 20,
+       "value": 0.65,
+       "display": "65%",
+       "cost": 200
+      },
+      {
+       "level": 21,
+       "value": 0.66,
+       "display": "66%",
+       "cost": 210
+      },
+      {
+       "level": 22,
+       "value": 0.67,
+       "display": "67%",
+       "cost": 220
+      },
+      {
+       "level": 23,
+       "value": 0.68,
+       "display": "68%",
+       "cost": 230
+      },
+      {
+       "level": 24,
+       "value": 0.69,
+       "display": "69%",
+       "cost": 240
+      },
+      {
+       "level": 25,
+       "value": 0.7,
+       "display": "70%",
+       "cost": 250
+      },
+      {
+       "level": 26,
+       "value": 0.71,
+       "display": "71%",
+       "cost": 260
+      },
+      {
+       "level": 27,
+       "value": 0.72,
+       "display": "72%",
+       "cost": 270
+      },
+      {
+       "level": 28,
+       "value": 0.73,
+       "display": "73%",
+       "cost": 280
+      },
+      {
+       "level": 29,
+       "value": 0.74,
+       "display": "74%",
+       "cost": 290
+      },
+      {
+       "level": 30,
+       "value": 0.75,
+       "display": "75%",
+       "cost": 300
+      },
+      {
+       "level": 31,
+       "value": 0.76,
+       "display": "76%",
+       "cost": 310
+      },
+      {
+       "level": 32,
+       "value": 0.77,
+       "display": "77%",
+       "cost": 320
+      },
+      {
+       "level": 33,
+       "value": 0.78,
+       "display": "78%",
+       "cost": 330
+      },
+      {
+       "level": 34,
+       "value": 0.79,
+       "display": "79%",
+       "cost": 340
+      },
+      {
+       "level": 35,
+       "value": 0.8,
+       "display": "80%",
+       "cost": 350
+      }
+     ]
+    },
+    {
+     "stat": "Amplification",
+     "levels": [
+      {
+       "level": 0,
+       "value": 0.01,
+       "display": "1%",
+       "cost": 0
+      },
+      {
+       "level": 1,
+       "value": 0.02,
+       "display": "2%",
+       "cost": 30
+      },
+      {
+       "level": 2,
+       "value": 0.03,
+       "display": "3%",
+       "cost": 60
+      },
+      {
+       "level": 3,
+       "value": 0.04,
+       "display": "4%",
+       "cost": 90
+      },
+      {
+       "level": 4,
+       "value": 0.05,
+       "display": "5%",
+       "cost": 120
+      },
+      {
+       "level": 5,
+       "value": 0.06,
+       "display": "6%",
+       "cost": 150
+      },
+      {
+       "level": 6,
+       "value": 0.07,
+       "display": "7%",
+       "cost": 180
+      },
+      {
+       "level": 7,
+       "value": 0.08,
+       "display": "8%",
+       "cost": 210
+      },
+      {
+       "level": 8,
+       "value": 0.09,
+       "display": "9%",
+       "cost": 240
+      },
+      {
+       "level": 9,
+       "value": 0.1,
+       "display": "10%",
+       "cost": 270
+      },
+      {
+       "level": 10,
+       "value": 0.11,
+       "display": "11%",
+       "cost": 300
+      },
+      {
+       "level": 11,
+       "value": 0.12,
+       "display": "12%",
+       "cost": 330
+      },
+      {
+       "level": 12,
+       "value": 0.13,
+       "display": "13%",
+       "cost": 360
+      },
+      {
+       "level": 13,
+       "value": 0.14,
+       "display": "14%",
+       "cost": 390
+      },
+      {
+       "level": 14,
+       "value": 0.15,
+       "display": "15%",
+       "cost": 420
+      },
+      {
+       "level": 15,
+       "value": 0.16,
+       "display": "16%",
+       "cost": 450
+      },
+      {
+       "level": 16,
+       "value": 0.17,
+       "display": "17%",
+       "cost": 480
+      },
+      {
+       "level": 17,
+       "value": 0.18,
+       "display": "18%",
+       "cost": 510
+      },
+      {
+       "level": 18,
+       "value": 0.19,
+       "display": "19%",
+       "cost": 540
+      },
+      {
+       "level": 19,
+       "value": 0.2,
+       "display": "20%",
+       "cost": 570
+      }
+     ]
+    },
+    {
+     "stat": "Cooldown",
+     "levels": [
+      {
+       "level": 0,
+       "value": 300,
+       "display": "300",
+       "cost": 0
+      },
+      {
+       "level": 1,
+       "value": 290,
+       "display": "290",
+       "cost": 20
+      },
+      {
+       "level": 2,
+       "value": 280,
+       "display": "280",
+       "cost": 40
+      },
+      {
+       "level": 3,
+       "value": 270,
+       "display": "270",
+       "cost": 60
+      },
+      {
+       "level": 4,
+       "value": 260,
+       "display": "260",
+       "cost": 80
+      },
+      {
+       "level": 5,
+       "value": 250,
+       "display": "250",
+       "cost": 100
+      },
+      {
+       "level": 6,
+       "value": 240,
+       "display": "240",
+       "cost": 120
+      },
+      {
+       "level": 7,
+       "value": 230,
+       "display": "230",
+       "cost": 140
+      },
+      {
+       "level": 8,
+       "value": 220,
+       "display": "220",
+       "cost": 160
+      },
+      {
+       "level": 9,
+       "value": 210,
+       "display": "210",
+       "cost": 180
+      },
+      {
+       "level": 10,
+       "value": 200,
+       "display": "200",
+       "cost": 200
+      },
+      {
+       "level": 11,
+       "value": 190,
+       "display": "190",
+       "cost": 220
+      },
+      {
+       "level": 12,
+       "value": 180,
+       "display": "180",
+       "cost": 240
+      },
+      {
+       "level": 13,
+       "value": 170,
+       "display": "170",
+       "cost": 260
+      },
+      {
+       "level": 14,
+       "value": 160,
+       "display": "160",
+       "cost": 280
+      },
+      {
+       "level": 15,
+       "value": 150,
+       "display": "150",
+       "cost": 300
+      },
+      {
+       "level": 16,
+       "value": 140,
+       "display": "140",
+       "cost": 320
+      },
+      {
+       "level": 17,
+       "value": 130,
+       "display": "130",
+       "cost": 340
+      },
+      {
+       "level": 18,
+       "value": 120,
+       "display": "120",
+       "cost": 360
+      },
+      {
+       "level": 19,
+       "value": 110,
+       "display": "110",
+       "cost": 380
+      },
+      {
+       "level": 20,
+       "value": 100,
+       "display": "100",
+       "cost": 400
+      },
+      {
+       "level": 21,
+       "value": 90,
+       "display": "90",
+       "cost": 450
+      },
+      {
+       "level": 22,
+       "value": 80,
+       "display": "80",
+       "cost": 500
+      },
+      {
+       "level": 23,
+       "value": 70,
+       "display": "70",
+       "cost": 550
+      },
+      {
+       "level": 24,
+       "value": 60,
+       "display": "60",
+       "cost": 600
+      },
+      {
+       "level": 25,
+       "value": 50,
+       "display": "50",
+       "cost": 650
+      }
+     ]
+    },
+    {
+     "stat": "Preservation",
+     "levels": [
+      {
+       "level": 0,
+       "value": 1,
+       "display": "1",
+       "cost": 0
+      },
+      {
+       "level": 1,
+       "value": 2,
+       "display": "2",
+       "cost": 250
+      },
+      {
+       "level": 2,
+       "value": 3,
+       "display": "3",
+       "cost": 500
+      },
+      {
+       "level": 3,
+       "value": 4,
+       "display": "4",
+       "cost": 750
+      },
+      {
+       "level": 4,
+       "value": 5,
+       "display": "5",
+       "cost": 1000
+      },
+      {
+       "level": 5,
+       "value": 6,
+       "display": "6",
+       "cost": 1250
+      },
+      {
+       "level": 6,
+       "value": 7,
+       "display": "7",
+       "cost": 1500
+      },
+      {
+       "level": 7,
+       "value": 8,
+       "display": "8",
+       "cost": 1750
+      },
+      {
+       "level": 8,
+       "value": 9,
+       "display": "9",
+       "cost": 2000
+      },
+      {
+       "level": 9,
+       "value": 10,
+       "display": "10",
+       "cost": 2250
+      },
+      {
+       "level": 10,
+       "value": 11,
+       "display": "11",
+       "cost": 2500
       }
      ]
     }

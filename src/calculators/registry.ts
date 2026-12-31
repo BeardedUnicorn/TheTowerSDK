@@ -474,7 +474,7 @@ export const EPATHS_CALCULATORS: readonly CalculatorSpec[] = [
     produces: ['damage.effective'],
     dependsOn: [
       'assist.substatCap', 'spotlight.coverage', 'epaths.projectFundingCash',
-      'uw.statValue', 'module.stat',
+      'module.stat',
     ],
     sheet: 'eDamage!ES5',
   },

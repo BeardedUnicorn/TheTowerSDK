@@ -473,11 +473,8 @@ export function spotlightCoverage(quantity: number, angleDegrees: number): numbe
  * bonus *above 1* again — `1 + 35% × (bonus − 1)` — but only over the part of
  * the field Spotlight lights.
  *
- * The sheet's version declares a `has_sl` parameter and ignores it, reading
- * `eDamage!$BH$33` instead. Every one of its five call sites passes that same
- * cell in, so it cannot change an answer the sheet produces — but the function
- * is not callable with the parameter meaning anything. This takes it and means
- * it, which is the same thing for every call the sheet makes.
+ * In the current workbook `eDamage!$BG$34` gates Spotlight on ownership and
+ * run type. The caller supplies that effective gate as `hasSpotlight`.
  */
 export function superTowerEffectiveBonus(input: {
   hasCard: boolean

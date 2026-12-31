@@ -22,18 +22,26 @@
  * tab, and read `gid=` out of the address bar.
  *
  *   node scripts/refresh-effective-paths-reference.mjs
+ *   node scripts/refresh-effective-paths-reference.mjs --workbook <capture.xlsx> --output <staging-dir>
+ *
+ * The second command stages only DVT_UWs from a hash-verified local workbook
+ * and its adjacent provenance JSON. The live CSV path refreshes the other tabs.
  *
  * Re-run when the sheet publishes a new game version, then run the tests: a
  * diff there is either a balance change to absorb or a real error in our
  * tables, and both are worth looking at deliberately.
  */
+import { createHash } from 'node:crypto'
 import fs from 'node:fs/promises'
+import { createRequire } from 'node:module'
 import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
+import { parseArgs } from 'node:util'
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const FIXTURES = path.join(ROOT, 'fixtures', 'data')
+const require = createRequire(import.meta.url)
 
 const SHEET_ID = '1YwZtKP6B4WYhRba5T6APJ1YxKNdfnIGQnprgnxmO7zc'
 const sheetUrl = gid => `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=${gid}`
@@ -284,44 +292,96 @@ async function buildGuardianUpgrades() {
 }
 
 /**
- * DVT_UWs: 14-column blocks, one per ultimate weapon -- a name, four id
- * columns, a level column, then four (value, Cost) pairs. The fourth upgrade is
- * the weapon's synergy ("Chain Lightning + Smite").
+ * DVT_UWs in the full XLSX starts at column L, with 14 columns per weapon.
+ * Its row 1 has weapon names, row 2 has stat/cost headers and row 4 is level 0.
+ * The cached display formats are incorrect for some Dome cells (EH4 formats
+ * the fraction 0.25 as x0.3). Preserve the raw number for every Dome level.
  */
-async function buildUltimateWeapons() {
-  const rows = await fetchTab('1162053972', 'ULTIMATE WEAPONS')
-  const header = rows[0]
-  const body = rows.slice(2)
+async function buildUltimateWeapons(workbookPath) {
+  const bytes = await fs.readFile(workbookPath)
+  const provenance = JSON.parse(await fs.readFile(`${workbookPath}.provenance.json`, 'utf8'))
+  const sha256 = createHash('sha256').update(bytes).digest('hex')
+  if (provenance.sheetId !== SHEET_ID || !/^\d+$/.test(provenance.driveVersion)
+      || provenance.source?.file !== path.basename(workbookPath)
+      || provenance.source.bytes !== bytes.length || provenance.source.sha256 !== sha256) {
+    throw new Error('Ultimate Weapon workbook does not match its capture provenance')
+  }
 
-  const BLOCK_WIDTH = 14
-  const weapons = []
-  for (let block = 0; block < 9; block += 1) {
-    const start = 1 + block * BLOCK_WIDTH
-    const name = String(header[start] ?? '').trim()
-    if (!name) continue
-    const levelColumn = start + 5
-    const statColumns = [start + 6, start + 8, start + 10, start + 12]
-    const statNames = statColumns.map(column => String(header[column] ?? '').trim())
-
-    const stats = []
-    for (let index = 0; index < statColumns.length; index += 1) {
-      if (!statNames[index]) continue
-      const levels = []
-      for (const row of body) {
-        const level = sheetNumber(row[levelColumn])
-        const display = String(row[statColumns[index]] ?? '').trim()
-        const cost = sheetNumber(row[statColumns[index] + 1])
-        if (!Number.isFinite(level) || (!display && !Number.isFinite(cost))) continue
-        levels.push({ level, display, cost: Number.isFinite(cost) ? cost : null })
+  const XLSX = require('xlsx')
+  const { 'Home Page': home, DVT_UWs: sheet } = XLSX.read(bytes).Sheets
+  const version = home?.D1?.v
+  if (typeof version !== 'string' || version !== provenance.versionMetadata?.D1) {
+    throw new Error('Ultimate Weapon workbook does not match its captured Home Page version')
+  }
+  if (!sheet) throw new Error('Captured workbook lacks DVT_UWs')
+  const cell = (row, col) => sheet[XLSX.utils.encode_cell({ r: row - 1, c: col })]
+  const lastRow = XLSX.utils.decode_range(sheet['!ref']).e.r + 1
+  const names = [
+    'Chain Lightning', 'Smart Missiles', 'Death Wave', 'Chrono Field', 'Inner Land Mines',
+    'Golden Tower', 'Poison Swamp', 'Black Hole', 'Spotlight', 'The Dome',
+  ]
+  const weapons = names.map((name, block) => {
+    const start = 11 + block * 14
+    if (cell(1, start)?.v !== name) throw new Error(`DVT_UWs: expected the ${name} header`)
+    const stats = [0, 2, 4, 6].map(offset => {
+      const column = start + offset
+      const stat = cell(2, column)?.v
+      if (typeof stat !== 'string' || !stat || cell(2, column + 1)?.v !== 'Cost') {
+        throw new Error(`DVT_UWs: invalid stat/cost header for ${name} at column ${column + 1}`)
       }
-      stats.push({ stat: statNames[index], levels })
+      const levels = []
+      for (let row = 4; row <= lastRow; row += 1) {
+        const level = cell(row, start - 1)?.v
+        const valueCell = cell(row, column)
+        const value = valueCell?.v
+        const cost = cell(row, column + 1)?.v
+        if (value == null && cost == null) continue
+        if (level !== levels.length || typeof value !== 'number' || !Number.isFinite(value)
+            || !Number.isSafeInteger(cost) || cost < 0) {
+          throw new Error(`DVT_UWs: invalid ${name} ${stat} level/cost at row ${row}`)
+        }
+        if (name === 'The Dome') {
+          const display = offset < 4 ? `${Math.round(value * 100)}%` : String(value)
+          levels.push({ level, value, display, cost })
+        } else {
+          levels.push({ level, display: String(valueCell.w ?? value), cost })
+        }
+      }
+      if (!levels.length) throw new Error(`DVT_UWs: empty ${name} ${stat} ladder`)
+      return { stat, levels }
+    })
+    if (name === 'The Dome' && (cell(3, start + 6)?.v !== 'Locked' || cell(3, start + 7)?.v !== 0)) {
+      throw new Error('DVT_UWs: expected the separate Dome Preservation locked row to have zero stat cost')
     }
-    weapons.push({ name, stats })
+    return { name, stats }
+  })
+
+  const unlockCosts = { ultimateWeapon: [], ultimateWeaponPlus: [] }
+  for (const [index] of names.entries()) {
+    const row = 6 + index
+    for (const [countColumn, costColumn, key] of [
+      [1, 2, 'ultimateWeapon'],
+      [3, 4, 'ultimateWeaponPlus'],
+    ]) {
+      const price = cell(row, costColumn)?.v
+      if (cell(row, countColumn)?.v !== index + 1 || !Number.isSafeInteger(price) || price <= 0) {
+        throw new Error(`DVT_UWs: invalid ${key} unlock cost at row ${row}`)
+      }
+      unlockCosts[key].push(price)
+    }
   }
 
   return {
     file: 'effective-paths-ultimate-weapons.json',
-    payload: { source: 'Effective Paths spreadsheet, DVT_UWs tab', url: editUrl('1162053972'), note: 'The tab misspells Chain Lightning as "Chain Ligtning".', weaponCount: weapons.length, weapons },
+    payload: {
+      source: 'Effective Paths spreadsheet, DVT_UWs tab',
+      url: editUrl('1162053972'),
+      capture: { version, driveVersion: provenance.driveVersion, sha256 },
+      note: 'Costs are purchases into the displayed level. The separate Locked row has zero stat cost and does not represent the profile-dependent UW+ unlock price.',
+      unlockCosts,
+      weaponCount: weapons.length,
+      weapons,
+    },
     summary: `${weapons.length} weapons, ${weapons.reduce((n, w) => n + w.stats.length, 0)} stats`,
   }
 }
@@ -365,11 +425,25 @@ async function buildWorkshopValues() {
   }
 }
 
-await fs.mkdir(FIXTURES, { recursive: true })
-for (const build of [buildLabLevels, buildLabUnlocks, buildModuleBaseStats, buildBotUpgrades, buildGuardianUpgrades, buildUltimateWeapons, buildWorkshopValues]) {
+const { values: flags } = parseArgs({
+  options: { workbook: { type: 'string' }, output: { type: 'string' } },
+})
+if (Boolean(flags.workbook) !== Boolean(flags.output)) {
+  throw new Error('Pass --workbook and --output together to stage the pinned Ultimate Weapon reference')
+}
+const builds = flags.workbook
+  ? [() => buildUltimateWeapons(flags.workbook)]
+  : [buildLabLevels, buildLabUnlocks, buildModuleBaseStats, buildBotUpgrades, buildGuardianUpgrades, buildWorkshopValues]
+const output = flags.output ?? FIXTURES
+if (flags.workbook && path.relative(FIXTURES, output) === '') {
+  throw new Error('The pinned Ultimate Weapon reference must be generated into a staging directory')
+}
+if (!flags.workbook) console.log('Ultimate Weapon reference requires a pinned --workbook and --output')
+for (const build of builds) {
   try {
     const { file, payload, summary } = await build()
-    await fs.writeFile(path.join(FIXTURES, file), `${JSON.stringify(payload, null, 1)}\n`, 'utf8')
+    await fs.mkdir(output, { recursive: true })
+    await fs.writeFile(path.join(output, file), `${JSON.stringify(payload, null, 1)}\n`, 'utf8')
     console.log(`wrote ${file}: ${summary}`)
   } catch (error) {
     console.error(`FAILED: ${error.message}`)

@@ -45,6 +45,7 @@ export const EFFECTIVE_DAMAGE_LAB_SLUG_BY_KEY: Readonly<Partial<Record<LabKey, s
   assistBonusCannon: 'assist_module_bonus_cannon',
   assistSubstatCannon: 'assist_module_substats_cannon',
   primaryModuleBonusCore: 'primary_module_bonus_core',
+  cashBonus: 'cash_bonus',
 }
 
 /* The model's name for each stat, and the workshop table's where it differs. */

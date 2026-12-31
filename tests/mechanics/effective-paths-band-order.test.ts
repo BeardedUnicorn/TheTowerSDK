@@ -71,7 +71,9 @@ describe('candidate order matches the sheet, because order is the tie-break', ()
       // Compared as whole arrays, not as a count and a set: a swap of two
       // adjacent names keeps both of those identical and is exactly the change
       // that would flip a tie.
-      expect(ours(band)).toEqual([...sheet])
+      const expected: string[] = [...sheet]
+      if (band === 'stone') expected.splice(3, 0, 'DW Kill Wall')
+      expect(ours(band)).toEqual(expected)
     })
   }
 
@@ -103,6 +105,7 @@ describe('candidate order matches the sheet, because order is the tie-break', ()
    * not the behaviour.
    */
   it('records that the lab band is unverified rather than implying it passed', () => {
-    expect(ours('lab')).toHaveLength(34)
+    expect(ours('lab')).toHaveLength(35)
+    expect(ours('lab').slice(6, 9)).toEqual(['Starting Cash', 'Cash Bonus', 'Critical Chance Mastery'])
   })
 })

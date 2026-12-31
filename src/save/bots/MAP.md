@@ -7,7 +7,8 @@ What a save says about bots.
 | File | Purpose | Exports |
 |---|---|---|
 | `index.ts` | Bot unlocks, levels and spending, as a save stores them. | — |
-| `read.ts` | — | BOTS_SAVE_UNLOCKED_KEY, BOTS_SAVE_ACTIVE_KEY, BOTS_SAVE_LEVEL_KEY, BOTS_SAVE_LEVEL_PRESETS_KEY (+30 more) |
-| `types.ts` | The types `save/bots/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | UserBotDataSaveRow, BotSaveRow, BotPresetSaveExtract, BotSynchronicitySaveExtract (+1 more) |
+| `medals.ts` | Where a save's bot medals went. | readBotsMedalAllocationFromSave, readBotsMedalsSpentFromSave |
+| `read.ts` | — | BOTS_SAVE_UNLOCKED_KEY, BOTS_SAVE_ACTIVE_KEY, BOTS_SAVE_LEVEL_KEY, BOTS_SAVE_LEVEL_PRESETS_KEY (+29 more) |
+| `types.ts` | The types `save/bots/` exports, in one place — so a neighbouring module finds the shape it needs here instead of declaring its own under a second name. | UserBotDataSaveRow, BotSaveRow, BotPresetSaveExtract, BotSynchronicitySaveExtract (+3 more) |
 
 [← src](../../MAP.md) · [← the package](../../../MAP.md)
