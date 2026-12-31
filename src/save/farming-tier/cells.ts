@@ -23,7 +23,7 @@ import { quantileBand } from '../../mechanics/planning/income'
 import { deathWaveCellsMultiplier } from '../../mechanics/resource-drops/wave-drop-yield'
 import { waveSkipSpawnFraction } from '../../mechanics/resource-drops/wave-skip-per-wave'
 import { coerceSaveNumber } from '../access/values'
-import { snapshotEnhancementLevels, snapshotLabLevels } from '../history/access'
+import { snapshotLabLevels } from '../history/access'
 import type { ExportSnapshot } from '../history/types'
 import { buildCoinSimulationInputFromSnapshot, measureCoinShares } from '../planning/coin-inputs'
 import { forecastIncomeFromSave } from '../planning/forecast'
@@ -82,7 +82,7 @@ export function rankFarmingTiersByCellsFromSave(options: FarmTierOptions): FarmT
     wave,
     wavesPerHour: 3600 / secondsPerWave,
     skippedWaveShare,
-    cellsPerKillBonusLevel: snapshotEnhancementLevels(account.current)['Cells / Kill Bonus'] ?? 0,
+    cellsPerKillBonusLevel: input.cellsPerKillBonusLevel,
     enemyBalanceMasteryLevel: input.enemyBalanceActive === false ? -1 : input.enemyBalanceMasteryLevel,
     deathWaveCellsMultiplier: deathWaveCellsMultiplier(getEnemyDropsLabBenefits(input).deathWaveCellsBonus, taggedShare),
     cellsCardFlatBonus: card.flat,

@@ -225,7 +225,7 @@ export const ELITE_CELL_TIER_ROWS = [
 
 export const ELITE_CELL_IMPROVEMENT_FACTS = [
   'Elite Cell flow improves through Death Wave Cell Bonus, higher tiers, higher waves, Cells Bonus in Workshop Enhancements, and run-speed helpers such as Enemy Balance, Wave Skip, and Intro Sprint masteries.',
-  'Cells / Kill Bonus enhancement requires 500 billion coins spent on Utility enhancements, starts at x1, increases by 0.01x per level, and caps at level 200 for a 3x bonus.',
+  'Cells / Kill Bonus enhancement requires 500 billion coins spent on Utility enhancements, starts at x1, increases by 0.01x per level, and caps at level 300 for a 4x bonus.',
 ] as const
 
 export const KEY_FACTS = [

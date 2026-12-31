@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { buildResourceDropsCoinMultipliers } from '../../src/mechanics/resource-drops/coin-multipliers'
 import { accumulateWaveEcon } from '../../src/mechanics/resource-drops/simulate-wave-econ'
-import { buildCoinSimulationInputFromSnapshot, measureCoinShares, toExportSnapshot } from '../../src/save'
+import { buildCoinSimulationInputFromSnapshot, measureCoinShares, rankFarmingTiersByCellsFromSave, readWorkshopFromSaveRoot, toExportSnapshot } from '../../src/save'
 import type { ExportSnapshot } from '../../src/save'
 import { PLANNING_SAVE, PLANNING_SNAPSHOTS } from '../helpers/planning-fixture'
 
@@ -49,6 +49,35 @@ describe('the Enemy Balance mastery the coin model is given', () => {
   it('leaves coins per kill alone', () => {
     const multiplier = (reading: ExportSnapshot) => buildResourceDropsCoinMultipliers(inputFor(reading)).baselineKillMult
     expect(multiplier(withEnemyBalance({ masteryUnlocked: true }, 9))).toBe(multiplier(withEnemyBalance({ masteryUnlocked: false })))
+  })
+})
+
+/** It is a Workshop enhancement. It was looked up as a lab, which the game has not got, and so was always 0. */
+describe('the Cells / Kill Bonus the coin model is given', () => {
+  function withEnhancement(level?: number): ExportSnapshot {
+    const workshop = snapshot.readers.readWorkshopFromSaveRoot as { active: Record<string, unknown> }
+    // Through the save reader, so the levels carry the names a real save's do.
+    const { enhancementLevels } = readWorkshopFromSaveRoot({ enhancementUtilityLevel: [7, 8, level ?? 0, 9, 10, 11] })!.active
+    return { ...snapshot, readers: { ...snapshot.readers, readWorkshopFromSaveRoot: { ...workshop, active: { ...workshop.active, enhancementLevels } } } }
+  }
+
+  it('is the level of the enhancement, and 0 for an account without it', () => {
+    expect(inputFor(withEnhancement(20)).cellsPerKillBonusLevel).toBe(20)
+    expect(inputFor(withEnhancement()).cellsPerKillBonusLevel).toBe(0)
+  })
+
+  it('brings 1% more cells a level, and no coins', () => {
+    const run = (level?: number) => accumulateWaveEcon(inputFor(withEnhancement(level)))
+    expect(run(20).cells / run().cells).toBeCloseTo(1.2, 10)
+    expect(run().rawKillCoins).toBeGreaterThan(0)
+    expect(run(20).rawKillCoins).toBe(run().rawKillCoins)
+    expect(run(20).waveCoins).toBe(run().waveCoins)
+  })
+
+  it('counts in the ranking of tiers by cells', () => {
+    const anchor = (level?: number) => rankFarmingTiersByCellsFromSave({ save: withEnhancement(level), tiers: [7] } as never)!.anchor
+    // Measured over modelled: the model gives more cells an elite, the flat ones from the card aside.
+    expect(anchor(20)).toBeLessThan(anchor())
   })
 })
 
