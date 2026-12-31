@@ -56,6 +56,7 @@ export type SharedChartRendererKey =
   | 'recovery-package-drop-rates'
   | 'tier-coin-multipliers'
   | 'tournament-rewards'
+  | 'uw-max-costs'
   | 'uw-plus-upgrades'
   | 'uw-stone-costs'
   | 'vault-v29-enemy'

@@ -40,6 +40,7 @@ export const CHART_MECHANIC_LINKS: Readonly<
   'vault-v29-enemy': ['vault.v29', 'vault', 'currency.key'],
 
   'uw-plus-upgrades': ['ultimateWeaponPlus', 'ultimateWeapon'],
+  'uw-max-costs': ['ultimateWeapon', 'ultimateWeaponPlus'],
   'uw-stone-costs': ['ultimateWeapon', 'ultimateWeaponPlus'],
 
   'gt-combo-relative-income': ['ultimateWeaponPlus.goldenCombo', 'coinsPerKill'],

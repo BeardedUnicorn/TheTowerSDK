@@ -6,7 +6,7 @@ The charts that compute their own rows rather than reading a catalog.
 
 | File | Purpose | Exports |
 |---|---|---|
-| `cost-ladders.ts` | Cost ladders that had no chart: | buildModuleUpgradeCostsDataset, buildUltimateWeaponUnlockLadderDataset, LAB_RUSH_CHART_HOURS, LAB_RUSH_CHART_MAXED_LAB_COUNTS (+1 more) |
+| `cost-ladders.ts` | Cost ladders that had no chart: | buildModuleUpgradeCostsDataset, buildUltimateWeaponUnlockLadderDataset, buildUltimateWeaponMaxCostsDataset, LAB_RUSH_CHART_HOURS (+2 more) |
 | `enemy-scaling.ts` | How enemy health and damage grow with the wave, on every tier. | ENEMY_SCALING_CHART_WAVES, buildEnemyBaseStatsDataset |
 | `gold-bot-vs-death-wave.ts` | Rows for the Golden Bot versus Death Wave chart: | computeGoldBotDeathWaveRows |
 | `golden-tower.ts` | The Golden Tower chart tables: | goldenTowerRelativeIncomeDescriptionLines, goldenTowerRelativeIncomeFooterLines, goldenTowerRelativeIncomeData, goldenTowerUptimeIncomeDescriptionLines (+5 more) |

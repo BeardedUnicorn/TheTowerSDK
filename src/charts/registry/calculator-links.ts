@@ -46,6 +46,9 @@ export const CHART_CALCULATOR_LINKS: Readonly<
     data: 'eliteSpawnChanceRows',
     calculators: ['enemy.eliteSpawnChance', 'mechanics.waveInfoEliteSpawnChancePct'],
   },
+  'uw-max-costs': {
+    calculators: ['uw.maxLevel', 'uw.stoneCostBetween', 'data.sumUwStatCostsBetween'],
+  },
   'uw-stone-costs': {
     calculators: ['uw.stoneCost', 'uw.stoneCostBetween', 'uw.maxLevel', 'data.buildUwStatCostRows'],
   },
